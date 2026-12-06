@@ -1,0 +1,50 @@
+name: Release
+
+# Push a tag v<VERSION> on a main commit whose site/world.json already names the
+# release and the .apworld checksum (see DEVELOPMENT.md, "Releases").
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the tag, VERSION and site/world.json agree
+        id: meta
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < VERSION)"
+          tag="${GITHUB_REF_NAME}"
+          test "$tag" = "v$version" || { echo "::error::tag $tag does not match VERSION $version"; exit 1; }
+          test "$(jq -r .release site/world.json)" = "$version" || { echo "::error::site/world.json release is not $version"; exit 1; }
+          test "$(jq -r .version apworld/undertale_beta/data/patch.json)" = "$version" || { echo "::error::patch.json was built for another version; run tools/build_patch.py"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Build the world and check its checksum
+        run: |
+          set -euo pipefail
+          python tools/build_apworld.py undertale_beta.apworld
+          sha="$(sha256sum undertale_beta.apworld | cut -d' ' -f1)"
+          want="$(jq -r .apworldSha256 site/world.json)"
+          test "$sha" = "$want" || { echo "::error::built $sha, site/world.json says $want"; exit 1; }
+          echo "$sha  undertale_beta.apworld" > undertale_beta.apworld.sha256
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          notes="release-notes/$VERSION.md"
+          test -f "$notes" || { echo "::error::missing $notes"; exit 1; }
+          gh release create "$GITHUB_REF_NAME" undertale_beta.apworld undertale_beta.apworld.sha256 \
+            --title "Undertale Decrypted $VERSION" --notes-file "$notes" --verify-tag

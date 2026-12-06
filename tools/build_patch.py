@@ -6,10 +6,13 @@ Steps, all in local/build/ (deleted afterwards unless --keep):
 1. Check the Steam data.win against the build this patch targets.
 2. Decompile it with the UndertaleModTool CLI and apply patch/code/changed/*.gmlpatch;
    add patch/code/new/*.gml.
-3. Make the asset donor: the Steam data.win with patch/donor.bsdiff applied.
-4. Run tools/patch/build.csx on the Steam data.win, then bsdiff the result.
-5. Verify: decompile the result and compare every code entry with step 2, and
-   re-extract the manifest from it and compare with patch/manifest.json.
+   `@@DECRYPTED_VERSION@@` in code becomes the version in VERSION.
+3. Run tools/patch/build.csx on the Steam data.win (assets from patch/assets).
+4. Verify: decompile the result and compare every code entry with step 2,
+   re-extract the manifest and compare it with patch/manifest.json, and compare
+   the rebuilt pixels and audio with patch/assets.
+5. Write patch.bsdiff and data/patch.json (version and the SHA-256 of the
+   vanilla and patched data.win, which the client checks).
 """
 
 from __future__ import annotations
@@ -35,6 +38,7 @@ VANILLA_SHA256 = "b718f8223a5bb31979ffeed10be6140c857b882fc0d0462b89d6287ae38c81
 UTMT = ROOT / "local" / "tools" / "utmt-cli" / "UndertaleModCli.exe"
 PATCH = ROOT / "patch"
 OUT = ROOT / "apworld" / "undertale_beta" / "data" / "patch.bsdiff"
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
 
 def sha256(path: Path) -> str:
@@ -93,15 +97,15 @@ def main() -> None:
             if (vcode / p.name).exists():
                 raise SystemExit(f"{p.name}: is a vanilla entry, make it a .gmlpatch")
             shutil.copyfile(p, code / p.name)
-
-        print("making the asset donor")
-        donor = work / "donor.win"
-        bsdiff4.file_patch(str(vanilla), str(donor), str(PATCH / "donor.bsdiff"))
+        for p in code.iterdir():
+            text = p.read_text(encoding="utf-8")
+            if "@@DECRYPTED_VERSION@@" in text:
+                p.write_text(text.replace("@@DECRYPTED_VERSION@@", VERSION), encoding="utf-8", newline="\n")
 
         print("building")
         built = work / "built.win"
         utmt(a.utmt, "load", str(vanilla), "-s", str(ROOT / "tools" / "patch" / "build.csx"), "-o", str(built), "-f",
-             env={"UT_MANIFEST": str(PATCH / "manifest.json"), "UT_CODE": str(code), "UT_DONOR": str(donor)})
+             env={"UT_MANIFEST": str(PATCH / "manifest.json"), "UT_CODE": str(code), "UT_ASSETS": str(PATCH / "assets")})
 
         if not a.no_verify:
             print("verifying code")
@@ -116,12 +120,14 @@ def main() -> None:
             print("verifying assets")
             manifest = work / "manifest.json"
             utmt(a.utmt, "load", str(vanilla), "-s", str(ROOT / "tools" / "patch" / "extract.csx"),
-                 env={"UT_PATCHED": str(built), "UT_MANIFEST_OUT": str(manifest)})
+                 env={"UT_PATCHED": str(built), "UT_MANIFEST_OUT": str(manifest), "UT_ASSETS": str(PATCH / "assets"), "UT_ASSETS_CHECK": "1"})
             if json.loads(manifest.read_text(encoding="utf-8")) != json.loads((PATCH / "manifest.json").read_text(encoding="utf-8")):
                 raise SystemExit(f"rebuilt game differs from patch/manifest.json (compare {manifest} with --keep)")
 
         bsdiff4.file_diff(str(vanilla), str(built), str(a.out))
-        print(f"wrote {a.out} ({a.out.stat().st_size} bytes), patched data.win SHA-256 {sha256(built)}")
+        info = {"version": VERSION, "vanilla_sha256": VANILLA_SHA256, "patched_sha256": sha256(built)}
+        (a.out.parent / "patch.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(f"wrote {a.out} ({a.out.stat().st_size} bytes) and patch.json, version {VERSION}, patched data.win SHA-256 {info['patched_sha256']}")
     finally:
         if not a.keep:
             shutil.rmtree(work, ignore_errors=True)

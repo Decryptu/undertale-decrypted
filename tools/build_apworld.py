@@ -26,7 +26,7 @@ SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 
 def world_files() -> list[Path]:
     files = []
-    for path in sorted(WORLD.rglob("*")):
+    for path in sorted(WORLD.rglob("*"), key=lambda p: p.relative_to(WORLD).as_posix()):
         if path.is_dir() or any(part in SKIP_DIRS for part in path.parts):
             continue
         if path.suffix in {".pyc", ".pyo"}:
@@ -44,13 +44,18 @@ def manifest() -> dict:
 
 def build_archive(target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    # Stored entries with a fixed date, so the same sources give the same bytes on
+    # any machine and site/world.json can name the checksum before CI builds it.
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as archive:
         for path in world_files():
             name = f"{PACKAGE}/{path.relative_to(WORLD).as_posix()}"
             if path.name == "archipelago.json" and path.parent == WORLD:
-                archive.writestr(name, json.dumps(manifest()))
+                data = json.dumps(manifest()).encode("utf-8")
             else:
-                archive.write(path, name)
+                data = path.read_bytes()
+            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, data)
     print(f"Wrote {target} ({target.stat().st_size} bytes, world {manifest()['world_version']})")
 
 

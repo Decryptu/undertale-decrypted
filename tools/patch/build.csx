@@ -2,8 +2,7 @@
 //   env UT_MANIFEST  patch/manifest.json
 //   env UT_CODE      folder of complete .gml files to compile (new entries and
 //                    changed vanilla entries, made by tools/build_patch.py)
-//   env UT_DONOR     data file the pixel and audio assets listed in the manifest
-//                    are copied from (upstream's patched game)
+//   env UT_ASSETS    patch/assets: sprite frames, masks, backgrounds, sounds
 // Assets are appended in manifest order, which is the order of upstream's
 // game, so asset indices compiled into code stay the same.
 using System;
@@ -11,7 +10,6 @@ using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
-using System.Security.Cryptography;
 using ImageMagick;
 using UndertaleModLib.Util;
 
@@ -19,9 +17,6 @@ EnsureDataLoaded();
 
 var M = JsonNode.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("UT_MANIFEST"))).AsObject();
 string codeDir = Environment.GetEnvironmentVariable("UT_CODE");
-UndertaleData D;
-using (var fs = File.OpenRead(Environment.GetEnvironmentVariable("UT_DONOR")))
-    D = UndertaleIO.Read(fs);
 
 UndertaleString Str(string s) => s is null ? null : Data.Strings.MakeString(s);
 string Get(JsonNode n, string k) => n[k]?.GetValue<string>();
@@ -39,60 +34,94 @@ Data.GeneralInfo.Name = Str(Get(M, "game_name"));
 Data.GeneralInfo.DisplayName = Str(Get(M, "display_name"));
 Data.GeneralInfo.FileName = Str(Get(M, "file_name"));
 
-// Donor texture pages: reuse a vanilla page with the same pixels, else copy it.
-var worker = new TextureWorker();
-string PageHash(UndertaleEmbeddedTexture t)
+// Pixel and audio assets from patch/assets. Every frame and background image
+// is packed whole onto new texture pages.
+string assets = Environment.GetEnvironmentVariable("UT_ASSETS");
+const int PageSize = 1024, Gap = 2;
+var pending = new List<(MagickImage img, UndertaleTexturePageItem tpi)>();
+UndertaleTexturePageItem Load(string rel)
 {
-    using var img = worker.GetEmbeddedTexture(t);
-    return Convert.ToHexString(SHA256.HashData(img.GetPixels().ToByteArray(PixelMapping.RGBA)));
-}
-var vanillaPages = new Dictionary<string, UndertaleEmbeddedTexture>();
-foreach (var t in Data.EmbeddedTextures) vanillaPages.TryAdd(PageHash(t), t);
-var pageMap = new Dictionary<UndertaleEmbeddedTexture, UndertaleEmbeddedTexture>();
-UndertaleEmbeddedTexture Page(UndertaleEmbeddedTexture d)
-{
-    if (pageMap.TryGetValue(d, out var have)) return have;
-    if (!vanillaPages.TryGetValue(PageHash(d), out var page))
+    var img = new MagickImage(Path.Combine(assets, rel));
+    var t = new UndertaleTexturePageItem
     {
-        page = d;
-        page.Name = Str($"Texture {Data.EmbeddedTextures.Count}");
-        Data.EmbeddedTextures.Add(page);
-    }
-    return pageMap[d] = page;
-}
-UndertaleTexturePageItem Tpi(UndertaleTexturePageItem t)
-{
-    if (t is null || Data.TexturePageItems.Contains(t)) return t;
-    t.TexturePage = Page(t.TexturePage);
-    t.Name = Str($"PageItem {Data.TexturePageItems.Count}");
-    Data.TexturePageItems.Add(t);
+        SourceWidth = (ushort)img.Width, SourceHeight = (ushort)img.Height, TargetX = 0, TargetY = 0,
+        TargetWidth = (ushort)img.Width, TargetHeight = (ushort)img.Height,
+        BoundingWidth = (ushort)img.Width, BoundingHeight = (ushort)img.Height,
+    };
+    pending.Add((img, t));
     return t;
 }
 
-foreach (var n in M["donor_sprites"].AsArray())
+foreach (var (name, j) in M["sprites"].AsObject())
 {
-    var s = Need(D.Sprites, n.GetValue<string>(), "donor sprite");
-    s.Name = Str(s.Name.Content);
-    foreach (var f in s.Textures) f.Texture = Tpi(f.Texture);
+    var s = new UndertaleSprite
+    {
+        Name = Str(name), Width = j["width"].GetValue<uint>(), Height = j["height"].GetValue<uint>(),
+        OriginX = j["origin"][0].GetValue<int>(), OriginY = j["origin"][1].GetValue<int>(),
+        MarginLeft = j["margins"][0].GetValue<int>(), MarginRight = j["margins"][1].GetValue<int>(),
+        MarginBottom = j["margins"][2].GetValue<int>(), MarginTop = j["margins"][3].GetValue<int>(),
+        BBoxMode = j["bbox_mode"].GetValue<uint>(), SepMasks = Enum.Parse<UndertaleSprite.SepMaskType>(Get(j, "sep_masks")),
+        Transparent = j["transparent"].GetValue<bool>(), Smooth = j["smooth"].GetValue<bool>(), Preload = j["preload"].GetValue<bool>(),
+    };
+    for (int i = 0; i < j["frames"].GetValue<int>(); i++)
+        s.Textures.Add(new UndertaleSprite.TextureEntry { Texture = Load($"sprites/{name}_{i}.png") });
+    for (int i = 0; i < j["masks"].GetValue<int>(); i++)
+    {
+        var mask = s.NewMaskEntry(Data);
+        mask.Data = TextureWorker.ReadMaskData(Path.Combine(assets, $"masks/{name}_{i}.png"), (int)s.Width, (int)s.Height);
+        s.CollisionMasks.Add(mask);
+    }
     Data.Sprites.Add(s);
 }
-foreach (var n in M["donor_backgrounds"].AsArray())
+foreach (var (name, j) in M["backgrounds"].AsObject())
 {
-    var b = Need(D.Backgrounds, n.GetValue<string>(), "donor background");
-    var tex = Tpi(b.Texture);
-    var mine = Data.Backgrounds.ByName(b.Name.Content);
-    if (mine is not null) { mine.Texture = tex; continue; }
-    b.Name = Str(b.Name.Content);
-    b.Texture = tex;
-    Data.Backgrounds.Add(b);
+    var b = j["replaces_vanilla"].GetValue<bool>() ? Need(Data.Backgrounds, name, "background") : new UndertaleBackground { Name = Str(name) };
+    b.Texture = Load($"backgrounds/{name}.png");
+    b.Transparent = j["transparent"].GetValue<bool>(); b.Smooth = j["smooth"].GetValue<bool>(); b.Preload = j["preload"].GetValue<bool>();
+    if (!Data.Backgrounds.Contains(b)) Data.Backgrounds.Add(b);
 }
-foreach (var n in M["donor_sounds"].AsArray())
+foreach (var (name, j) in M["sounds"].AsObject())
 {
-    var s = Need(D.Sounds, n.GetValue<string>(), "donor sound");
-    s.Name = Str(s.Name.Content); s.Type = Str(s.Type?.Content); s.File = Str(s.File?.Content);
-    if (s.AudioFile is not null) { Data.EmbeddedAudio.Add(s.AudioFile); s.AudioFile.Name = Str($"EmbeddedSound {Data.EmbeddedAudio.Count - 1}"); s.AudioID = Data.EmbeddedAudio.Count - 1; }
-    if (s.AudioGroup is not null) s.AudioGroup = Data.AudioGroups[D.AudioGroups.IndexOf(s.AudioGroup)];
+    var s = new UndertaleSound
+    {
+        Name = Str(name), File = Str(Get(j, "file")), Type = Str(Get(j, "type")), Flags = (UndertaleSound.AudioEntryFlags)j["flags"].GetValue<uint>(),
+        Effects = j["effects"].GetValue<uint>(), Volume = j["volume"].GetValue<float>(), Pitch = j["pitch"].GetValue<float>(),
+        Preload = j["preload"].GetValue<bool>(), GroupID = j["group_id"].GetValue<int>(), AudioID = -1,
+    };
+    if (j["embedded"].GetValue<bool>())
+    {
+        var audio = new UndertaleEmbeddedAudio { Name = Str($"EmbeddedSound {Data.EmbeddedAudio.Count}"), Data = File.ReadAllBytes(Path.Combine(assets, "sounds", Get(j, "file"))) };
+        Data.EmbeddedAudio.Add(audio);
+        s.AudioFile = audio; s.AudioID = Data.EmbeddedAudio.Count - 1;
+    }
+    if (Data.AudioGroups.Count > s.GroupID) s.AudioGroup = Data.AudioGroups[s.GroupID];
     Data.Sounds.Add(s);
+}
+
+// Shelf-pack the images, tallest first, onto as many pages as needed.
+var order = pending.OrderByDescending(p => p.img.Height).ThenByDescending(p => p.img.Width).ToList();
+while (order.Count > 0)
+{
+    var page = new MagickImage(MagickColors.Transparent, PageSize, PageSize);
+    var tex = new UndertaleEmbeddedTexture { Name = Str($"Texture {Data.EmbeddedTextures.Count}") };
+    int x = 0, y = 0, shelf = 0;
+    var placed = new List<(MagickImage img, UndertaleTexturePageItem tpi)>();
+    foreach (var p in order)
+    {
+        if (p.img.Width > PageSize || p.img.Height > PageSize) throw new Exception("image larger than a texture page");
+        if (x + p.img.Width > PageSize) { x = 0; y += shelf + Gap; shelf = 0; }
+        if (y + p.img.Height > PageSize) break;
+        page.Composite(p.img, x, y, CompositeOperator.Copy);
+        p.tpi.SourceX = (ushort)x; p.tpi.SourceY = (ushort)y; p.tpi.TexturePage = tex;
+        p.tpi.Name = Str($"PageItem {Data.TexturePageItems.Count}");
+        Data.TexturePageItems.Add(p.tpi);
+        placed.Add(p);
+        x += (int)p.img.Width + Gap; shelf = Math.Max(shelf, (int)p.img.Height);
+    }
+    if (placed.Count == 0) throw new Exception("could not place an image");
+    tex.TextureData.Image = GMImage.FromPng(page.ToByteArray(MagickFormat.Png32));
+    Data.EmbeddedTextures.Add(tex);
+    foreach (var p in placed) { order.Remove(p); p.img.Dispose(); }
 }
 
 // Objects: create new ones first so parents and room instances resolve.

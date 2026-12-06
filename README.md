@@ -9,7 +9,7 @@ An unofficial [Archipelago](https://archipelago.gg) randomizer for *UNDERTALE*. 
 
 ## Play
 
-Follow the [setup checklist](https://decryptu.github.io/undertale-decrypted/#setup). In short: install Archipelago 0.6.8 or newer, add `undertale_beta.apworld`, patch a copy of the Steam game with `/auto_patch` in the **Undertale Beta Client**, make a YAML, generate, connect.
+Follow the [setup checklist](https://decryptu.github.io/undertale-decrypted/#setup). In short: install Archipelago 0.6.8 or newer, add `undertale_beta.apworld` from the [latest release](https://github.com/Decryptu/undertale-decrypted/releases/latest), patch a copy of the Steam game with `/auto_patch` in the **Undertale Beta Client**, make a YAML, generate, connect.
 
 - **Routes as goals**: Neutral, Pacifist, Genocide, or all three in one slot.
 - **Hub and keys**: the flower room has a door to each area, opened by keys from the pool, or by Key Pieces in Key Piece Hunt.

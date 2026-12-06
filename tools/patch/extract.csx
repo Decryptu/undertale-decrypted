@@ -1,8 +1,8 @@
 // Writes patch/manifest.json: every non-code difference between the loaded
 // vanilla data file and a patched one (env UT_PATCHED), as data we own.
-// Pixel and audio assets are listed by name only; build.csx copies them from
-// the asset donor. Used once to import upstream's patch, and again to check
-// that a rebuilt data file has no structural drift.
+// Pixel and audio assets are written to patch/assets (env UT_ASSETS). Used once
+// to import upstream's patch, and again to check that a rebuilt data file has
+// no drift (UT_ASSETS_CHECK=1).
 // Usage: UndertaleModCli load <vanilla data.win> -s extract.csx
 //        env UT_PATCHED = patched data.win, UT_MANIFEST_OUT = output json
 using System;
@@ -11,6 +11,7 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using ImageMagick;
 
 EnsureDataLoaded();
 
@@ -97,18 +98,90 @@ m["game_name"] = P.GeneralInfo.Name.Content;
 m["display_name"] = P.GeneralInfo.DisplayName.Content;
 m["file_name"] = P.GeneralInfo.FileName.Content;
 
-// Pixel and audio assets: names only.
-var vs = VNames(V.Sprites); var vb = VNames(V.Backgrounds); var vsnd = VNames(V.Sounds);
-m["donor_sprites"] = Names(P.Sprites.Where(s => !vs.Contains(N(s))));
-m["donor_sounds"] = Names(P.Sounds.Where(s => !vsnd.Contains(N(s))));
+// Pixel and audio assets. Files go to UT_ASSETS (patch/assets). With
+// UT_ASSETS_CHECK=1 nothing is written: the pixels and audio are compared with
+// the files there instead, and any difference fails the script.
+string assets = Environment.GetEnvironmentVariable("UT_ASSETS");
+bool check = Environment.GetEnvironmentVariable("UT_ASSETS_CHECK") == "1";
+var mismatches = new List<string>();
 var worker = new UndertaleModLib.Util.TextureWorker();
-string TexKey(UndertaleData d, UndertaleTexturePageItem t)
+byte[] Pixels(IMagickImage<byte> img) => img.GetPixels().ToByteArray(PixelMapping.RGBA);
+void Image(IMagickImage<byte> img, string rel)
+{
+    string path = Path.Combine(assets, rel);
+    if (check)
+    {
+        if (!File.Exists(path)) { mismatches.Add(rel + " missing"); return; }
+        using var disk = new MagickImage(path);
+        if (disk.Width != img.Width || disk.Height != img.Height || !Pixels(disk).SequenceEqual(Pixels(img))) mismatches.Add(rel);
+        return;
+    }
+    Directory.CreateDirectory(Path.GetDirectoryName(path));
+    img.Strip();
+    img.Write(path, MagickFormat.Png32);
+}
+void Bytes(byte[] data, string rel)
+{
+    string path = Path.Combine(assets, rel);
+    if (check) { if (!File.Exists(path) || !File.ReadAllBytes(path).SequenceEqual(data)) mismatches.Add(rel); return; }
+    Directory.CreateDirectory(Path.GetDirectoryName(path));
+    File.WriteAllBytes(path, data);
+}
+string TexHash(UndertaleTexturePageItem t)
 {
     if (t is null) return "-";
-    using var img = worker.GetTextureFor(t, "x", false);
-    return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(img.GetPixels().ToByteArray(ImageMagick.PixelMapping.RGBA)));
+    using var img = worker.GetTextureFor(t, "x", true);
+    return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Pixels(img)));
 }
-m["donor_backgrounds"] = Names(P.Backgrounds.Where(b => !vb.Contains(N(b)) || TexKey(P, b.Texture) != TexKey(V, V.Backgrounds.ByName(N(b)).Texture)));
+
+var vs = VNames(V.Sprites); var vb = VNames(V.Backgrounds); var vsnd = VNames(V.Sounds);
+var sprites = new JsonObject();
+foreach (var s in P.Sprites.Where(s => !vs.Contains(N(s))))
+{
+    for (int i = 0; i < s.Textures.Count; i++)
+    {
+        using var img = worker.GetTextureFor(s.Textures[i].Texture, N(s), true);
+        Image(img, $"sprites/{N(s)}_{i}.png");
+    }
+    for (int i = 0; i < s.CollisionMasks.Count; i++)
+    {
+        using var img = UndertaleModLib.Util.TextureWorker.GetCollisionMaskImage(s.CollisionMasks[i], (int)s.Width, (int)s.Height);
+        Image(img, $"masks/{N(s)}_{i}.png");
+    }
+    sprites[N(s)] = new JsonObject
+    {
+        ["width"] = s.Width, ["height"] = s.Height, ["origin"] = new JsonArray(s.OriginX, s.OriginY),
+        ["margins"] = new JsonArray(s.MarginLeft, s.MarginRight, s.MarginBottom, s.MarginTop),
+        ["bbox_mode"] = s.BBoxMode, ["sep_masks"] = s.SepMasks.ToString(),
+        ["transparent"] = s.Transparent, ["smooth"] = s.Smooth, ["preload"] = s.Preload,
+        ["frames"] = s.Textures.Count, ["masks"] = s.CollisionMasks.Count,
+    };
+}
+m["sprites"] = sprites;
+
+var backgrounds = new JsonObject();
+foreach (var b in P.Backgrounds)
+{
+    var vbg = V.Backgrounds.ByName(N(b));
+    if (vbg is not null && TexHash(vbg.Texture) == TexHash(b.Texture)) continue;
+    using (var img = worker.GetTextureFor(b.Texture, N(b), true)) Image(img, $"backgrounds/{N(b)}.png");
+    backgrounds[N(b)] = new JsonObject { ["transparent"] = b.Transparent, ["smooth"] = b.Smooth, ["preload"] = b.Preload, ["replaces_vanilla"] = vbg is not null };
+}
+m["backgrounds"] = backgrounds;
+
+var sounds = new JsonObject();
+foreach (var s in P.Sounds.Where(s => !vsnd.Contains(N(s))))
+{
+    if (s.AudioFile is not null) Bytes(s.AudioFile.Data, $"sounds/{s.File.Content}");
+    sounds[N(s)] = new JsonObject
+    {
+        ["file"] = s.File?.Content, ["type"] = s.Type?.Content, ["flags"] = (uint)s.Flags, ["effects"] = s.Effects,
+        ["volume"] = s.Volume, ["pitch"] = s.Pitch, ["preload"] = s.Preload, ["group_id"] = s.GroupID,
+        ["embedded"] = s.AudioFile is not null,
+    };
+}
+m["sounds"] = sounds;
+if (mismatches.Count > 0) throw new Exception("assets differ from patch/assets: " + string.Join(", ", mismatches));
 
 var vsc = VNames(V.Scripts);
 var scripts = new JsonObject();

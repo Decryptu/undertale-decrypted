@@ -1,10 +1,13 @@
 # Ported from jonloveslegos/Archipelago, worlds/undertale_beta/UndertaleClient.py
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
+# Changed: patch_game checks the data.win hashes from data/patch.json; connecting warns about an outdated patch.
 from __future__ import annotations
 import os
 import asyncio
 import typing
 import bsdiff4
+import hashlib
+import json
 import shutil
 import platformdirs
 import platform
@@ -21,6 +24,28 @@ from MultiServer import mark_raw
 from CommonClient import CommonContext, server_loop, \
     gui_enabled, ClientCommandProcessor, logger, get_base_parser
 from Utils import async_start
+
+def patch_info() -> dict:
+    """Version and data.win hashes of the bundled patch, written by tools/build_patch.py."""
+    return json.loads(data_path("patch.json"))
+
+
+def check_patched_game() -> None:
+    """Warn when the patched copy in Undertale/ is missing, unpatched or from another build."""
+    game = os.path.join(os.getcwd(), "Undertale", "data.win")
+    if not os.path.isfile(game):
+        return
+    info = patch_info()
+    with open(game, "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    if digest == info["patched_sha256"]:
+        return
+    if digest == info["vanilla_sha256"]:
+        logger.warning("The game in the Undertale folder is not patched yet. Run /auto_patch.")
+    else:
+        logger.warning(f"The game in the Undertale folder is not Undertale Decrypted {info['version']} (another "
+                       "version or another patch). Run /auto_patch to update it.")
+
 
 undertale_gifting_options = {
     "AcceptsAnyGift": False,
@@ -705,8 +730,8 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
         """Patch the game. Only use this command if /auto_patch fails."""
         if isinstance(self.ctx, UndertaleContext):
             os.makedirs(name=os.path.join(os.getcwd(), "Undertale"), exist_ok=True)
-            self.ctx.patch_game()
-            self.output("Patched.")
+            if self.ctx.patch_game():
+                self.output("Patched.")
 
     def _cmd_savepath(self, directory: str):
         """Redirect to proper save data folder. This is necessary for Linux users to use before connecting."""
@@ -749,8 +774,8 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
                 else:
                     shutil.copytree(os.path.join(tempInstall), os.path.expanduser("~/Archipelago/Undertale"),
                                     dirs_exist_ok=True)
-                    self.ctx.patch_game()
-                    self.output("Patching successful!")
+                    if self.ctx.patch_game():
+                        self.output("Patching successful!")
             else:
                 if not os.path.exists(tempInstall) or not os.path.isfile(os.path.join(tempInstall, "data.win")):
                     self.output("ERROR: Cannot find Undertale. Please rerun the command with the correct folder."
@@ -763,8 +788,8 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
                             os.remove(os.path.join(os.getcwd(), "Undertale", file_name))
                         if file_name == "UNDERTALE.exe":
                             os.rename(os.path.join(os.getcwd(), "Undertale", file_name), os.path.join(os.getcwd(), "Undertale", "UNDERTALEAP.exe"))
-                    self.ctx.patch_game()
-                    self.output("Patching successful!")
+                    if self.ctx.patch_game():
+                        self.output("Patching successful!")
 
     def _cmd_online(self):
         """Toggles seeing other Undertale players."""
@@ -830,18 +855,35 @@ class UndertaleContext(CommonContext):
         self.save_game_folder = platformdirs.user_config_dir(appname="UNDERTALEAP", ensure_exists=True, appauthor=False)
         # print(self.save_game_folder)
 
-    def patch_game(self):
-        if os.path.isfile(os.path.join(os.getcwd(), "Undertale", "data.win")):
-            with open(os.path.join(os.getcwd(), "Undertale", "data.win"), "rb") as f:
-                patchedFile = bsdiff4.patch(f.read(), data_path("patch.bsdiff"))
-            with open(os.path.join(os.getcwd(), "Undertale", "data.win"), "wb") as f:
-                f.write(patchedFile)
+    def patch_game(self) -> bool:
+        game = os.path.join(os.getcwd(), "Undertale", "data.win")
+        if os.path.isfile(game):
+            info = patch_info()
+            with open(game, "rb") as f:
+                original = f.read()
+            digest = hashlib.sha256(original).hexdigest()
+            if digest == info["patched_sha256"]:
+                logger.info(f"The game is already patched (Undertale Decrypted {info['version']}).")
+            elif digest != info["vanilla_sha256"]:
+                logger.error("Cannot patch: this data.win is not the Steam release of UNDERTALE this patch is made "
+                             "for (version 1.08, Steam build 4279148). If it is modded or already patched by another "
+                             "Undertale randomizer, let Steam verify the game files, then run /auto_patch again.")
+                return False
+            else:
+                patched = bsdiff4.patch(original, data_path("patch.bsdiff"))
+                if hashlib.sha256(patched).hexdigest() != info["patched_sha256"]:
+                    logger.error("Patching produced an unexpected game file; the original was left unchanged.")
+                    return False
+                with open(game, "wb") as f:
+                    f.write(patched)
+                logger.info(f"Patched the game to Undertale Decrypted {info['version']}.")
         os.makedirs(name=os.path.join(os.getcwd(), "Undertale", "Custom Sprites"), exist_ok=True)
         with open(os.path.expandvars(os.path.join(os.getcwd(), "Undertale", "Custom Sprites",
                                                   "which_character.txt")), "w") as f:
             f.writelines(["// Put the folder name of the sprites you want to play as, make sure it is the only "
                           "line other than this one.\n", "frisk"])
             f.close()
+        return True
 
     async def server_auth(self, password_requested: bool = False):
         if password_requested and not self.password:
@@ -866,6 +908,7 @@ class UndertaleContext(CommonContext):
 
     async def connect(self, address: typing.Optional[str] = None):
         self.clear_undertale_files()
+        check_patched_game()
         await super().connect(address)
 
     async def disconnect(self, allow_autoreconnect: bool = False):

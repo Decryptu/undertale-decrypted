@@ -8,7 +8,9 @@ Local setup, tools and conventions. [ROADMAP.md](ROADMAP.md) has what is planned
 |---|---|
 | `apworld/undertale_beta/` | The Archipelago world and its client, packaged as `undertale_beta.apworld` |
 | `apworld/undertale_beta/data/patch.bsdiff` | Binary patch from the Steam `data.win` to the randomizer game, built from `patch/` |
-| `patch/` | Game patch source: new GML, edits to vanilla code as `.gmlpatch` (no vanilla code), objects and rooms in `manifest.json` |
+| `patch/` | Game patch source: new GML, edits to vanilla code as `.gmlpatch` (no vanilla code), sprites and sound in `assets/`, objects and rooms in `manifest.json` |
+| `VERSION` | The Undertale Decrypted version, shown in game and used for releases |
+| `release-notes/` | One Markdown file per release, used as its GitHub release text |
 | `site/` | GitHub Pages player hub (static, no build step) |
 | `tests/yamls/` | Player YAMLs that CI and `tools/apworld-test.ps1` generate |
 | `tools/` | Packaging, generation tests, schema export, publication checker, save backup, reference fetcher |
@@ -60,7 +62,7 @@ python tools/build_patch.py               # rebuild and verify apworld/undertale
 python tools/build_patch.py --keep        # keep local/build/ (decompiled vanilla and patched code)
 ```
 
-Needs the UndertaleModTool CLI 0.9.2.0 in `local/tools/utmt-cli/` and the Steam `data.win`. [patch/README.md](patch/README.md) covers the format and how to edit it. The build verifies its result and stops on any drift. Commit `patch/` and the rebuilt `patch.bsdiff` together.
+Needs the UndertaleModTool CLI 0.9.2.0 in `local/tools/utmt-cli/` and the Steam `data.win`. [patch/README.md](patch/README.md) covers the format and how to edit it. The build verifies its result and stops on any drift. Commit `patch/`, the rebuilt `patch.bsdiff` and `patch.json` together. The client checks the hashes in `patch.json` before and after patching, and warns on connect when the game in its `Undertale` folder is another build.
 
 ## Player hub
 
@@ -89,6 +91,12 @@ The site is a game UI: black screen, white dialogue boxes, orange battle-menu bu
 - Never commit or publish `data.win`, other game files, decompiled game code or saves. They stay in `local/`.
 - The patched copy lives in the Archipelago folder, never in the Steam install. Steam's **Verify integrity of game files** restores a modified Steam copy.
 - Save folders: `%LOCALAPPDATA%\UNDERTALE` (vanilla and the old core world) and `%LOCALAPPDATA%\UNDERTALEAP` (Undertale Beta).
+
+## Releases
+
+1. Set the version in `VERSION`, run `python tools/build_patch.py` (the version is in the game and `patch.json`) and write `release-notes/<version>.md`.
+2. Run `python tools/build_apworld.py` and put the version, download URL (`https://github.com/Decryptu/undertale-decrypted/releases/download/v<version>/undertale_beta.apworld`) and SHA-256 of `dist/undertale_beta.apworld` in `site/world.json`. The archive is reproducible, so CI builds the same bytes.
+3. Merge to `main`, then push the tag `v<version>` on that commit. `.github/workflows/release.yml` checks that the tag, `VERSION`, `patch.json` and `site/world.json` agree, rebuilds the world, checks its checksum and publishes the release with the `.apworld` and a `.sha256` file.
 
 ## Conventions
 

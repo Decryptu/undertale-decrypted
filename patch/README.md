@@ -10,18 +10,21 @@ python tools/build_patch.py
 |---|---|
 | `code/new/*.gml` | Code entries the patch adds, whole: scripts, object events, room instance code |
 | `code/changed/*.gmlpatch` | Edits to vanilla code entries. Only the new lines are stored, never vanilla code |
-| `manifest.json` | Everything else: game name, new scripts, objects (sprite, parent, flags, events), rooms (new rooms, instances and tiles added, changed or removed) and the pixel and audio assets taken from the donor |
-| `donor.bsdiff` | Upstream's patch, used only as the source of the pixel and audio assets listed in the manifest |
+| `assets/` | Pixel and audio assets the patch adds or replaces: `sprites/<name>_<frame>.png`, `masks/<name>_<frame>.png` (collision masks), `backgrounds/<name>.png`, `sounds/<file>` |
+| `manifest.json` | Everything else: game name, sprite, background and sound properties, new scripts, objects (sprite, parent, flags, events), rooms (new rooms, instances and tiles added, changed or removed) |
+
+The version shown on the title menu comes from `VERSION` at the repository root: `@@DECRYPTED_VERSION@@` in code is replaced at build time. The build also writes `apworld/undertale_beta/data/patch.json` with the version and the SHA-256 of the vanilla and patched `data.win`, which the client checks.
 
 ## How a build works
 
-`tools/build_patch.py` checks the `data.win` hash and decompiles it with the UndertaleModTool CLI. It applies each `.gmlpatch` to its vanilla entry and adds the new entries. It applies `donor.bsdiff` to get the asset donor, then runs `tools/patch/build.csx`, which appends assets, objects, scripts and rooms in manifest order, so asset indices compiled into code match upstream. It compiles all code and sets object events and instance code from the manifest. To verify, it decompiles the result and compares every code entry, then re-extracts the manifest from the result with `tools/patch/extract.csx` and compares it.
+`tools/build_patch.py` checks the `data.win` hash and decompiles it with the UndertaleModTool CLI. It applies each `.gmlpatch` to its vanilla entry and adds the new entries. It then runs `tools/patch/build.csx`, which packs the images from `assets/` onto new texture pages and appends sprites, backgrounds, sounds, objects, scripts and rooms in manifest order, so asset indices compiled into code match upstream. It compiles all code and sets object events and instance code from the manifest. To verify, it decompiles the result and compares every code entry. It then re-extracts the manifest with `tools/patch/extract.csx`, compares it, and compares every rebuilt image and sound with `assets/`.
 
 ## Editing
 
 - **Change a vanilla code entry:** build once with `--keep` to get the decompiled vanilla code in `local/build/vanilla/CodeEntries/` and the current patched code in `local/build/code/`. Edit the file in `local/build/code/`, then regenerate the patches with `python tools/patch/extract_code.py local/build/vanilla/CodeEntries local/build/code`. The tool rewrites `code/new/` and `code/changed/` from the two folders.
 - **Add a code entry:** add `code/new/<name>.gml`. Object events and scripts also need an entry in `manifest.json`.
 - **Objects and rooms:** edit `manifest.json`. Add new assets at the end of their list so the indices of existing ones do not move.
+- **Sprites, backgrounds and sounds:** edit or add the files in `assets/` and their entries in `manifest.json`. A frame image is the whole sprite frame (sprite width by height); a mask is black and white at the same size.
 
 ### `.gmlpatch` format
 
@@ -40,6 +43,6 @@ Hunks are in order. A count of 0 inserts before the start line. If the vanilla d
 
 ## Provenance
 
-Imported from Undertale Beta by Mewlif ([jonloveslegos/Archipelago](https://github.com/jonloveslegos/Archipelago/tree/undertale-beta/worlds/undertale_beta), `worlds/undertale_beta/data/patch.bsdiff`, release `undertale-beta-2.0.0-3.2-fix`, commit `d761399d82480452e3c1c5a420079eef1e18d065`, MIT License, see `apworld/undertale_beta/LICENSE`). `donor.bsdiff` is that file unchanged. The code and manifest were extracted from it with `tools/patch/extract_code.py` and `tools/patch/extract.csx`.
+Imported from Undertale Beta by Mewlif ([jonloveslegos/Archipelago](https://github.com/jonloveslegos/Archipelago/tree/undertale-beta/worlds/undertale_beta), `worlds/undertale_beta/data/patch.bsdiff`, release `undertale-beta-2.0.0-3.2-fix`, commit `d761399d82480452e3c1c5a420079eef1e18d065`, MIT License, see `apworld/undertale_beta/LICENSE`). The code, manifest and assets were extracted from it with `tools/patch/extract_code.py` and `tools/patch/extract.csx`.
 
-Compared with upstream's patched game, the rebuilt game has identical assets and identical decompiled code. Two harmless differences remain: our compiler records fewer unused local variables, and upstream's game holds a duplicate, unused code entry, `gml_Object_obj_doorXmusicfade_Create_0`.
+Compared with upstream's patched game, the import rebuilt identical assets (pixels, masks, audio, objects, rooms) and identical decompiled code. Our changes since then: the title-menu version line. Two harmless differences remain: our compiler records fewer unused local variables, and upstream's game holds a duplicate, unused code entry, `gml_Object_obj_doorXmusicfade_Create_0`. Images are packed whole, so texture pages differ from upstream's layout.

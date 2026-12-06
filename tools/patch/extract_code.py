@@ -2,6 +2,8 @@
 
 New code entries are copied whole to patch/code/new/. Changed vanilla entries
 become .gmlpatch files in patch/code/changed/ that hold only the new lines.
+The patched folder may hold only the entries that differ (local/build/code):
+an entry it lacks is unchanged.
 
     python tools/patch/extract_code.py <vanilla CodeEntries> <patched CodeEntries> [patch dir]
 """
@@ -27,9 +29,6 @@ def main() -> None:
     for d in (new_dir, changed_dir):
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True)
-    missing = sorted(p.name for p in vanilla.glob("*.gml") if not (patched / p.name).exists())
-    if missing:
-        raise SystemExit(f"patched dump lacks vanilla entries: {missing[:5]}")
     added = changed = 0
     for p in sorted(patched.glob("*.gml")):
         text = read(p)

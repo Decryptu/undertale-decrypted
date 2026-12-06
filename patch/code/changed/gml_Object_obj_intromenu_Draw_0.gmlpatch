@@ -2,6 +2,7 @@
 @ 66 9
 +    var version = "2.00";
 @ 77 1
-+    scr_drawtext_centered(160, 232, "UNDERTALE AP v" + version + "  Mewlif 2023-2026");
++    scr_drawtext_centered(160, 222, "UNDERTALE AP v" + version + "  Mewlif 2023-2026");
++    scr_drawtext_centered(160, 232, "Undertale Decrypted v@@DECRYPTED_VERSION@@");
 +    draw_set_color(c_white);
-+    scr_drawtext_centered(160, 212, "Press I and O to scale up and down the window");
++    scr_drawtext_centered(160, 208, "Press I and O to scale up and down the window");
