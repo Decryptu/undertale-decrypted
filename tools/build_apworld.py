@@ -55,6 +55,7 @@ def build_archive(target: Path) -> None:
                 data = path.read_bytes()
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             info.external_attr = 0o644 << 16
+            info.create_system = 3  # Unix on every OS, for identical bytes
             archive.writestr(info, data)
     print(f"Wrote {target} ({target.stat().st_size} bytes, world {manifest()['world_version']})")
 
