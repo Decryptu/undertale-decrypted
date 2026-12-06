@@ -42,14 +42,16 @@ NEUTRAL = ["neutral", "all_routes"]
 GROUPS: list[tuple[str, str, bool, list[str]]] = [
     ("goal", "Goal", False, ["route_required", "starting_area", "advanced_logic",
                              "key_hunt", "key_pieces", "extra_key_pieces"]),
-    ("world", "Locations and doors", False, ["bonus_locations", "hub_shop_cost", "guaranteed_filler",
-                                             "door_locks", "mandatory_door_locks", "excluded_door_locks"]),
+    ("world", "Locations and doors", False, ["bonus_locations", "rando_dog_residue", "hub_shop_cost",
+                                             "guaranteed_filler", "door_locks", "mandatory_door_locks",
+                                             "excluded_door_locks"]),
     ("soul", "SOUL abilities", False, ["rando_jump", "rando_shoot", "rando_strings", "rando_shield",
                                        "rando_item_button"]),
     ("spells", "Spells", True, ["enabled_spells", "procedural_spell_amount"]),
     ("spare", "Spare Sanity", True, ["spare_sanity", "spare_sanity_max", "spare_sanity_pack_size"]),
-    ("genocide", "Genocide: kills and stats", True, ["kill_sanity", "kill_sanity_pack_size", "rando_love",
-                                                     "rando_stats", "sans_req_hp", "sans_req_inv_tier",
+    ("genocide", "Genocide: kills and stats", True, ["kill_sanity", "kill_sanity_pack_size", "ruins_kill_count",
+                                                     "snowdin_kill_count", "waterfall_kill_count", "hotland_kill_count",
+                                                     "rando_love", "rando_stats", "sans_req_hp", "sans_req_inv_tier",
                                                      "undying_req_hp", "undying_req_atk", "undying_req_def"]),
     ("neutral", "Neutral: Asgore", True, ["asgore_req_atk", "asgore_req_def"]),
     ("items", "Item pool", True, ["prog_weapons", "prog_armor", "temy_include", "cut_items",
@@ -70,6 +72,10 @@ CONDITIONS: dict[str, list[tuple[str, list[Any]]]] = {
     "spare_sanity_pack_size": [("route_required", SPARING), ("spare_sanity", ["locked"])],
     "kill_sanity": [("route_required", GENOCIDE)],
     "kill_sanity_pack_size": [("route_required", GENOCIDE), ("kill_sanity", ["locked"])],
+    "ruins_kill_count": [("route_required", GENOCIDE)],
+    "snowdin_kill_count": [("route_required", GENOCIDE)],
+    "waterfall_kill_count": [("route_required", GENOCIDE)],
+    "hotland_kill_count": [("route_required", GENOCIDE)],
     "rando_love": [("route_required", GENOCIDE)],
     "rando_stats": [("route_required", GENOCIDE)],
     "sans_req_hp": [("route_required", GENOCIDE)],
@@ -159,8 +165,9 @@ def serialize(key: str, cls: type, lib) -> dict[str, Any]:
         if aliases:
             entry["aliases"] = aliases
     elif issubclass(cls, lib.Range):
-        entry.update(kind="range", default=int(cls.default), min=int(cls.range_start), max=int(cls.range_end))
         special = getattr(cls, "special_range_names", None)
+        default_val = special[cls.default] if (special and cls.default in special) else cls.default
+        entry.update(kind="range", default=int(default_val), min=int(cls.range_start), max=int(cls.range_end))
         if special:
             entry["specialValues"] = {k: int(v) for k, v in special.items()}
     elif issubclass(cls, lib.OptionSet):

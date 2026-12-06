@@ -1190,7 +1190,7 @@ class UndertaleContext(CommonContext):
         exact_files = {
             "total_pieces", "proc_spell_data.spell", "add.gift", "remove.gift", "fail.gift",
             "doorlock.locked", "team_players", "doorcheck.doorspot", "check.spot", "scout",
-            "entrance_rando.dest", "roomrando.enabled", "spots.mine",
+            "entrance_rando.dest", "roomrando.enabled", "spots.mine", "kills.amount",
         }
         suffixes = (
             "only_tem", "disconnected", "connected", ".item", "items.itsem", ".victory",
@@ -1433,6 +1433,11 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             for ss in ctx.player_names:
                 if ctx.player_names[ss] != "Archipelago":
                     f.write(f"{ctx.player_names[ss]}\n")
+        with open(os.path.join(ctx.save_game_folder, "kills.amount"), "w", encoding="utf-8") as f:
+            f.write(f"{slot_data.get('ruins_kill_count', 20)}\n")
+            f.write(f"{slot_data.get('snowdin_kill_count', 16)}\n")
+            f.write(f"{slot_data.get('waterfall_kill_count', 18)}\n")
+            f.write(f"{slot_data.get('hotland_kill_count', 40)}\n")
         spell_data = slot_data.get("Procedural_Spells", [])
         with open(os.path.join(ctx.save_game_folder, "proc_spell_data.spell"), "w", encoding="utf-8") as f:
             for temp_i, spl in enumerate(spell_data, start=1):

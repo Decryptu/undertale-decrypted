@@ -21,6 +21,7 @@
       "startCollapsed": false,
       "options": [
         "bonus_locations",
+        "rando_dog_residue",
         "hub_shop_cost",
         "guaranteed_filler",
         "door_locks",
@@ -66,6 +67,10 @@
       "options": [
         "kill_sanity",
         "kill_sanity_pack_size",
+        "ruins_kill_count",
+        "snowdin_kill_count",
+        "waterfall_kill_count",
+        "hotland_kill_count",
         "rando_love",
         "rando_stats",
         "sans_req_hp",
@@ -232,6 +237,13 @@
       "description": "Choose to have extra locations as chests at various dead ends across the game.",
       "kind": "toggle",
       "default": true
+    },
+    "rando_dog_residue": {
+      "key": "rando_dog_residue",
+      "displayName": "Randomize Dog Residue",
+      "description": "Randomize the Dog Residue from completing the Piano puzzle in Waterfall.",
+      "kind": "toggle",
+      "default": false
     },
     "hub_shop_cost": {
       "key": "hub_shop_cost",
@@ -927,6 +939,90 @@
           "option": "kill_sanity",
           "values": [
             "locked"
+          ]
+        }
+      ]
+    },
+    "ruins_kill_count": {
+      "key": "ruins_kill_count",
+      "displayName": "Ruins Kill Count",
+      "description": "Amount of kills needed to clear Ruins. Only matters if goal includes Genocide.",
+      "kind": "range",
+      "default": 20,
+      "min": 1,
+      "max": 100,
+      "specialValues": {
+        "vanilla": 20
+      },
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "snowdin_kill_count": {
+      "key": "snowdin_kill_count",
+      "displayName": "Snowdin Kill Count",
+      "description": "Amount of kills needed to clear Snowdin. Only matters if goal includes Genocide.",
+      "kind": "range",
+      "default": 16,
+      "min": 1,
+      "max": 100,
+      "specialValues": {
+        "vanilla": 16
+      },
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "waterfall_kill_count": {
+      "key": "waterfall_kill_count",
+      "displayName": "Waterfall Kill Count",
+      "description": "Amount of kills needed to clear Waterfall. Only matters if goal includes Genocide.",
+      "kind": "range",
+      "default": 18,
+      "min": 1,
+      "max": 100,
+      "specialValues": {
+        "vanilla": 18
+      },
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "hotland_kill_count": {
+      "key": "hotland_kill_count",
+      "displayName": "Hotland Kill Count",
+      "description": "Amount of kills needed to clear Hotland. Only matters if goal includes Genocide.",
+      "kind": "range",
+      "default": 40,
+      "min": 1,
+      "max": 100,
+      "specialValues": {
+        "vanilla": 40
+      },
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
           ]
         }
       ]

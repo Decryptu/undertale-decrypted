@@ -26,6 +26,8 @@
 +        {
 +            global.msg[0] += " &\W   * Defend";
 +        }
+@ 226 1
++        if (global.flag[202] >= global.kill_amounts[0])
 @ 603 1
 +            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
 @ 611 1

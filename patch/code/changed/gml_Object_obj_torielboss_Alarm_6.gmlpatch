@@ -3,6 +3,8 @@
 +                ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
 @ 181 0
 +                scr_checkspot(67066);
+@ 223 1
++    if (global.flag[202] >= global.kill_amounts[0])
 @ 241 1
 +    if (global.plot < 11)
 +    {

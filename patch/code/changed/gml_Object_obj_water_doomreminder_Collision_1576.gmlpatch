@@ -1,0 +1,3 @@
+# vanilla 1d587f2f0619cd89545fa5ffa2a3d1ef94ce1ea7cd1202126f0af6ebddd2707c
+@ 8 1
++    pop = global.kill_amounts[2] - global.flag[204];

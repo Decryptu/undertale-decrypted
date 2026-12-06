@@ -205,7 +205,7 @@ def set_er_region_rules(world: "UndertaleWorld") -> None:
 
     world.get_region("room_fire_core_metttest").connect(
         connecting_region=world.get_region("room_fire_core_final"),
-        rule=((OptionFilter(RouteRequired, [RouteRequired.option_genocide, RouteRequired.option_all_routes], operator="in") | Has("Yellow Bullets")) & Has("Hotland Population Pack", math.ceil(40 / FromOption(KillSanityPackSize).resolve(world)), options=[OptionFilter(KillSanity, KillSanity.option_locked), OptionFilter(RouteRequired, RouteRequired.option_genocide)], filtered_resolution=True)))
+        rule=((OptionFilter(RouteRequired, [RouteRequired.option_genocide, RouteRequired.option_all_routes], operator="in") | Has("Yellow Bullets")) & Has("Hotland Population Pack", math.ceil(world.options.hotland_kill_count.value / FromOption(KillSanityPackSize).resolve(world)), options=[OptionFilter(KillSanity, KillSanity.option_locked), OptionFilter(RouteRequired, RouteRequired.option_genocide)], filtered_resolution=True)))
 
     world.get_region("Metta Entrance").connect(
         connecting_region=world.get_region("room_fire_core_premett"))
@@ -510,7 +510,7 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
         elif door == "room_water20 <-> room_water21":
             if _undertale_is_route(world, 2):
                 world.set_rule(multiworld.get_location("Approach Door "+door, player),
-                        (lambda state, world=world, door=door, player=player: (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or ((world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_def(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_def and _undertale_return_reachable_atk(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_atk and _undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_hp)) and state.has("Spear Shield", player) and state.has("ITEM", player) and state.has("Waterfall Population Pack", player, math.ceil(18 / world.options.kill_sanity_pack_size.value)))) and (state.can_reach_region(door.split(" <-> ")[0], player) or state.can_reach_region(door.split(" <-> ")[1], player))))
+                        (lambda state, world=world, door=door, player=player: (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or ((world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_def(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_def and _undertale_return_reachable_atk(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_atk and _undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_hp)) and state.has("Spear Shield", player) and state.has("ITEM", player) and state.has("Waterfall Population Pack", player, math.ceil(world.options.waterfall_kill_count.value / world.options.kill_sanity_pack_size.value)))) and (state.can_reach_region(door.split(" <-> ")[0], player) or state.can_reach_region(door.split(" <-> ")[1], player))))
             else:
                 world.set_rule(multiworld.get_location("Approach Door "+door, player),
                                (Has("Spear Shield") & Has("ITEM")) & (CanReachRegion(door.split(" <-> ")[0]) | CanReachRegion(door.split(" <-> ")[1])))
@@ -587,11 +587,11 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
                  _undertale_can_get_inf_gold())
     if _undertale_is_route(world, 2) and (not _undertale_is_route(world, 3)) and (world.options.kill_sanity.value == 2):
         world.set_rule(multiworld.get_location("Toriel Fight", player),
-                 Has("Ruins Population Pack", math.ceil(20 / FromOption(KillSanityPackSize).resolve(world))))
+                 Has("Ruins Population Pack", math.ceil(world.options.ruins_kill_count.value / FromOption(KillSanityPackSize).resolve(world))))
         world.set_rule(multiworld.get_location("Papyrus Fight", player),
-                 Has("Snowdin Population Pack", math.ceil(16 / FromOption(KillSanityPackSize).resolve(world))))
+                 Has("Snowdin Population Pack", math.ceil(world.options.snowdin_kill_count.value / FromOption(KillSanityPackSize).resolve(world))))
         world.set_rule(multiworld.get_location("Undyne Fight", player),
-                 lambda state, world=world, player=player: (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_def(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_def and _undertale_return_reachable_atk(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_atk and _undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_hp)) and state.has("Spear Shield", player) and state.has("ITEM", player) and state.has("Waterfall Population Pack", player, math.ceil(18 / world.options.kill_sanity_pack_size.value)))
+                 lambda state, world=world, player=player: (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_def(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_def and _undertale_return_reachable_atk(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_atk and _undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_hp)) and state.has("Spear Shield", player) and state.has("ITEM", player) and state.has("Waterfall Population Pack", player, math.ceil(world.options.waterfall_kill_count.value / world.options.kill_sanity_pack_size.value)))
     else:
         if not _undertale_is_route(world, 2):
             world.set_rule(multiworld.get_location("Papyrus Fight", player),
@@ -600,28 +600,16 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
             world.set_rule(multiworld.get_location("Undyne Fight", player),
                      lambda state, world=world, player=player: (world.options.route_required.value == RouteRequired.option_genocide or state.can_reach_region("room_fire2", player) or (state.can_reach_region("room_water_undynefinal", player) and world.options.route_required.value == RouteRequired.option_neutral)) and (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_def(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_def and _undertale_return_reachable_atk(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_atk and _undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_hp)) and state.has("Spear Shield", player) and state.has("ITEM", player))
     if _undertale_is_route(world, 2) and (world.options.kill_sanity.value != 0):
-        for i in range(0, 16):
+        for i in range(world.options.ruins_kill_count.value):
             world.set_rule(multiworld.get_location("Ruins Kill " + str(i + 1), player),
                      Has("Ruins Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Ruins Grind Rooms"))
+        for i in range(world.options.snowdin_kill_count.value):
             world.set_rule(multiworld.get_location("Snowdin Kill " + str(i + 1), player),
                      Has("Snowdin Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Snowdin Grind Rooms"))
+        for i in range(world.options.waterfall_kill_count.value):
             world.set_rule(multiworld.get_location("Waterfall Kill " + str(i + 1), player),
                      Has("Waterfall Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Waterfall Grind Rooms"))
-            world.set_rule(multiworld.get_location("Hotland Kill " + str(i + 1), player),
-                     Has("Hotland Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Hotland Grind Rooms"))
-        for i in range(16, 18):
-            world.set_rule(multiworld.get_location("Ruins Kill " + str(i + 1), player),
-                     Has("Ruins Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Ruins Grind Rooms"))
-            world.set_rule(multiworld.get_location("Waterfall Kill " + str(i + 1), player),
-                     Has("Waterfall Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Waterfall Grind Rooms"))
-            world.set_rule(multiworld.get_location("Hotland Kill " + str(i + 1), player),
-                     Has("Hotland Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Hotland Grind Rooms"))
-        for i in range(18, 20):
-            world.set_rule(multiworld.get_location("Ruins Kill " + str(i + 1), player),
-                     Has("Ruins Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Ruins Grind Rooms"))
-            world.set_rule(multiworld.get_location("Hotland Kill " + str(i + 1), player),
-                     Has("Hotland Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Hotland Grind Rooms"))
-        for i in range(20, 40):
+        for i in range(world.options.hotland_kill_count.value):
             world.set_rule(multiworld.get_location("Hotland Kill " + str(i + 1), player),
                      Has("Hotland Population Pack", math.ceil((i + 1) / FromOption(KillSanityPackSize).resolve(world))) & CanReachRegion("Hotland Grind Rooms"))
     if _undertale_is_route(world, 2) and \
@@ -645,7 +633,7 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
                          lambda state, maxlv=maxlv:
                          _undertale_return_reachable_level(_undertale_exp_available(state, world, player)) >= maxlv)
     world.set_rule(multiworld.get_location("Mettaton Fight", player),
-             CanReachRegion("room_fire_core_metttest") & (OptionFilter(RouteRequired, [RouteRequired.option_genocide, RouteRequired.option_all_routes], operator="in") | Has("Yellow Bullets")) & Has("Hotland Population Pack", math.ceil(40 / FromOption(KillSanityPackSize).resolve(world)), filtered_resolution=True, options=[OptionFilter(KillSanity, KillSanity.option_locked), OptionFilter(RouteRequired, RouteRequired.option_genocide)]))
+             CanReachRegion("room_fire_core_metttest") & (OptionFilter(RouteRequired, [RouteRequired.option_genocide, RouteRequired.option_all_routes], operator="in") | Has("Yellow Bullets")) & Has("Hotland Population Pack", math.ceil(world.options.hotland_kill_count.value / FromOption(KillSanityPackSize).resolve(world)), filtered_resolution=True, options=[OptionFilter(KillSanity, KillSanity.option_locked), OptionFilter(RouteRequired, RouteRequired.option_genocide)]))
     world.set_rule(multiworld.get_location("Snowdin Shop 1", player),
              OptionFilter(RouteRequired, [RouteRequired.option_genocide, RouteRequired.option_all_routes], operator="in") | (_undertale_can_get_inf_gold()))
     world.set_rule(multiworld.get_location("Snowdin Shop 2", player),

@@ -1,0 +1,10 @@
+# vanilla 5e6cfd3f612a0c671391489e36aa34b0b53a71b17163498671677ef22104afdf
+@ 2 1
++var max_kills = argument2;
++if (argument3 >= 202 && argument3 <= 205)
+@ 4 1
++    max_kills = global.kill_amounts[argument3 - 202];
++}
++if ((max_kills - global.flag[argument3]) > 0)
++{
++    populationfactor = max_kills / (max_kills - global.flag[argument3]);

@@ -6,22 +6,28 @@
 +}
 @ 45 1
 +if (scr_murderlv() && global.flag[27] == 0)
+@ 52 1
++            pop = global.kill_amounts[1] - global.flag[203];
 @ 57 1
 +            if (scr_murderlv())
 @ 60 4
 @ 75 4
 +    else if (room == room_water2 || room == room_water4 || room == room_water_savepoint1 || room == room_water_preundyne || room == room_water_trashsavepoint || room == room_water_friendlyhub || room == room_water_undynefinal || room == room_water19 || room == room_water_temvillage)
+@ 83 1
++            pop = global.kill_amounts[2] - global.flag[204];
 @ 88 1
 +            if (scr_murderlv())
 @ 98 4
 +    else if (room == room_fire_prelab || room == room_fire6 || room == room_fire_savepoint1 || room == room_fire_mewmew2 || room == room_fire_savepoint2 || room == room_fire_hotellobby || room == room_fire_core_branch || room == room_fire_core_premett)
+@ 106 1
++            pop = global.kill_amounts[3] - global.flag[205];
 @ 111 1
 +            if (scr_murderlv())
 @ 121 0
 +    else if (global.flag[27] == 0)
 +    {
 +        global.msc = 0;
-+        pop = 20 - global.flag[202];
++        pop = global.kill_amounts[0] - global.flag[202];
 +        if (pop < 0)
 +        {
 +            pop = 0;

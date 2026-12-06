@@ -5,6 +5,11 @@ Undertale Beta:
   rando_love: true
   rando_stats: true
   kill_sanity: locked
+  kill_sanity_pack_size: 4
+  ruins_kill_count: 10
+  snowdin_kill_count: 8
+  waterfall_kill_count: 12
+  hotland_kill_count: 25
   love_reduction_traps: 3
   atk_reduction_traps: 2
   prog_weapons: true

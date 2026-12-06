@@ -1,0 +1,3 @@
+# vanilla 82f34dd45fa129c0f520bafda7299d09ca6ac6fa4d36aad5e470300aa99b3c60
+@ 13 1
++if (global.flag[203] >= global.kill_amounts[1])

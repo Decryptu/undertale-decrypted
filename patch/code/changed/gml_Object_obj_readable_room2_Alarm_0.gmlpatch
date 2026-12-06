@@ -5,6 +5,8 @@
 +    if (scr_murderlv())
 @ 45 1
 +    if (scr_murderlv())
+@ 181 1
++        if (global.flag[203] >= global.kill_amounts[1])
 @ 268 1
 +    if (global.plot < 126 && !scr_murderlv())
 @ 482 4

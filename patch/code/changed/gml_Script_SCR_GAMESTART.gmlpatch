@@ -178,6 +178,11 @@
 +for (var i = 0; i < 3; i += 1)
 @ 104 0
 +global.spelled = 0;
+@ 125 0
++global.kill_amounts[0] = 20;
++global.kill_amounts[1] = 16;
++global.kill_amounts[2] = 18;
++global.kill_amounts[3] = 40;
 @ 153 2
 +global.phone[0] = 222;
 +global.phone[1] = 224;

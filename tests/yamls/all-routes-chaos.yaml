@@ -6,6 +6,7 @@ Undertale Beta:
   key_hunt: true
   key_pieces: 7
   extra_key_pieces: 3
+  rando_dog_residue: true
   door_locks: 40
   procedural_spell_amount: 5
   enabled_spells: [attack, heal]

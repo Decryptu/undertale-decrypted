@@ -27,6 +27,16 @@
 +    global.totalpieces = file_text_read_real(fl);
 +    file_text_close(fl);
 +}
++if (file_exists("kills.amount"))
++{
++    fl = file_text_open_read("kills.amount");
++    for (var k = 0; k < 4; k++)
++    {
++        global.kill_amounts[k] = file_text_read_real(fl);
++        file_text_readln(fl);
++    }
++    file_text_close(fl);
++}
 @ 41 0
 +    receiving = 1;
 @ 46 0
@@ -34,7 +44,7 @@
 +            {
 +                if (global.flag[200] == 202)
 +                {
-+                    if (global.flag[global.flag[200]] >= 20)
++                    if (global.flag[global.flag[200]] >= global.kill_amounts[0])
 +                    {
 +                        global.hp = 0;
 +                        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
@@ -54,7 +64,7 @@
 +                }
 +                else if (global.flag[200] == 203)
 +                {
-+                    if (global.flag[global.flag[200]] >= 16)
++                    if (global.flag[global.flag[200]] >= global.kill_amounts[1])
 +                    {
 +                        global.hp = 0;
 +                        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
@@ -74,7 +84,7 @@
 +                }
 +                else if (global.flag[200] == 204)
 +                {
-+                    if (global.flag[global.flag[200]] >= 18)
++                    if (global.flag[global.flag[200]] >= global.kill_amounts[2])
 +                    {
 +                        global.hp = 0;
 +                        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
@@ -94,7 +104,7 @@
 +                }
 +                else if (global.flag[200] == 205)
 +                {
-+                    if (global.flag[global.flag[200]] >= 40)
++                    if (global.flag[global.flag[200]] >= global.kill_amounts[3])
 +                    {
 +                        global.hp = 0;
 +                        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
@@ -121,19 +131,19 @@
 +            {
 +                if ((global.flag[200] - 202) == 0)
 +                {
-+                    scr_checkspot((i + 79119) - 12000);
++                    scr_checkspot((i + 6000) - 12000);
 +                }
 +                else if ((global.flag[200] - 202) == 1)
 +                {
-+                    scr_checkspot((i + 79139) - 12000);
++                    scr_checkspot((i + 7000) - 12000);
 +                }
 +                else if ((global.flag[200] - 202) == 2)
 +                {
-+                    scr_checkspot((i + 79155) - 12000);
++                    scr_checkspot((i + 8000) - 12000);
 +                }
 +                else if ((global.flag[200] - 202) == 3)
 +                {
-+                    scr_checkspot((i + 79173) - 12000);
++                    scr_checkspot((i + 9000) - 12000);
 +                }
 +            }
 @ 211 1
@@ -815,21 +825,21 @@
 +    global.interact = 0;
 +    showingitem = 0;
 +}
-+if (global.unlocked_buttons[10] > 20)
++if (global.unlocked_buttons[10] > global.kill_amounts[0])
 +{
-+    global.unlocked_buttons[10] = 20;
++    global.unlocked_buttons[10] = global.kill_amounts[0];
 +}
-+if (global.unlocked_buttons[11] > 16)
++if (global.unlocked_buttons[11] > global.kill_amounts[1])
 +{
-+    global.unlocked_buttons[11] = 16;
++    global.unlocked_buttons[11] = global.kill_amounts[1];
 +}
-+if (global.unlocked_buttons[12] > 18)
++if (global.unlocked_buttons[12] > global.kill_amounts[2])
 +{
-+    global.unlocked_buttons[12] = 18;
++    global.unlocked_buttons[12] = global.kill_amounts[2];
 +}
-+if (global.unlocked_buttons[13] > 40)
++if (global.unlocked_buttons[13] > global.kill_amounts[3])
 +{
-+    global.unlocked_buttons[13] = 40;
++    global.unlocked_buttons[13] = global.kill_amounts[3];
 +}
 +if (global.rt == 1 && global.plot >= 999)
 +{

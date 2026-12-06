@@ -2,7 +2,7 @@
 @ 3 0
 +    if (scr_murderlv() && global.flag[27] == 0)
 +    {
-+        if ((16 - global.flag[203]) <= 0)
++        if ((global.kill_amounts[1] - global.flag[203]) <= 0)
 +        {
 +            murder = 1;
 +        }

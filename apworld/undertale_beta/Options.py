@@ -370,6 +370,58 @@ class AddDoorLocks(NamedRange):
     }
 
 
+class RuinsKillCount(NamedRange):
+    """Amount of kills needed to clear Ruins.
+    Only matters if goal includes Genocide."""
+    
+    display_name = "Ruins Kill Count"
+    default = 20
+    range_start = 1
+    range_end = 100
+    special_range_names = {
+        "vanilla": 20,
+    }
+
+
+class SnowdinKillCount(NamedRange):
+    """Amount of kills needed to clear Snowdin.
+    Only matters if goal includes Genocide."""
+    
+    display_name = "Snowdin Kill Count"
+    default = 16
+    range_start = 1
+    range_end = 100
+    special_range_names = {
+        "vanilla": 16,
+    }
+
+
+class WaterfallKillCount(NamedRange):
+    """Amount of kills needed to clear Waterfall.
+    Only matters if goal includes Genocide."""
+    
+    display_name = "Waterfall Kill Count"
+    default = 18
+    range_start = 1
+    range_end = 100
+    special_range_names = {
+        "vanilla": 18,
+    }
+
+
+class HotlandKillCount(NamedRange):
+    """Amount of kills needed to clear Hotland.
+    Only matters if goal includes Genocide."""
+    
+    display_name = "Hotland Kill Count"
+    default = 40
+    range_start = 1
+    range_end = 100
+    special_range_names = {
+        "vanilla": 40,
+    }
+
+
 class MandatoryDoorLocks(OptionSet):
     """Requires the chosen Door Locks to exist, these are in addition to the Door Lock amount"""
     display_name = "Mandatory Door Locks"
@@ -404,6 +456,12 @@ class BalanceProceduralSpells(Toggle):
     default = 1
 
 
+class RandomizeDogResidue(Toggle):
+    """Randomize the Dog Residue from completing the Piano puzzle in Waterfall."""
+    display_name = "Randomize Dog Residue"
+    default = 0
+
+
 @dataclass
 class UndertaleOptions(PerGameCommonOptions):
     start_inventory_from_pool:                StartInventoryPool
@@ -416,6 +474,7 @@ class UndertaleOptions(PerGameCommonOptions):
     key_hunt:                                 KeyHunt
     key_pieces:                               KeyPieces
     extra_key_pieces:                         ExtraKeyPieces
+    rando_dog_residue:                        RandomizeDogResidue
     rando_item_button:                        RandoBattleOptions
     rando_jump:                               RandomizeJump
     rando_shoot:                              RandomizeShoot
@@ -431,6 +490,10 @@ class UndertaleOptions(PerGameCommonOptions):
     spare_sanity_pack_size:                   SpareSanityPackSize
     kill_sanity:                              KillSanity
     kill_sanity_pack_size:                    KillSanityPackSize
+    ruins_kill_count:                         RuinsKillCount
+    snowdin_kill_count:                       SnowdinKillCount
+    waterfall_kill_count:                     WaterfallKillCount
+    hotland_kill_count:                       HotlandKillCount
     door_locks:                               AddDoorLocks
     mandatory_door_locks:                     MandatoryDoorLocks
     excluded_door_locks:                      ExcludedDoorLocks

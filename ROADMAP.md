@@ -8,21 +8,17 @@ The most complete Undertale randomizer for Archipelago that a group can install,
 
 ## Baseline
 
-Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.bsdiff`). Verified on Archipelago 0.6.8: solo seeds for the default, Pacifist with SOUL abilities and locked Spare Sanity, Genocide with locked Kill Sanity, LOVE and stats, and All Routes with Key Piece Hunt, 40 door locks and procedural spells, then all four in one multiworld (`tools/apworld-test.ps1`). The patch applies to the Steam `data.win` (build 4279148). `patch.bsdiff` is rebuilt from source in `patch/` by `tools/build_patch.py`: same assets and decompiled code as upstream's plus a version line, and the game boots. Released as Undertale Decrypted 0.1.0. Not yet played in game.
+Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.bsdiff`). Verified on Archipelago 0.6.8: solo seeds for the default, Pacifist with SOUL abilities and locked Spare Sanity, Genocide with locked Kill Sanity, LOVE and stats, and All Routes with Key Piece Hunt, 40 door locks and procedural spells, then all four in one multiworld (`tools/apworld-test.ps1`). The patch applies to the Steam `data.win` (build 4279148). `patch.bsdiff` is rebuilt from source in `patch/` by `tools/build_patch.py` and the game boots. Not yet played in game.
 
 ## Planned
 
 In priority order.
 
 1. **Play the baseline.** A full Neutral run and the first areas of Pacifist and Genocide on a fresh `UNDERTALEAP` save, with a live room: items received in the Infinite Box, checks sent, hub keys, the save-point warp menu, reconnecting after a restart. Write down every bug before changing code.
-2. **Finish upstream beta features in `patch/`.** Remaining useful items from `undertale-beta` after `3.2-fix` that need matching GML in `patch/`:
-   - Configurable Genocide kill counts (`ruins/snowdin/waterfall/hotland_kill_count` via `kills.amount`).
-   - `rando_dog_residue` (`Dog Residue` as progression + `Deploy Dog at Artifact` check).
-   - Skip upstream's unwired, AND-only `Rule_Parser.py` / `data/location_rules.json` prototype unless we build a complete rule format ourselves.
-3. **World tests.** Archipelago `WorldTestBase` tests for each route goal, option conflicts (Genocide with the yellow shot, door-lock caps, trap counts) and that every location is reachable with `accessibility: full`.
-4. **Tracking.** A PopTracker pack with Archipelago auto-tracking, and Universal Tracker support (`interpret_slot_data` exists; reference Archipelago PR #5899 for client integration and PR #3493 for tracker layout). Then a location list per area on the site.
-5. **Up-to-date in-world docs.** `docs/en_Undertale.md` and `docs/setup_en.md` still describe 1.x. Cover the hub shop, spells, door locks, sanity packs and the Beta client.
-6. **Finish the hidden options.** `entrance_rando` and `gifting` are commented out in `Options.py` but already have substantial client and GML hooks in `patch/` (`global.roomrando`, `entrance_rando.dest`, `allow_gifting`, `add.gift`/`remove.gift`). Audit, fix and finish them (or drop gifting cleanly — upstream deleted its client code in WIP).
+2. **World tests.** Archipelago `WorldTestBase` tests for each route goal, option conflicts (Genocide with the yellow shot, door-lock caps, trap counts) and that every location is reachable with `accessibility: full`.
+3. **Tracking.** A PopTracker pack with Archipelago auto-tracking, and Universal Tracker support (`interpret_slot_data` exists; reference Archipelago PR #5899 for client integration and PR #3493 for tracker layout). Then a location list per area on the site.
+4. **Up-to-date in-world docs.** `docs/en_Undertale.md` and `docs/setup_en.md` still describe 1.x. Cover the hub shop, spells, door locks, sanity packs and the Beta client.
+5. **Finish the hidden options.** `entrance_rando` and `gifting` are commented out in `Options.py` but already have substantial client and GML hooks in `patch/` (`global.roomrando`, `entrance_rando.dest`, `allow_gifting`, `add.gift`/`remove.gift`). Audit, fix and finish them (or drop gifting cleanly).
 
 ## Decisions
 
