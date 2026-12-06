@@ -1,0 +1,1323 @@
+{
+  "game": "Undertale Beta",
+  "worldVersion": "2.0.0",
+  "groups": [
+    {
+      "id": "goal",
+      "name": "Goal",
+      "startCollapsed": false,
+      "options": [
+        "route_required",
+        "starting_area",
+        "advanced_logic",
+        "key_hunt",
+        "key_pieces",
+        "extra_key_pieces"
+      ]
+    },
+    {
+      "id": "world",
+      "name": "Locations and doors",
+      "startCollapsed": false,
+      "options": [
+        "bonus_locations",
+        "hub_shop_cost",
+        "guaranteed_filler",
+        "door_locks",
+        "mandatory_door_locks",
+        "excluded_door_locks"
+      ]
+    },
+    {
+      "id": "soul",
+      "name": "SOUL abilities",
+      "startCollapsed": false,
+      "options": [
+        "rando_jump",
+        "rando_shoot",
+        "rando_strings",
+        "rando_shield",
+        "rando_item_button"
+      ]
+    },
+    {
+      "id": "spells",
+      "name": "Spells",
+      "startCollapsed": true,
+      "options": [
+        "enabled_spells",
+        "procedural_spell_amount"
+      ]
+    },
+    {
+      "id": "spare",
+      "name": "Spare Sanity",
+      "startCollapsed": true,
+      "options": [
+        "spare_sanity",
+        "spare_sanity_max",
+        "spare_sanity_pack_size"
+      ]
+    },
+    {
+      "id": "genocide",
+      "name": "Genocide: kills and stats",
+      "startCollapsed": true,
+      "options": [
+        "kill_sanity",
+        "kill_sanity_pack_size",
+        "rando_love",
+        "rando_stats",
+        "sans_req_hp",
+        "sans_req_inv_tier",
+        "undying_req_hp",
+        "undying_req_atk",
+        "undying_req_def"
+      ]
+    },
+    {
+      "id": "neutral",
+      "name": "Neutral: Asgore",
+      "startCollapsed": true,
+      "options": [
+        "asgore_req_atk",
+        "asgore_req_def"
+      ]
+    },
+    {
+      "id": "items",
+      "name": "Item pool",
+      "startCollapsed": true,
+      "options": [
+        "prog_weapons",
+        "prog_armor",
+        "temy_include",
+        "cut_items",
+        "no_equips",
+        "only_flakes"
+      ]
+    },
+    {
+      "id": "traps",
+      "name": "Traps",
+      "startCollapsed": true,
+      "options": [
+        "ice_traps",
+        "love_reduction_traps",
+        "max_hp_reduction_traps",
+        "atk_reduction_traps",
+        "def_reduction_traps"
+      ]
+    },
+    {
+      "id": "archipelago",
+      "name": "Archipelago",
+      "startCollapsed": true,
+      "options": [
+        "progression_balancing",
+        "accessibility"
+      ]
+    }
+  ],
+  "options": {
+    "route_required": {
+      "key": "route_required",
+      "displayName": "Required Route",
+      "description": "Main route of the game required to win.",
+      "kind": "choice",
+      "default": "neutral",
+      "choices": [
+        {
+          "value": "neutral",
+          "label": "Neutral"
+        },
+        {
+          "value": "pacifist",
+          "label": "Pacifist"
+        },
+        {
+          "value": "genocide",
+          "label": "Genocide"
+        },
+        {
+          "value": "all_routes",
+          "label": "All Routes"
+        }
+      ]
+    },
+    "starting_area": {
+      "key": "starting_area",
+      "displayName": "Starting Area",
+      "description": "Which area to start with access to. (You will always have access to New Home.)",
+      "kind": "choice",
+      "default": "ruins",
+      "choices": [
+        {
+          "value": "ruins",
+          "label": "Ruins"
+        },
+        {
+          "value": "snowdin",
+          "label": "Snowdin"
+        },
+        {
+          "value": "waterfall",
+          "label": "Waterfall"
+        },
+        {
+          "value": "hotland",
+          "label": "Hotland"
+        },
+        {
+          "value": "all",
+          "label": "All"
+        },
+        {
+          "value": "none",
+          "label": "None"
+        }
+      ]
+    },
+    "advanced_logic": {
+      "key": "advanced_logic",
+      "displayName": "Advanced Logic",
+      "description": "When enabled, logic may require lesser-known knowledge.",
+      "kind": "toggle",
+      "default": false
+    },
+    "key_hunt": {
+      "key": "key_hunt",
+      "displayName": "Key Piece Hunt",
+      "description": "Adds Key Pieces to the item pool, you need a specified amount of them to enter the last corridor.",
+      "kind": "toggle",
+      "default": false
+    },
+    "key_pieces": {
+      "key": "key_pieces",
+      "displayName": "Key Piece Amount",
+      "description": "How many required Key Pieces are added to the pool, only matters with Key Piece Hunt enabled.",
+      "kind": "range",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "when": [
+        {
+          "option": "key_hunt",
+          "values": [
+            true
+          ]
+        }
+      ]
+    },
+    "extra_key_pieces": {
+      "key": "extra_key_pieces",
+      "displayName": "Extra Key Piece Amount",
+      "description": "How many extra Key Pieces are added to the pool, only matters with Key Piece Hunt enabled.",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 10,
+      "when": [
+        {
+          "option": "key_hunt",
+          "values": [
+            true
+          ]
+        }
+      ]
+    },
+    "bonus_locations": {
+      "key": "bonus_locations",
+      "displayName": "Extra locations",
+      "description": "Choose to have extra locations as chests at various dead ends across the game.",
+      "kind": "toggle",
+      "default": true
+    },
+    "hub_shop_cost": {
+      "key": "hub_shop_cost",
+      "displayName": "Hub Shop Cost",
+      "description": "How much each location in the Hub shop costs. The Hub shop will be given locations only if there are too little locations elsewhere to put everything.",
+      "kind": "range",
+      "default": 50,
+      "min": 0,
+      "max": 1000
+    },
+    "guaranteed_filler": {
+      "key": "guaranteed_filler",
+      "displayName": "Guaranteed Filler Amount",
+      "description": "Guarantee this amount of filler items.",
+      "kind": "range",
+      "default": 5,
+      "min": 0,
+      "max": 20
+    },
+    "door_locks": {
+      "key": "door_locks",
+      "displayName": "Door Locks Added",
+      "description": "Amount of random transitions to add locks to that require an item to open. The doors at the hub will never be locked Adds one location at each locked transition as well, approach the transition to obtain the location, can still be obtained even after unlocking it. If the current room has a locked transition, you can press W to warp to the hub, to prevent you from being softlocked inside a one-way room. Genocide route goal lowers the possible maximum to 190.",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 206,
+      "specialValues": {
+        "maximum": 206
+      }
+    },
+    "mandatory_door_locks": {
+      "key": "mandatory_door_locks",
+      "displayName": "Mandatory Door Locks",
+      "description": "Requires the chosen Door Locks to exist, these are in addition to the Door Lock amount",
+      "kind": "set",
+      "default": [],
+      "validKeys": [
+        "room_area1_2 <-> room_ruins1",
+        "room_asghouse1 <-> room_asghouse2",
+        "room_asghouse1 <-> room_asghouse3",
+        "room_asghouse2 <-> room_kitchen_final",
+        "room_asghouse3 <-> room_asgoreroom",
+        "room_asghouse3 <-> room_asrielroom_final",
+        "room_basement1 <-> room_basement2",
+        "room_basement2 <-> room_basement3",
+        "room_basement3 <-> room_basement4",
+        "room_basement4 <-> room_basement5",
+        "room_basement5 <-> room_ruinsexit",
+        "room_castle_elevatorout <-> room_castle_precastle",
+        "room_castle_front <-> room_asghouse1",
+        "room_castle_hook <-> room_castle_front",
+        "room_castle_precastle <-> room_castle_hook",
+        "room_fire10 <-> room_fire_rpuzzle",
+        "room_fire3 <-> room_fire5",
+        "room_fire5 <-> room_fire6",
+        "room_fire6 <-> room_fire6A",
+        "room_fire6 <-> room_fire_lasers1",
+        "room_fire7 <-> room_fire8",
+        "room_fire7 <-> room_fire9",
+        "room_fire7 <-> room_fire_turn",
+        "room_fire8 <-> room_fire_shootguy_2",
+        "room_fire9 <-> room_fire_shootguy_1",
+        "room_fire_boysnightout <-> room_fire_newsreport",
+        "room_fire_conveyorlaser <-> room_fire_shootguy_3",
+        "room_fire_cookingshow <-> room_fire_savepoint1",
+        "room_fire_core1 <-> room_fire_core2",
+        "room_fire_core1 <-> room_fire_core3",
+        "room_fire_core1 <-> room_fire_core_premett",
+        "room_fire_core3 <-> room_fire_core4",
+        "room_fire_core4 <-> room_fire_core5",
+        "room_fire_core5 <-> room_fire_core_freebattle",
+        "room_fire_core5 <-> room_fire_core_laserfun",
+        "room_fire_core_bottomleft <-> room_fire_core_left",
+        "room_fire_core_branch <-> room_fire_core_bottomleft",
+        "room_fire_core_branch <-> room_fire_core_bottomright",
+        "room_fire_core_branch <-> room_fire_core_center",
+        "room_fire_core_bridge <-> room_fire_core_premett",
+        "room_fire_core_center <-> room_fire_core_right",
+        "room_fire_core_center <-> room_fire_core_top",
+        "room_fire_core_laserfun <-> room_fire_core_branch",
+        "room_fire_core_left <-> room_fire_core_topleft",
+        "room_fire_core_left <-> room_fire_shootguy_5",
+        "room_fire_core_right <-> room_fire_core_bottomright",
+        "room_fire_core_right <-> room_fire_core_bridge",
+        "room_fire_core_right <-> room_fire_core_topright",
+        "room_fire_core_top <-> room_fire_core_topright",
+        "room_fire_core_top <-> room_fire_core_warrior",
+        "room_fire_core_topleft <-> room_fire_core_top",
+        "room_fire_core_topleft <-> room_fire_core_treasureleft",
+        "room_fire_core_topright <-> room_fire_core_treasureright",
+        "room_fire_coreview2 <-> room_fire_elevator_l2",
+        "room_fire_elevator_l3 <-> room_fire_spidershop",
+        "room_fire_elevator_r2 <-> room_fire_hotdog",
+        "room_fire_hotdog <-> room_fire_walkandbranch",
+        "room_fire_hoteldoors <-> room_fire_hotelbed",
+        "room_fire_hotelfront_1 <-> room_fire_elevator_r3",
+        "room_fire_hotelfront_1 <-> room_fire_hotelfront_2",
+        "room_fire_hotelfront_1 <-> room_fire_multitile",
+        "room_fire_hotelfront_2 <-> room_fire_hotellobby",
+        "room_fire_hotelfront_2 <-> room_shop3",
+        "room_fire_hotellobby <-> room_fire_hoteldoors",
+        "room_fire_hotellobby <-> room_fire_precore",
+        "room_fire_hotellobby <-> room_fire_restaurant",
+        "room_fire_hotellobby <-> room_shop4",
+        "room_fire_lab1 <-> room_fire3",
+        "room_fire_lab1 <-> room_fire_lab2",
+        "room_fire_lasers1 <-> room_fire7",
+        "room_fire_mewmew2 <-> room_fire_boysnightout",
+        "room_fire_newsreport <-> room_fire_coreview2",
+        "room_fire_operatest <-> room_fire_hotelfront_1",
+        "room_fire_pacing <-> room_fire_operatest",
+        "room_fire_precore <-> room_fire_core1",
+        "room_fire_prelab <-> room_fire_dock",
+        "room_fire_prelab <-> room_fire_elevator_l1",
+        "room_fire_prelab <-> room_fire_lab1",
+        "room_fire_preshootguy4 <-> room_fire_shootguy_4",
+        "room_fire_rpuzzle <-> room_fire_mewmew2",
+        "room_fire_savepoint1 <-> room_fire_elevator_r1",
+        "room_fire_savepoint2 <-> room_fire_spider",
+        "room_fire_spider <-> room_fire_pacing",
+        "room_fire_spidershop <-> room_fire_walkandbranch2",
+        "room_fire_turn <-> room_fire_cookingshow",
+        "room_fire_walkandbranch <-> room_fire10",
+        "room_fire_walkandbranch <-> room_fire_apron",
+        "room_fire_walkandbranch <-> room_fire_sorry",
+        "room_fire_walkandbranch2 <-> room_fire_conveyorlaser",
+        "room_fire_walkandbranch2 <-> room_fire_preshootguy4",
+        "room_fire_walkandbranch2 <-> room_fire_savepoint2",
+        "room_ruins1 <-> room_ruins2",
+        "room_ruins10 <-> room_ruins11",
+        "room_ruins11 <-> room_ruins12A",
+        "room_ruins12 <-> room_ruins12B",
+        "room_ruins12 <-> room_ruins13",
+        "room_ruins12A <-> room_ruins12",
+        "room_ruins13 <-> room_ruins14",
+        "room_ruins14 <-> room_ruins15A",
+        "room_ruins15A <-> room_ruins15B",
+        "room_ruins15B <-> room_ruins15C",
+        "room_ruins15C <-> room_ruins15D",
+        "room_ruins15D <-> room_ruins16",
+        "room_ruins16 <-> room_ruins17",
+        "room_ruins16 <-> room_ruins19",
+        "room_ruins17 <-> room_ruins18OLD",
+        "room_ruins19 <-> room_torhouse1",
+        "room_ruins2 <-> room_ruins3",
+        "room_ruins3 <-> room_ruins4",
+        "room_ruins4 <-> room_ruins5",
+        "room_ruins5 <-> room_ruins6",
+        "room_ruins6 <-> room_ruins7",
+        "room_ruins7 <-> room_ruins7A",
+        "room_ruins7 <-> room_ruins8",
+        "room_ruins8 <-> room_ruins9",
+        "room_ruins9 <-> room_ruins10",
+        "room_torhouse1 <-> room_basement1",
+        "room_torhouse1 <-> room_torhouse2",
+        "room_torhouse1 <-> room_torhouse3",
+        "room_torhouse2 <-> room_kitchen",
+        "room_torhouse3 <-> room_asrielroom",
+        "room_torhouse3 <-> room_torielroom",
+        "room_tundra1 <-> room_tundra2",
+        "room_tundra2 <-> room_tundra3",
+        "room_tundra3 <-> room_tundra3A",
+        "room_tundra3 <-> room_tundra4",
+        "room_tundra4 <-> room_tundra5",
+        "room_tundra5 <-> room_tundra6",
+        "room_tundra6 <-> room_tundra6A",
+        "room_tundra6 <-> room_tundra7",
+        "room_tundra7 <-> room_tundra8",
+        "room_tundra8 <-> room_tundra8A",
+        "room_tundra8 <-> room_tundra9",
+        "room_tundra9 <-> room_tundra_spaghetti",
+        "room_tundra_dangerbridge <-> room_tundra_town",
+        "room_tundra_iceentrance <-> room_tundra_iceexit_new",
+        "room_tundra_iceentrance <-> room_tundra_icehole",
+        "room_tundra_iceentrance <-> room_tundra_poffzone",
+        "room_tundra_iceexit <-> room_icecave1",
+        "room_tundra_iceexit_new <-> room_tundra_iceexit",
+        "room_tundra_lesserdog <-> room_tundra_iceentrance",
+        "room_tundra_poffzone <-> room_tundra_dangerbridge",
+        "room_tundra_randoblock <-> room_tundra_lesserdog",
+        "room_tundra_sanshouse <-> room_dogshrine",
+        "room_tundra_sanshouse <-> room_tundra_paproom",
+        "room_tundra_sanshouse <-> room_tundra_sansroom",
+        "room_tundra_snowpuzz <-> room_tundra_xoxosmall",
+        "room_tundra_spaghetti <-> room_tundra_snowpuzz",
+        "room_tundra_town <-> room_fogroom",
+        "room_tundra_town <-> room_shop1",
+        "room_tundra_town <-> room_tundra_grillby",
+        "room_tundra_town <-> room_tundra_inn",
+        "room_tundra_town <-> room_tundra_library",
+        "room_tundra_town <-> room_tundra_sanshouse",
+        "room_tundra_town <-> room_tundra_town2",
+        "room_tundra_town2 <-> room_tundra_dock",
+        "room_tundra_xoxopuzz <-> room_tundra_randoblock",
+        "room_tundra_xoxosmall <-> room_tundra_xoxopuzz",
+        "room_water1 <-> room_water2",
+        "room_water11 <-> room_water12",
+        "room_water11 <-> room_water_bird",
+        "room_water11 <-> room_water_nicecream",
+        "room_water12 <-> room_water_onionsan",
+        "room_water12 <-> room_water_shoe",
+        "room_water14 <-> room_water_piano",
+        "room_water14 <-> room_water_statue",
+        "room_water15 <-> room_water16",
+        "room_water16 <-> room_water17",
+        "room_water16 <-> room_water_temvillage",
+        "room_water17 <-> room_water18",
+        "room_water18 <-> room_water19",
+        "room_water19 <-> room_water20",
+        "room_water2 <-> room_water3",
+        "room_water3 <-> room_water3A",
+        "room_water3 <-> room_water4",
+        "room_water4 <-> room_water_bridgepuzz1",
+        "room_water5 <-> room_water5A",
+        "room_water5 <-> room_water6",
+        "room_water6 <-> room_water7",
+        "room_water7 <-> room_water8",
+        "room_water9 <-> room_water_savepoint1",
+        "room_water_bird <-> room_water_friendlyhub",
+        "room_water_blookyard <-> room_water_blookhouse",
+        "room_water_blookyard <-> room_water_farm",
+        "room_water_blookyard <-> room_water_hapstablook",
+        "room_water_bridgepuzz1 <-> room_water5",
+        "room_water_friendlyhub <-> room_water_blookyard",
+        "room_water_friendlyhub <-> room_water_farm",
+        "room_water_friendlyhub <-> room_water_shop",
+        "room_water_friendlyhub <-> room_water_undyneyard",
+        "room_water_onionsan <-> room_water14",
+        "room_water_preundyne <-> room_water_undynebridge",
+        "room_water_prewaterfall <-> room_water_waterfall",
+        "room_water_savepoint1 <-> room_water11",
+        "room_water_shop <-> room_shop2",
+        "room_water_shop <-> room_water15",
+        "room_water_shop <-> room_water_dock",
+        "room_water_statue <-> room_water_prewaterfall",
+        "room_water_temvillage <-> room_shop5",
+        "room_water_trashsavepoint <-> room_water_trashzone2",
+        "room_water_trashzone1 <-> room_water_trashsavepoint",
+        "room_water_trashzone2 <-> room_water_friendlyhub",
+        "room_water_waterfall <-> room_water_waterfall2",
+        "room_water_waterfall2 <-> room_water_waterfall3",
+        "room_water_waterfall3 <-> room_water_waterfall4",
+        "room_water_waterfall4 <-> room_water_preundyne"
+      ]
+    },
+    "excluded_door_locks": {
+      "key": "excluded_door_locks",
+      "displayName": "Excluded Door Locks",
+      "description": "Prevents the chosen Door Locks from existing",
+      "kind": "set",
+      "default": [],
+      "validKeys": [
+        "room_area1_2 <-> room_ruins1",
+        "room_asghouse1 <-> room_asghouse2",
+        "room_asghouse1 <-> room_asghouse3",
+        "room_asghouse2 <-> room_kitchen_final",
+        "room_asghouse3 <-> room_asgoreroom",
+        "room_asghouse3 <-> room_asrielroom_final",
+        "room_basement1 <-> room_basement2",
+        "room_basement2 <-> room_basement3",
+        "room_basement3 <-> room_basement4",
+        "room_basement4 <-> room_basement5",
+        "room_basement5 <-> room_ruinsexit",
+        "room_castle_elevatorout <-> room_castle_precastle",
+        "room_castle_front <-> room_asghouse1",
+        "room_castle_hook <-> room_castle_front",
+        "room_castle_precastle <-> room_castle_hook",
+        "room_fire10 <-> room_fire_rpuzzle",
+        "room_fire3 <-> room_fire5",
+        "room_fire5 <-> room_fire6",
+        "room_fire6 <-> room_fire6A",
+        "room_fire6 <-> room_fire_lasers1",
+        "room_fire7 <-> room_fire8",
+        "room_fire7 <-> room_fire9",
+        "room_fire7 <-> room_fire_turn",
+        "room_fire8 <-> room_fire_shootguy_2",
+        "room_fire9 <-> room_fire_shootguy_1",
+        "room_fire_boysnightout <-> room_fire_newsreport",
+        "room_fire_conveyorlaser <-> room_fire_shootguy_3",
+        "room_fire_cookingshow <-> room_fire_savepoint1",
+        "room_fire_core1 <-> room_fire_core2",
+        "room_fire_core1 <-> room_fire_core3",
+        "room_fire_core1 <-> room_fire_core_premett",
+        "room_fire_core3 <-> room_fire_core4",
+        "room_fire_core4 <-> room_fire_core5",
+        "room_fire_core5 <-> room_fire_core_freebattle",
+        "room_fire_core5 <-> room_fire_core_laserfun",
+        "room_fire_core_bottomleft <-> room_fire_core_left",
+        "room_fire_core_branch <-> room_fire_core_bottomleft",
+        "room_fire_core_branch <-> room_fire_core_bottomright",
+        "room_fire_core_branch <-> room_fire_core_center",
+        "room_fire_core_bridge <-> room_fire_core_premett",
+        "room_fire_core_center <-> room_fire_core_right",
+        "room_fire_core_center <-> room_fire_core_top",
+        "room_fire_core_laserfun <-> room_fire_core_branch",
+        "room_fire_core_left <-> room_fire_core_topleft",
+        "room_fire_core_left <-> room_fire_shootguy_5",
+        "room_fire_core_right <-> room_fire_core_bottomright",
+        "room_fire_core_right <-> room_fire_core_bridge",
+        "room_fire_core_right <-> room_fire_core_topright",
+        "room_fire_core_top <-> room_fire_core_topright",
+        "room_fire_core_top <-> room_fire_core_warrior",
+        "room_fire_core_topleft <-> room_fire_core_top",
+        "room_fire_core_topleft <-> room_fire_core_treasureleft",
+        "room_fire_core_topright <-> room_fire_core_treasureright",
+        "room_fire_coreview2 <-> room_fire_elevator_l2",
+        "room_fire_elevator_l3 <-> room_fire_spidershop",
+        "room_fire_elevator_r2 <-> room_fire_hotdog",
+        "room_fire_hotdog <-> room_fire_walkandbranch",
+        "room_fire_hoteldoors <-> room_fire_hotelbed",
+        "room_fire_hotelfront_1 <-> room_fire_elevator_r3",
+        "room_fire_hotelfront_1 <-> room_fire_hotelfront_2",
+        "room_fire_hotelfront_1 <-> room_fire_multitile",
+        "room_fire_hotelfront_2 <-> room_fire_hotellobby",
+        "room_fire_hotelfront_2 <-> room_shop3",
+        "room_fire_hotellobby <-> room_fire_hoteldoors",
+        "room_fire_hotellobby <-> room_fire_precore",
+        "room_fire_hotellobby <-> room_fire_restaurant",
+        "room_fire_hotellobby <-> room_shop4",
+        "room_fire_lab1 <-> room_fire3",
+        "room_fire_lab1 <-> room_fire_lab2",
+        "room_fire_lasers1 <-> room_fire7",
+        "room_fire_mewmew2 <-> room_fire_boysnightout",
+        "room_fire_newsreport <-> room_fire_coreview2",
+        "room_fire_operatest <-> room_fire_hotelfront_1",
+        "room_fire_pacing <-> room_fire_operatest",
+        "room_fire_precore <-> room_fire_core1",
+        "room_fire_prelab <-> room_fire_dock",
+        "room_fire_prelab <-> room_fire_elevator_l1",
+        "room_fire_prelab <-> room_fire_lab1",
+        "room_fire_preshootguy4 <-> room_fire_shootguy_4",
+        "room_fire_rpuzzle <-> room_fire_mewmew2",
+        "room_fire_savepoint1 <-> room_fire_elevator_r1",
+        "room_fire_savepoint2 <-> room_fire_spider",
+        "room_fire_spider <-> room_fire_pacing",
+        "room_fire_spidershop <-> room_fire_walkandbranch2",
+        "room_fire_turn <-> room_fire_cookingshow",
+        "room_fire_walkandbranch <-> room_fire10",
+        "room_fire_walkandbranch <-> room_fire_apron",
+        "room_fire_walkandbranch <-> room_fire_sorry",
+        "room_fire_walkandbranch2 <-> room_fire_conveyorlaser",
+        "room_fire_walkandbranch2 <-> room_fire_preshootguy4",
+        "room_fire_walkandbranch2 <-> room_fire_savepoint2",
+        "room_ruins1 <-> room_ruins2",
+        "room_ruins10 <-> room_ruins11",
+        "room_ruins11 <-> room_ruins12A",
+        "room_ruins12 <-> room_ruins12B",
+        "room_ruins12 <-> room_ruins13",
+        "room_ruins12A <-> room_ruins12",
+        "room_ruins13 <-> room_ruins14",
+        "room_ruins14 <-> room_ruins15A",
+        "room_ruins15A <-> room_ruins15B",
+        "room_ruins15B <-> room_ruins15C",
+        "room_ruins15C <-> room_ruins15D",
+        "room_ruins15D <-> room_ruins16",
+        "room_ruins16 <-> room_ruins17",
+        "room_ruins16 <-> room_ruins19",
+        "room_ruins17 <-> room_ruins18OLD",
+        "room_ruins19 <-> room_torhouse1",
+        "room_ruins2 <-> room_ruins3",
+        "room_ruins3 <-> room_ruins4",
+        "room_ruins4 <-> room_ruins5",
+        "room_ruins5 <-> room_ruins6",
+        "room_ruins6 <-> room_ruins7",
+        "room_ruins7 <-> room_ruins7A",
+        "room_ruins7 <-> room_ruins8",
+        "room_ruins8 <-> room_ruins9",
+        "room_ruins9 <-> room_ruins10",
+        "room_torhouse1 <-> room_basement1",
+        "room_torhouse1 <-> room_torhouse2",
+        "room_torhouse1 <-> room_torhouse3",
+        "room_torhouse2 <-> room_kitchen",
+        "room_torhouse3 <-> room_asrielroom",
+        "room_torhouse3 <-> room_torielroom",
+        "room_tundra1 <-> room_tundra2",
+        "room_tundra2 <-> room_tundra3",
+        "room_tundra3 <-> room_tundra3A",
+        "room_tundra3 <-> room_tundra4",
+        "room_tundra4 <-> room_tundra5",
+        "room_tundra5 <-> room_tundra6",
+        "room_tundra6 <-> room_tundra6A",
+        "room_tundra6 <-> room_tundra7",
+        "room_tundra7 <-> room_tundra8",
+        "room_tundra8 <-> room_tundra8A",
+        "room_tundra8 <-> room_tundra9",
+        "room_tundra9 <-> room_tundra_spaghetti",
+        "room_tundra_dangerbridge <-> room_tundra_town",
+        "room_tundra_iceentrance <-> room_tundra_iceexit_new",
+        "room_tundra_iceentrance <-> room_tundra_icehole",
+        "room_tundra_iceentrance <-> room_tundra_poffzone",
+        "room_tundra_iceexit <-> room_icecave1",
+        "room_tundra_iceexit_new <-> room_tundra_iceexit",
+        "room_tundra_lesserdog <-> room_tundra_iceentrance",
+        "room_tundra_poffzone <-> room_tundra_dangerbridge",
+        "room_tundra_randoblock <-> room_tundra_lesserdog",
+        "room_tundra_sanshouse <-> room_dogshrine",
+        "room_tundra_sanshouse <-> room_tundra_paproom",
+        "room_tundra_sanshouse <-> room_tundra_sansroom",
+        "room_tundra_snowpuzz <-> room_tundra_xoxosmall",
+        "room_tundra_spaghetti <-> room_tundra_snowpuzz",
+        "room_tundra_town <-> room_fogroom",
+        "room_tundra_town <-> room_shop1",
+        "room_tundra_town <-> room_tundra_grillby",
+        "room_tundra_town <-> room_tundra_inn",
+        "room_tundra_town <-> room_tundra_library",
+        "room_tundra_town <-> room_tundra_sanshouse",
+        "room_tundra_town <-> room_tundra_town2",
+        "room_tundra_town2 <-> room_tundra_dock",
+        "room_tundra_xoxopuzz <-> room_tundra_randoblock",
+        "room_tundra_xoxosmall <-> room_tundra_xoxopuzz",
+        "room_water1 <-> room_water2",
+        "room_water11 <-> room_water12",
+        "room_water11 <-> room_water_bird",
+        "room_water11 <-> room_water_nicecream",
+        "room_water12 <-> room_water_onionsan",
+        "room_water12 <-> room_water_shoe",
+        "room_water14 <-> room_water_piano",
+        "room_water14 <-> room_water_statue",
+        "room_water15 <-> room_water16",
+        "room_water16 <-> room_water17",
+        "room_water16 <-> room_water_temvillage",
+        "room_water17 <-> room_water18",
+        "room_water18 <-> room_water19",
+        "room_water19 <-> room_water20",
+        "room_water2 <-> room_water3",
+        "room_water3 <-> room_water3A",
+        "room_water3 <-> room_water4",
+        "room_water4 <-> room_water_bridgepuzz1",
+        "room_water5 <-> room_water5A",
+        "room_water5 <-> room_water6",
+        "room_water6 <-> room_water7",
+        "room_water7 <-> room_water8",
+        "room_water9 <-> room_water_savepoint1",
+        "room_water_bird <-> room_water_friendlyhub",
+        "room_water_blookyard <-> room_water_blookhouse",
+        "room_water_blookyard <-> room_water_farm",
+        "room_water_blookyard <-> room_water_hapstablook",
+        "room_water_bridgepuzz1 <-> room_water5",
+        "room_water_friendlyhub <-> room_water_blookyard",
+        "room_water_friendlyhub <-> room_water_farm",
+        "room_water_friendlyhub <-> room_water_shop",
+        "room_water_friendlyhub <-> room_water_undyneyard",
+        "room_water_onionsan <-> room_water14",
+        "room_water_preundyne <-> room_water_undynebridge",
+        "room_water_prewaterfall <-> room_water_waterfall",
+        "room_water_savepoint1 <-> room_water11",
+        "room_water_shop <-> room_shop2",
+        "room_water_shop <-> room_water15",
+        "room_water_shop <-> room_water_dock",
+        "room_water_statue <-> room_water_prewaterfall",
+        "room_water_temvillage <-> room_shop5",
+        "room_water_trashsavepoint <-> room_water_trashzone2",
+        "room_water_trashzone1 <-> room_water_trashsavepoint",
+        "room_water_trashzone2 <-> room_water_friendlyhub",
+        "room_water_waterfall <-> room_water_waterfall2",
+        "room_water_waterfall2 <-> room_water_waterfall3",
+        "room_water_waterfall3 <-> room_water_waterfall4",
+        "room_water_waterfall4 <-> room_water_preundyne"
+      ]
+    },
+    "rando_jump": {
+      "key": "rando_jump",
+      "displayName": "Randomize Blue Soul jump",
+      "description": "Adds the ability to jump with the blue soul to the item pool.",
+      "kind": "toggle",
+      "default": false
+    },
+    "rando_shoot": {
+      "key": "rando_shoot",
+      "displayName": "Randomize Yellow Soul shoot",
+      "description": "Adds the ability to shoot with the yellow soul to the item pool. Is forced off if your only goal is Genocide route, because the ability has no use in that route.",
+      "kind": "toggle",
+      "default": false,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "neutral",
+            "pacifist",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "rando_strings": {
+      "key": "rando_strings",
+      "displayName": "Randomize Purple Soul strings",
+      "description": "Adds the ability to swap strings with the purple soul to the item pool.",
+      "kind": "toggle",
+      "default": false
+    },
+    "rando_shield": {
+      "key": "rando_shield",
+      "displayName": "Randomize Green Soul shield",
+      "description": "Adds the ability to block projectiles with the green soul to the item pool.",
+      "kind": "toggle",
+      "default": false
+    },
+    "rando_item_button": {
+      "key": "rando_item_button",
+      "displayName": "Randomize Item Button",
+      "description": "Turns the ITEM button in battle into an item you have to receive.",
+      "kind": "toggle",
+      "default": false
+    },
+    "enabled_spells": {
+      "key": "enabled_spells",
+      "displayName": "Spell List",
+      "description": "Adds the selected Spell types to the pool. You will need to equip spells to use them, also adds the TP, Grazing, and Defending systems from Deltarune once a spell is equipped. Spells can be cast in the ACT menu once you have a spell equipped, you will also be able to Defend in the SPARE menu for extra TP.\n\nValid keys: attack: Spells that deal direct damage to the opponent. (2 total) pacifist: Spells that are only useful for sparing the opponent. (1 total) violent: Spells that are only useful for damaging the opponent, but do not do so directly. (1 total) heal: Spells that heal the player. (3 total) gimmick: Spells that don't easily fit into any category, and are usually very different from other spells. (1 total)",
+      "kind": "set",
+      "default": [
+        "attack",
+        "gimmick",
+        "heal",
+        "pacifist",
+        "violent"
+      ],
+      "validKeys": [
+        "attack",
+        "gimmick",
+        "heal",
+        "pacifist",
+        "violent"
+      ]
+    },
+    "procedural_spell_amount": {
+      "key": "procedural_spell_amount",
+      "displayName": "Procedural Spell Amount",
+      "description": "EARLY FEATURE, MAY BE UNSTABLE OR CONFUSING: Adds this many procedurally-generated spells to the pool that have randomized effects.",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 20
+    },
+    "spare_sanity": {
+      "key": "spare_sanity",
+      "displayName": "Spare Sanity",
+      "description": "Makes every spare from a random encounter a check, up to how many spare items you have for that area. Only matters if your goal includes the Pacifist or Neutral route Off: Fully disabled Unlocked: Makes every random encounter spare a location Locked: Makes every random encounter spare a location, and requires you to receive Population Packs for the area to send them. You can still encounter enemies and spare them regardless of being locked or not, but it wont send out the locations until they are unlocked.",
+      "kind": "choice",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "unlocked",
+          "label": "Unlocked"
+        },
+        {
+          "value": "locked",
+          "label": "Locked"
+        }
+      ],
+      "aliases": {
+        "false": "off"
+      },
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "neutral",
+            "pacifist",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "spare_sanity_max": {
+      "key": "spare_sanity_max",
+      "displayName": "Spare Sanity Max Spares",
+      "description": "How many spares you want to be checks in each area. Only matters if your goal includes the Pacifist or Neutral route, and has Spare Sanity enabled Warning: It is not recommended to set this to above 25, because there will be this many, times 4, locations that will be tedious to obtain. At maximum, that is 400 locations that are just for sparing.",
+      "kind": "range",
+      "default": 10,
+      "min": 1,
+      "max": 100,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "neutral",
+            "pacifist",
+            "all_routes"
+          ]
+        },
+        {
+          "option": "spare_sanity",
+          "values": [
+            "unlocked",
+            "locked"
+          ]
+        }
+      ]
+    },
+    "spare_sanity_pack_size": {
+      "key": "spare_sanity_pack_size",
+      "displayName": "Spare Sanity Pack Size",
+      "description": "How many spare checks you want to unlock per item. Only matters if your goal includes the Pacifist or Neutral route, and has Spare Sanity on Locked Rounds down when you get a pack with more spares than there are left to unlock in the area",
+      "kind": "range",
+      "default": 2,
+      "min": 1,
+      "max": 100,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "neutral",
+            "pacifist",
+            "all_routes"
+          ]
+        },
+        {
+          "option": "spare_sanity",
+          "values": [
+            "locked"
+          ]
+        }
+      ]
+    },
+    "kill_sanity": {
+      "key": "kill_sanity",
+      "displayName": "Kill Sanity",
+      "description": "Only matters if your goal includes Genocide route. Randomizes Kills, and optionally locks encounters behind receiving Population Packs Off: Fully disabled Unlocked: Makes every random encounter kill a location Locked: Makes every random encounter kill a location, and requires you to receive Population Packs for the area to be able to encounter enemies",
+      "kind": "choice",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "unlocked",
+          "label": "Unlocked"
+        },
+        {
+          "value": "locked",
+          "label": "Locked"
+        }
+      ],
+      "aliases": {
+        "false": "off"
+      },
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "kill_sanity_pack_size": {
+      "key": "kill_sanity_pack_size",
+      "displayName": "Kill Sanity Pack Size",
+      "description": "How many encounters do you unlock per item in Kill Sanity. Only matters if your goal includes Genocide route, and has Kill Sanity on Locked Rounds down when you get a pack with more encounters than there are left to unlock in the area",
+      "kind": "range",
+      "default": 5,
+      "min": 1,
+      "max": 40,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        },
+        {
+          "option": "kill_sanity",
+          "values": [
+            "locked"
+          ]
+        }
+      ]
+    },
+    "rando_love": {
+      "key": "rando_love",
+      "displayName": "Randomize LOVE",
+      "description": "Makes each LOVE increase a separate item and location. Only matters if your goal includes Genocide route",
+      "kind": "toggle",
+      "default": false,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "rando_stats": {
+      "key": "rando_stats",
+      "displayName": "Randomize Stats",
+      "description": "Makes each stat increase from EXP a separate item and location. Only matters if your goal includes Genocide route Warning: This tends to spam chat with sending out checks.",
+      "kind": "toggle",
+      "default": false,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "sans_req_hp": {
+      "key": "sans_req_hp",
+      "displayName": "Sans Required HP",
+      "description": "How much Max HP is required prior to fighting Sans. Only matters if your goal includes the Genocide route. Vanilla has you at 92 Max HP.",
+      "kind": "range",
+      "default": 80,
+      "min": 20,
+      "max": 99,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "sans_req_inv_tier": {
+      "key": "sans_req_inv_tier",
+      "displayName": "Sans Required INV Tier",
+      "description": "What tier of INV is required prior to fighting Sans. Only matters if your goal includes the Genocide route. Tier 0 makes you take damage and karma like normal. Tier 1 makes you not take damage once every 5 frames, and karma will have a 1/2 chance to take longer to go down. Tier 2 makes you not take damage once every 4 frames, and karma will have a 2/3 chance to take longer to go down. Tier 3 makes you not take damage once every 3 frames, and karma will always take longer to go down.",
+      "kind": "range",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "undying_req_hp": {
+      "key": "undying_req_hp",
+      "displayName": "Undying Required HP",
+      "description": "How much Max HP is required prior to fighting Undyne the Undying. Only matters if your goal includes the Genocide route. Vanilla has you at around 56 Max HP.",
+      "kind": "range",
+      "default": 40,
+      "min": 20,
+      "max": 99,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "undying_req_atk": {
+      "key": "undying_req_atk",
+      "displayName": "Undying Required ATK",
+      "description": "How much ATK is required prior to fighting Undyne the Undying, including equipment. Only matters if your goal includes the Genocide route. Vanilla has you at around 35 ATK.",
+      "kind": "range",
+      "default": 25,
+      "min": 10,
+      "max": 208,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "undying_req_def": {
+      "key": "undying_req_def",
+      "displayName": "Undying Required DEF",
+      "description": "How much DEF is required prior to fighting Undyne the Undying, including equipment. Only matters if your goal includes the Genocide route. Vanilla has you at around 22 DEF.",
+      "kind": "range",
+      "default": 16,
+      "min": 10,
+      "max": 198,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "asgore_req_atk": {
+      "key": "asgore_req_atk",
+      "displayName": "Asgore Required ATK",
+      "description": "How much ATK is required prior to fighting Asgore, only counting equipment. Only matters if your goal includes the Neutral route. Vanilla has you at around 15 ATK.",
+      "kind": "range",
+      "default": 10,
+      "min": 0,
+      "max": 25,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "neutral",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "asgore_req_def": {
+      "key": "asgore_req_def",
+      "displayName": "Asgore Required DEF",
+      "description": "How much DEF is required prior to fighting Asgore, only counting equipment. Only matters if your goal includes the Neutral route. Vanilla has you at around 15 DEF.",
+      "kind": "range",
+      "default": 10,
+      "min": 0,
+      "max": 20,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "neutral",
+            "all_routes"
+          ]
+        }
+      ]
+    },
+    "prog_weapons": {
+      "key": "prog_weapons",
+      "displayName": "Progressive Weapons",
+      "description": "Makes the weapons progressive.",
+      "kind": "toggle",
+      "default": false
+    },
+    "prog_armor": {
+      "key": "prog_armor",
+      "displayName": "Progressive Armor",
+      "description": "Makes the armor progressive.",
+      "kind": "toggle",
+      "default": false
+    },
+    "temy_include": {
+      "key": "temy_include",
+      "displayName": "Include Temy Armor",
+      "description": "Adds Temmy Armor to the item pool.",
+      "kind": "toggle",
+      "default": true
+    },
+    "cut_items": {
+      "key": "cut_items",
+      "displayName": "Cut Items",
+      "description": "Adds a chance of having cut items in the pool. (Rock Candy, Puppydough Icecream, etc)",
+      "kind": "toggle",
+      "default": false
+    },
+    "no_equips": {
+      "key": "no_equips",
+      "displayName": "No Equippables",
+      "description": "Removes all equippable items.",
+      "kind": "toggle",
+      "default": false
+    },
+    "only_flakes": {
+      "key": "only_flakes",
+      "displayName": "Only Temmie Flakes",
+      "description": "Replaces all non-required items, except equipment, with Temmie Flakes.",
+      "kind": "toggle",
+      "default": false
+    },
+    "ice_traps": {
+      "key": "ice_traps",
+      "displayName": "Ice Trap Count",
+      "description": "Adds this many Ice Traps to the pool",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 10
+    },
+    "love_reduction_traps": {
+      "key": "love_reduction_traps",
+      "displayName": "LOVE Reduction Traps",
+      "description": "Adds this many Love Reduction Traps to the pool. Only matters if your goal includes Genocide route, and has Randomize LOVE enabled Permenantly reduces your current LOVE by 1 (Max HP and ATK cannot be lowered below 1, and the Stat Menu displays ATK and DEF as 10 lower than it actually is) Warning: High values tend to cause many Hub Shop locations to be added to fit all of the items",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 56,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        },
+        {
+          "option": "rando_love",
+          "values": [
+            true
+          ]
+        }
+      ]
+    },
+    "max_hp_reduction_traps": {
+      "key": "max_hp_reduction_traps",
+      "displayName": "Max HP Reduction Traps",
+      "description": "Adds this many Max HP Reduction Traps to the pool. Only matters if your goal includes Genocide route, and has Randomize Stats enabled Permenantly reduces your current Max HP by 4 (Minimum of 1) Warning: High values tend to cause many Hub Shop locations to be added to fit all of the items",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 24,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        },
+        {
+          "option": "rando_stats",
+          "values": [
+            true
+          ]
+        }
+      ]
+    },
+    "atk_reduction_traps": {
+      "key": "atk_reduction_traps",
+      "displayName": "ATK Reduction Traps",
+      "description": "Adds this many ATK Reduction Traps to the pool. Only matters if your goal includes Genocide route, and has Randomize Stats enabled Permenantly reduces your current ATK by 2 (Minimum of 1, and is display as 10 lower in the Stat Menu) Warning: High values tend to cause many Hub Shop locations to be added to fit all of the items",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 24,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        },
+        {
+          "option": "rando_stats",
+          "values": [
+            true
+          ]
+        }
+      ]
+    },
+    "def_reduction_traps": {
+      "key": "def_reduction_traps",
+      "displayName": "DEF Reduction Traps",
+      "description": "Adds this many DEF Reduction Traps to the pool. Only matters if your goal includes Genocide route, and has Randomize Stats enabled Permenantly reduces your current DEF by 1 (No minimum, and is display as 10 lower in the Stat Menu) Warning: High values tend to cause many Hub Shop locations to be added to fit all of the items",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 15,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "genocide",
+            "all_routes"
+          ]
+        },
+        {
+          "option": "rando_stats",
+          "values": [
+            true
+          ]
+        }
+      ]
+    },
+    "progression_balancing": {
+      "key": "progression_balancing",
+      "displayName": "Progression Balancing",
+      "description": "A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.\n\nA lower setting means more getting stuck. A higher setting means less getting stuck.",
+      "kind": "range",
+      "default": 50,
+      "min": 0,
+      "max": 99,
+      "specialValues": {
+        "disabled": 0,
+        "normal": 50,
+        "extreme": 99
+      }
+    },
+    "accessibility": {
+      "key": "accessibility",
+      "displayName": "Accessibility",
+      "description": "Set rules for reachability of your items/locations.\n\n**Full:** ensure everything can be reached and acquired.\n\n**Minimal:** ensure what is needed to reach your goal can be acquired.",
+      "kind": "choice",
+      "default": "full",
+      "choices": [
+        {
+          "value": "full",
+          "label": "Full"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        }
+      ],
+      "aliases": {
+        "none": "minimal",
+        "locations": "full",
+        "items": "full"
+      }
+    }
+  },
+  "presets": [
+    {
+      "id": "default",
+      "name": "First run",
+      "description": "Neutral route with the world's defaults. The best place to start.",
+      "values": {}
+    },
+    {
+      "id": "pacifist",
+      "name": "True Pacifist",
+      "description": "Spare everyone. Dates, the True Lab and the SOUL abilities are in the pool.",
+      "values": {
+        "route_required": "pacifist",
+        "rando_jump": true,
+        "rando_strings": true,
+        "rando_shield": true,
+        "rando_shoot": true
+      }
+    },
+    {
+      "id": "genocide",
+      "name": "Genocide",
+      "description": "Kills, LOVE and stats are checks. Population Packs unlock each area's encounters.",
+      "values": {
+        "route_required": "genocide",
+        "kill_sanity": "locked",
+        "rando_love": true,
+        "rando_stats": true,
+        "prog_weapons": true,
+        "prog_armor": true
+      }
+    },
+    {
+      "id": "sparesanity",
+      "name": "Spare Sanity",
+      "description": "Neutral with every random-encounter spare as a check, unlocked in packs.",
+      "values": {
+        "spare_sanity": "locked",
+        "spare_sanity_max": 10,
+        "spare_sanity_pack_size": 2,
+        "rando_item_button": true
+      }
+    },
+    {
+      "id": "doors",
+      "name": "Locked doors",
+      "description": "Start with no area key, hunt Key Pieces and open 30 locked transitions.",
+      "values": {
+        "starting_area": "none",
+        "key_hunt": true,
+        "key_pieces": 5,
+        "extra_key_pieces": 2,
+        "door_locks": 30
+      }
+    },
+    {
+      "id": "all",
+      "name": "All routes",
+      "description": "Finish Neutral, Pacifist and Genocide in one slot. Long.",
+      "values": {
+        "route_required": "all_routes",
+        "rando_jump": true,
+        "rando_strings": true,
+        "rando_shield": true,
+        "prog_weapons": true,
+        "prog_armor": true
+      }
+    }
+  ]
+}

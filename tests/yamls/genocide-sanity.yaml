@@ -1,0 +1,11 @@
+name: Chara
+game: Undertale Beta
+Undertale Beta:
+  route_required: genocide
+  rando_love: true
+  rando_stats: true
+  kill_sanity: locked
+  love_reduction_traps: 3
+  atk_reduction_traps: 2
+  prog_weapons: true
+  prog_armor: true

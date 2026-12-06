@@ -1,0 +1,9 @@
+{
+  "game": "Undertale Beta",
+  "worldVersion": "2.0.0",
+  "release": "2.0.0-3.2-fix",
+  "archipelago": "0.6.8",
+  "apworld": "https://github.com/jonloveslegos/Archipelago/releases/download/undertale-beta-2.0.0-3.2-fix/undertale_beta.apworld",
+  "apworldSha256": "3738f15619fb6c4a85df6c208d80286f46862cb5871a086bf50dad8a060b9536",
+  "releasePage": "https://github.com/jonloveslegos/Archipelago/releases/tag/undertale-beta-2.0.0-3.2-fix"
+}

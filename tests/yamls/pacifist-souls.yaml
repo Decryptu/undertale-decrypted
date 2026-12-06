@@ -1,0 +1,13 @@
+name: Frisk
+game: Undertale Beta
+Undertale Beta:
+  route_required: pacifist
+  starting_area: snowdin
+  rando_jump: true
+  rando_shoot: true
+  rando_strings: true
+  rando_shield: true
+  rando_item_button: true
+  spare_sanity: locked
+  spare_sanity_max: 5
+  advanced_logic: true

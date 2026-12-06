@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Undertale Decrypted YAML generator: pick a preset, tune every option of the Undertale Beta Archipelago world and download your player YAML.">
+  <title>YAML Generator · Undertale Decrypted</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./yaml.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js" defer></script>
+  <script src="./stars.js" defer></script>
+  <script src="./yaml.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="soul" viewBox="0 0 7 6"><path fill="currentColor" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></symbol>
+  </svg>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="./">UNDERTALE DECRYPTED</a>
+    <nav aria-label="Site">
+      <a href="./#setup">Setup</a>
+      <a href="./yaml.html" aria-current="page">YAML Generator</a>
+      <a href="./#help">Help</a>
+      <a href="https://github.com/Decryptu/undertale-decrypted">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="box" aria-labelledby="gen-h">
+      <h2 id="gen-h">YAML Generator</h2>
+      <p class="say">Your YAML tells the host how your Undertale should be randomized. Pick a preset, change what you like, then download it.</p>
+      <p class="muted" id="world-line">Loading options…</p>
+
+      <div class="identity">
+        <label class="field">
+          <span>Slot name</span>
+          <input id="slot-name" type="text" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Frisk">
+          <small id="name-note">Up to 16 characters. Every player in a room needs a different name.</small>
+        </label>
+        <label class="field">
+          <span>Description <em>(optional)</em></span>
+          <input id="slot-desc" type="text" autocomplete="off" placeholder="My first Undertale seed">
+        </label>
+      </div>
+
+      <h3 class="sub">Presets</h3>
+      <div class="presets" id="presets"></div>
+    </section>
+
+    <div class="gen-layout">
+      <form id="options" class="opt-col" autocomplete="off" onsubmit="return false"></form>
+
+      <aside class="box out-col" aria-labelledby="out-h">
+        <h2 id="out-h">Your YAML</h2>
+        <div class="seg" role="radiogroup" aria-label="Export style">
+          <label><input type="radio" name="mode" value="compact" checked><span>Changes only</span></label>
+          <label><input type="radio" name="mode" value="full"><span>Every option</span></label>
+        </div>
+        <ul class="issues" id="issues" aria-live="polite"></ul>
+        <pre id="yaml-out" class="yaml-out" tabindex="0" aria-label="Generated YAML"></pre>
+        <div class="row">
+          <button type="button" class="btn small" id="download"><svg class="soul"><use href="#soul"/></svg>Download</button>
+          <button type="button" class="btn small" id="copy"><svg class="soul"><use href="#soul"/></svg>Copy</button>
+        </div>
+        <div class="row">
+          <label class="btn small file"><svg class="soul"><use href="#soul"/></svg>Import .yaml<input type="file" id="import" accept=".yaml,.yml,.txt"></label>
+          <button type="button" class="btn small" id="reset"><svg class="soul"><use href="#soul"/></svg>Reset all</button>
+        </div>
+        <p class="muted small-print" id="status" role="status"></p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bar foot"><span>Unofficial fan project. Not affiliated with Toby Fox. UNDERTALE belongs to its creator.</span></footer>
+</body>
+</html>

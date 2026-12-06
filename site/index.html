@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Undertale Decrypted: an unofficial Archipelago randomizer for UNDERTALE, with a YAML generator and a step-by-step setup checklist for solo, hosted and joined games.">
+  <title>Undertale Decrypted</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./stars.js" defer></script>
+  <script src="./setup.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="soul" viewBox="0 0 7 6"><path fill="currentColor" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></symbol>
+  </svg>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="./">UNDERTALE DECRYPTED</a>
+    <nav aria-label="Site">
+      <a href="#setup">Setup</a>
+      <a href="./yaml.html">YAML Generator</a>
+      <a href="#help">Help</a>
+      <a href="https://github.com/Decryptu/undertale-decrypted">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="title-screen">
+      <h1><small>ARCHIPELAGO RANDOMIZER</small>UNDERTALE<br><span>DECRYPTED</span></h1>
+      <p class="lede">Every chest, shop, spare and boss can hold someone else's item. Play alone, or share one multiworld with friends in other games.</p>
+      <ul class="buttons" role="list">
+        <li><a class="btn" href="#setup"><svg class="soul"><use href="#soul"/></svg>Start setup</a></li>
+        <li><a class="btn" href="./yaml.html"><svg class="soul"><use href="#soul"/></svg>Make a YAML</a></li>
+        <li><a class="btn" id="dl-world" href="#setup"><svg class="soul"><use href="#soul"/></svg>Get the world</a></li>
+        <li><a class="btn" href="https://github.com/Decryptu/undertale-decrypted/blob/main/ROADMAP.md"><svg class="soul"><use href="#soul"/></svg>Roadmap</a></li>
+      </ul>
+    </section>
+
+    <section id="setup" class="box" aria-labelledby="setup-h">
+      <h2 id="setup-h">Setup</h2>
+      <p class="say">Answer a few questions. Your steps appear below. Tick them off as you go: progress stays in this browser.</p>
+
+      <div class="tree" id="tree">
+        <fieldset class="question" data-q="role">
+          <legend>How are you playing?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="role" value="solo"><span><svg class="soul"><use href="#soul"/></svg><span><b>Solo</b><small>Just me and my own seed.</small></span></span></label>
+            <label class="choice"><input type="radio" name="role" value="host"><span><svg class="soul"><use href="#soul"/></svg><span><b>Host a multiworld</b><small>I collect everyone's YAML and open the room.</small></span></span></label>
+            <label class="choice"><input type="radio" name="role" value="join"><span><svg class="soul"><use href="#soul"/></svg><span><b>Join a game</b><small>Someone else hosts and gives me an address.</small></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question" data-q="room" hidden>
+          <legend>Where will the room run?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="room" value="web"><span><svg class="soul"><use href="#soul"/></svg><span><b>archipelago.gg</b><small>Upload the seed. Free, online, nothing to keep open. Recommended.</small></span></span></label>
+            <label class="choice"><input type="radio" name="room" value="local"><span><svg class="soul"><use href="#soul"/></svg><span><b>On this PC</b><small>The Archipelago server runs here while you play.</small></span></span></label>
+            <label class="choice" data-only="host"><input type="radio" name="room" value="self"><span><svg class="soul"><use href="#soul"/></svg><span><b>My own server</b><small>Other players reach my PC or server over the internet.</small></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question" data-q="os" hidden>
+          <legend>Which system do you play on?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="os" value="win"><span><svg class="soul"><use href="#soul"/></svg><span><b>Windows</b><small>Tested and supported.</small></span></span></label>
+            <label class="choice"><input type="radio" name="os" value="linux"><span><svg class="soul"><use href="#soul"/></svg><span><b>Linux or Steam Deck</b><small>Runs the Windows game through Proton. Experimental.</small></span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="question" data-q="fresh" hidden>
+          <legend>Is Undertale Beta already set up on this computer?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="fresh" value="new"><span><svg class="soul"><use href="#soul"/></svg><span><b>No, first time</b><small>Install everything step by step.</small></span></span></label>
+            <label class="choice"><input type="radio" name="fresh" value="again"><span><svg class="soul"><use href="#soul"/></svg><span><b>Yes, I played before</b><small>Only check for updates, then play.</small></span></span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="hp" aria-live="polite"><span>HP</span><div class="track"><div class="fill" id="fill"></div></div><span id="count">0 / 0</span></div>
+      <ol class="steps" id="steps"></ol>
+      <p class="hint" id="hint">* Answer the questions above to see your steps.</p>
+      <div class="row">
+        <button type="button" class="btn small" id="reset"><svg class="soul"><use href="#soul"/></svg>Start over</button>
+      </div>
+    </section>
+
+    <section id="play" class="box" aria-labelledby="play-h">
+      <h2 id="play-h">What is different from vanilla</h2>
+      <p class="say">The randomizer reshapes the Underground into a hub. Read this before your first run.</p>
+      <dl class="keys">
+        <dt>Flower room hub</dt><dd>The first room of the game has a door to each area: Ruins, Snowdin, Waterfall, Hotland and New Home, left to right. Each needs its key from the pool, except New Home. You start with the key of your <b>Starting Area</b>.</dd>
+        <dt>Infinite Box</dt><dd>You start with the Cell. Items you receive go into the Infinite Box it opens, so a full inventory never loses an item.</dd>
+        <dt><kbd>W</kbd> at a SAVE point</dt><dd>Opens a warp menu to every SAVE point you have used on this file. In a room with a locked door, <kbd>W</kbd> warps you back to the hub so you cannot get stuck.</dd>
+        <dt>Riverperson</dt><dd>Only takes you to places where you have already met them.</dd>
+        <dt>Pacifist</dt><dd>Toriel is optional. Spare Papyrus, Undyne and Mettaton EX, then hang out with Papyrus, Undyne and Alphys in that order. You need <b>Complete Skeleton</b>, <b>Fish</b>, <b>Undyne Letter EX</b> and <b>DT Extractor</b> for those and the True Lab.</dd>
+        <dt>Genocide</dt><dd>Beating Sans is the goal. Bosses you choose to fight still need their area cleared first, like in vanilla.</dd>
+        <dt>Hub shop</dt><dd>When the world runs out of locations, extra checks are sold in the hub shop for the price set by <b>Hub Shop Cost</b>.</dd>
+      </dl>
+    </section>
+
+    <section id="help" class="box" aria-labelledby="help-h">
+      <h2 id="help-h">Help</h2>
+      <details><summary>Generate says my YAML is invalid, or "No world found to handle game Undertale Beta"</summary><div>The world is not installed. Install <code>undertale_beta.apworld</code> again, then fully close and reopen Archipelago Launcher before you press Generate. Your YAML needs <code>game: Undertale Beta</code>, not <code>Undertale</code>: the old core world is a different game.</div></details>
+      <details><summary>The game opens in widescreen and never gets past the title</summary><div>The Steam copy was modified before patching. In Steam, right-click Undertale, <b>Properties → Installed Files → Verify integrity of game files</b>, then run <code>/auto_patch</code> again.</div></details>
+      <details><summary><code>/auto_patch</code> fails with "Permission denied"</summary><div>Something added folders inside the Steam Undertale folder. Delete every folder in there (the game itself is only files), verify the game files in Steam, and patch again.</div></details>
+      <details><summary>I played the old "Undertale" world before</summary><div>The core world and Undertale Beta both patch a game copy in the <code>Undertale</code> folder inside the Archipelago folder. Run <code>/auto_patch</code> from the <b>Undertale Beta Client</b> so that copy has the Beta patch. Beta keeps its saves in <code>%LOCALAPPDATA%\UNDERTALEAP</code>, apart from your normal saves.</div></details>
+      <details><summary>Items or checks stopped syncing</summary><div>Keep the Undertale Beta Client open while the game runs: the game and the client talk through files in the save folder. If the client says it disconnected, type the address again in its top box and press <b>Connect</b>.</div></details>
+      <details><summary>Client commands</summary><div><code>/deathlink</code> turns DeathLink on or off. <code>/online</code> shows or hides other Undertale players. <code>/savepath &lt;folder&gt;</code> points the client at another save folder (Linux). <code>/patch</code> re-applies the patch to the existing copy if <code>/auto_patch</code> cannot find your game.</div></details>
+      <details><summary>Play as someone else</summary><div>After patching, the game copy has a <code>Custom Sprites</code> folder. Put a sprite folder there and write its name in <code>which_character.txt</code>.</div></details>
+      <div class="row">
+        <a class="btn small" href="https://github.com/Decryptu/undertale-decrypted/issues"><svg class="soul"><use href="#soul"/></svg>Report a bug</a>
+        <a class="btn small" href="https://discord.gg/8Z65BR2"><svg class="soul"><use href="#soul"/></svg>Archipelago Discord</a>
+      </div>
+    </section>
+
+    <section class="box" aria-labelledby="status-h">
+      <h2 id="status-h">Status</h2>
+      <p class="say" id="status-line">Built on Mewlif's Undertale Beta world for Archipelago.</p>
+      <p class="muted">Undertale Decrypted starts from the Undertale Beta world, which left Archipelago's core in November 2026 so it could update faster. We test every change against Archipelago 0.6.8 and the Steam version of UNDERTALE, and add our own fixes and tools on top. See the <a href="https://github.com/Decryptu/undertale-decrypted/blob/main/ROADMAP.md">roadmap</a>.</p>
+    </section>
+  </main>
+
+  <footer class="bar foot"><span>Unofficial fan project. Not affiliated with Toby Fox. UNDERTALE belongs to its creator.</span></footer>
+</body>
+</html>

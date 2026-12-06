@@ -1,0 +1,76 @@
+name: World
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md', 'site/**', 'docs/**']
+  pull_request:
+    paths-ignore: ['*.md', 'site/**', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Archipelago 0.6.8, as in tools/apworld-test.ps1.
+  AP_REF: 54803be064fc7e80c4628777ed0b46a9390f255f
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: world
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ArchipelagoMW/Archipelago
+          ref: ${{ env.AP_REF }}
+          path: archipelago
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: archipelago/ci-requirements.txt
+      - name: Install Archipelago
+        working-directory: archipelago
+        run: |
+          python -m pip install -r ci-requirements.txt
+          python ModuleUpdate.py --yes --force
+          python Launcher.py --update_settings
+      - name: Pack the world
+        run: |
+          python world/tools/build_apworld.py --dir archipelago/worlds/undertale_beta
+          python world/tools/prune_worlds.py archipelago
+          python world/tools/build_apworld.py undertale_beta.apworld
+      - name: Check the site's option schema
+        run: python world/tools/export_yaml_schema.py --archipelago archipelago --check
+      - name: Generate each test YAML, then all of them together
+        working-directory: archipelago
+        env:
+          SKIP_REQUIREMENTS_UPDATE: "1"
+        run: |
+          set -euo pipefail
+          i=0
+          for yaml in ../world/tests/yamls/*.yaml; do
+            i=$((i + 1))
+            mkdir -p "/tmp/gen/solo-$i" "/tmp/gen/all"
+            sed "s/^name:.*/name: P$i/" "$yaml" > "/tmp/gen/solo-$i/p.yaml"
+            cp "/tmp/gen/solo-$i/p.yaml" "/tmp/gen/all/p$i.yaml"
+            echo "::group::$(basename "$yaml")"
+            python Generate.py --player_files_path "/tmp/gen/solo-$i" --outputpath "/tmp/gen/out-$i" --seed 12345
+            echo "::endgroup::"
+          done
+          python Generate.py --player_files_path /tmp/gen/all --outputpath /tmp/gen/out-all --seed 12345
+          ls /tmp/gen/out-*/AP_*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: undertale_beta.apworld
+          path: undertale_beta.apworld

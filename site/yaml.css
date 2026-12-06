@@ -1,0 +1,96 @@
+/* YAML generator layout. Reuses the tokens and components of style.css. */
+main { max-width: 1240px; }
+.sub { font: 11px/1.6 var(--pixel); margin: 22px 0 10px; color: var(--dim); }
+
+.identity { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 22px; margin-top: 18px; align-items: start; }
+.field { display: grid; gap: 4px; align-content: start; }
+.field > span { font: 10px/1.6 var(--pixel); color: var(--fg); }
+.field em { color: var(--dim); font-style: normal; }
+.field small { color: var(--dim); font-size: 18px; }
+.field small.bad { color: var(--red); }
+input[type="text"], input[type="search"], input[type="number"], select {
+  font: 22px/1.1 var(--text); color: var(--fg); background: #000;
+  border: 3px solid var(--fg); padding: 5px 8px; border-radius: 0; min-width: 0; width: 100%;
+}
+input[type="text"]:focus, input[type="search"]:focus, input[type="number"]:focus, select:focus { border-color: var(--yellow); outline: none; }
+select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--orange) 50%), linear-gradient(135deg, var(--orange) 50%, transparent 50%); background-position: calc(100% - 16px) 55%, calc(100% - 10px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 28px; }
+
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.presets .btn { flex-direction: column; gap: 6px; min-height: 0; padding: 10px; text-transform: none; }
+.presets .btn b { font: 11px/1.4 var(--pixel); color: inherit; text-transform: uppercase; }
+.presets .btn small { font: 18px/1.1 var(--text); color: var(--dim); }
+
+.gen-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 26px; align-items: start; }
+.opt-col .box { margin: 0 0 22px; }
+.out-col { position: sticky; top: 12px; margin: 0; max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
+.out-col .row { margin-top: 10px; }
+@media (max-width: 900px) {
+  .gen-layout { grid-template-columns: 1fr; }
+  .out-col { position: static; max-height: none; }
+}
+
+.group > summary { font: 13px/1.6 var(--pixel); padding: 0; }
+.group > summary::before { font-family: var(--text); font-size: 18px; }
+.group > summary .count { font: 18px/1 var(--text); color: var(--orange); margin-left: auto; }
+.group[open] > summary { margin-bottom: 8px; }
+.group { border-top: 0; padding: 0; }
+
+.opt { padding: 14px 0; border-top: 2px dashed #222; display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); gap: 6px 18px; align-items: start; }
+.opt:first-of-type { border-top: 0; }
+.opt .name { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.opt .name b { color: var(--fg); }
+.opt.changed .name b { color: var(--yellow); }
+.opt .name code { font-size: 17px; color: var(--faint); background: none; border: 0; padding: 0; }
+.opt .desc { grid-column: 1; color: var(--dim); font-size: 19px; line-height: 1.15; white-space: pre-line; }
+.opt .ctl { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 6px; }
+.opt.inactive .name b, .opt.inactive .ctl { opacity: .45; }
+.opt .why { grid-column: 1 / -1; color: var(--orange); font-size: 18px; }
+.opt .why[hidden] { display: none; }
+@media (max-width: 560px) {
+  .opt { grid-template-columns: 1fr; }
+  .opt .ctl { grid-column: 1; grid-row: auto; }
+}
+
+/* Toggle: a box that holds the SOUL when on */
+.toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle .tick { width: 26px; height: 26px; border: 3px solid var(--fg); display: grid; place-items: center; }
+.toggle .tick .soul { visibility: hidden; font-size: 16px; }
+.toggle input:checked + .tick { border-color: var(--yellow); }
+.toggle input:checked + .tick .soul { visibility: visible; }
+.toggle input:focus-visible + .tick { outline: 2px dashed var(--yellow); outline-offset: 3px; }
+.toggle .state { color: var(--dim); }
+.toggle input:checked ~ .state { color: var(--yellow); }
+
+.range { display: grid; grid-template-columns: minmax(0, 1fr) 82px; gap: 8px; align-items: center; }
+input[type="range"] { width: 100%; accent-color: var(--orange); background: transparent; }
+.specials { display: flex; flex-wrap: wrap; gap: 6px; }
+.specials button { font: 9px/1 var(--pixel); background: #000; color: var(--orange); border: 2px solid var(--orange); padding: 5px 6px; cursor: pointer; }
+.specials button:hover { color: var(--yellow); border-color: var(--yellow); }
+
+.set { display: grid; gap: 2px; }
+.set.long { max-height: 260px; overflow: auto; border: 2px solid #333; padding: 6px; }
+.set .toggle { font-size: 19px; gap: 8px; }
+.set .toggle .tick { width: 20px; height: 20px; border-width: 2px; }
+.set .toggle .tick .soul { font-size: 12px; }
+.set-tools { display: flex; gap: 6px; align-items: center; }
+.set-tools input { font-size: 19px; padding: 3px 6px; border-width: 2px; }
+.set-tools small { color: var(--dim); white-space: nowrap; }
+
+.seg { display: flex; gap: 8px; margin: 10px 0; }
+.seg label { flex: 1; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: block; text-align: center; border: 2px solid var(--faint); padding: 4px; font-size: 19px; }
+.seg input:checked + span { border-color: var(--yellow); color: var(--yellow); }
+.seg input:focus-visible + span { outline: 2px dashed var(--yellow); outline-offset: 2px; }
+
+.issues { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
+.issues li { border-left: 4px solid var(--orange); padding: 2px 8px; font-size: 19px; line-height: 1.15; }
+.issues li.error { border-color: var(--red); }
+.issues li button { font: 9px/1 var(--pixel); background: #000; color: var(--orange); border: 2px solid var(--orange); padding: 4px 6px; margin-left: 6px; cursor: pointer; }
+.yaml-out { flex: 1; min-height: 160px; overflow: auto; margin: 0; padding: 10px; background: #0b0b0b; border: 2px solid #333; color: var(--fg); font: 20px/1.15 var(--text); white-space: pre; }
+.yaml-out .k { color: var(--cyan); }
+.yaml-out .c { color: var(--faint); }
+.file { position: relative; overflow: hidden; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.small-print { font-size: 18px; min-height: 1.2em; margin: 8px 0 0; }

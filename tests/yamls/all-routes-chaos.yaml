@@ -1,0 +1,13 @@
+name: Frisk
+game: Undertale Beta
+Undertale Beta:
+  route_required: all_routes
+  starting_area: none
+  key_hunt: true
+  key_pieces: 7
+  extra_key_pieces: 3
+  door_locks: 40
+  procedural_spell_amount: 5
+  enabled_spells: [attack, heal]
+  ice_traps: 5
+  cut_items: true
