@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Route",
+    "type": "progressive",
+    "loop": true,
+    "allow_disabled": false,
+    "initial_stage_idx": 0,
+    "codes": "opt_route",
+    "stages": [
+      { "name": "Neutral Route", "img": "images/items/route_neutral.png", "codes": "route_neutral", "inherit_codes": false },
+      { "name": "Pacifist Route", "img": "images/items/route_pacifist.png", "codes": "route_pacifist", "inherit_codes": false },
+      { "name": "Genocide Route", "img": "images/items/route_genocide.png", "codes": "route_genocide", "inherit_codes": false },
+      { "name": "All Routes", "img": "images/items/route_all.png", "codes": "route_all", "inherit_codes": false }
+    ]
+  },
+  { "name": "Key Hunt", "type": "toggle", "img": "images/items/opt_key_hunt.png", "codes": "opt_key_hunt" },
+  { "name": "Key Pieces Needed", "type": "consumable", "img": "images/items/key_piece.png", "min_quantity": 1, "max_quantity": 10, "initial_quantity": 5, "increment": 1, "decrement": 1, "codes": "opt_key_pieces" },
+  { "name": "Bonus Locations", "type": "toggle", "initial_active_state": true, "img": "images/items/opt_bonus.png", "codes": "opt_bonus" },
+  { "name": "Randomize Dog Residue", "type": "toggle", "img": "images/items/opt_dog_residue.png", "codes": "opt_dog_residue" },
+  { "name": "Spare Sanity", "type": "toggle", "img": "images/items/opt_spare_sanity.png", "codes": "opt_spare_sanity" },
+  { "name": "Kill Sanity", "type": "toggle", "img": "images/items/opt_kill_sanity.png", "codes": "opt_kill_sanity" },
+  { "name": "Randomize LOVE", "type": "toggle", "img": "images/items/opt_rando_love.png", "codes": "opt_rando_love" },
+  { "name": "Randomize Stats", "type": "toggle", "img": "images/items/opt_rando_stats.png", "codes": "opt_rando_stats" }
+]

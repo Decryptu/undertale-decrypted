@@ -12,6 +12,7 @@ Local setup, tools and conventions. [ROADMAP.md](ROADMAP.md) has what is planned
 | `VERSION` | The Undertale Decrypted version, shown in game and used for releases |
 | `release-notes/` | One Markdown file per release, used as its GitHub release text |
 | `site/` | GitHub Pages player hub (static, no build step) |
+| `tracker/` | PopTracker pack with Archipelago auto-tracking (`tools/build_tracker.py`) |
 | `tests/yamls/` | Player YAMLs that CI and `tools/apworld-test.ps1` generate |
 | `tools/` | Packaging, generation tests, schema export, publication checker, save backup, reference fetcher |
 | `local/` | Ignored: reference checkouts, save backups, decompiled data |
@@ -74,6 +75,7 @@ Open <http://localhost:8767/>. Pushing to `main` deploys `site/` through `.githu
 
 - `index.html` and `setup.js`: the setup decision tree (solo, host or join; archipelago.gg, this PC or own server; Windows or Linux; first time or returning) and the checklist it builds. Answers and ticks are stored in `localStorage`.
 - `yaml.html` and `yaml.js`: the YAML generator. It reads `yaml-schema.json`, offers presets, dims options that have no effect with the current route, checks conflicts, imports YAMLs (weighted values, old core `Undertale` YAMLs) and exports changes only or every option.
+- `locations.html` and `locations.js`: per-area location list and local checklist, reading `locations-data.json` exported by `python tools/export_locations.py`.
 - `world.json`: the release the site links to, its Archipelago version and checksum.
 
 Re-export the schema whenever `Options.py` changes. It loads the option classes with Archipelago's own `Options` module, so run it with the test checkout's Python. Groups, route conditions and presets live in the exporter; a new option fails the export until it is placed in a group.
@@ -82,6 +84,8 @@ Re-export the schema whenever `Options.py` changes. It loads the option classes 
 $py = "$env:LOCALAPPDATA\undertale-decrypted\archipelago\.venv\Scripts\python.exe"
 & $py tools/export_yaml_schema.py
 & $py tools/export_yaml_schema.py --check
+python tools/export_locations.py --check
+python tools/build_tracker.py --check
 ```
 
 The site is a game UI: black screen, white dialogue boxes, orange battle-menu buttons, the red SOUL as cursor and checkbox mark, an HP bar for progress. Reuse the components and tokens in `site/style.css`. No game art is used: the SOUL is drawn in the page.

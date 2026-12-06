@@ -1,0 +1,45 @@
+[
+  { "name": "Ruins Key", "type": "toggle", "img": "images/items/ruins_key.png", "codes": "ruins_key" },
+  { "name": "Snowdin Key", "type": "toggle", "img": "images/items/snowdin_key.png", "codes": "snowdin_key" },
+  { "name": "Waterfall Key", "type": "toggle", "img": "images/items/waterfall_key.png", "codes": "waterfall_key" },
+  { "name": "Hotland Key", "type": "toggle", "img": "images/items/hotland_key.png", "codes": "hotland_key" },
+  { "name": "Left Home Key", "type": "toggle", "img": "images/items/left_home_key.png", "codes": "left_home_key" },
+  { "name": "Right Home Key", "type": "toggle", "img": "images/items/right_home_key.png", "codes": "right_home_key" },
+  { "name": "Key Piece", "type": "consumable", "img": "images/items/key_piece.png", "min_quantity": 0, "max_quantity": 20, "increment": 1, "decrement": 1, "codes": "key_piece" },
+
+  { "name": "ITEM Button", "type": "toggle", "img": "images/items/item_button.png", "codes": "item_button" },
+  { "name": "Jump (Blue SOUL)", "type": "toggle", "img": "images/items/jump.png", "codes": "jump" },
+  { "name": "Yellow Bullets (Yellow SOUL)", "type": "toggle", "img": "images/items/yellow_bullets.png", "codes": "yellow_bullets" },
+  { "name": "Loose Strings (Purple SOUL)", "type": "toggle", "img": "images/items/loose_strings.png", "codes": "loose_strings" },
+  { "name": "Spear Shield (Green SOUL)", "type": "toggle", "img": "images/items/spear_shield.png", "codes": "spear_shield" },
+
+  { "name": "Complete Skeleton", "type": "toggle", "img": "images/items/complete_skeleton.png", "codes": "complete_skeleton" },
+  { "name": "Fish", "type": "toggle", "img": "images/items/fish.png", "codes": "fish" },
+  { "name": "Undyne Letter", "type": "toggle", "img": "images/items/undyne_letter.png", "codes": "undyne_letter" },
+  { "name": "DT Extractor", "type": "toggle", "img": "images/items/dt_extractor.png", "codes": "dt_extractor" },
+  { "name": "Mystery Key", "type": "toggle", "img": "images/items/mystery_key.png", "codes": "mystery_key" },
+  { "name": "Dog Residue", "type": "toggle", "img": "images/items/dog_residue.png", "codes": "dog_residue" },
+
+  { "name": "Progressive Weapons", "type": "consumable", "img": "images/items/prog_weapons.png", "min_quantity": 0, "max_quantity": 10, "increment": 1, "decrement": 1, "codes": "prog_weapons" },
+  { "name": "Progressive Armor", "type": "consumable", "img": "images/items/prog_armor.png", "min_quantity": 0, "max_quantity": 10, "increment": 1, "decrement": 1, "codes": "prog_armor" },
+  { "name": "Cloudy Glasses", "type": "toggle", "img": "images/items/cloudy_glasses.png", "codes": "cloudy_glasses" },
+  { "name": "Torn Notebook", "type": "toggle", "img": "images/items/torn_notebook.png", "codes": "torn_notebook" },
+  { "name": "temy armor", "type": "toggle", "img": "images/items/temy_armor.png", "codes": "temy_armor" },
+
+  { "name": "LOVE", "type": "consumable", "img": "images/items/love.png", "min_quantity": 0, "max_quantity": 19, "increment": 1, "decrement": 1, "codes": "love" },
+  { "name": "HP Up", "type": "consumable", "img": "images/items/hp_up.png", "min_quantity": 0, "max_quantity": 19, "increment": 1, "decrement": 1, "codes": "hp_up" },
+  { "name": "ATK Up", "type": "consumable", "img": "images/items/atk_up.png", "min_quantity": 0, "max_quantity": 19, "increment": 1, "decrement": 1, "codes": "atk_up" },
+  { "name": "DEF Up", "type": "consumable", "img": "images/items/def_up.png", "min_quantity": 0, "max_quantity": 5, "increment": 1, "decrement": 1, "codes": "def_up" },
+
+  { "name": "Ruins Population Pack", "type": "consumable", "img": "images/items/pop_ruins.png", "min_quantity": 0, "max_quantity": 100, "increment": 1, "decrement": 1, "codes": "pop_ruins" },
+  { "name": "Snowdin Population Pack", "type": "consumable", "img": "images/items/pop_snowdin.png", "min_quantity": 0, "max_quantity": 100, "increment": 1, "decrement": 1, "codes": "pop_snowdin" },
+  { "name": "Waterfall Population Pack", "type": "consumable", "img": "images/items/pop_waterfall.png", "min_quantity": 0, "max_quantity": 100, "increment": 1, "decrement": 1, "codes": "pop_waterfall" },
+  { "name": "Hotland Population Pack", "type": "consumable", "img": "images/items/pop_hotland.png", "min_quantity": 0, "max_quantity": 100, "increment": 1, "decrement": 1, "codes": "pop_hotland" },
+
+  { "name": "Ruins Spare", "type": "consumable", "img": "images/items/spare_ruins.png", "min_quantity": 0, "max_quantity": 100, "increment": 1, "decrement": 1, "codes": "spare_ruins" },
+  { "name": "Snowdin Spare", "type": "consumable", "img": "images/items/spare_snowdin.png", "min_quantity": 0, "max_quantity": 100, "increment": 1, "decrement": 1, "codes": "spare_snowdin" },
+  { "name": "Waterfall Spare", "type": "consumable", "img": "images/items/spare_waterfall.png", "min_quantity": 0, "max_quantity": 100, "increment": 1, "decrement": 1, "codes": "spare_waterfall" },
+  { "name": "Hotland Spare", "type": "consumable", "img": "images/items/spare_hotland.png", "min_quantity": 0, "max_quantity": 100, "increment": 1, "decrement": 1, "codes": "spare_hotland" },
+
+  { "name": "Door Unlocks", "type": "consumable", "img": "images/items/door_unlock.png", "min_quantity": 0, "max_quantity": 217, "increment": 1, "decrement": 1, "codes": "door_unlocks" }
+]

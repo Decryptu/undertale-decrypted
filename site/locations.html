@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Every Archipelago location in Undertale Decrypted grouped by area, with route filters, search, local progress tracking, and PopTracker / Universal Tracker setup.">
+  <title>Locations &amp; Tracking · Undertale Decrypted</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./locations.css">
+  <script src="./stars.js" defer></script>
+  <script src="./locations.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="soul" viewBox="0 0 7 6"><path fill="currentColor" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z"/></symbol>
+  </svg>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="./">UNDERTALE DECRYPTED</a>
+    <nav aria-label="Site">
+      <a href="./#setup">Setup</a>
+      <a href="./yaml.html">YAML Generator</a>
+      <a href="./locations.html" aria-current="page">Locations</a>
+      <a href="./#help">Help</a>
+      <a href="https://github.com/Decryptu/undertale-decrypted">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="box" aria-labelledby="loc-h">
+      <h2 id="loc-h">Locations &amp; Tracking</h2>
+      <p class="say">Every check in the Underground, grouped by area. Filter by route, search by room or ID, or tick checks off locally as you play.</p>
+
+      <div class="tracker-notes">
+        <div class="tracker-card">
+          <h3>Universal Tracker</h3>
+          <p>Yaml-less tracking is built in. Connect Universal Tracker to your room and it reads your route, keys, locked doors, sanity settings, and Hub Shop count directly from slot data.</p>
+        </div>
+        <div class="tracker-card">
+          <h3>PopTracker Pack</h3>
+          <p>An Archipelago auto-tracking pack lives in <code>tracker/</code> (buildable with <code>python tools/build_tracker.py</code>). Load the pack in PopTracker and connect via the AP button to track items, settings, and map pins live.</p>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Location filters">
+        <div class="route-bar" role="radiogroup" aria-label="Route filter">
+          <label><input type="radio" name="route" value="any" checked><span>Any route</span></label>
+          <label><input type="radio" name="route" value="neutral"><span>Neutral</span></label>
+          <label><input type="radio" name="route" value="pacifist"><span>Pacifist</span></label>
+          <label><input type="radio" name="route" value="genocide"><span>Genocide</span></label>
+          <label><input type="radio" name="route" value="all_routes"><span>All Routes</span></label>
+        </div>
+
+        <div class="filter-row">
+          <label class="search-field">
+            <span>Search</span>
+            <input id="search" type="search" placeholder="Name, room, ID, or requirement..." autocomplete="off">
+          </label>
+          <label class="toggle-chip"><input type="checkbox" id="show-bonus" checked><span>Bonus chests</span></label>
+          <label class="toggle-chip"><input type="checkbox" id="show-pools" checked><span>Dynamic pools &amp; doors</span></label>
+        </div>
+      </div>
+
+      <div class="hp" aria-live="polite">
+        <span>HP</span>
+        <div class="track"><div class="fill" id="hp-fill"></div></div>
+        <span id="hp-count">0 / 0</span>
+        <button type="button" class="btn small reset-btn" id="clear-ticks"><svg class="soul"><use href="#soul"/></svg>Clear ticks</button>
+      </div>
+
+      <nav class="area-jump" id="area-jump" aria-label="Jump to area"></nav>
+    </section>
+
+    <div id="areas-container">
+      <section class="box"><p class="muted">* Loading locations…</p></section>
+    </div>
+  </main>
+
+  <footer class="bar foot"><span>Unofficial fan project. Not affiliated with Toby Fox. UNDERTALE belongs to its creator.</span></footer>
+</body>
+</html>

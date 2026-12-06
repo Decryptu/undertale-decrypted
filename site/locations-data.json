@@ -1,0 +1,2701 @@
+{
+  "world": "Undertale Beta",
+  "total_static_locations": 94,
+  "total_door_locks": 217,
+  "areas": [
+    {
+      "id": "hub",
+      "name": "Hub",
+      "key": "None (starting hub)",
+      "summary": "The flower room hub connects all five areas. Overflow items appear in the Hub Shop."
+    },
+    {
+      "id": "ruins",
+      "name": "Ruins",
+      "key": "Ruins Key",
+      "summary": "From the Ruins entrance through Toriel's Home and the basement."
+    },
+    {
+      "id": "snowdin",
+      "name": "Snowdin",
+      "key": "Snowdin Key",
+      "summary": "Snowdin Forest, Snowdin Town, Papyrus's fight and hangout."
+    },
+    {
+      "id": "waterfall",
+      "name": "Waterfall",
+      "key": "Waterfall Key",
+      "summary": "Waterfall bridges, Piano Puzzle, Blook Acres, Gerson, Temmie Village, and Undyne."
+    },
+    {
+      "id": "hotland",
+      "name": "Hotland",
+      "key": "Hotland Key",
+      "summary": "Alphys's Lab, True Lab, Hotland floors, MTT Resort, and shops."
+    },
+    {
+      "id": "core",
+      "name": "CORE",
+      "key": "Hotland Key",
+      "summary": "CORE elevator rooms, trash can, and the Mettaton fight."
+    },
+    {
+      "id": "new_home",
+      "name": "New Home",
+      "key": "Open from Hub (Castle needs Home Keys or Key Pieces)",
+      "summary": "New Home presents, keys, coffins, and the Throne Room goal."
+    },
+    {
+      "id": "global",
+      "name": "Global (LOVE & Stats)",
+      "key": "Genocide / All Routes",
+      "summary": "Level-up milestones when Randomize LOVE or Randomize Stats is enabled."
+    }
+  ],
+  "locations": [
+    {
+      "id": 79014,
+      "name": "Monster Candy Bowl 1",
+      "area": "ruins",
+      "room": "room_ruins7A",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79015,
+      "name": "Monster Candy Bowl 2",
+      "area": "ruins",
+      "room": "room_ruins7A",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79016,
+      "name": "Monster Candy Bowl 3",
+      "area": "ruins",
+      "room": "room_ruins7A",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79017,
+      "name": "Monster Candy Bowl 4",
+      "area": "ruins",
+      "room": "room_ruins7A",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79018,
+      "name": "Left Spider Bake Sale",
+      "area": "ruins",
+      "room": "room_ruins12B",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79019,
+      "name": "Right Spider Bake Sale",
+      "area": "ruins",
+      "room": "room_ruins12B",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79020,
+      "name": "Faded Ribbon",
+      "area": "ruins",
+      "room": "room_ruins14",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79021,
+      "name": "Toy Knife",
+      "area": "ruins",
+      "room": "room_ruins18OLD",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79022,
+      "name": "B.Scotch Pie",
+      "area": "ruins",
+      "room": "room_asrielroom",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79066,
+      "name": "Toriel Fight",
+      "area": "ruins",
+      "room": "room_basement4",
+      "category": "boss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79076,
+      "name": "Ruins Colored Lever Fall Room",
+      "area": "ruins",
+      "room": "room_ruins15E",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79077,
+      "name": "Ruins Toriel's Room",
+      "area": "ruins",
+      "room": "room_torielroom",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79078,
+      "name": "Ruins Toriel's Kitchen",
+      "area": "ruins",
+      "room": "room_kitchen",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79092,
+      "name": "Ruins Invisible Crack Maze",
+      "area": "ruins",
+      "room": "room_ruins10",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79001,
+      "name": "Nicecream Snowdin",
+      "area": "snowdin",
+      "room": "room_tundra8",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79033,
+      "name": "Undyne Letter",
+      "area": "snowdin",
+      "room": "room_tundra_town",
+      "category": "boss",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Papyrus Hangout and Undyne Cook-off."
+    },
+    {
+      "id": 79034,
+      "name": "Snowdin Shop 1",
+      "area": "snowdin",
+      "room": "room_shop1",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79035,
+      "name": "Snowdin Shop 2",
+      "area": "snowdin",
+      "room": "room_shop1",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79036,
+      "name": "Snowdin Shop 3",
+      "area": "snowdin",
+      "room": "room_shop1",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79037,
+      "name": "Snowdin Shop 4",
+      "area": "snowdin",
+      "room": "room_shop1",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79056,
+      "name": "Papyrus Hangout",
+      "area": "snowdin",
+      "room": "room_tundra_town",
+      "category": "boss",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Complete Skeleton and Papyrus cleared."
+    },
+    {
+      "id": 79067,
+      "name": "Papyrus Fight",
+      "area": "snowdin",
+      "room": "room_fogroom",
+      "category": "boss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Jump (Blue SOUL) if randomized."
+    },
+    {
+      "id": 79079,
+      "name": "Snowdin Forest Fishing Rod",
+      "area": "snowdin",
+      "room": "room_tundra3A",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79080,
+      "name": "Snowdin Forest Dog Smell Rating Station",
+      "area": "snowdin",
+      "room": "room_tundra8A",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79081,
+      "name": "Snowdin Forest Sliding Puzzle Fall Room",
+      "area": "snowdin",
+      "room": "room_tundra_icehole",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79082,
+      "name": "Snowdin Town Inn",
+      "area": "snowdin",
+      "room": "room_tundra_inn",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79083,
+      "name": "Snowdin Town Grillby's",
+      "area": "snowdin",
+      "room": "room_tundra_grillby",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79084,
+      "name": "Snowdin Town Librarby",
+      "area": "snowdin",
+      "room": "room_tundra_library",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79089,
+      "name": "Snowdin Forest Mysterious Door",
+      "area": "snowdin",
+      "room": "room_icecave1",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79094,
+      "name": "Snowdin Town Near Icewolf",
+      "area": "snowdin",
+      "room": "room_tundra_town2",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79100,
+      "name": "Snowman Piece",
+      "area": "snowdin",
+      "room": "room_tundra6A",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79101,
+      "name": "Snowman Piece 2",
+      "area": "snowdin",
+      "room": "room_tundra6A",
+      "category": "standard",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79102,
+      "name": "Snowman Piece 3",
+      "area": "snowdin",
+      "room": "room_tundra6A",
+      "category": "standard",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 60000,
+      "name": "Deploy Dog at Artifact",
+      "area": "waterfall",
+      "room": "room_water_dogroom",
+      "category": "artifact",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "rando_dog_residue",
+      "note": "Locked to Dog Residue unless Randomize Dog Residue is enabled."
+    },
+    {
+      "id": 79002,
+      "name": "Nicecream Waterfall",
+      "area": "waterfall",
+      "room": "room_water_nicecream",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79003,
+      "name": "Free Nicecream",
+      "area": "waterfall",
+      "room": "room_water_nicecream",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79004,
+      "name": "Quiche Bench",
+      "area": "waterfall",
+      "room": "room_water5A",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79005,
+      "name": "Hidden Tutu",
+      "area": "waterfall",
+      "room": "room_water3A",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79006,
+      "name": "Punch Card",
+      "area": "waterfall",
+      "room": "room_water_nicecream",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79007,
+      "name": "Ballet Shoes",
+      "area": "waterfall",
+      "room": "room_water_shoe",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79023,
+      "name": "Astronaut Food 1",
+      "area": "waterfall",
+      "room": "room_water_trashzone2",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79024,
+      "name": "Astronaut Food 2",
+      "area": "waterfall",
+      "room": "room_water_trashzone2",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79038,
+      "name": "Gerson Shop 1",
+      "area": "waterfall",
+      "room": "room_shop2",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79039,
+      "name": "Gerson Shop 2",
+      "area": "waterfall",
+      "room": "room_shop2",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79040,
+      "name": "Gerson Shop 3",
+      "area": "waterfall",
+      "room": "room_shop2",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79041,
+      "name": "Gerson Shop 4",
+      "area": "waterfall",
+      "room": "room_shop2",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79050,
+      "name": "Temmie Shop 1",
+      "area": "waterfall",
+      "room": "room_shop5",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79051,
+      "name": "Temmie Shop 2",
+      "area": "waterfall",
+      "room": "room_shop5",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79052,
+      "name": "Temmie Shop 3",
+      "area": "waterfall",
+      "room": "room_shop5",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79053,
+      "name": "Temmie Shop 4",
+      "area": "waterfall",
+      "room": "room_shop5",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79057,
+      "name": "Undyne Cook-off",
+      "area": "waterfall",
+      "room": "room_water_undyneyard",
+      "category": "boss",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Complete Skeleton, Fish, and Papyrus/Undyne cleared."
+    },
+    {
+      "id": 79068,
+      "name": "Undyne Fight",
+      "area": "waterfall",
+      "room": "room_water20",
+      "category": "boss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Spear Shield (Green SOUL) if randomized."
+    },
+    {
+      "id": 79070,
+      "name": "Hapstablook Diary 1",
+      "area": "waterfall",
+      "room": "room_water_hapstablook",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Mystery Key."
+    },
+    {
+      "id": 79071,
+      "name": "Hapstablook Diary 2",
+      "area": "waterfall",
+      "room": "room_water_hapstablook",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Mystery Key."
+    },
+    {
+      "id": 79072,
+      "name": "Hapstablook Diary 3",
+      "area": "waterfall",
+      "room": "room_water_hapstablook",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Mystery Key."
+    },
+    {
+      "id": 79073,
+      "name": "Hapstablook Diary 4",
+      "area": "waterfall",
+      "room": "room_water_hapstablook",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Mystery Key."
+    },
+    {
+      "id": 79074,
+      "name": "Hapstablook Diary 5",
+      "area": "waterfall",
+      "room": "room_water_hapstablook",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Mystery Key."
+    },
+    {
+      "id": 79075,
+      "name": "Hapstablook Diary 6",
+      "area": "waterfall",
+      "room": "room_water_hapstablook",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Mystery Key."
+    },
+    {
+      "id": 79085,
+      "name": "Waterfall Piano Puzzle",
+      "area": "waterfall",
+      "room": "room_water_dogroom",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79086,
+      "name": "Waterfall Napstablook's House",
+      "area": "waterfall",
+      "room": "room_water_blookhouse",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79095,
+      "name": "Waterfall On Rock Waterfall Bridge",
+      "area": "waterfall",
+      "room": "room_water3",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79096,
+      "name": "Waterfall At Snail Farm",
+      "area": "waterfall",
+      "room": "room_water_farm",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79008,
+      "name": "Instant Noodles",
+      "area": "hotland",
+      "room": "room_fire_lab1",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79009,
+      "name": "Burnt Pan",
+      "area": "hotland",
+      "room": "room_fire6A",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79010,
+      "name": "Stained Apron",
+      "area": "hotland",
+      "room": "room_fire_apron",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79026,
+      "name": "Sans Hot Dog Sale 1",
+      "area": "hotland",
+      "room": "room_fire_hotdog",
+      "category": "shop",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79027,
+      "name": "Sans Hot Cat Sale",
+      "area": "hotland",
+      "room": "room_fire_hotdog",
+      "category": "shop",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79028,
+      "name": "Sans Hot Dog Sale 2",
+      "area": "hotland",
+      "room": "room_fire_hotdog",
+      "category": "shop",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79029,
+      "name": "Sans Hot Dog Sale 3",
+      "area": "hotland",
+      "room": "room_fire_hotdog",
+      "category": "shop",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79030,
+      "name": "Sans Hot Dog Sale 4",
+      "area": "hotland",
+      "room": "room_fire_hotdog",
+      "category": "shop",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79031,
+      "name": "Popato Chisps Machine",
+      "area": "hotland",
+      "room": "room_fire_lab1",
+      "category": "boss",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "True Lab; requires Complete Skeleton, Fish, Undyne Letter, and DT Extractor."
+    },
+    {
+      "id": 79032,
+      "name": "Hotel Door Hush Puppy",
+      "area": "hotland",
+      "room": "room_fire_hoteldoors",
+      "category": "standard",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79042,
+      "name": "Bratty Catty Shop 1",
+      "area": "hotland",
+      "room": "room_shop3",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79043,
+      "name": "Bratty Catty Shop 2",
+      "area": "hotland",
+      "room": "room_shop3",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79044,
+      "name": "Bratty Catty Shop 3",
+      "area": "hotland",
+      "room": "room_shop3",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79045,
+      "name": "Bratty Catty Shop 4",
+      "area": "hotland",
+      "room": "room_shop3",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79046,
+      "name": "Burgerpants Shop 1",
+      "area": "hotland",
+      "room": "room_shop4",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79047,
+      "name": "Burgerpants Shop 2",
+      "area": "hotland",
+      "room": "room_shop4",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79048,
+      "name": "Burgerpants Shop 3",
+      "area": "hotland",
+      "room": "room_shop4",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79049,
+      "name": "Burgerpants Shop 4",
+      "area": "hotland",
+      "room": "room_shop4",
+      "category": "shop",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79063,
+      "name": "Alphys Date",
+      "area": "hotland",
+      "room": "room_fire_prelab",
+      "category": "boss",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Complete Skeleton, Fish, and Undyne Letter."
+    },
+    {
+      "id": 79087,
+      "name": "Hotland Upper Lab Room",
+      "area": "hotland",
+      "room": "room_fire_lab2",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79088,
+      "name": "Hotland Resort Restaurant",
+      "area": "hotland",
+      "room": "room_fire_restaurant",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79097,
+      "name": "Hotland At Resort Doors",
+      "area": "hotland",
+      "room": "room_fire_hoteldoors",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79011,
+      "name": "Core Top-Left Trash Can",
+      "area": "core",
+      "room": "room_fire_core_treasureleft",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79062,
+      "name": "Mettaton Fight",
+      "area": "core",
+      "room": "room_fire_core_metttest",
+      "category": "boss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Yellow Bullets on Neutral/Pacifist if randomized."
+    },
+    {
+      "id": 79090,
+      "name": "Core Alphys 'Other Way' Encounter Room",
+      "area": "core",
+      "room": "room_fire_core_freebattle",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79091,
+      "name": "Core Room Right Of Elevator",
+      "area": "core",
+      "room": "room_fire_core2",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 79012,
+      "name": "New Home Present 1",
+      "area": "new_home",
+      "room": "room_asrielroom_final",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Home Keys or Key Pieces."
+    },
+    {
+      "id": 79013,
+      "name": "New Home Present 2",
+      "area": "new_home",
+      "room": "room_asrielroom_final",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Home Keys or Key Pieces."
+    },
+    {
+      "id": 79064,
+      "name": "Left New Home Key",
+      "area": "new_home",
+      "room": "room_kitchen_final",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79065,
+      "name": "Right New Home Key",
+      "area": "new_home",
+      "room": "room_asghouse3",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": ""
+    },
+    {
+      "id": 79093,
+      "name": "New Home Asgore's Room",
+      "area": "new_home",
+      "room": "room_asgoreroom",
+      "category": "bonus",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "bonus_locations",
+      "note": "Requires Home Keys or Key Pieces."
+    },
+    {
+      "id": 79098,
+      "name": "New Home At Coffins",
+      "area": "new_home",
+      "room": "room_castle_coffins2",
+      "category": "standard",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": null,
+      "note": "Requires Home Keys or Key Pieces."
+    }
+  ],
+  "pools": [
+    {
+      "area": "hub",
+      "name": "Hub Shop 1 \u2013 500",
+      "count": 500,
+      "id_range": "1 \u2013 500",
+      "option": "Automatic overflow",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Created automatically when item pool + Guaranteed Filler exceeds available locations."
+    },
+    {
+      "area": "ruins",
+      "name": "Ruins Spare 1 \u2013 100",
+      "count": 100,
+      "id_range": "78013 \u2013 78112",
+      "option": "spare_sanity",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "note": "Up to Spare Sanity Max checks for sparing random encounters in the Ruins."
+    },
+    {
+      "area": "ruins",
+      "name": "Ruins Kill 1 \u2013 100",
+      "count": 100,
+      "id_range": "6000 \u2013 6099",
+      "option": "kill_sanity",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Up to Ruins Kill Count (default 20) checks for defeating enemies in the Ruins."
+    },
+    {
+      "area": "snowdin",
+      "name": "Snowdin Spare 1 \u2013 100",
+      "count": 100,
+      "id_range": "78113 \u2013 78212",
+      "option": "spare_sanity",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "note": "Up to Spare Sanity Max checks for sparing random encounters in Snowdin."
+    },
+    {
+      "area": "snowdin",
+      "name": "Snowdin Kill 1 \u2013 100",
+      "count": 100,
+      "id_range": "7000 \u2013 7099",
+      "option": "kill_sanity",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Up to Snowdin Kill Count (default 16) checks for defeating enemies in Snowdin."
+    },
+    {
+      "area": "waterfall",
+      "name": "Waterfall Spare 1 \u2013 100",
+      "count": 100,
+      "id_range": "78213 \u2013 78312",
+      "option": "spare_sanity",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "note": "Up to Spare Sanity Max checks for sparing random encounters in Waterfall."
+    },
+    {
+      "area": "waterfall",
+      "name": "Waterfall Kill 1 \u2013 100",
+      "count": 100,
+      "id_range": "8000 \u2013 8099",
+      "option": "kill_sanity",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Up to Waterfall Kill Count (default 18) checks for defeating enemies in Waterfall."
+    },
+    {
+      "area": "hotland",
+      "name": "Hotland Spare 1 \u2013 100",
+      "count": 100,
+      "id_range": "78313 \u2013 78412",
+      "option": "spare_sanity",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "note": "Up to Spare Sanity Max checks for sparing random encounters in Hotland/CORE."
+    },
+    {
+      "area": "hotland",
+      "name": "Hotland Kill 1 \u2013 100",
+      "count": 100,
+      "id_range": "9000 \u2013 9099",
+      "option": "kill_sanity",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Up to Hotland Kill Count (default 40) checks for defeating enemies in Hotland/CORE."
+    },
+    {
+      "area": "global",
+      "name": "LOVE 2 \u2013 20",
+      "count": 19,
+      "id_range": "79902 \u2013 79920",
+      "option": "rando_love",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Level-up checks from LV 2 to LV 20."
+    },
+    {
+      "area": "global",
+      "name": "ATK 2 \u2013 20",
+      "count": 19,
+      "id_range": "79800 \u2013 79818",
+      "option": "rando_stats",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Attack stat milestone checks from LV 2 to LV 20."
+    },
+    {
+      "area": "global",
+      "name": "DEF 5, 9, 13, 17, 20",
+      "count": 5,
+      "id_range": "79700 \u2013 79704",
+      "option": "rando_stats",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Defense stat milestone checks."
+    },
+    {
+      "area": "global",
+      "name": "HP 2 \u2013 20",
+      "count": 19,
+      "id_range": "79600 \u2013 79618",
+      "option": "rando_stats",
+      "routes": [
+        "genocide",
+        "all_routes"
+      ],
+      "note": "Max HP stat milestone checks from LV 2 to LV 20."
+    }
+  ],
+  "doors_by_area": {
+    "hub": [],
+    "ruins": [
+      {
+        "id": 1079,
+        "name": "Approach Door room_asghouse1 <-> room_asghouse2",
+        "door": "room_asghouse1 <-> room_asghouse2"
+      },
+      {
+        "id": 1134,
+        "name": "Approach Door room_area1_2 <-> room_ruins1",
+        "door": "room_area1_2 <-> room_ruins1"
+      },
+      {
+        "id": 1135,
+        "name": "Approach Door room_ruins1 <-> room_ruins2",
+        "door": "room_ruins1 <-> room_ruins2"
+      },
+      {
+        "id": 1136,
+        "name": "Approach Door room_ruins2 <-> room_ruins3",
+        "door": "room_ruins2 <-> room_ruins3"
+      },
+      {
+        "id": 1137,
+        "name": "Approach Door room_ruins3 <-> room_ruins4",
+        "door": "room_ruins3 <-> room_ruins4"
+      },
+      {
+        "id": 1138,
+        "name": "Approach Door room_ruins4 <-> room_ruins5",
+        "door": "room_ruins4 <-> room_ruins5"
+      },
+      {
+        "id": 1139,
+        "name": "Approach Door room_ruins5 <-> room_ruins6",
+        "door": "room_ruins5 <-> room_ruins6"
+      },
+      {
+        "id": 1140,
+        "name": "Approach Door room_ruins6 <-> room_ruins7",
+        "door": "room_ruins6 <-> room_ruins7"
+      },
+      {
+        "id": 1141,
+        "name": "Approach Door room_ruins7 <-> room_ruins7A",
+        "door": "room_ruins7 <-> room_ruins7A"
+      },
+      {
+        "id": 1142,
+        "name": "Approach Door room_ruins7 <-> room_ruins8",
+        "door": "room_ruins7 <-> room_ruins8"
+      },
+      {
+        "id": 1143,
+        "name": "Approach Door room_ruins8 <-> room_ruins9",
+        "door": "room_ruins8 <-> room_ruins9"
+      },
+      {
+        "id": 1144,
+        "name": "Approach Door room_ruins9 <-> room_ruins10",
+        "door": "room_ruins9 <-> room_ruins10"
+      },
+      {
+        "id": 1145,
+        "name": "Approach Door room_ruins10 <-> room_ruins11",
+        "door": "room_ruins10 <-> room_ruins11"
+      },
+      {
+        "id": 1146,
+        "name": "Approach Door room_ruins11 <-> room_ruins12A",
+        "door": "room_ruins11 <-> room_ruins12A"
+      },
+      {
+        "id": 1147,
+        "name": "Approach Door room_ruins12A <-> room_ruins12",
+        "door": "room_ruins12A <-> room_ruins12"
+      },
+      {
+        "id": 1148,
+        "name": "Approach Door room_ruins12 <-> room_ruins12B",
+        "door": "room_ruins12 <-> room_ruins12B"
+      },
+      {
+        "id": 1149,
+        "name": "Approach Door room_ruins12 <-> room_ruins13",
+        "door": "room_ruins12 <-> room_ruins13"
+      },
+      {
+        "id": 1150,
+        "name": "Approach Door room_ruins13 <-> room_ruins14",
+        "door": "room_ruins13 <-> room_ruins14"
+      },
+      {
+        "id": 1151,
+        "name": "Approach Door room_ruins14 <-> room_ruins15A",
+        "door": "room_ruins14 <-> room_ruins15A"
+      },
+      {
+        "id": 1152,
+        "name": "Approach Door room_ruins15A <-> room_ruins15B",
+        "door": "room_ruins15A <-> room_ruins15B"
+      },
+      {
+        "id": 1153,
+        "name": "Approach Door room_ruins15B <-> room_ruins15C",
+        "door": "room_ruins15B <-> room_ruins15C"
+      },
+      {
+        "id": 1154,
+        "name": "Approach Door room_ruins15C <-> room_ruins15D",
+        "door": "room_ruins15C <-> room_ruins15D"
+      },
+      {
+        "id": 1155,
+        "name": "Approach Door room_ruins15D <-> room_ruins16",
+        "door": "room_ruins15D <-> room_ruins16"
+      },
+      {
+        "id": 1156,
+        "name": "Approach Door room_ruins16 <-> room_ruins17",
+        "door": "room_ruins16 <-> room_ruins17"
+      },
+      {
+        "id": 1157,
+        "name": "Approach Door room_ruins16 <-> room_ruins19",
+        "door": "room_ruins16 <-> room_ruins19"
+      },
+      {
+        "id": 1158,
+        "name": "Approach Door room_ruins17 <-> room_ruins18OLD",
+        "door": "room_ruins17 <-> room_ruins18OLD"
+      },
+      {
+        "id": 1159,
+        "name": "Approach Door room_ruins19 <-> room_torhouse1",
+        "door": "room_ruins19 <-> room_torhouse1"
+      },
+      {
+        "id": 1160,
+        "name": "Approach Door room_torhouse1 <-> room_torhouse2",
+        "door": "room_torhouse1 <-> room_torhouse2"
+      },
+      {
+        "id": 1161,
+        "name": "Approach Door room_torhouse1 <-> room_torhouse3",
+        "door": "room_torhouse1 <-> room_torhouse3"
+      },
+      {
+        "id": 1162,
+        "name": "Approach Door room_torhouse1 <-> room_basement1",
+        "door": "room_torhouse1 <-> room_basement1"
+      },
+      {
+        "id": 1163,
+        "name": "Approach Door room_torhouse2 <-> room_kitchen",
+        "door": "room_torhouse2 <-> room_kitchen"
+      },
+      {
+        "id": 1164,
+        "name": "Approach Door room_torhouse3 <-> room_asrielroom",
+        "door": "room_torhouse3 <-> room_asrielroom"
+      },
+      {
+        "id": 1165,
+        "name": "Approach Door room_torhouse3 <-> room_torielroom",
+        "door": "room_torhouse3 <-> room_torielroom"
+      },
+      {
+        "id": 1166,
+        "name": "Approach Door room_basement1 <-> room_basement2",
+        "door": "room_basement1 <-> room_basement2"
+      },
+      {
+        "id": 1167,
+        "name": "Approach Door room_basement2 <-> room_basement3",
+        "door": "room_basement2 <-> room_basement3"
+      },
+      {
+        "id": 1168,
+        "name": "Approach Door room_basement3 <-> room_basement4",
+        "door": "room_basement3 <-> room_basement4"
+      },
+      {
+        "id": 1169,
+        "name": "Approach Door room_basement4 <-> room_basement5",
+        "door": "room_basement4 <-> room_basement5"
+      },
+      {
+        "id": 1170,
+        "name": "Approach Door room_basement5 <-> room_ruinsexit",
+        "door": "room_basement5 <-> room_ruinsexit"
+      },
+      {
+        "id": 1208,
+        "name": "Approach Door room_asghouse1 <-> room_basement1_final",
+        "door": "room_asghouse1 <-> room_basement1_final"
+      },
+      {
+        "id": 1209,
+        "name": "Approach Door room_basement1_final <-> room_basement2_final",
+        "door": "room_basement1_final <-> room_basement2_final"
+      },
+      {
+        "id": 1210,
+        "name": "Approach Door room_basement2_final <-> room_basement3_final",
+        "door": "room_basement2_final <-> room_basement3_final"
+      },
+      {
+        "id": 1211,
+        "name": "Approach Door room_basement3_final <-> room_basement4_final",
+        "door": "room_basement3_final <-> room_basement4_final"
+      },
+      {
+        "id": 1212,
+        "name": "Approach Door room_basement4_final <-> room_lastruins_corridor",
+        "door": "room_basement4_final <-> room_lastruins_corridor"
+      },
+      {
+        "id": 1213,
+        "name": "Approach Door room_lastruins_corridor <-> room_sanscorridor",
+        "door": "room_lastruins_corridor <-> room_sanscorridor"
+      }
+    ],
+    "snowdin": [
+      {
+        "id": 1171,
+        "name": "Approach Door room_tundra1 <-> room_tundra2",
+        "door": "room_tundra1 <-> room_tundra2"
+      },
+      {
+        "id": 1172,
+        "name": "Approach Door room_tundra2 <-> room_tundra3",
+        "door": "room_tundra2 <-> room_tundra3"
+      },
+      {
+        "id": 1173,
+        "name": "Approach Door room_tundra3 <-> room_tundra3A",
+        "door": "room_tundra3 <-> room_tundra3A"
+      },
+      {
+        "id": 1174,
+        "name": "Approach Door room_tundra3 <-> room_tundra4",
+        "door": "room_tundra3 <-> room_tundra4"
+      },
+      {
+        "id": 1175,
+        "name": "Approach Door room_tundra4 <-> room_tundra5",
+        "door": "room_tundra4 <-> room_tundra5"
+      },
+      {
+        "id": 1176,
+        "name": "Approach Door room_tundra5 <-> room_tundra6",
+        "door": "room_tundra5 <-> room_tundra6"
+      },
+      {
+        "id": 1177,
+        "name": "Approach Door room_tundra6 <-> room_tundra6A",
+        "door": "room_tundra6 <-> room_tundra6A"
+      },
+      {
+        "id": 1178,
+        "name": "Approach Door room_tundra6 <-> room_tundra7",
+        "door": "room_tundra6 <-> room_tundra7"
+      },
+      {
+        "id": 1179,
+        "name": "Approach Door room_tundra7 <-> room_tundra8",
+        "door": "room_tundra7 <-> room_tundra8"
+      },
+      {
+        "id": 1180,
+        "name": "Approach Door room_tundra8 <-> room_tundra8A",
+        "door": "room_tundra8 <-> room_tundra8A"
+      },
+      {
+        "id": 1181,
+        "name": "Approach Door room_tundra8 <-> room_tundra9",
+        "door": "room_tundra8 <-> room_tundra9"
+      },
+      {
+        "id": 1182,
+        "name": "Approach Door room_tundra9 <-> room_tundra_spaghetti",
+        "door": "room_tundra9 <-> room_tundra_spaghetti"
+      },
+      {
+        "id": 1183,
+        "name": "Approach Door room_tundra_spaghetti <-> room_tundra_snowpuzz",
+        "door": "room_tundra_spaghetti <-> room_tundra_snowpuzz"
+      },
+      {
+        "id": 1184,
+        "name": "Approach Door room_tundra_snowpuzz <-> room_tundra_xoxosmall",
+        "door": "room_tundra_snowpuzz <-> room_tundra_xoxosmall"
+      },
+      {
+        "id": 1185,
+        "name": "Approach Door room_tundra_xoxosmall <-> room_tundra_xoxopuzz",
+        "door": "room_tundra_xoxosmall <-> room_tundra_xoxopuzz"
+      },
+      {
+        "id": 1186,
+        "name": "Approach Door room_tundra_xoxopuzz <-> room_tundra_randoblock",
+        "door": "room_tundra_xoxopuzz <-> room_tundra_randoblock"
+      },
+      {
+        "id": 1187,
+        "name": "Approach Door room_tundra_randoblock <-> room_tundra_lesserdog",
+        "door": "room_tundra_randoblock <-> room_tundra_lesserdog"
+      },
+      {
+        "id": 1188,
+        "name": "Approach Door room_tundra_lesserdog <-> room_tundra_iceentrance",
+        "door": "room_tundra_lesserdog <-> room_tundra_iceentrance"
+      },
+      {
+        "id": 1189,
+        "name": "Approach Door room_tundra_iceentrance <-> room_tundra_icehole",
+        "door": "room_tundra_iceentrance <-> room_tundra_icehole"
+      },
+      {
+        "id": 1190,
+        "name": "Approach Door room_tundra_iceentrance <-> room_tundra_iceexit_new",
+        "door": "room_tundra_iceentrance <-> room_tundra_iceexit_new"
+      },
+      {
+        "id": 1191,
+        "name": "Approach Door room_tundra_iceentrance <-> room_tundra_poffzone",
+        "door": "room_tundra_iceentrance <-> room_tundra_poffzone"
+      },
+      {
+        "id": 1192,
+        "name": "Approach Door room_tundra_iceexit_new <-> room_tundra_iceexit",
+        "door": "room_tundra_iceexit_new <-> room_tundra_iceexit"
+      },
+      {
+        "id": 1193,
+        "name": "Approach Door room_tundra_iceexit <-> room_icecave1",
+        "door": "room_tundra_iceexit <-> room_icecave1"
+      },
+      {
+        "id": 1194,
+        "name": "Approach Door room_tundra_poffzone <-> room_tundra_dangerbridge",
+        "door": "room_tundra_poffzone <-> room_tundra_dangerbridge"
+      },
+      {
+        "id": 1195,
+        "name": "Approach Door room_tundra_dangerbridge <-> room_tundra_town",
+        "door": "room_tundra_dangerbridge <-> room_tundra_town"
+      },
+      {
+        "id": 1196,
+        "name": "Approach Door room_tundra_town <-> room_tundra_town2",
+        "door": "room_tundra_town <-> room_tundra_town2"
+      },
+      {
+        "id": 1197,
+        "name": "Approach Door room_tundra_town <-> room_shop1",
+        "door": "room_tundra_town <-> room_shop1"
+      },
+      {
+        "id": 1198,
+        "name": "Approach Door room_tundra_town <-> room_tundra_inn",
+        "door": "room_tundra_town <-> room_tundra_inn"
+      },
+      {
+        "id": 1199,
+        "name": "Approach Door room_tundra_town <-> room_tundra_grillby",
+        "door": "room_tundra_town <-> room_tundra_grillby"
+      },
+      {
+        "id": 1200,
+        "name": "Approach Door room_tundra_town <-> room_tundra_library",
+        "door": "room_tundra_town <-> room_tundra_library"
+      },
+      {
+        "id": 1201,
+        "name": "Approach Door room_tundra_town <-> room_tundra_sanshouse",
+        "door": "room_tundra_town <-> room_tundra_sanshouse"
+      },
+      {
+        "id": 1202,
+        "name": "Approach Door room_tundra_town <-> room_fogroom",
+        "door": "room_tundra_town <-> room_fogroom"
+      },
+      {
+        "id": 1203,
+        "name": "Approach Door room_tundra_town2 <-> room_tundra_dock",
+        "door": "room_tundra_town2 <-> room_tundra_dock"
+      },
+      {
+        "id": 1204,
+        "name": "Approach Door room_tundra_sanshouse <-> room_tundra_paproom",
+        "door": "room_tundra_sanshouse <-> room_tundra_paproom"
+      },
+      {
+        "id": 1205,
+        "name": "Approach Door room_tundra_sanshouse <-> room_tundra_sansroom",
+        "door": "room_tundra_sanshouse <-> room_tundra_sansroom"
+      },
+      {
+        "id": 1206,
+        "name": "Approach Door room_tundra_sanshouse <-> room_dogshrine",
+        "door": "room_tundra_sanshouse <-> room_dogshrine"
+      }
+    ],
+    "waterfall": [
+      {
+        "id": 1086,
+        "name": "Approach Door room_water1 <-> room_water2",
+        "door": "room_water1 <-> room_water2"
+      },
+      {
+        "id": 1087,
+        "name": "Approach Door room_water2 <-> room_water3",
+        "door": "room_water2 <-> room_water3"
+      },
+      {
+        "id": 1088,
+        "name": "Approach Door room_water3 <-> room_water3A",
+        "door": "room_water3 <-> room_water3A"
+      },
+      {
+        "id": 1089,
+        "name": "Approach Door room_water3 <-> room_water4",
+        "door": "room_water3 <-> room_water4"
+      },
+      {
+        "id": 1090,
+        "name": "Approach Door room_water4 <-> room_water_bridgepuzz1",
+        "door": "room_water4 <-> room_water_bridgepuzz1"
+      },
+      {
+        "id": 1091,
+        "name": "Approach Door room_water_bridgepuzz1 <-> room_water5",
+        "door": "room_water_bridgepuzz1 <-> room_water5"
+      },
+      {
+        "id": 1092,
+        "name": "Approach Door room_water5 <-> room_water5A",
+        "door": "room_water5 <-> room_water5A"
+      },
+      {
+        "id": 1093,
+        "name": "Approach Door room_water5 <-> room_water6",
+        "door": "room_water5 <-> room_water6"
+      },
+      {
+        "id": 1094,
+        "name": "Approach Door room_water6 <-> room_water7",
+        "door": "room_water6 <-> room_water7"
+      },
+      {
+        "id": 1095,
+        "name": "Approach Door room_water7 <-> room_water8",
+        "door": "room_water7 <-> room_water8"
+      },
+      {
+        "id": 1096,
+        "name": "Approach Door room_water9 <-> room_water_savepoint1",
+        "door": "room_water9 <-> room_water_savepoint1"
+      },
+      {
+        "id": 1097,
+        "name": "Approach Door room_water_savepoint1 <-> room_water11",
+        "door": "room_water_savepoint1 <-> room_water11"
+      },
+      {
+        "id": 1098,
+        "name": "Approach Door room_water11 <-> room_water_nicecream",
+        "door": "room_water11 <-> room_water_nicecream"
+      },
+      {
+        "id": 1099,
+        "name": "Approach Door room_water11 <-> room_water_bird",
+        "door": "room_water11 <-> room_water_bird"
+      },
+      {
+        "id": 1100,
+        "name": "Approach Door room_water11 <-> room_water12",
+        "door": "room_water11 <-> room_water12"
+      },
+      {
+        "id": 1101,
+        "name": "Approach Door room_water12 <-> room_water_shoe",
+        "door": "room_water12 <-> room_water_shoe"
+      },
+      {
+        "id": 1102,
+        "name": "Approach Door room_water12 <-> room_water_onionsan",
+        "door": "room_water12 <-> room_water_onionsan"
+      },
+      {
+        "id": 1103,
+        "name": "Approach Door room_water_bird <-> room_water_friendlyhub",
+        "door": "room_water_bird <-> room_water_friendlyhub"
+      },
+      {
+        "id": 1104,
+        "name": "Approach Door room_water_onionsan <-> room_water14",
+        "door": "room_water_onionsan <-> room_water14"
+      },
+      {
+        "id": 1105,
+        "name": "Approach Door room_water14 <-> room_water_piano",
+        "door": "room_water14 <-> room_water_piano"
+      },
+      {
+        "id": 1106,
+        "name": "Approach Door room_water14 <-> room_water_statue",
+        "door": "room_water14 <-> room_water_statue"
+      },
+      {
+        "id": 1107,
+        "name": "Approach Door room_water_statue <-> room_water_prewaterfall",
+        "door": "room_water_statue <-> room_water_prewaterfall"
+      },
+      {
+        "id": 1108,
+        "name": "Approach Door room_water_prewaterfall <-> room_water_waterfall",
+        "door": "room_water_prewaterfall <-> room_water_waterfall"
+      },
+      {
+        "id": 1109,
+        "name": "Approach Door room_water_waterfall <-> room_water_waterfall2",
+        "door": "room_water_waterfall <-> room_water_waterfall2"
+      },
+      {
+        "id": 1110,
+        "name": "Approach Door room_water_waterfall2 <-> room_water_waterfall3",
+        "door": "room_water_waterfall2 <-> room_water_waterfall3"
+      },
+      {
+        "id": 1111,
+        "name": "Approach Door room_water_waterfall3 <-> room_water_waterfall4",
+        "door": "room_water_waterfall3 <-> room_water_waterfall4"
+      },
+      {
+        "id": 1112,
+        "name": "Approach Door room_water_waterfall4 <-> room_water_preundyne",
+        "door": "room_water_waterfall4 <-> room_water_preundyne"
+      },
+      {
+        "id": 1113,
+        "name": "Approach Door room_water_preundyne <-> room_water_undynebridge",
+        "door": "room_water_preundyne <-> room_water_undynebridge"
+      },
+      {
+        "id": 1114,
+        "name": "Approach Door room_water_trashzone1 <-> room_water_trashsavepoint",
+        "door": "room_water_trashzone1 <-> room_water_trashsavepoint"
+      },
+      {
+        "id": 1115,
+        "name": "Approach Door room_water_trashsavepoint <-> room_water_trashzone2",
+        "door": "room_water_trashsavepoint <-> room_water_trashzone2"
+      },
+      {
+        "id": 1116,
+        "name": "Approach Door room_water_trashzone2 <-> room_water_friendlyhub",
+        "door": "room_water_trashzone2 <-> room_water_friendlyhub"
+      },
+      {
+        "id": 1117,
+        "name": "Approach Door room_water_friendlyhub <-> room_water_blookyard",
+        "door": "room_water_friendlyhub <-> room_water_blookyard"
+      },
+      {
+        "id": 1118,
+        "name": "Approach Door room_water_friendlyhub <-> room_water_farm",
+        "door": "room_water_friendlyhub <-> room_water_farm"
+      },
+      {
+        "id": 1119,
+        "name": "Approach Door room_water_friendlyhub <-> room_water_shop",
+        "door": "room_water_friendlyhub <-> room_water_shop"
+      },
+      {
+        "id": 1120,
+        "name": "Approach Door room_water_friendlyhub <-> room_water_undyneyard",
+        "door": "room_water_friendlyhub <-> room_water_undyneyard"
+      },
+      {
+        "id": 1121,
+        "name": "Approach Door room_water_blookyard <-> room_water_farm",
+        "door": "room_water_blookyard <-> room_water_farm"
+      },
+      {
+        "id": 1122,
+        "name": "Approach Door room_water_blookyard <-> room_water_blookhouse",
+        "door": "room_water_blookyard <-> room_water_blookhouse"
+      },
+      {
+        "id": 1123,
+        "name": "Approach Door room_water_blookyard <-> room_water_hapstablook",
+        "door": "room_water_blookyard <-> room_water_hapstablook"
+      },
+      {
+        "id": 1124,
+        "name": "Approach Door room_water_shop <-> room_shop2",
+        "door": "room_water_shop <-> room_shop2"
+      },
+      {
+        "id": 1125,
+        "name": "Approach Door room_water_shop <-> room_water_dock",
+        "door": "room_water_shop <-> room_water_dock"
+      },
+      {
+        "id": 1126,
+        "name": "Approach Door room_water_shop <-> room_water15",
+        "door": "room_water_shop <-> room_water15"
+      },
+      {
+        "id": 1127,
+        "name": "Approach Door room_water15 <-> room_water16",
+        "door": "room_water15 <-> room_water16"
+      },
+      {
+        "id": 1128,
+        "name": "Approach Door room_water16 <-> room_water_temvillage",
+        "door": "room_water16 <-> room_water_temvillage"
+      },
+      {
+        "id": 1129,
+        "name": "Approach Door room_water16 <-> room_water17",
+        "door": "room_water16 <-> room_water17"
+      },
+      {
+        "id": 1130,
+        "name": "Approach Door room_water_temvillage <-> room_shop5",
+        "door": "room_water_temvillage <-> room_shop5"
+      },
+      {
+        "id": 1131,
+        "name": "Approach Door room_water17 <-> room_water18",
+        "door": "room_water17 <-> room_water18"
+      },
+      {
+        "id": 1132,
+        "name": "Approach Door room_water18 <-> room_water19",
+        "door": "room_water18 <-> room_water19"
+      },
+      {
+        "id": 1133,
+        "name": "Approach Door room_water19 <-> room_water20",
+        "door": "room_water19 <-> room_water20"
+      },
+      {
+        "id": 1207,
+        "name": "Approach Door room_water_piano <-> room_water_dogroom",
+        "door": "room_water_piano <-> room_water_dogroom"
+      }
+    ],
+    "hotland": [
+      {
+        "id": 1001,
+        "name": "Approach Door room_fire_prelab <-> room_fire_lab1",
+        "door": "room_fire_prelab <-> room_fire_lab1"
+      },
+      {
+        "id": 1002,
+        "name": "Approach Door room_fire_prelab <-> room_fire_dock",
+        "door": "room_fire_prelab <-> room_fire_dock"
+      },
+      {
+        "id": 1003,
+        "name": "Approach Door room_fire_prelab <-> room_fire_elevator_l1",
+        "door": "room_fire_prelab <-> room_fire_elevator_l1"
+      },
+      {
+        "id": 1004,
+        "name": "Approach Door room_fire_lab1 <-> room_fire_lab2",
+        "door": "room_fire_lab1 <-> room_fire_lab2"
+      },
+      {
+        "id": 1005,
+        "name": "Approach Door room_fire_lab1 <-> room_fire3",
+        "door": "room_fire_lab1 <-> room_fire3"
+      },
+      {
+        "id": 1006,
+        "name": "Approach Door room_fire3 <-> room_fire5",
+        "door": "room_fire3 <-> room_fire5"
+      },
+      {
+        "id": 1007,
+        "name": "Approach Door room_fire5 <-> room_fire6",
+        "door": "room_fire5 <-> room_fire6"
+      },
+      {
+        "id": 1008,
+        "name": "Approach Door room_fire6 <-> room_fire6A",
+        "door": "room_fire6 <-> room_fire6A"
+      },
+      {
+        "id": 1009,
+        "name": "Approach Door room_fire6 <-> room_fire_lasers1",
+        "door": "room_fire6 <-> room_fire_lasers1"
+      },
+      {
+        "id": 1010,
+        "name": "Approach Door room_fire_lasers1 <-> room_fire7",
+        "door": "room_fire_lasers1 <-> room_fire7"
+      },
+      {
+        "id": 1011,
+        "name": "Approach Door room_fire7 <-> room_fire8",
+        "door": "room_fire7 <-> room_fire8"
+      },
+      {
+        "id": 1012,
+        "name": "Approach Door room_fire7 <-> room_fire9",
+        "door": "room_fire7 <-> room_fire9"
+      },
+      {
+        "id": 1013,
+        "name": "Approach Door room_fire7 <-> room_fire_turn",
+        "door": "room_fire7 <-> room_fire_turn"
+      },
+      {
+        "id": 1014,
+        "name": "Approach Door room_fire_turn <-> room_fire_cookingshow",
+        "door": "room_fire_turn <-> room_fire_cookingshow"
+      },
+      {
+        "id": 1015,
+        "name": "Approach Door room_fire_cookingshow <-> room_fire_savepoint1",
+        "door": "room_fire_cookingshow <-> room_fire_savepoint1"
+      },
+      {
+        "id": 1016,
+        "name": "Approach Door room_fire_savepoint1 <-> room_fire_elevator_r1",
+        "door": "room_fire_savepoint1 <-> room_fire_elevator_r1"
+      },
+      {
+        "id": 1017,
+        "name": "Approach Door room_fire_elevator_r2 <-> room_fire_hotdog",
+        "door": "room_fire_elevator_r2 <-> room_fire_hotdog"
+      },
+      {
+        "id": 1018,
+        "name": "Approach Door room_fire_hotdog <-> room_fire_walkandbranch",
+        "door": "room_fire_hotdog <-> room_fire_walkandbranch"
+      },
+      {
+        "id": 1019,
+        "name": "Approach Door room_fire_walkandbranch <-> room_fire10",
+        "door": "room_fire_walkandbranch <-> room_fire10"
+      },
+      {
+        "id": 1020,
+        "name": "Approach Door room_fire_walkandbranch <-> room_fire_sorry",
+        "door": "room_fire_walkandbranch <-> room_fire_sorry"
+      },
+      {
+        "id": 1021,
+        "name": "Approach Door room_fire_walkandbranch <-> room_fire_apron",
+        "door": "room_fire_walkandbranch <-> room_fire_apron"
+      },
+      {
+        "id": 1022,
+        "name": "Approach Door room_fire10 <-> room_fire_rpuzzle",
+        "door": "room_fire10 <-> room_fire_rpuzzle"
+      },
+      {
+        "id": 1023,
+        "name": "Approach Door room_fire_rpuzzle <-> room_fire_mewmew2",
+        "door": "room_fire_rpuzzle <-> room_fire_mewmew2"
+      },
+      {
+        "id": 1024,
+        "name": "Approach Door room_fire_mewmew2 <-> room_fire_boysnightout",
+        "door": "room_fire_mewmew2 <-> room_fire_boysnightout"
+      },
+      {
+        "id": 1025,
+        "name": "Approach Door room_fire_boysnightout <-> room_fire_newsreport",
+        "door": "room_fire_boysnightout <-> room_fire_newsreport"
+      },
+      {
+        "id": 1026,
+        "name": "Approach Door room_fire_newsreport <-> room_fire_coreview2",
+        "door": "room_fire_newsreport <-> room_fire_coreview2"
+      },
+      {
+        "id": 1028,
+        "name": "Approach Door room_fire_elevator_l3 <-> room_fire_spidershop",
+        "door": "room_fire_elevator_l3 <-> room_fire_spidershop"
+      },
+      {
+        "id": 1029,
+        "name": "Approach Door room_fire_spidershop <-> room_fire_walkandbranch2",
+        "door": "room_fire_spidershop <-> room_fire_walkandbranch2"
+      },
+      {
+        "id": 1030,
+        "name": "Approach Door room_fire_walkandbranch2 <-> room_fire_preshootguy4",
+        "door": "room_fire_walkandbranch2 <-> room_fire_preshootguy4"
+      },
+      {
+        "id": 1031,
+        "name": "Approach Door room_fire_walkandbranch2 <-> room_fire_conveyorlaser",
+        "door": "room_fire_walkandbranch2 <-> room_fire_conveyorlaser"
+      },
+      {
+        "id": 1032,
+        "name": "Approach Door room_fire_conveyorlaser <-> room_fire_shootguy_3",
+        "door": "room_fire_conveyorlaser <-> room_fire_shootguy_3"
+      },
+      {
+        "id": 1033,
+        "name": "Approach Door room_fire_preshootguy4 <-> room_fire_shootguy_4",
+        "door": "room_fire_preshootguy4 <-> room_fire_shootguy_4"
+      },
+      {
+        "id": 1034,
+        "name": "Approach Door room_fire_walkandbranch2 <-> room_fire_savepoint2",
+        "door": "room_fire_walkandbranch2 <-> room_fire_savepoint2"
+      },
+      {
+        "id": 1035,
+        "name": "Approach Door room_fire_savepoint2 <-> room_fire_spider",
+        "door": "room_fire_savepoint2 <-> room_fire_spider"
+      },
+      {
+        "id": 1036,
+        "name": "Approach Door room_fire_spider <-> room_fire_pacing",
+        "door": "room_fire_spider <-> room_fire_pacing"
+      },
+      {
+        "id": 1037,
+        "name": "Approach Door room_fire_pacing <-> room_fire_operatest",
+        "door": "room_fire_pacing <-> room_fire_operatest"
+      },
+      {
+        "id": 1038,
+        "name": "Approach Door room_fire_operatest <-> room_fire_hotelfront_1",
+        "door": "room_fire_operatest <-> room_fire_hotelfront_1"
+      },
+      {
+        "id": 1039,
+        "name": "Approach Door room_fire_hotelfront_1 <-> room_fire_multitile",
+        "door": "room_fire_hotelfront_1 <-> room_fire_multitile"
+      },
+      {
+        "id": 1040,
+        "name": "Approach Door room_fire_hotelfront_1 <-> room_fire_hotelfront_2",
+        "door": "room_fire_hotelfront_1 <-> room_fire_hotelfront_2"
+      },
+      {
+        "id": 1041,
+        "name": "Approach Door room_fire_hotelfront_1 <-> room_fire_elevator_r3",
+        "door": "room_fire_hotelfront_1 <-> room_fire_elevator_r3"
+      },
+      {
+        "id": 1042,
+        "name": "Approach Door room_fire_hotelfront_2 <-> room_fire_hotellobby",
+        "door": "room_fire_hotelfront_2 <-> room_fire_hotellobby"
+      },
+      {
+        "id": 1043,
+        "name": "Approach Door room_fire_hotelfront_2 <-> room_shop3",
+        "door": "room_fire_hotelfront_2 <-> room_shop3"
+      },
+      {
+        "id": 1044,
+        "name": "Approach Door room_fire_hotellobby <-> room_fire_restaurant",
+        "door": "room_fire_hotellobby <-> room_fire_restaurant"
+      },
+      {
+        "id": 1045,
+        "name": "Approach Door room_fire_hotellobby <-> room_fire_hoteldoors",
+        "door": "room_fire_hotellobby <-> room_fire_hoteldoors"
+      },
+      {
+        "id": 1046,
+        "name": "Approach Door room_fire_hotellobby <-> room_fire_precore",
+        "door": "room_fire_hotellobby <-> room_fire_precore"
+      },
+      {
+        "id": 1047,
+        "name": "Approach Door room_fire_hotellobby <-> room_shop4",
+        "door": "room_fire_hotellobby <-> room_shop4"
+      },
+      {
+        "id": 1048,
+        "name": "Approach Door room_fire_hoteldoors <-> room_fire_hotelbed",
+        "door": "room_fire_hoteldoors <-> room_fire_hotelbed"
+      },
+      {
+        "id": 1049,
+        "name": "Approach Door room_fire_precore <-> room_fire_core1",
+        "door": "room_fire_precore <-> room_fire_core1"
+      },
+      {
+        "id": 1084,
+        "name": "Approach Door room_fire8 <-> room_fire_shootguy_2",
+        "door": "room_fire8 <-> room_fire_shootguy_2"
+      },
+      {
+        "id": 1085,
+        "name": "Approach Door room_fire9 <-> room_fire_shootguy_1",
+        "door": "room_fire9 <-> room_fire_shootguy_1"
+      }
+    ],
+    "core": [
+      {
+        "id": 1027,
+        "name": "Approach Door room_fire_coreview2 <-> room_fire_elevator_l2",
+        "door": "room_fire_coreview2 <-> room_fire_elevator_l2"
+      },
+      {
+        "id": 1050,
+        "name": "Approach Door room_fire_core1 <-> room_fire_core2",
+        "door": "room_fire_core1 <-> room_fire_core2"
+      },
+      {
+        "id": 1051,
+        "name": "Approach Door room_fire_core1 <-> room_fire_core3",
+        "door": "room_fire_core1 <-> room_fire_core3"
+      },
+      {
+        "id": 1052,
+        "name": "Approach Door room_fire_core1 <-> room_fire_core_premett",
+        "door": "room_fire_core1 <-> room_fire_core_premett"
+      },
+      {
+        "id": 1053,
+        "name": "Approach Door room_fire_core3 <-> room_fire_core4",
+        "door": "room_fire_core3 <-> room_fire_core4"
+      },
+      {
+        "id": 1054,
+        "name": "Approach Door room_fire_core4 <-> room_fire_core5",
+        "door": "room_fire_core4 <-> room_fire_core5"
+      },
+      {
+        "id": 1055,
+        "name": "Approach Door room_fire_core5 <-> room_fire_core_freebattle",
+        "door": "room_fire_core5 <-> room_fire_core_freebattle"
+      },
+      {
+        "id": 1056,
+        "name": "Approach Door room_fire_core5 <-> room_fire_core_laserfun",
+        "door": "room_fire_core5 <-> room_fire_core_laserfun"
+      },
+      {
+        "id": 1057,
+        "name": "Approach Door room_fire_core_laserfun <-> room_fire_core_branch",
+        "door": "room_fire_core_laserfun <-> room_fire_core_branch"
+      },
+      {
+        "id": 1058,
+        "name": "Approach Door room_fire_core_branch <-> room_fire_core_bottomleft",
+        "door": "room_fire_core_branch <-> room_fire_core_bottomleft"
+      },
+      {
+        "id": 1059,
+        "name": "Approach Door room_fire_core_branch <-> room_fire_core_center",
+        "door": "room_fire_core_branch <-> room_fire_core_center"
+      },
+      {
+        "id": 1060,
+        "name": "Approach Door room_fire_core_branch <-> room_fire_core_bottomright",
+        "door": "room_fire_core_branch <-> room_fire_core_bottomright"
+      },
+      {
+        "id": 1061,
+        "name": "Approach Door room_fire_core_bottomleft <-> room_fire_core_left",
+        "door": "room_fire_core_bottomleft <-> room_fire_core_left"
+      },
+      {
+        "id": 1062,
+        "name": "Approach Door room_fire_core_center <-> room_fire_core_right",
+        "door": "room_fire_core_center <-> room_fire_core_right"
+      },
+      {
+        "id": 1063,
+        "name": "Approach Door room_fire_core_center <-> room_fire_core_top",
+        "door": "room_fire_core_center <-> room_fire_core_top"
+      },
+      {
+        "id": 1064,
+        "name": "Approach Door room_fire_core_left <-> room_fire_core_topleft",
+        "door": "room_fire_core_left <-> room_fire_core_topleft"
+      },
+      {
+        "id": 1065,
+        "name": "Approach Door room_fire_core_left <-> room_fire_shootguy_5",
+        "door": "room_fire_core_left <-> room_fire_shootguy_5"
+      },
+      {
+        "id": 1066,
+        "name": "Approach Door room_fire_core_topleft <-> room_fire_core_top",
+        "door": "room_fire_core_topleft <-> room_fire_core_top"
+      },
+      {
+        "id": 1067,
+        "name": "Approach Door room_fire_core_topleft <-> room_fire_core_treasureleft",
+        "door": "room_fire_core_topleft <-> room_fire_core_treasureleft"
+      },
+      {
+        "id": 1068,
+        "name": "Approach Door room_fire_core_top <-> room_fire_core_warrior",
+        "door": "room_fire_core_top <-> room_fire_core_warrior"
+      },
+      {
+        "id": 1069,
+        "name": "Approach Door room_fire_core_top <-> room_fire_core_topright",
+        "door": "room_fire_core_top <-> room_fire_core_topright"
+      },
+      {
+        "id": 1070,
+        "name": "Approach Door room_fire_core_right <-> room_fire_core_bottomright",
+        "door": "room_fire_core_right <-> room_fire_core_bottomright"
+      },
+      {
+        "id": 1071,
+        "name": "Approach Door room_fire_core_right <-> room_fire_core_topright",
+        "door": "room_fire_core_right <-> room_fire_core_topright"
+      },
+      {
+        "id": 1072,
+        "name": "Approach Door room_fire_core_right <-> room_fire_core_bridge",
+        "door": "room_fire_core_right <-> room_fire_core_bridge"
+      },
+      {
+        "id": 1073,
+        "name": "Approach Door room_fire_core_topright <-> room_fire_core_treasureright",
+        "door": "room_fire_core_topright <-> room_fire_core_treasureright"
+      },
+      {
+        "id": 1074,
+        "name": "Approach Door room_fire_core_bridge <-> room_fire_core_premett",
+        "door": "room_fire_core_bridge <-> room_fire_core_premett"
+      }
+    ],
+    "new_home": [
+      {
+        "id": 1075,
+        "name": "Approach Door room_castle_elevatorout <-> room_castle_precastle",
+        "door": "room_castle_elevatorout <-> room_castle_precastle"
+      },
+      {
+        "id": 1076,
+        "name": "Approach Door room_castle_precastle <-> room_castle_hook",
+        "door": "room_castle_precastle <-> room_castle_hook"
+      },
+      {
+        "id": 1077,
+        "name": "Approach Door room_castle_hook <-> room_castle_front",
+        "door": "room_castle_hook <-> room_castle_front"
+      },
+      {
+        "id": 1078,
+        "name": "Approach Door room_castle_front <-> room_asghouse1",
+        "door": "room_castle_front <-> room_asghouse1"
+      },
+      {
+        "id": 1080,
+        "name": "Approach Door room_asghouse1 <-> room_asghouse3",
+        "door": "room_asghouse1 <-> room_asghouse3"
+      },
+      {
+        "id": 1081,
+        "name": "Approach Door room_asghouse2 <-> room_kitchen_final",
+        "door": "room_asghouse2 <-> room_kitchen_final"
+      },
+      {
+        "id": 1082,
+        "name": "Approach Door room_asghouse3 <-> room_asrielroom_final",
+        "door": "room_asghouse3 <-> room_asrielroom_final"
+      },
+      {
+        "id": 1083,
+        "name": "Approach Door room_asghouse3 <-> room_asgoreroom",
+        "door": "room_asghouse3 <-> room_asgoreroom"
+      },
+      {
+        "id": 1214,
+        "name": "Approach Door room_sanscorridor <-> room_castle_finalshoehorn",
+        "door": "room_sanscorridor <-> room_castle_finalshoehorn"
+      },
+      {
+        "id": 1215,
+        "name": "Approach Door room_castle_finalshoehorn <-> room_castle_coffins1",
+        "door": "room_castle_finalshoehorn <-> room_castle_coffins1"
+      },
+      {
+        "id": 1216,
+        "name": "Approach Door room_castle_finalshoehorn <-> room_castle_throneroom",
+        "door": "room_castle_finalshoehorn <-> room_castle_throneroom"
+      },
+      {
+        "id": 1217,
+        "name": "Approach Door room_castle_coffins1 <-> room_castle_coffins2",
+        "door": "room_castle_coffins1 <-> room_castle_coffins2"
+      }
+    ],
+    "global": []
+  }
+}

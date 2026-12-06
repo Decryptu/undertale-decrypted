@@ -1,0 +1,22 @@
+{
+  "name": "Undertale Decrypted",
+  "game_name": "Undertale Beta",
+  "package_uid": "undertale_beta_decrypted",
+  "package_version": "0.1.0",
+  "author": "Decrypt",
+  "min_poptracker_version": "0.25.9",
+  "variants": {
+    "standard": {
+      "display_name": "Map Tracker",
+      "flags": [
+        "ap"
+      ]
+    },
+    "items_only": {
+      "display_name": "Items Only",
+      "flags": [
+        "ap"
+      ]
+    }
+  }
+}

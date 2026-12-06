@@ -1,0 +1,8 @@
+[
+  {
+    "name": "Underground",
+    "location_size": 22,
+    "location_border_thickness": 3,
+    "img": "images/maps/underground.png"
+  }
+]

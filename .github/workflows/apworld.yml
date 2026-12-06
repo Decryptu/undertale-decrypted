@@ -50,8 +50,14 @@ jobs:
           python world/tools/build_apworld.py --dir archipelago/worlds/undertale_beta
           python world/tools/prune_worlds.py archipelago
           python world/tools/build_apworld.py undertale_beta.apworld
-      - name: Check the site's option schema
-        run: python world/tools/export_yaml_schema.py --archipelago archipelago --check
+      - name: Check the site's option schema and location data
+        run: |
+          python world/tools/export_yaml_schema.py --archipelago archipelago --check
+          python world/tools/export_locations.py --check
+      - name: Check and pack the PopTracker pack
+        run: |
+          python world/tools/build_tracker.py --check
+          python world/tools/build_tracker.py undertale_beta_poptracker.zip
       - name: Run client unit tests
         env:
           ARCHIPELAGO_PATH: ${{ github.workspace }}/archipelago
@@ -83,3 +89,7 @@ jobs:
         with:
           name: undertale_beta.apworld
           path: undertale_beta.apworld
+      - uses: actions/upload-artifact@v4
+        with:
+          name: undertale_beta_poptracker.zip
+          path: undertale_beta_poptracker.zip

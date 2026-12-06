@@ -62,6 +62,7 @@ class UndertaleWorld(World):
     options: UndertaleOptions
     web = UndertaleWeb()
     topology_present = True
+    ut_can_gen_without_yaml = True
     glitches_item_name = "Out of Logic Access"
 
     item_name_to_id = {name: data.code for name, data in item_table.items()}
@@ -69,18 +70,33 @@ class UndertaleWorld(World):
 
     data_version = 7
     er_portal_hints: Dict[int, str]
-    
-    all_door_locks: List[str] = []
 
-    procedural_spells_list: List[_undertale_procedural_spell] = []
-
-    def interpret_slot_data(self, slot_data: dict[str, Any]) -> None:
+    def interpret_slot_data(self, slot_data: dict[str, Any]) -> dict[str, Any]:
         if "Locked Doors" in slot_data:
-            self.all_door_locks = slot_data["Locked Doors"]
-            return slot_data
+            self.all_door_locks = list(slot_data["Locked Doors"])
+        return slot_data
+
+    def _apply_slot_data_options(self, slot_data: dict[str, Any]) -> None:
+        for name, val in slot_data.items():
+            opt = getattr(self.options, name, None)
+            if opt is None:
+                continue
+            if isinstance(val, str) and hasattr(opt, "options") and val in opt.options:
+                opt.value = opt.options[val]
+            elif isinstance(opt.value, set):
+                opt.value = set(val)
+            elif isinstance(opt.value, dict):
+                opt.value = dict(val)
+            elif isinstance(val, bool):
+                opt.value = int(val)
+            else:
+                opt.value = val
 
     def __init__(self, multiworld: "MultiWorld", player: int):
         super().__init__(multiworld, player)
+        self.all_door_locks: List[str] = []
+        self.procedural_spells_list: List[_undertale_procedural_spell] = []
+        self.hub_shop_count: int = 0
 
     def _get_undertale_data(self):
         return {
@@ -169,6 +185,16 @@ class UndertaleWorld(World):
         # else:
 
     def generate_early(self):
+        re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
+        ut_slot_data: dict[str, Any] | None = (
+            re_gen_passthrough[self.game]
+            if re_gen_passthrough and self.game in re_gen_passthrough
+            else None
+        )
+        if ut_slot_data is not None:
+            self._apply_slot_data_options(ut_slot_data)
+            self.hub_shop_count = int(ut_slot_data.get("hub_shop_count", 0))
+
         if self.options.route_required.current_key != "genocide" and \
                 self.options.route_required.current_key != "all_routes":
             self.options.kill_sanity.value = 0
@@ -183,7 +209,7 @@ class UndertaleWorld(World):
             self.options.spare_sanity_pack_size.value = self.options.spare_sanity_max.value
 
         self.procedural_spells_list = []
-        if self.options.procedural_spell_amount.value > 0:
+        if ut_slot_data is None and self.options.procedural_spell_amount.value > 0:
             for x in range(self.options.procedural_spell_amount.value):
                 failed_to_create = True
                 while failed_to_create:
@@ -286,12 +312,8 @@ class UndertaleWorld(World):
                         else:
                             print(temp_proc_spell)
             
-        re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
-        if re_gen_passthrough and self.game in re_gen_passthrough:
-            slot_data: dict[str, Any] = re_gen_passthrough[self.game]
-            self.all_door_locks = []
-            if "Locked Doors" in slot_data:
-                self.all_door_locks = slot_data["Locked Doors"]
+        if ut_slot_data is not None:
+            self.all_door_locks = list(ut_slot_data.get("Locked Doors", []))
         else:
             self.all_door_locks = []
             if self.options.door_locks.value > 0:
@@ -477,12 +499,25 @@ class UndertaleWorld(World):
         # Convert itempool into real items
         completed_itempool = [item for item in map(lambda itm_name: self.create_item(itm_name), itempool)]
         # Fill remaining items with randomly generated junk or Temmie Flakes
-        counter = 1
-        while len(completed_itempool)+self.options.guaranteed_filler.value > len(self.multiworld.get_unfilled_locations(self.player)):
+        re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
+        ut_slot_data = (
+            re_gen_passthrough[self.game]
+            if re_gen_passthrough and self.game in re_gen_passthrough
+            else None
+        )
+        if ut_slot_data is not None and "hub_shop_count" in ut_slot_data:
             region = self.get_region("room_area1")
-            location = UndertaleERLocation(self.player, "Hub Shop "+str(counter), counter, region)
-            region.locations.append(location)
-            counter += 1
+            for counter in range(1, self.hub_shop_count + 1):
+                location = UndertaleERLocation(self.player, "Hub Shop " + str(counter), counter, region)
+                region.locations.append(location)
+        else:
+            counter = 1
+            while len(completed_itempool)+self.options.guaranteed_filler.value > len(self.multiworld.get_unfilled_locations(self.player)):
+                region = self.get_region("room_area1")
+                location = UndertaleERLocation(self.player, "Hub Shop "+str(counter), counter, region)
+                region.locations.append(location)
+                counter += 1
+            self.hub_shop_count = counter - 1
         while len(completed_itempool) < len(self.multiworld.get_unfilled_locations(self.player)):
             completed_itempool.append(self.create_filler())
 
@@ -504,6 +539,7 @@ class UndertaleWorld(World):
                                               spl.total_add, spl.total_sub, spl.total_mult, spl.total_div])
         slot_data["Procedural_Spells"] = temp_list
         slot_data["Locked Doors"] = self.all_door_locks
+        slot_data["hub_shop_count"] = self.hub_shop_count
         return slot_data
 
     def create_item(self, name: str) -> Item:

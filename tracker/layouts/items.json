@@ -1,0 +1,23 @@
+{
+  "item_grid": {
+    "type": "array",
+    "orientation": "vertical",
+    "margin": "4,4",
+    "content": [
+      {
+        "type": "itemgrid",
+        "h_alignment": "left",
+        "item_margin": "4,4",
+        "item_size": 36,
+        "rows": [
+          ["ruins_key", "snowdin_key", "waterfall_key", "hotland_key", "left_home_key", "right_home_key", "key_piece"],
+          ["item_button", "jump", "yellow_bullets", "loose_strings", "spear_shield", "mystery_key", "dog_residue"],
+          ["complete_skeleton", "fish", "undyne_letter", "dt_extractor", "prog_weapons", "prog_armor", "temy_armor"],
+          ["cloudy_glasses", "torn_notebook", "love", "hp_up", "atk_up", "def_up", "door_unlocks"],
+          ["pop_ruins", "pop_snowdin", "pop_waterfall", "pop_hotland", "spare_ruins", "spare_snowdin", "spare_waterfall"],
+          ["spare_hotland"]
+        ]
+      }
+    ]
+  }
+}

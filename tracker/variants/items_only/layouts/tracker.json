@@ -1,0 +1,30 @@
+{
+  "tracker_default": {
+    "type": "container",
+    "background": "#000000",
+    "content": {
+      "type": "dock",
+      "dropshadow": true,
+      "content": [
+        {
+          "type": "group",
+          "header": "Items",
+          "dock": "top",
+          "content": {
+            "type": "layout",
+            "key": "item_grid"
+          }
+        },
+        {
+          "type": "group",
+          "header": "Settings",
+          "dock": "top",
+          "content": {
+            "type": "layout",
+            "key": "options_grid"
+          }
+        }
+      ]
+    }
+  }
+}
