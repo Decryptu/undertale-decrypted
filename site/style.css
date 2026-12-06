@@ -97,7 +97,7 @@ main { max-width: 980px; margin: 0 auto; padding: 0 var(--gutter) 64px; }
 .btn:hover, .btn:focus-visible, .btn[aria-pressed="true"] { color: var(--yellow); border-color: var(--yellow); text-decoration: none; outline: none; }
 .btn:hover .soul, .btn:focus-visible .soul, .btn[aria-pressed="true"] .soul { visibility: visible; }
 .btn.small { min-height: 42px; font-size: 11px; padding: 8px 12px; }
-.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .4; cursor: not-allowed; pointer-events: none; }
 button.btn { width: auto; }
 
 /* Dialogue boxes */
@@ -158,8 +158,8 @@ button.btn { width: auto; }
 .steps input:checked ~ .body b.title { color: var(--dim); text-decoration: line-through; text-decoration-thickness: 2px; }
 .steps .body span { display: block; color: #ddd; margin-top: 4px; }
 .steps .body span p { margin: 6px 0; }
-.steps .tag { font: 9px/1 var(--pixel); color: #000; background: var(--orange); padding: 3px 5px; margin-left: 8px; vertical-align: 3px; }
-.steps .tag.opt { background: var(--faint); color: var(--fg); }
+.steps .body span.tag { display: inline; font: 9px/1 var(--pixel); color: #000; background: var(--orange); padding: 3px 5px; margin-left: 8px; vertical-align: 3px; }
+.steps .body span.tag.opt { background: var(--faint); color: var(--fg); }
 .cmdrow { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
 .cmdrow .copy { margin: 0; flex: none; }
 pre.cmd { flex: 1; min-width: 0; margin: 0; padding: 8px 10px; background: #111; border: 1px solid #333; color: var(--cyan); white-space: pre-wrap; word-break: break-all; font: 20px/1.2 var(--text); }

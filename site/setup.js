@@ -7,11 +7,11 @@
   const AP = "https://github.com/ArchipelagoMW/Archipelago/releases/latest";
   const STEAM_DIR = "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Undertale";
 
-  let world = {
-    apworld: "https://github.com/jonloveslegos/Archipelago/releases/download/undertale-beta-2.0.0-3.2-fix/undertale_beta.apworld",
-    release: "2.0.0-3.2-fix",
-    archipelago: "0.6.8",
-  };
+  // Filled from world.json. apworld stays null until our first release.
+  let world = { game: "Undertale Beta", archipelago: "0.6.8", release: null, apworld: null };
+  const apworldLink = () => world.apworld
+    ? `<a href="${world.apworld}">undertale_beta.apworld</a> (release ${world.release})`
+    : `<code>undertale_beta.apworld</code> <span class="tag opt">Not released yet</span>`;
 
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ } };
@@ -50,7 +50,7 @@
       add("ap", `Install Archipelago ${world.archipelago} or newer`,
         `<p>Download Archipelago from <a href="${AP}">its releases page</a>${linux ? " (the AppImage works)" : " (the Windows installer, <code>Setup.Archipelago….exe</code>)"} and install it. Your saves, YAMLs and seeds live in its folder, usually <code>${linux ? "~/Archipelago" : "C:\\ProgramData\\Archipelago"}</code>.</p>`);
       add("world", "Add the Undertale Beta world",
-        `<p>Download <a href="${world.apworld}">undertale_beta.apworld</a> (release ${world.release}) and double-click it, or drag it onto the Archipelago Launcher window. Close and reopen the Launcher: it now lists <b>Undertale Beta Client</b>.</p><p class="muted">Archipelago ${world.archipelago} also has an older world called just "Undertale". Ignore it: everything here uses <b>Undertale Beta</b>.</p>`);
+        `<p>Download ${apworldLink()} and double-click it, or drag it onto the Archipelago Launcher window. Close and reopen the Launcher: it now lists <b>Undertale Beta Client</b>.</p><p class="muted">Archipelago ${world.archipelago} also has an older world called just "Undertale". Ignore it: everything here uses <b>Undertale Beta</b>.</p>`);
       if (linux) {
         add("patch", "Patch a copy of the game", `<p>The client's automatic patch looks for the native Linux game, so do it by hand for now:</p>
           <p>1. Find the Windows game folder: in Steam, right-click UNDERTALE → <b>Manage → Browse local files</b>.<br>
@@ -64,7 +64,7 @@
       }
     } else {
       add("update", "Check for updates",
-        `<p>The current world is <b>${world.release}</b> for Archipelago ${world.archipelago} or newer. If yours is older, install the new <a href="${world.apworld}">undertale_beta.apworld</a> and restart the Launcher.</p>
+        `<p>${world.release ? `The current world is <b>${world.release}</b> for` : "The world needs"} Archipelago ${world.archipelago} or newer. If a newer ${apworldLink()} is out, install it and restart the Launcher.</p>
          <p>After updating the world <em>or</em> Archipelago, patch again: ${linux ? "copy the game in again and run <code>/patch</code>" : `type <code>/auto_patch</code> with your game folder in the Undertale Beta Client`}. Everyone in a room should use the same world release.</p>`);
     }
 
@@ -143,9 +143,11 @@
   fetch("./world.json", { cache: "no-cache" }).then(r => r.json()).then(w => {
     world = Object.assign(world, w);
     const dl = $("dl-world");
-    if (dl) { dl.href = world.apworld; }
+    if (dl && world.apworld) { dl.href = world.apworld; dl.removeAttribute("aria-disabled"); dl.lastChild.textContent = "Get the world"; }
     const line = $("status-line");
-    if (line) line.textContent = `World ${world.game} ${world.release}, for Archipelago ${world.archipelago} or newer, on Windows.`;
+    if (line) line.textContent = world.release
+      ? `World ${world.game} ${world.release}, for Archipelago ${world.archipelago} or newer, on Windows.`
+      : `No release yet. The first Undertale Decrypted release will be linked here.`;
     render();
   }).catch(() => {});
   render();

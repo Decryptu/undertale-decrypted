@@ -21,7 +21,7 @@ In priority order.
    - Check the `data.win` hash before patching and name the problem (modded copy, wrong version) instead of producing a broken game.
    - A `/launch` command, or launching the patched game after connecting.
    - Linux and Steam Deck: `/auto_patch` looks for the native Linux game (`assets/game.unx`), but the patch needs the Windows build under Proton. Detect the Proton install and its save folder.
-4. **Our own releases.** CI builds `undertale_beta.apworld`; tagged releases (`Undertale Decrypted <version>`) attach it with a checksum, and `site/world.json` points the site at our release instead of upstream's.
+4. **Our own releases.** CI builds `undertale_beta.apworld`; tagged releases (`Undertale Decrypted <version>`) attach it with a checksum, and `site/world.json` points the site at it. Until then the site links no download.
 5. **Follow upstream.** The `undertale-beta` branch has unreleased work after `3.2-fix` (a rule parser with `data/location_rules.json`, location rewrites). Port each upstream release file by file once it is tagged, and offer our fixes back.
 6. **World tests.** Archipelago `WorldTestBase` tests for each route goal, option conflicts (Genocide with the yellow shot, door-lock caps, trap counts) and that every location is reachable with `accessibility: full`.
 7. **Tracking.** A PopTracker pack with Archipelago auto-tracking, and Universal Tracker support (`interpret_slot_data` exists). Then a location list per area on the site.
