@@ -28,7 +28,7 @@ def _undertale_is_route(world: "UndertaleWorld", route: int):
 @dataclasses.dataclass()
 class _undertale_can_get_inf_gold(Rule["UndertaleWorld"], game="Undertale"):
     def _instantiate(self, world: "UndertaleWorld") -> Rule.Resolved:
-        return (((CanReachRegion("room_water_piano") & CanReachRegion("room_shop5")) | Has("Out of Logic Access"))).resolve(world)
+        return (((CanReachRegion("room_water_dogroom") & CanReachRegion("room_shop5")) | Has("Out of Logic Access"))).resolve(world)
 
 @dataclasses.dataclass()
 class _undertale_has_keys(Rule["UndertaleWorld"], game="Undertale"):

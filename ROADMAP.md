@@ -15,9 +15,9 @@ Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.b
 In priority order.
 
 1. **Play the baseline.** A full Neutral run and the first areas of Pacifist and Genocide on a fresh `UNDERTALEAP` save, with a live room: items received in the Infinite Box, checks sent, hub keys, the save-point warp menu, reconnecting after a restart. Write down every bug before changing code.
-2. **Import and fix upstream beta work.** Cherry-pick the real fixes and features from `undertale-beta` after `3.2-fix` without waiting for upstream releases, finish what needs game-side GML in `patch/`, and skip half-baked prototypes:
-   - Ready to pull into the world/client: `items.itsem` truncation fix on incremental `ReceivedItems`, `Procedural_Spells` key guard, Neutral/Genocide door-lock room exclusions (`neutral_missing_rooms`, `room_dogshrine`), `room_water_dogroom` and Castle portal additions (raising door-lock caps), and Undyne Fight rule cleanup.
-   - Needs matching GML in `patch/`: configurable Genocide kill counts (`ruins/snowdin/waterfall/hotland_kill_count` via `kills.amount`) and `rando_dog_residue`.
+2. **Finish upstream beta features in `patch/`.** Remaining useful items from `undertale-beta` after `3.2-fix` that need matching GML in `patch/`:
+   - Configurable Genocide kill counts (`ruins/snowdin/waterfall/hotland_kill_count` via `kills.amount`).
+   - `rando_dog_residue` (`Dog Residue` as progression + `Deploy Dog at Artifact` check).
    - Skip upstream's unwired, AND-only `Rule_Parser.py` / `data/location_rules.json` prototype unless we build a complete rule format ourselves.
 3. **World tests.** Archipelago `WorldTestBase` tests for each route goal, option conflicts (Genocide with the yellow shot, door-lock caps, trap counts) and that every location is reachable with `accessibility: full`.
 4. **Tracking.** A PopTracker pack with Archipelago auto-tracking, and Universal Tracker support (`interpret_slot_data` exists; reference Archipelago PR #5899 for client integration and PR #3493 for tracker layout). Then a location list per area on the site.

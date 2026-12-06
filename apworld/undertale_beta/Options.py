@@ -358,12 +358,13 @@ class AddDoorLocks(NamedRange):
     The doors at the hub will never be locked
     Adds one location at each locked transition as well, approach the transition to obtain the location, can still be obtained even after unlocking it.
     If the current room has a locked transition, you can press W to warp to the hub, to prevent you from being softlocked inside a one-way room.
-    Genocide route goal lowers the possible maximum to 190."""
+    Neutral route goal lowers the possible maximum to 213.
+    Genocide route goal lowers the possible maximum to 201."""
     
     display_name = "Door Locks Added"
     default = 0
     range_start = 0
-    range_end = 206
+    range_end = 217
     special_range_names = {
         "maximum": range_end,
     }

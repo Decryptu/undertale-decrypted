@@ -1433,7 +1433,7 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             for ss in ctx.player_names:
                 if ctx.player_names[ss] != "Archipelago":
                     f.write(f"{ctx.player_names[ss]}\n")
-        spell_data = slot_data["Procedural_Spells"]
+        spell_data = slot_data.get("Procedural_Spells", [])
         with open(os.path.join(ctx.save_game_folder, "proc_spell_data.spell"), "w", encoding="utf-8") as f:
             for temp_i, spl in enumerate(spell_data, start=1):
                 f.write(f"Proc Spell {temp_i}\n")

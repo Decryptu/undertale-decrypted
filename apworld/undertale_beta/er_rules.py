@@ -28,7 +28,7 @@ def set_er_region_rules(world: "UndertaleWorld") -> None:
 
     world.get_region("room_water20").connect(
         connecting_region=world.get_region("room_water21"),
-        rule=lambda state, world=world, player=player: world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or ((world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_def(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_def and _undertale_return_reachable_atk(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_atk and _undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_hp)) and state.has("Spear Shield", player) and state.has("ITEM", player) and state.has("Waterfall Population Pack", player, math.ceil(18 / world.options.kill_sanity_pack_size.value))))
+        rule=CanReachLocation("Undyne Fight"))
 
     world.get_region("room_water21").connect(
         connecting_region=world.get_region("room_water20"))
@@ -241,25 +241,6 @@ def set_er_region_rules(world: "UndertaleWorld") -> None:
     world.get_region("Hotland Exit").connect(
         connecting_region=world.get_region("room_fire_core_final"))
 
-    world.get_region("room_asghouse1").connect(
-        connecting_region=world.get_region("room_basement1_final"),
-        rule=_undertale_has_keys())
-
-    world.get_region("room_basement1_final").connect(
-        connecting_region=world.get_region("room_asghouse1"))
-
-    world.get_region("room_basement1_final").connect(
-        connecting_region=world.get_region("room_basement2_final"))
-
-    world.get_region("room_basement2_final").connect(
-        connecting_region=world.get_region("room_basement1_final"))
-
-    world.get_region("room_basement2_final").connect(
-        connecting_region=world.get_region("room_basement3_final"))
-
-    world.get_region("room_basement3_final").connect(
-        connecting_region=world.get_region("room_basement2_final"))
-
     world.get_region("room_ruins3").connect(
         connecting_region=world.get_region("Ruins 3 Past Puzzles"))
 
@@ -275,62 +256,18 @@ def set_er_region_rules(world: "UndertaleWorld") -> None:
     world.get_region("room_ruins11").connect(
         connecting_region=world.get_region("Ruins 11 Past Puzzles"))
 
-    world.get_region("room_basement3_final").connect(
-        connecting_region=world.get_region("room_basement4_final"))
-
-    world.get_region("room_basement4_final").connect(
-        connecting_region=world.get_region("room_basement3_final"))
-
-    world.get_region("room_basement4_final").connect(
-        connecting_region=world.get_region("room_lastruins_corridor"))
-
-    world.get_region("room_lastruins_corridor").connect(
-        connecting_region=world.get_region("room_basement4_final"))
-
-    world.get_region("room_lastruins_corridor").connect(
-        connecting_region=world.get_region("room_sanscorridor"))
-
-    world.get_region("room_sanscorridor").connect(
-        connecting_region=world.get_region("room_lastruins_corridor"))
-
-    world.get_region("room_sanscorridor").connect(
-        connecting_region=world.get_region("room_castle_finalshoehorn"),
-        rule=lambda state, world=world, player=player: world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.sans_req_hp and _undertale_return_reachable_inv_tier(state, world, player) >= world.options.sans_req_inv_tier and state.has("ITEM", player) and state.has("Jump", player)))
-
-    world.get_region("room_castle_finalshoehorn").connect(
-        connecting_region=world.get_region("room_sanscorridor"))
-
     world.get_region("room_fire10").connect(
         connecting_region=world.get_region("Fire 10 One Way"))
 
     world.get_region("room_ruins15E").connect(
         connecting_region=world.get_region("room_ruins15A"))
 
-    world.get_region("room_castle_finalshoehorn").connect(
-        connecting_region=world.get_region("room_castle_coffins1"))
-
-    world.get_region("room_castle_finalshoehorn").connect(
-        connecting_region=world.get_region("room_castle_throneroom"),
-        rule=lambda state, world=world: FromOption(RouteRequired).resolve(world) == RouteRequired.option_genocide or FromOption(RouteRequired).resolve(world) == RouteRequired.option_pacifist or (_undertale_return_reachable_def_equipment(state, world, player) >= world.options.asgore_req_def and _undertale_return_reachable_atk_equipment(state, world, player) >= world.options.asgore_req_atk))
-
-    world.get_region("room_castle_throneroom").connect(
-        connecting_region=world.get_region("room_castle_finalshoehorn"))
-
-    world.get_region("room_castle_coffins1").connect(
-        connecting_region=world.get_region("room_castle_finalshoehorn"))
-
-    world.get_region("room_castle_coffins1").connect(
-        connecting_region=world.get_region("room_castle_coffins2"))
-
-    world.get_region("room_castle_coffins2").connect(
-        connecting_region=world.get_region("room_castle_coffins1"))
-
     world.get_region("Bed Door One-way").connect(
         connecting_region=world.get_region("room_fire_hoteldoors"))
 
     world.get_region("room_fire_hotellobby").connect(
         connecting_region=world.get_region("room_fire_hotelbed"),
-        rule=lambda state, world=world: FromOption(RouteRequired).resolve(world) == RouteRequired.option_genocide or FromOption(RouteRequired).resolve(world) == RouteRequired.option_pacifist)
+        rule=lambda state, world=world: FromOption(RouteRequired).resolve(world) != RouteRequired.option_genocide)
 
     world.get_region("room_fire_core_bottomleft").connect(
         connecting_region=world.get_region("Hotland Grind Rooms"))
@@ -454,6 +391,12 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
     
     world.set_rule(multiworld.get_entrance("room_basement4 -> room_basement5", player),
                      (CanReachLocation("Toriel Fight")))
+    world.set_rule(multiworld.get_entrance("room_castle_finalshoehorn -> room_castle_throneroom", player),
+                     lambda state, world=world, player=player: FromOption(RouteRequired).resolve(world) == RouteRequired.option_genocide or FromOption(RouteRequired).resolve(world) == RouteRequired.option_pacifist or (_undertale_return_reachable_def_equipment(state, world, player) >= world.options.asgore_req_def and _undertale_return_reachable_atk_equipment(state, world, player) >= world.options.asgore_req_atk))
+    world.set_rule(multiworld.get_entrance("room_sanscorridor -> room_castle_finalshoehorn", player),
+                     lambda state, world=world, player=player: world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.sans_req_hp and _undertale_return_reachable_inv_tier(state, world, player) >= world.options.sans_req_inv_tier and state.has("ITEM", player) and state.has("Jump", player)))
+    world.set_rule(multiworld.get_entrance("room_asghouse1 -> room_basement1_final", player),
+                     (_undertale_has_keys()))
     world.set_rule(multiworld.get_entrance("room_fire_core_right -> room_fire_core_bridge", player),
                      ((CanReachRegion("room_fire_shootguy_5", filtered_resolution=True, options=[OptionFilter(RouteRequired, [RouteRequired.option_all_routes, RouteRequired.option_pacifist, RouteRequired.option_neutral], operator="in")]) | 
                                                     CanReachRegion("room_fire_core_warrior", filtered_resolution=True, options=[OptionFilter(RouteRequired, [RouteRequired.option_all_routes, RouteRequired.option_pacifist, RouteRequired.option_neutral], operator="in")])
@@ -536,10 +479,38 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
                      Has("Door Unlock - "+door))
             world.set_rule(multiworld.get_entrance(door.split(" <-> ")[1] + " -> " + door.split(" <-> ")[0], player),
                      Has("Door Unlock - "+door))
+        elif door == "room_tundra_sanshouse <-> room_tundra_paproom" or door == "room_tundra_sanshouse <-> room_tundra_sansroom":
+            world.set_rule(multiworld.get_location("Approach Door "+door, player),
+                    (CanReachRegion(door.split(" <-> ")[0]) & Has("Complete Skeleton")) | CanReachRegion(door.split(" <-> ")[1]))
+            world.set_rule(multiworld.get_entrance(door.split(" <-> ")[0] + " -> " + door.split(" <-> ")[1], player),
+                     Has("Door Unlock - "+door) & Has("Complete Skeleton"))
+            world.set_rule(multiworld.get_entrance(door.split(" <-> ")[1] + " -> " + door.split(" <-> ")[0], player),
+                     Has("Door Unlock - "+door) & Has("Complete Skeleton"))
+        elif door == "room_asghouse1 <-> room_basement1_final":
+            world.set_rule(multiworld.get_location("Approach Door "+door, player),
+                    (CanReachRegion(door.split(" <-> ")[0]) & _undertale_has_keys()) | CanReachRegion(door.split(" <-> ")[1]))
+            world.set_rule(multiworld.get_entrance(door.split(" <-> ")[0] + " -> " + door.split(" <-> ")[1], player),
+                     Has("Door Unlock - "+door) & _undertale_has_keys())
+            world.set_rule(multiworld.get_entrance(door.split(" <-> ")[1] + " -> " + door.split(" <-> ")[0], player),
+                     Has("Door Unlock - "+door))
+        elif door == "room_sanscorridor <-> room_castle_finalshoehorn":
+            world.set_rule(multiworld.get_location("Approach Door "+door, player),
+                    lambda state, world=world, player=player, door=door: (state.can_reach_region(door.split(" <-> ")[0], player) and (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.sans_req_hp and _undertale_return_reachable_inv_tier(state, world, player) >= world.options.sans_req_inv_tier and state.has("ITEM", player) and state.has("Jump", player)))) or state.can_reach_region(door.split(" <-> ")[1], player))
+            world.set_rule(multiworld.get_entrance(door.split(" <-> ")[0] + " -> " + door.split(" <-> ")[1], player),
+                     lambda state, world=world, player=player, door=door: state.has("Door Unlock - "+door, player) and (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.sans_req_hp and _undertale_return_reachable_inv_tier(state, world, player) >= world.options.sans_req_inv_tier and state.has("ITEM", player) and state.has("Jump", player))))
+            world.set_rule(multiworld.get_entrance(door.split(" <-> ")[1] + " -> " + door.split(" <-> ")[0], player),
+                     lambda state, world=world, player=player, door=door: state.has("Door Unlock - "+door, player) and (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.sans_req_hp and _undertale_return_reachable_inv_tier(state, world, player) >= world.options.sans_req_inv_tier and state.has("ITEM", player) and state.has("Jump", player))))
+        elif door == "room_castle_finalshoehorn <-> room_castle_throneroom":
+            world.set_rule(multiworld.get_location("Approach Door "+door, player),
+                    CanReachRegion(door.split(" <-> ")[0]) | CanReachRegion(door.split(" <-> ")[1]))
+            world.set_rule(multiworld.get_entrance(door.split(" <-> ")[0] + " -> " + door.split(" <-> ")[1], player),
+                     lambda state, world=world, player=player, door=door: state.has("Door Unlock - "+door, player) and (FromOption(RouteRequired).resolve(world) == RouteRequired.option_genocide or FromOption(RouteRequired).resolve(world) == RouteRequired.option_pacifist or (_undertale_return_reachable_def_equipment(state, world, player) >= world.options.asgore_req_def and _undertale_return_reachable_atk_equipment(state, world, player) >= world.options.asgore_req_atk)))
+            world.set_rule(multiworld.get_entrance(door.split(" <-> ")[1] + " -> " + door.split(" <-> ")[0], player),
+                     Has("Door Unlock - "+door))
         elif door == "room_water20 <-> room_water21":
             if _undertale_is_route(world, 2):
                 world.set_rule(multiworld.get_location("Approach Door "+door, player),
-                        (lambda state, world=world, player=player: world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or ((world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_def(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_def and _undertale_return_reachable_atk(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_atk and _undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_hp)) and state.has("Spear Shield", player) and state.has("ITEM", player) and state.has("Waterfall Population Pack", player, math.ceil(18 / world.options.kill_sanity_pack_size.value)) and ((CanReachRegion(door.split(" <-> ")[0]) | CanReachRegion(door.split(" <-> ")[1])).resolve(world)))))
+                        (lambda state, world=world, door=door, player=player: (world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or ((world.options.route_required.value == RouteRequired.option_neutral or world.options.route_required.value == RouteRequired.option_pacifist or (_undertale_return_reachable_def(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_def and _undertale_return_reachable_atk(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_atk and _undertale_return_reachable_hp(state, world, player, _undertale_return_reachable_level(_undertale_exp_available(state, world, player))) >= world.options.undying_req_hp)) and state.has("Spear Shield", player) and state.has("ITEM", player) and state.has("Waterfall Population Pack", player, math.ceil(18 / world.options.kill_sanity_pack_size.value)))) and (state.can_reach_region(door.split(" <-> ")[0], player) or state.can_reach_region(door.split(" <-> ")[1], player))))
             else:
                 world.set_rule(multiworld.get_location("Approach Door "+door, player),
                                (Has("Spear Shield") & Has("ITEM")) & (CanReachRegion(door.split(" <-> ")[0]) | CanReachRegion(door.split(" <-> ")[1])))

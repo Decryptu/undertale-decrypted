@@ -6,7 +6,7 @@ from .Items import UndertaleItem, item_table, required_armor, required_weapons, 
 from .Locations import advancement_table, exclusion_table
 from .er_rules import set_er_location_rules
 from .er_scripts import create_er_regions_vanilla, UndertaleERLocation
-from .er_data import door_name_list, genocide_missing_rooms
+from .er_data import door_name_list, genocide_missing_rooms, neutral_missing_rooms
 from worlds.generic.Rules import exclusion_rules
 from BaseClasses import Tutorial, Item, MultiWorld
 from .Options import UndertaleOptions
@@ -291,6 +291,8 @@ class UndertaleWorld(World):
             self.all_door_locks = []
             if self.options.door_locks.value > 0:
                 rand_door_list = door_name_list.copy()
+                if self.options.route_required.current_key == "neutral":
+                    rand_door_list = [item for item in rand_door_list if (item.split(" <-> ")[0] not in neutral_missing_rooms and item.split(" <-> ")[1] not in neutral_missing_rooms)]
                 if self.options.route_required.current_key == "genocide":
                     rand_door_list = [item for item in rand_door_list if (item.split(" <-> ")[0] not in genocide_missing_rooms and item.split(" <-> ")[1] not in genocide_missing_rooms)]
                 rand_door_list = [item for item in rand_door_list if (item not in self.options.excluded_door_locks.value and item not in self.options.mandatory_door_locks.value and item.split(" <-> ")[1]+" <->"+item.split(" <-> ")[0] not in self.options.mandatory_door_locks.value and item.split(" <-> ")[1]+" <->"+item.split(" <-> ")[0] not in self.options.excluded_door_locks.value)]
