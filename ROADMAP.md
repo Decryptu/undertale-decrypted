@@ -15,10 +15,9 @@ Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.b
 In priority order.
 
 1. **Play the baseline.** A full Neutral run and the first areas of Pacifist and Genocide on a fresh `UNDERTALEAP` save, with a live room: items received in the Infinite Box, checks sent, hub keys, the save-point warp menu, reconnecting after a restart. Write down every bug before changing code.
-2. **World tests.** Archipelago `WorldTestBase` tests for each route goal, option conflicts (Genocide with the yellow shot, door-lock caps, trap counts) and that every location is reachable with `accessibility: full`.
-3. **Tracking.** A PopTracker pack with Archipelago auto-tracking, and Universal Tracker support (`interpret_slot_data` exists; reference Archipelago PR #5899 for client integration and PR #3493 for tracker layout). Then a location list per area on the site.
-4. **Up-to-date in-world docs.** `docs/en_Undertale.md` and `docs/setup_en.md` still describe 1.x. Cover the hub shop, spells, door locks, sanity packs and the Beta client.
-5. **Finish the hidden options.** `entrance_rando` and `gifting` are commented out in `Options.py` but already have substantial client and GML hooks in `patch/` (`global.roomrando`, `entrance_rando.dest`, `allow_gifting`, `add.gift`/`remove.gift`). Audit, fix and finish them (or drop gifting cleanly).
+2. **Tracking.** A PopTracker pack with Archipelago auto-tracking, and Universal Tracker support (`interpret_slot_data` exists; reference Archipelago PR #5899 for client integration and PR #3493 for tracker layout). Then a location list per area on the site.
+3. **Up-to-date in-world docs.** `docs/en_Undertale.md` and `docs/setup_en.md` still describe 1.x. Cover the hub shop, spells, door locks, sanity packs and the Beta client.
+4. **Finish the hidden options.** `entrance_rando` and `gifting` are commented out in `Options.py` but already have substantial client and GML hooks in `patch/` (`global.roomrando`, `entrance_rando.dest`, `allow_gifting`, `add.gift`/`remove.gift`). Audit, fix and finish them (or drop gifting cleanly).
 
 ## Decisions
 

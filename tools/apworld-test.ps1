@@ -90,8 +90,8 @@ try {
         }
     }
     if ($Tests) {
-        & $python -m pytest test/general -q -x -p no:cacheprovider
-        if ($LASTEXITCODE) { $failed += "generic tests" }
+        & $python -m pytest worlds/undertale_beta/test test/general -q -x -p no:cacheprovider
+        if ($LASTEXITCODE) { $failed += "world/generic tests" }
     }
 } finally {
     Pop-Location

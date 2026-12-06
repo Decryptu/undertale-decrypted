@@ -24,10 +24,11 @@ CONTAINER_VERSION = 7
 SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 
 
-def world_files() -> list[Path]:
+def world_files(*, include_tests: bool = False) -> list[Path]:
+    skip = SKIP_DIRS if include_tests else (SKIP_DIRS | {"test"})
     files = []
     for path in sorted(WORLD.rglob("*"), key=lambda p: p.relative_to(WORLD).as_posix()):
-        if path.is_dir() or any(part in SKIP_DIRS for part in path.parts):
+        if path.is_dir() or any(part in skip for part in path.parts):
             continue
         if path.suffix in {".pyc", ".pyo"}:
             continue
@@ -63,7 +64,7 @@ def build_archive(target: Path) -> None:
 def copy_dir(target: Path) -> None:
     if target.exists():
         shutil.rmtree(target)
-    for path in world_files():
+    for path in world_files(include_tests=True):
         out = target / path.relative_to(WORLD)
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, out)

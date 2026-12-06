@@ -56,6 +56,11 @@ jobs:
         env:
           ARCHIPELAGO_PATH: ${{ github.workspace }}/archipelago
         run: python -m unittest -v world/tests/test_client.py
+      - name: Run world tests
+        working-directory: archipelago
+        env:
+          SKIP_REQUIREMENTS_UPDATE: "1"
+        run: python -m pytest worlds/undertale_beta/test -q -x -p no:cacheprovider
       - name: Generate each test YAML, then all of them together
         working-directory: archipelago
         env:
