@@ -1,0 +1,27 @@
+# vanilla cf28d75785d854ce0e234c489bc26f4a9aa775e8cbe4257e81cc9c77b32f8d92
+@ 13 1
++    if (global.plot < 140)
++    {
++        global.plot = 140;
++    }
+@ 36 1
++    if (global.plot < 140)
++    {
++        global.plot = 140;
++    }
+@ 81 0
++    con = 7;
+@ 82 1
++if (won == 1 && con == 7 && obj_mainchara.x < 280 && global.interact == 0)
+@ 97 1
++    if (global.plot < 140)
++    {
++        global.plot = 140;
++    }
+@ 101 1
++    if (global.plot < 140)
++    {
++        global.plot = 140;
++    }
+@ 103 1
++if (con == 8 && instance_exists(OBJ_WRITER) == 0)

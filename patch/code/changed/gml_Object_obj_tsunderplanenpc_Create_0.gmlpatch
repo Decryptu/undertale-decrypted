@@ -1,0 +1,5 @@
+# vanilla a7a3d20a00a621dbed17cc2819bcc3a74d4b32f6d16d343c7186c5b5dc1dba47
+@ 16 1
++    if (scr_murderlv() && global.roomrando == 0)
+@ 26 1
++if (scr_murderlv())

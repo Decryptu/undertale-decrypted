@@ -1,0 +1,6 @@
+# vanilla ca3f443b8632cab5277dcdce210ecc874b89a467c72f775d75f7a2f0fc02c7cc
+@ 10 1
++    if (global.plot < 30)
++    {
++        global.plot = 30;
++    }

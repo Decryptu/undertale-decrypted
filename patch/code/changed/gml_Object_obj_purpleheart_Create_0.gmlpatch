@@ -1,0 +1,6 @@
+# vanilla 28ea1dea13a487b473bdeaa9f54fbca9a384198f89f52fcf1412861e57d9d65e
+@ 4 0
++moving = 0;
+@ 5 0
++movement = 1;
++scr_previous_pos();

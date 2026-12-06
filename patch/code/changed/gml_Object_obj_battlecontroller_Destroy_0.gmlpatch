@@ -1,0 +1,6 @@
+# vanilla 8917b135225cf1dcca9f5279433c45689e4f443e2138bacd63887b4333ab82db
+@ 5 0
++global.orange_spell_active = 0;
++global.cyan_spell_active = 0;
++global.orange_active = 0;
++global.cyan_spell_timer = 0;

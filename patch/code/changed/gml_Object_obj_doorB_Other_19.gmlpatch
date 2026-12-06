@@ -1,0 +1,9 @@
+# vanilla 1803f17344374bb007ad9defcff78d8a0a61ba32c3795992cbe364c5b74abd0e
+@ 1 0
++if (room == room_area1)
++{
++    if (global.unlocked_buttons[5] != 3)
++    {
++        exit;
++    }
++}

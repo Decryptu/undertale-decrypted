@@ -1,0 +1,62 @@
+# vanilla ca7ad25de31edfa2f065748471de0b286936450f637b44a3db0be0cb2ed27e36
+@ 3 1
++myid = -1;
++for (i = 0; i < array_length_1d(global.doors_origin); i++)
++{
++    if (global.doors_origin[i] == (room_get_name(room) + "D"))
++    {
++        myid = i;
++        i = 99999;
++    }
++}
++if (myid != -1)
++{
++    if (global.doors_room[myid] == "room_area1")
++    {
++        if (global.ruinsplot == -999)
++        {
++            global.ruinsplot = global.plot;
++        }
++        if (global.snowdinplot == -999)
++        {
++            global.snowdinplot = global.plot;
++        }
++        if (global.waterfallplot == -999)
++        {
++            global.waterfallplot = global.plot;
++        }
++        if (global.hotlandplot == -999)
++        {
++            global.hotlandplot = global.plot;
++        }
++        if (global.coreplot == -999)
++        {
++            global.coreplot = global.plot;
++        }
++        global.plot = 0;
++        global.entrance = global.entrances_dest[myid];
++        global.flag[15] = 0;
++        room_goto(room_area1);
++    }
++    else if (myid != -1)
++    {
++        if (room == room_area1)
++        {
++            global.plot = global.hotlandplot;
++            global.hotlandplot = -999;
++        }
++        global.entrance = global.entrances_dest[myid];
++        room_goto(asset_get_index(global.doors_room[myid]));
++    }
++}
++else if (room == room_area1)
++{
++    global.plot = global.hotlandplot;
++    global.hotlandplot = -999;
++    global.entrance = 1;
++    room_goto(room_fire_prelab);
++}
++else if (!scr_ap_doorlock_check(room_get_name(room), room_get_name(room_previous(room_previous(room)))))
++{
++    room_goto(room_previous(room_previous(room)));
++}

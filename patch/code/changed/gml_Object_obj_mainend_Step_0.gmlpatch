@@ -1,0 +1,9 @@
+# vanilla 70d16979bddee1e4a79ec0a04bf14d7d761835dc0cb6857b281356d4bd66683e
+@ 5 0
++    file_text_close(file_text_open_write("neutral.victory"));
+@ 25 1
++    if (ossafe_file_exists("filefile" + string(global.whatfile)) == 0 && global.flag[67] != 1)
+@ 46 1
++    if (global.flag[260] == 0 && global.lv <= 1 && global.armor == 4 && global.flag[67] != 1)
+@ 443 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");

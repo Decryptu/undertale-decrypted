@@ -1,0 +1,6 @@
+# vanilla 700bf54a7675b893288649e31606edaf0a3167093e0ee2f59af24d38da9a105b
+@ 6 1
++    if (global.plot < 9)
++    {
++        global.plot = 9;
++    }

@@ -1,0 +1,11 @@
+# vanilla 3d680af67d668060039621abb47f2dad1452e7d73ad09f8bdabb5dc64f473d0a
+@ 42 1
++if (ossafe_file_exists("undertale" + string(global.filechoice) + ".ini"))
+@ 44 1
++    ossafe_file_delete("undertale" + string(global.filechoice) + ".ini");
+@ 46 1
++if (ossafe_file_exists("filefile" + string(global.whatfile)))
+@ 48 1
++    ossafe_file_delete("filefile" + string(global.whatfile));
+@ 86 3
+@ 91 4

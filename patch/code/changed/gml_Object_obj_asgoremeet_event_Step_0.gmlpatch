@@ -1,0 +1,10 @@
+# vanilla 92a77fff7fa2172ee96281122431d9d609d64445ed5e5e5eaa4a3d93aab0906c
+@ 51 1
++    if (scr_murderlv())
+@ 239 1
++        if (global.plot < 206)
++        {
++            global.plot = 206;
++        }
+@ 273 0
++    global.flag[200] = 0;

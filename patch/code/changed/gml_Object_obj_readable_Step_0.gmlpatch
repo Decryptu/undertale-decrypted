@@ -1,0 +1,12 @@
+# vanilla 2ca5f76c7726f73217a370025cb8a03a9eee9c798fce4e83ad607efe754acb6f
+@ 13 0
++        if (room == room_water_blookyard)
++        {
++            if (global.flag[433] == 1)
++            {
++                with (obj_blookhouses)
++                {
++                    event_user(1);
++                }
++            }
++        }

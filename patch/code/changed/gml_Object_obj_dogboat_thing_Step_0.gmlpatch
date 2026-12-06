@@ -1,0 +1,13 @@
+# vanilla 181890f96203bcfd5839e17588cc6783ed62935e8ff7ac04d3735e8bd1c9d405
+@ 388 0
++        global.plot = global.snowdinplot;
++        global.snowdinplot = -999;
+@ 392 0
++        global.plot = global.waterfallplot;
++        global.waterfallplot = -999;
+@ 396 0
++        global.plot = global.hotlandplot;
++        global.hotlandplot = -999;
+@ 400 0
++        global.plot = global.hotlandplot;
++        global.hotlandplot = -999;

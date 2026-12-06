@@ -1,0 +1,8 @@
+# vanilla 7119e73cc361606ccceaaca8ddbdaf57123e58bc946a57e5db53bbec75b2566e
+@ 16 1
++if (room == room_water7)
+@ 24 1
++    if (ossafe_file_exists("undertale" + string(global.filechoice) + ".ini"))
+@ 26 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 35 4

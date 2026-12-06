@@ -1,0 +1,6 @@
+# vanilla 3fa7eb62166a2e3d81ed68ef8bd1a4f785afcf84778abb2f7455efa58e0b958f
+@ 183 1
++    if (global.plot < 58)
++    {
++        global.plot = 58;
++    }

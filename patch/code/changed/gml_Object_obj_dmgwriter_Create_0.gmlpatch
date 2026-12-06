@@ -1,0 +1,32 @@
+# vanilla 140dcd07305a72e89a116b8040998bbf9d0a2248f0fb6d6efbc529f53dd49345
+@ 1 5
++if (global.mytarget < 0)
++{
++    x = -9999;
++    y = -9999;
++    if (global.monster[0] != 0)
++    {
++        saved_target = 0;
++    }
++    else if (global.monster[1] != 0)
++    {
++        saved_target = 1;
++    }
++    else if (global.monster[2] != 0)
++    {
++        saved_target = 2;
++    }
++    else
++    {
++        saved_target = -1;
++    }
++}
++else
++{
++    saved_target = global.mytarget;
++}
++stretchwidth = global.monsterinstance[saved_target].wd;
++stretchfactor = stretchwidth / global.monstermaxhp[saved_target];
++apparenthp = global.monsterhp[saved_target];
++actualhp = global.monsterhp[saved_target];
++maxhp = global.monstermaxhp[saved_target];

@@ -1,0 +1,6 @@
+# vanilla ff9d71c2eac127f780de8b615d0c665dbbb55724e85d22625955fcf401f82781
+@ 471 0
++if (global.typer == 665)
++{
++    script_execute(SCR_TEXTSETUP, fnt_main, c_white, x + 20, y + 20, 9999, 0, 1, snd_nosound, 20, 36);
++}

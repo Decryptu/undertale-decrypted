@@ -1,0 +1,9 @@
+# vanilla 46b9110af27f6af0534facec22adf7c0dfb5f72b269d4014b0ba83caf85689f7
+@ 1580 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 1583 0
++    scr_checkspot(67063);
+@ 1588 0
++    global.hotlandplot = global.plot;
++    global.plot = global.waterfallplot;
++    global.waterfallplot = -999;

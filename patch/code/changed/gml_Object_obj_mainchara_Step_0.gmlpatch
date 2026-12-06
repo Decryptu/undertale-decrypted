@@ -1,0 +1,859 @@
+# vanilla f1acba1402db35f806153bf8d0ecf94908d209258a891291fed55daf648740e5
+@ 1 0
++global.unlocked_buttons[0] = 1;
++global.unlocked_buttons[1] = 1;
++global.unlocked_buttons[3] = 1;
+@ 26 0
++global.temflake = file_exists("only_tem");
+@ 27 0
++if (file_exists("team_players"))
++{
++    global.team_players_length = 0;
++    global.team_players = undefined;
++    fl = file_text_open_read("team_players");
++    len = file_text_read_real(fl);
++    file_text_readln(fl);
++    for (var i = 0; i < len; i++)
++    {
++        global.team_players_length += 1;
++        global.team_players[i] = file_text_read_string(fl);
++        file_text_readln(fl);
++    }
++    file_text_close(fl);
++}
++if (file_exists("total_pieces"))
++{
++    fl = file_text_open_read("total_pieces");
++    global.totalpieces = file_text_read_real(fl);
++    file_text_close(fl);
++}
+@ 41 0
++    receiving = 1;
+@ 46 0
++            if (file_exists("neutral.route"))
++            {
++                if (global.flag[200] == 202)
++                {
++                    if (global.flag[global.flag[200]] >= 20)
++                    {
++                        global.hp = 0;
++                        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
++                        g_o = ini_read_real("General", "Gameover", 0);
++                        ossafe_ini_close();
++                        audio_stop_all();
++                        caster_stop(all);
++                        caster_free(all);
++                        global.linkeddeath = 1;
++                        if (instance_exists(obj_mainchara))
++                        {
++                            global.myxb = obj_mainchara.x;
++                            global.myyb = obj_mainchara.y;
++                        }
++                        room_goto(room_gameover);
++                    }
++                }
++                else if (global.flag[200] == 203)
++                {
++                    if (global.flag[global.flag[200]] >= 16)
++                    {
++                        global.hp = 0;
++                        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
++                        g_o = ini_read_real("General", "Gameover", 0);
++                        ossafe_ini_close();
++                        audio_stop_all();
++                        caster_stop(all);
++                        caster_free(all);
++                        global.linkeddeath = 1;
++                        if (instance_exists(obj_mainchara))
++                        {
++                            global.myxb = obj_mainchara.x;
++                            global.myyb = obj_mainchara.y;
++                        }
++                        room_goto(room_gameover);
++                    }
++                }
++                else if (global.flag[200] == 204)
++                {
++                    if (global.flag[global.flag[200]] >= 18)
++                    {
++                        global.hp = 0;
++                        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
++                        g_o = ini_read_real("General", "Gameover", 0);
++                        ossafe_ini_close();
++                        audio_stop_all();
++                        caster_stop(all);
++                        caster_free(all);
++                        global.linkeddeath = 1;
++                        if (instance_exists(obj_mainchara))
++                        {
++                            global.myxb = obj_mainchara.x;
++                            global.myyb = obj_mainchara.y;
++                        }
++                        room_goto(room_gameover);
++                    }
++                }
++                else if (global.flag[200] == 205)
++                {
++                    if (global.flag[global.flag[200]] >= 40)
++                    {
++                        global.hp = 0;
++                        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
++                        g_o = ini_read_real("General", "Gameover", 0);
++                        ossafe_ini_close();
++                        audio_stop_all();
++                        caster_stop(all);
++                        caster_free(all);
++                        global.linkeddeath = 1;
++                        if (instance_exists(obj_mainchara))
++                        {
++                            global.myxb = obj_mainchara.x;
++                            global.myyb = obj_mainchara.y;
++                        }
++                        room_goto(room_gameover);
++                    }
++                }
++            }
++            if (global.flag[global.flag[200]] > global.unlocked_buttons[(global.flag[200] - 202) + 10])
++            {
++                global.flag[global.flag[200]] = global.unlocked_buttons[(global.flag[200] - 202) + 10];
++            }
++            for (var i = 0; i < global.flag[global.flag[200]]; i++)
++            {
++                if ((global.flag[200] - 202) == 0)
++                {
++                    scr_checkspot((i + 79119) - 12000);
++                }
++                else if ((global.flag[200] - 202) == 1)
++                {
++                    scr_checkspot((i + 79139) - 12000);
++                }
++                else if ((global.flag[200] - 202) == 2)
++                {
++                    scr_checkspot((i + 79155) - 12000);
++                }
++                else if ((global.flag[200] - 202) == 3)
++                {
++                    scr_checkspot((i + 79173) - 12000);
++                }
++            }
+@ 211 1
++    if (!place_meeting(x, y, obj_lockbox_wall))
++    {
++        event_user(9);
++    }
+@ 221 0
++if (global.debug == 1)
++{
++    if (keyboard_check_pressed(ord("L")))
++    {
++        global.gotlv++;
++        if (global.gotlv > 20)
++        {
++            global.gotlv = 1;
++        }
++        global.lv = global.gotlv;
++        var pastmhp = global.maxhp;
++        global.maxhp = 16 + (global.lv * 4);
++        global.at = 8 + (global.lv * 2);
++        global.df = 9 + ceil(global.lv / 4);
++        if (global.lv == 20)
++        {
++            global.maxhp = 99;
++            global.at = 99;
++            global.df = 99;
++        }
++        global.hp = global.maxhp;
++    }
++    if (keyboard_check_pressed(ord("D")))
++    {
++        global.hp = 1;
++    }
++}
++if (canshowtext)
++{
++    if (global.introchara)
++    {
++        global.introchara = 0;
++        if (file_exists("Custom Sprites/which_character.txt"))
++        {
++            fl = file_text_open_read("Custom Sprites/which_character.txt");
++            file_text_readln(fl);
++            char = file_text_read_string(fl);
++            file_text_close(fl);
++            if (file_exists("Custom Sprites/" + char + "/intro.txt"))
++            {
++                fl = file_text_open_read("Custom Sprites/" + char + "/intro.txt");
++                global.interact = 1;
++                showingitem = 1;
++                global.facechoice = 0;
++                global.msc = 0;
++                for (var linenumb = 0; !file_text_eof(fl); linenumb += 1)
++                {
++                    global.msg[linenumb] = file_text_read_string(fl);
++                    file_text_readln(fl);
++                }
++                global.typer = 5;
++                instance_create(0, 0, obj_dialoguer);
++                file_text_close(fl);
++            }
++        }
++    }
++    if (!global.shownroute && showingitem == 0 && global.interact == 0 && global.flag[17] == 0)
++    {
++        if (file_exists("genocide.route"))
++        {
++            global.interact = 1;
++            showingitem = 1;
++            script_execute(scr_writetext, 0, "* (You feel like doing GENOCIDE.)/%", 0, 0);
++            global.geno = 1;
++            global.rt = -1;
++            global.shownroute = 1;
++        }
++        else if (file_exists("neutral.route"))
++        {
++            global.interact = 1;
++            showingitem = 1;
++            script_execute(scr_writetext, 0, "* (You feel like doing NEUTRAL.)/%", 0, 0);
++            global.geno = 0;
++            global.rt = 0;
++            global.shownroute = 1;
++        }
++        else if (file_exists("pacifist.route"))
++        {
++            global.interact = 1;
++            showingitem = 1;
++            script_execute(scr_writetext, 0, "* (You feel like doing PACIFIST.)/%", 0, 0);
++            global.geno = 0;
++            global.rt = 1;
++            global.shownroute = 1;
++        }
++        else if (file_exists("all_routes.route"))
++        {
++            global.interact = 1;
++            showingitem = 1;
++            global.geno = show_question("Doing all routes, do you want to do GENOCIDE on this save file?");
++            if (global.geno == 1)
++            {
++                global.rt = -1;
++                script_execute(scr_writetext, 0, "* (You feel like doing GENOCIDE.)/%", 0, 0);
++            }
++            else
++            {
++                global.rt = show_question("Do you want to do PACIFIST on this save file?");
++                if (global.rt == 1)
++                {
++                    script_execute(scr_writetext, 0, "* (You feel like doing PACIFIST.)/%", 0, 0);
++                }
++                else
++                {
++                    script_execute(scr_writetext, 0, "* (You feel like doing NEUTRAL.)/%", 0, 0);
++                }
++            }
++            global.shownroute = 1;
++        }
++    }
++    if (global.item[array_length_1d(global.item) - 2] == 0)
++    {
++    }
++    if (showingitem == 0 && global.interact == 0 && global.flag[17] == 0)
++    {
++        if (file_exists("fail.gift"))
++        {
++            fl = file_text_open_read("fail.gift");
++            ind = 0;
++            thegift = undefined;
++            while (!file_text_eof(fl))
++            {
++                thegift[ind] = file_text_read_string(fl);
++                file_text_readln(fl);
++                ind += 1;
++            }
++            file_text_close(fl);
++            for (var i = 0; i < ind; i++)
++            {
++                if (thegift[i] == "trap")
++                {
++                    if (global.frozen_time < 0)
++                    {
++                        global.frozen_time = 0;
++                    }
++                    global.frozen_time += global.freeze_length;
++                }
++                else
++                {
++                    global.item_storage[global.item_storage_length] = real(string_digits(thegift[i]));
++                    global.item_storage_length = global.item_storage_length + 1;
++                }
++            }
++            file_delete("fail.gift");
++            global.interact = 1;
++            showingitem = 1;
++            script_execute(scr_writetext, 0, "* (Failed to send gift.)/%", 0, 0);
++        }
++        else if (file_exists("add.gift"))
++        {
++            fl = file_text_open_read("add.gift");
++            ind = 0;
++            thegift = undefined;
++            while (!file_text_eof(fl))
++            {
++                thegift[ind] = file_text_read_string(fl);
++                file_text_readln(fl);
++                ind += 1;
++            }
++            file_text_close(fl);
++            for (var i = 0; i < ind; i++)
++            {
++                if (thegift[i] == "trap")
++                {
++                    if (global.frozen_time < 0)
++                    {
++                        global.frozen_time = 0;
++                    }
++                    global.frozen_time += global.freeze_length;
++                }
++                else
++                {
++                    global.item_storage[global.item_storage_length] = real(string_digits(thegift[i]));
++                    global.item_storage_length = global.item_storage_length + 1;
++                }
++            }
++            file_delete("add.gift");
++            global.interact = 1;
++            showingitem = 1;
++            script_execute(scr_writetext, 0, "* (You got a gift!)/%", 0, 0);
++        }
++    }
++    if (showingitem == 0 && global.interact == 0 && global.flag[17] == 0)
++    {
++        if (keyboard_check_pressed(ord("Q")))
++        {
++            global.encounter = 1000000;
++        }
++        if (file_exists("roomrando.enabled"))
++        {
++            global.roomrando = 1;
++        }
++        else
++        {
++            global.roomrando = 0;
++        }
++        if (file_exists("items.itsem") && (keyboard_check(ord("V")) || receiving == 1))
++        {
++            num = 0;
++            str = undefined;
++            file_all = file_text_open_read("items.itsem");
++            loc_names = undefined;
++            loc_names[0] = "";
++            item_names = undefined;
++            item_names[0] = "";
++            receiving = 1;
++            for (ieee = 0; !file_text_eof(file_all); ieee += 1)
++            {
++                loc_names[ieee] = file_text_read_string(file_all);
++                file_text_readln(file_all);
++                item_names[ieee] = file_text_read_string(file_all);
++                file_text_readln(file_all);
++            }
++            file_text_close(file_all);
++            for (var iei = 0; iei < array_length_1d(loc_names); iei++)
++            {
++                if (string_length(loc_names[iei]) > 0)
++                {
++                    if (showingitem == 0 && global.interact == 0 && global.flag[17] == 0)
++                    {
++                        if ((iei + 1) == array_length_1d(loc_names))
++                        {
++                            receiving = 0;
++                        }
++                        noroom = 0;
++                        loc_name = loc_names[iei];
++                        trueitm = real(string_digits(item_names[iei]));
++                        var found = 0;
++                        for (var i = 0; i < array_length_1d(global.gotcheck); i++)
++                        {
++                            if (global.gotcheck[i] == loc_name)
++                            {
++                                found = 1;
++                                i = array_length_1d(global.gotcheck) - 1;
++                            }
++                        }
++                        if (found == 0)
++                        {
++                            var itm = trueitm - 77000;
++                            if (trueitm == 77091)
++                            {
++                                noroom = 1;
++                            }
++                            else if (trueitm == 77057)
++                            {
++                                global.gotplot[5] = "True";
++                            }
++                            else if (trueitm == 77060)
++                            {
++                                global.gotplot[7] = "True";
++                            }
++                            else if (trueitm == 10001)
++                            {
++                                global.gotlv -= 1;
++                                global.lv = global.gotlv;
++                                if (!global.statrando)
++                                {
++                                    var pastmhp = global.maxhp;
++                                    global.maxhp = max(16 + (global.lv * 4), 1);
++                                    global.at = max(8 + (global.lv * 2), 1);
++                                    global.df = 9 + ceil(global.lv / 4);
++                                    if (global.lv == 20)
++                                    {
++                                        global.maxhp = 99;
++                                        global.at = 99;
++                                        global.df = 99;
++                                    }
++                                    global.hp += (global.maxhp - pastmhp);
++                                }
++                            }
++                            else if (trueitm == 10003)
++                            {
++                                if (global.at > 46)
++                                {
++                                    global.at = 46;
++                                }
++                                else
++                                {
++                                    global.at -= 2;
++                                }
++                                if (global.at < 1)
++                                {
++                                    global.at = 1;
++                                }
++                            }
++                            else if (trueitm == 10004)
++                            {
++                                if (global.df > 14)
++                                {
++                                    global.df = 14;
++                                }
++                                else
++                                {
++                                    global.df -= 1;
++                                }
++                            }
++                            else if (trueitm == 10002)
++                            {
++                                if (global.maxhp > 92)
++                                {
++                                    global.maxhp = 92;
++                                }
++                                else
++                                {
++                                    global.maxhp -= 4;
++                                }
++                                if (global.maxhp < 1)
++                                {
++                                    global.maxhp = 1;
++                                }
++                                global.hp -= 4;
++                                if (global.hp < 1)
++                                {
++                                    global.hp = 1;
++                                }
++                            }
++                            else if (trueitm == 77000)
++                            {
++                                global.pieces++;
++                            }
++                            else if (trueitm == 77065)
++                            {
++                                if (global.at <= 1)
++                                {
++                                    global.at = 2;
++                                }
++                                else
++                                {
++                                    global.at += 2;
++                                }
++                                if (global.at > 46)
++                                {
++                                    global.at = 99;
++                                }
++                            }
++                            else if (trueitm == 77066)
++                            {
++                                global.df += 1;
++                                if (global.df > 14)
++                                {
++                                    global.df = 99;
++                                }
++                            }
++                            else if (trueitm == 77067)
++                            {
++                                var pastmhp = global.maxhp;
++                                if (global.maxhp <= 1)
++                                {
++                                    global.maxhp = 4;
++                                }
++                                else
++                                {
++                                    global.maxhp += 4;
++                                }
++                                if (global.maxhp > 92)
++                                {
++                                    global.maxhp = 99;
++                                }
++                                global.hp += (global.maxhp - pastmhp);
++                            }
++                            else if (trueitm >= 6000 && trueitm <= 6100)
++                            {
++                                scr_storageget((trueitm - 5999) + 1000, -5);
++                            }
++                            else if (trueitm >= 5001 && trueitm <= 5100)
++                            {
++                                scr_storageget(trueitm - 5000, -5);
++                            }
++                            else if (trueitm >= 77087 && trueitm <= 77090)
++                            {
++                                pack_size_file = file_text_open_read("kill_size.pack");
++                                global.unlocked_buttons[trueitm - 77077] += real(string_digits(file_text_read_string(pack_size_file)));
++                                file_text_close(pack_size_file);
++                            }
++                            else if (trueitm == 77091)
++                            {
++                                if (global.frozen_time < 0)
++                                {
++                                    global.frozen_time = 0;
++                                }
++                                global.frozen_time += global.freeze_length;
++                            }
++                            else if (trueitm >= 77092 && trueitm <= 77095)
++                            {
++                                pack_size_file = file_text_open_read("spare_size.pack");
++                                global.unlocked_buttons[trueitm - 77077] += real(string_digits(file_text_read_string(pack_size_file)));
++                                file_text_close(pack_size_file);
++                                pack_size_file = file_text_open_read("spare_max.pack");
++                                global.unlocked_buttons[trueitm - 77077] = min(global.unlocked_buttons[trueitm - 77077], real(string_digits(file_text_read_string(pack_size_file))));
++                                file_text_close(pack_size_file);
++                            }
++                            else if (trueitm >= 77077 && trueitm < 77176)
++                            {
++                                global.unlocked_buttons[trueitm - 77077] = 1;
++                            }
++                            else if (trueitm < 77777)
++                            {
++                                global.item_storage[global.item_storage_length] = itm;
++                                global.item_storage_length = global.item_storage_length + 1;
++                            }
++                            else if (trueitm == 77788)
++                            {
++                                global.gotlv++;
++                                global.gotlv = min(global.gotlv, 20);
++                                global.lv = global.gotlv;
++                                if (!global.statrando)
++                                {
++                                    var pastmhp = global.maxhp;
++                                    global.maxhp = max(16 + (global.lv * 4), 1);
++                                    global.at = max(8 + (global.lv * 2), 1);
++                                    global.df = 9 + ceil(global.lv / 4);
++                                    if (global.lv == 20)
++                                    {
++                                        global.maxhp = 99;
++                                        global.at = 99;
++                                        global.df = 99;
++                                    }
++                                    global.hp += (global.maxhp - pastmhp);
++                                }
++                            }
++                            else if (trueitm == 77999)
++                            {
++                                global.gold += 100;
++                            }
++                            else if (trueitm == 77998)
++                            {
++                                global.gold += 500;
++                            }
++                            else if (trueitm == 77997)
++                            {
++                                global.gold += 1000;
++                            }
++                            else if (trueitm == 77996)
++                            {
++                                scr_itemget(999);
++                            }
++                            else if (trueitm == 77995)
++                            {
++                                scr_itemget(999);
++                            }
++                            else if (trueitm > 77788 && trueitm < 77800)
++                            {
++                                if (global.gotplot[trueitm - 77776 - 1] != "Used")
++                                {
++                                    global.gotplot[trueitm - 77776 - 1] = "True";
++                                }
++                            }
++                            else if (global.gotplot[trueitm - 77776] != "Used")
++                            {
++                                global.gotplot[trueitm - 77776] = "True";
++                            }
++                            if (noroom == 0)
++                            {
++                                for (var i = 0; i < array_length_1d(global.gotcheck); i++)
++                                {
++                                    if (global.gotcheck[i] == "-1")
++                                    {
++                                        global.gotcheck[i] = loc_name;
++                                        i = array_length_1d(global.gotcheck) + 999;
++                                    }
++                                }
++                                global.interact = 1;
++                                showingitem = 1;
++                                if (string_char_at(loc_name, 1) != "-")
++                                {
++                                    if (trueitm == 77057)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Undyne Letter)/%", 0, 0);
++                                    }
++                                    else if (trueitm >= 6000 && trueitm <= 6100)
++                                    {
++                                        scr_spell_info((trueitm - 5999) + 1000);
++                                        script_execute(scr_writetext, 0, "* (You gained &" + spell_name + ")/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77060)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Mystery Key)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77000)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Key Piece)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 10001)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You lost LOVE)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 10003)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You lost ATK)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 10004)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You lost DEF)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 10002)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You lost Max HP)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77700)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Progressive Plot)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77065)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got an ATK Up)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77066)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got an DEF Up)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77067)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got an HP Up)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77079)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the ITEM button)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77081)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Ruins Key)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77082)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Snowdin Key)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77083)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Waterfall Key)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77084)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Hotland Key)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77085)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Yellow Bullets,&you can now shoot)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77086)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got your legs, &you can now jump)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77087)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got Ruins &population)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77088)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got Snowdin &population)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77089)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got Waterfall &population)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77090)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got Hotland and Core &population)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77092)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Ruins &max spare)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77093)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Snowdin &max spare)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77094)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Waterfall &max spare)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77095)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Hotland and Core &max spare)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77096)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Spear-shaped &Shield, you can now block)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77097)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got the Loose Strings,&you can now swap strings)/%", 0, 0);
++                                    }
++                                    else if (trueitm >= 5001 && trueitm <= 5100)
++                                    {
++                                        scr_spell_info(trueitm - 5000);
++                                        script_execute(scr_writetext, 0, "* (You gained &" + spell_name + ")/%", 0, 0);
++                                    }
++                                    else if (trueitm < 77777)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a " + scr_gettext("item_name_" + string(itm)) + ")/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77777)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Goat Plush)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77778)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Snow Shovel)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77779)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Complete Skeleton)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77780)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Fish)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77781)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Heat Suit)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77782)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a DT Extractor)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77783)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Cooking Set)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77784)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Microphone)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77785)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Bridge Tools)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77786)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a Mettaton Plush)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77787 || trueitm == 77789)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got a key for a &two key chain.)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77788)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You gained LOVE)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77999)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got 100G)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77998)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got 500G)/%", 0, 0);
++                                    }
++                                    else if (trueitm == 77997)
++                                    {
++                                        script_execute(scr_writetext, 0, "* (You got 1,000G)/%", 0, 0);
++                                    }
++                                }
++                            }
++                        }
++                    }
++                    else
++                    {
++                        break;
++                    }
++                }
++            }
++        }
++    }
++}
++else
++{
++    canshowtext = 1;
++}
++if (showingitem == 1 && instance_exists(OBJ_WRITER) == 0)
++{
++    global.interact = 0;
++    showingitem = 0;
++}
++if (global.unlocked_buttons[10] > 20)
++{
++    global.unlocked_buttons[10] = 20;
++}
++if (global.unlocked_buttons[11] > 16)
++{
++    global.unlocked_buttons[11] = 16;
++}
++if (global.unlocked_buttons[12] > 18)
++{
++    global.unlocked_buttons[12] = 18;
++}
++if (global.unlocked_buttons[13] > 40)
++{
++    global.unlocked_buttons[13] = 40;
++}
++if (global.rt == 1 && global.plot >= 999)
++{
++    global.ruinsplot = 999;
++    global.snowdinplot = 999;
++    global.waterfallplot = 999;
++    global.hotlandplot = 999;
++    global.coreplot = 999;
++}
++if (global.rt == -1 && global.coreplot < 185 && global.coreplot >= 0)
++{
++    global.coreplot = 185;
++    global.flag[367] = 1;
++    global.flag[368] = 1;
++    global.flag[369] = 99;
++    global.flag[371] = 1;
++    global.flag[374] = 1;
++    global.flag[375] = 1;
++    global.flag[399] = 1;
++    global.flag[400] = 1;
++    global.flag[417] = 1;
++    global.flag[418] = 1;
++}
++if (keyboard_check_pressed(ord("P")))
++{
++    global.introchara = 1;
++}

@@ -1,0 +1,4 @@
+# vanilla 90130b860e5e0ddb234e0c25e6b9204eaf74ef382725858b988efb8d1066e2a9
+@ 15 8
+@ 32 0
++instance_destroy();

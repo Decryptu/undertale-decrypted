@@ -1,0 +1,12 @@
+# vanilla eb3a0b161f1c505c9bea6fd56c9feca2ca2c9f9700d4bc98879a1aacb98a1c7c
+@ 1 1
++if (myinteract == 1)
+@ 6 1
++    global.gotplot[18] = "True";
++}
++if (global.gotplot[18] == "True" && global.plot <= 12)
++{
++    if (global.plot < 13)
++    {
++        global.plot = 13;
++    }

@@ -1,0 +1,224 @@
+# vanilla 17bde987a6def30d5b5b03140a4cf982fc4e44c1aa0351329cc36e5a11ab5a7f
+@ 6 0
++if (room == room_ruins1 && global.roomrando == 0)
++{
++    global.entrance = 0;
++    global.interact = 0;
++    myinteract = 0;
++    room_goto(room_ruins7);
++}
+@ 16 0
++}
++if (room == room_ruins15E)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67076);
++}
++if (room == room_fire_core_freebattle)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67090);
++}
++if (room == room_fire_core2)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67091);
++}
++if (room == room_asgoreroom)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67093);
++}
++if (room == room_ruins10)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67092);
++}
++if (room == room_torielroom)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67077);
++}
++if (room == room_kitchen)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67078);
++}
++if (room == room_tundra3A)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67079);
++}
++if (room == room_tundra_icehole)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67081);
++}
++if (room == room_tundra_inn)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67082);
++}
++if (room == room_tundra_grillby)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67083);
++}
++if (room == room_tundra_library)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67084);
++}
++if (room == room_water_dogroom)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67085);
++}
++if (room == room_water_blookhouse)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67086);
++}
++if (room == room_fire_lab2)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67087);
++}
++if (room == room_fire_restaurant)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67088);
++}
++if (room == room_water3 && y > 200)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67095);
++}
++if (room == room_fire_hoteldoors && x < 500)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67097);
++}
++if (room == room_castle_coffins2)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67098);
++}
++if (room == room_icecave1)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67089);
++}
++if (room == room_water_farm)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67096);
+@ 35 4
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67080);
++}
++if (room == room_tundra_town2)
++{
++    global.msg[0] = "* (This is a box.)/";
++    global.msg[1] = "* (Inside is an item?)/";
++    global.msg[2] = "* (You took the item.)/%%";
++    scr_checkspot(67094);
+@ 64 1
++if (room == room_water3 && y < 200)
+@ 75 0
++}
++if (room == room_water19)
++{
++    if (global.flag[1] < 8)
++    {
++        global.msg[0] = "* It's a sign. &* Behind are Sea Teas... &* Finders keepers./";
++        scr_itemget(41);
++        if (talkedto >= 1)
++        {
++            global.msg[0] = "* Finders keepers./";
++        }
++        if (noroom == 1)
++        {
++            global.msg[1] = "* (You don't have the space.)/%%";
++        }
++        else
++        {
++            global.msg[1] = "* (You got the Sea Tea.)/%%";
++            global.flag[1]++;
++        }
++    }
++    else
++    {
++        global.msg[0] = "* None left./%%";
++    }
++}
++if (room == room_sanscorridor)
++{
++    if (global.flag[2] < 8)
++    {
++        global.msg[0] = "* It's a sign. &* Behind are Hot Dogs... &* Finders keepers./";
++        scr_itemget(38);
++        if (talkedto >= 1)
++        {
++            global.msg[0] = "* Finders keepers./";
++        }
++        if (noroom == 1)
++        {
++            global.msg[1] = "* (You don't have the space.)/%%";
++        }
++        else
++        {
++            global.msg[1] = "* (You got the Hot Dog.)/%%";
++            global.flag[2]++;
++        }
++    }
++    else
++    {
++        global.msg[0] = "* None left./%%";
++    }
+@ 109 1
++if (room == room_fire_hoteldoors && x > 500)

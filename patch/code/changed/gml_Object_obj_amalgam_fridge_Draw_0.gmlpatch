@@ -1,0 +1,3 @@
+# vanilla 37975946a5604eb5d924c89cb3c6c66a315f8d429634137de32f8a66438e0478
+@ 76 0
++    global.flag[200] = 0;

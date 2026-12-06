@@ -1,0 +1,105 @@
+# vanilla ff0ca518ad2fa241c3a33bc3d73608fc6fddd18136d6020b0a5d784c8980e084
+@ 2 0
++my_wall = instance_create(x, y, obj_lockbox_wall);
++my_wall.image_xscale = image_xscale;
++my_wall.image_yscale = image_yscale;
++if (room == room_tundra_town)
++{
++    my_wall.second_room_id = 71;
++}
++if (room == room_tundra_inn)
++{
++    my_wall.second_room_id = 68;
++}
++if (room == room_water11)
++{
++    my_wall.second_room_id = 99;
++}
++if (room == room_water12)
++{
++    my_wall.second_room_id = 99;
++}
++if (room == room_water_bird)
++{
++    my_wall.second_room_id = 95;
++}
++if (room == room_water14)
++{
++    my_wall.second_room_id = 104;
++}
++if (room == room_water_statue)
++{
++    my_wall.second_room_id = 101;
++}
++if (room == room_water_friendlyhub)
++{
++    my_wall.second_room_id = 124;
++}
++if (room == room_water_shop)
++{
++    my_wall.second_room_id = 116;
++}
++if (room == room_fire7)
++{
++    my_wall.second_room_id = 153;
++}
++if (room == room_fire10)
++{
++    my_wall.second_room_id = 159;
++}
++if (room == room_fire_walkandbranch)
++{
++    my_wall.second_room_id = 162;
++}
++if (room == room_fire_turn)
++{
++    my_wall.second_room_id = 148;
++}
++if (room == room_fire_savepoint1)
++{
++    my_wall.second_room_id = 148;
++}
++if (room == room_fire_walkandbranch2)
++{
++    my_wall.second_room_id = 174;
++}
++if (room == room_fire_preshootguy4)
++{
++    my_wall.second_room_id = 171;
++}
++if (room == room_truelab_hub)
++{
++    my_wall.second_room_id = 250;
++}
++if (room == room_truelab_prebed)
++{
++    my_wall.second_room_id = 246;
++}
++if (room == room_truelab_bedroom)
++{
++    my_wall.second_room_id = 254;
++}
++if (room == room_truelab_hall3)
++{
++    my_wall.second_room_id = 251;
++}
++if (room == room_fire_prelab)
++{
++    my_wall.second_room_id = 214;
++}
++if (room == room_fire_elevator_l1)
++{
++    my_wall.second_room_id = 139;
++}
++if (room == room_tundra_sansroom)
++{
++    my_wall.second_room_id = 76;
++}
++if (room == room_tundra_sansroom_dark)
++{
++    my_wall.second_room_id = 76;
++}
++if (room == room_tundra_sanshouse)
++{
++    my_wall.second_room_id = 78;
++}

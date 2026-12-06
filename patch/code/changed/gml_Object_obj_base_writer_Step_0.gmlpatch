@@ -1,0 +1,3 @@
+# vanilla 2cea0d53b0383d3b7b766acf73bf399dc7f63d803bb0fc9b408690ac144075c8
+@ 1 1
++if (control_check(2) || control_check_pressed(0) == 1)

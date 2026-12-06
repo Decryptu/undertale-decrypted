@@ -1,0 +1,21 @@
+# vanilla 90e3a3f2cbcfab4f3933c4c2e197262bfe2e5bf342a2d026432f3c4c41e40795
+@ 4 2
++    if (itemid == 223)
+@ 7 1
++        global.phonename[i] = "Gift";
++    }
++    else if (itemid == 222)
++    {
++        global.phonename[i] = "Endless Box";
++    }
++    else if (itemid == 224)
++    {
++        global.phonename[i] = "Magic Storage";
++    }
++    else
++    {
++        global.phonename[i] = scr_gettext("phonename_" + string(itemid));
++        if (itemid == 210 && global.flag[465] > 0)
++        {
++            global.phonename[i] = scr_gettext("phonename_210b");
++        }

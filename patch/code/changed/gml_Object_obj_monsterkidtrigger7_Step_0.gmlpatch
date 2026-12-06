@@ -1,0 +1,27 @@
+# vanilla 1d93b96c2da13c64bb6a807f6956c7731a7964a03ec077b84d5903b712508a23
+@ 104 0
++        scr_checkspot(67058);
+@ 118 0
++    }
++    else
++    {
++        global.flag[27] = 1;
+@ 198 0
++    global.flag[98] = 999;
+@ 440 1
++        if (global.plot < 120)
++        {
++            global.plot = 120;
++        }
++        global.custom_savedata[7] = 1;
+@ 692 1
++        if (global.plot < 120)
++        {
++            global.plot = 120;
++        }
++        global.custom_savedata[7] = 1;
+@ 767 0
++    global.flag[200] = 0;
+@ 836 0
++    global.custom_savedata[7] = 1;
++    global.custom_savedata[8] = 1;

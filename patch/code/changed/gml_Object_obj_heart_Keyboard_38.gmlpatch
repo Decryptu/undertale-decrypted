@@ -1,0 +1,5 @@
+# vanilla d9bb725acb7a87e0fef70f452f0362c17cd53df9c8d8d0dd802589ad3d940063
+@ 1 1
++if (movement == 1 && global.frozen_time <= 0)
+@ 20 1
++if (movement == 2 && global.frozen_time <= 0)

@@ -1,0 +1,10 @@
+# vanilla 6d4d38b48f35ca35fcadb718dce2c84d2a17329f58bcafb7ca2a1fb29f5eeb1d
+@ 45 0
++    global.flag[200] = 0;
+@ 65 0
++        global.custom_savedata[8] = 1;
+@ 66 1
++        if (global.plot < 122)
++        {
++            global.plot = 122;
++        }

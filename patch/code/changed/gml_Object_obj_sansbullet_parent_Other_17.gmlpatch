@@ -1,0 +1,7 @@
+# vanilla aed20d6f24813a6a3aa871ebf27c0a3dedadd9637d5e3590f3cc1dc3b77a007e
+@ 9 0
++            global.losstension += (innate_karma * 6);
+@ 30 0
++        global.losstension += (innate_karma * 6);
+@ 50 0
++        global.losstension += 6;

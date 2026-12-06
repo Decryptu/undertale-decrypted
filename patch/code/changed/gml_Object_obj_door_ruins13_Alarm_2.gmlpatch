@@ -1,0 +1,249 @@
+# vanilla f1c24bce7c0e00406230a9cc2f810bb7d9fc9bc5ea07543345003f8ea957c5e3
+@ 3 1
++myid = -1;
++for (i = 0; i < array_length_1d(global.doors_origin); i++)
+@ 5 1
++    if (global.doors_origin[i] == (room_get_name(room) + "X"))
++    {
++        myid = i;
++        i = 99999;
++    }
+@ 7 1
++if (myid != -1)
+@ 9 1
++    if (global.doors_room[myid] == "room_area1")
++    {
++        if (global.ruinsplot == -999)
++        {
++            global.ruinsplot = global.plot;
++        }
++        if (global.snowdinplot == -999)
++        {
++            global.snowdinplot = global.plot;
++        }
++        if (global.waterfallplot == -999)
++        {
++            global.waterfallplot = global.plot;
++        }
++        if (global.hotlandplot == -999)
++        {
++            global.hotlandplot = global.plot;
++        }
++        if (global.coreplot == -999)
++        {
++            global.coreplot = global.plot;
++        }
++        global.plot = 0;
++        global.entrance = global.entrances_dest[myid];
++        global.flag[15] = 0;
++        room_goto(room_area1);
++    }
++    else if (myid != -1)
++    {
++        global.entrance = global.entrances_dest[myid];
++        room_goto(asset_get_index(global.doors_room[myid]));
++    }
+@ 11 1
++else
+@ 13 13
++    if (room == room_ruins12)
+@ 27 1
++        scr_room_goto_lockcheck(21);
+@ 29 147
++    if (room == room_ruins13)
+@ 177 1
++        scr_room_goto_lockcheck(19);
++    }
++    if (room == room_ruins15E)
++    {
++        scr_room_goto_lockcheck(23);
++    }
++    if (room == room_ruins16)
++    {
++        scr_room_goto_lockcheck(31);
++    }
++    if (room == room_ruins19)
++    {
++        scr_room_goto_lockcheck(28);
++    }
++    if (room == room_torhouse1)
++    {
++        if (global.flag[7] == 0)
+@ 179 4
++            caster_free(global.currentsong2);
++        }
++        scr_room_goto_lockcheck(38);
++    }
++    if (room == room_basement1)
++    {
++        scr_room_goto_lockcheck(32);
++    }
++    if (room == room_torhouse2)
++    {
++        scr_room_goto_lockcheck(37);
++    }
++    if (room == room_kitchen)
++    {
++        scr_room_goto_lockcheck(33);
++    }
++    if (room == room_castle_trueexit)
++    {
++        scr_room_goto_lockcheck(236);
++    }
++    if (room == room_castle_finalshoehorn)
++    {
++        scr_room_goto_lockcheck(235);
++    }
++    if (room == room_castle_throneroom)
++    {
++        scr_room_goto_lockcheck(232);
++    }
++    if (room == room_asghouse2)
++    {
++        scr_room_goto_lockcheck(225);
++    }
++    if (room == room_kitchen_final)
++    {
++        scr_room_goto_lockcheck(221);
++    }
++    if (room == room_tundra_town)
++    {
++        scr_room_goto_lockcheck(69);
++    }
++    if (room == room_tundra_iceentrance)
++    {
++        scr_room_goto_lockcheck(66);
++    }
++    if (room == room_tundra_poffzone)
++    {
++        scr_room_goto_lockcheck(63);
++    }
++    if (room == room_water11)
++    {
++        scr_room_goto_lockcheck(97);
++    }
++    if (room == room_water12)
++    {
++        scr_room_goto_lockcheck(95);
++    }
++    if (room == room_water_bird)
++    {
++        scr_room_goto_lockcheck(123);
++    }
++    if (room == room_water_prebird)
++    {
++        scr_room_goto_lockcheck(99);
++    }
++    if (room == room_water_friendlyhub)
++    {
++        scr_room_goto_lockcheck(99);
++    }
++    if (room == room_fire_walkandbranch2)
++    {
++        scr_room_goto_lockcheck(176);
++    }
++    if (room == room_fire_savepoint2)
++    {
++        scr_room_goto_lockcheck(171);
++    }
++    if (room == room_fire_hotelfront_1)
++    {
++        scr_room_goto_lockcheck(187);
++    }
++    if (room == room_fire_elevator_r3)
++    {
++        scr_room_goto_lockcheck(181);
++    }
++    if (room == room_fire_hotelfront_2)
++    {
++        scr_room_goto_lockcheck(313);
++    }
++    if (room == room_fire_shootguy_5)
++    {
++        scr_room_goto_lockcheck(198);
++    }
++    if (room == room_fire_core_left)
++    {
++        scr_room_goto_lockcheck(205);
++    }
++    if (room == room_fire_core_branch)
++    {
++        scr_room_goto_lockcheck(204);
++    }
++    if (room == room_fire_core_center)
++    {
++        scr_room_goto_lockcheck(196);
++    }
++    if (room == room_fire_core_topleft)
++    {
++        scr_room_goto_lockcheck(206);
++    }
++    if (room == room_fire_core_topright)
++    {
++        scr_room_goto_lockcheck(207);
++    }
++    if (room == room_fire_core_treasureleft)
++    {
++        scr_room_goto_lockcheck(199);
++    }
++    if (room == room_fire_core_treasureright)
++    {
++        scr_room_goto_lockcheck(201);
++    }
++    if (room == room_fire_core_top)
++    {
++        scr_room_goto_lockcheck(208);
++    }
++    if (room == room_fire_core_warrior)
++    {
++        scr_room_goto_lockcheck(200);
++    }
++    if (room == room_fire_core_right)
++    {
++        scr_room_goto_lockcheck(209);
++    }
++    if (room == room_fire_core_bridge)
++    {
++        scr_room_goto_lockcheck(202);
++    }
++    if (room == room_water_fakehallway)
++    {
++        scr_room_goto_lockcheck(94);
++    }
++    if (room == room_water11)
++    {
++        scr_room_goto_lockcheck(94);
++    }
++    if (room == room_water_savepoint1)
++    {
++        gox = 0;
++        fsx = 0;
++        if (global.flag[5] == 66)
++        {
++            if (ossafe_file_exists("undertale" + string(global.filechoice) + ".ini"))
+@ 184 4
++                ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
++                fsx = ini_read_real("General", "fun", 0);
++                var dosave = 0;
++                if (fsx == 66 && global.flag[5] == 66)
++                {
++                    gox = 1;
++                    global.flag[5] = 0;
++                    ini_write_real("General", "fun", 0);
++                    dosave = 1;
++                }
++                ossafe_ini_close();
++                ossafe_savedata_save();
+@ 189 2
+@ 192 8
++        if (!scr_ap_doorlock_check(room_get_name(room), room_get_name(room_water11)))
++        {
++            if (gox == 1)
++            {
++                room_goto(room_water_fakehallway);
++            }
++            if (gox == 0)
++            {
++                room_goto(room_water11);
++            }
++        }

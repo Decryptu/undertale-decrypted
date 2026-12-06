@@ -1,0 +1,45 @@
+# vanilla 0b3f45408e2ebda186cb1d6ce3678b25b2d740e7ab4e6979cf43d3558b7719ab
+@ 2 0
++fakeindex = image_index;
+@ 14 0
++index = 0;
++receiving = 1;
+@ 34 0
++canshowtext = 0;
+@ 35 0
++dslst = ds_list_create();
+@ 46 1
++        if (global.entrance == 1 && instance_exists(obj_markerA))
+@ 51 1
++        if (global.entrance == 2 && instance_exists(obj_markerB))
+@ 56 1
++        if (global.entrance == 4 && instance_exists(obj_markerC))
+@ 61 1
++        if (global.entrance == 5 && instance_exists(obj_markerD))
+@ 66 1
++        if (global.entrance == 18 && instance_exists(obj_markerr))
+@ 71 1
++        if (global.entrance == 19 && instance_exists(obj_markers))
+@ 76 1
++        if (global.entrance == 20 && instance_exists(obj_markert))
+@ 81 1
++        if (global.entrance == 21 && instance_exists(obj_markeru))
+@ 86 1
++        if (global.entrance == 22 && instance_exists(obj_markerv))
+@ 91 1
++        if (global.entrance == 23 && instance_exists(obj_markerw))
+@ 96 1
++        if (global.entrance == 24 && instance_exists(obj_markerX))
+@ 101 0
++        if (global.entrance == 999 && instance_exists(obj_quickwarp_room_obj))
++        {
++            x = obj_quickwarp_room_obj.x;
++            y = obj_quickwarp_room_obj.y;
++        }
+@ 103 0
++showingitem = 0;
+@ 138 0
++if (!file_exists("file9"))
++{
++    scr_tempsave();
++}

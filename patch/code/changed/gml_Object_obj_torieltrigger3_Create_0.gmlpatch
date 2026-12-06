@@ -1,0 +1,6 @@
+# vanilla 9c7bd8cd6991210fc315fed8f57461a8a7c9777a8e8d6bcd4d4bc4bf15228070
+@ 5 0
++{
++    instance_destroy();
++}
++if (global.roomrando == 1)

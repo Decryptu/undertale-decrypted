@@ -1,0 +1,27 @@
+# vanilla ca91e26143fc72d1ce5ee21fd9f1f8940d7de5b9c41eec1426426501f00bd827
+@ 1 2
++if (argument2 == -5)
+@ 4 1
++    for (i = argument0; i < (global.magic_storage_length - 1); i += 1)
++    {
++        global.magic_storage[i] = global.magic_storage[i + 1];
++    }
++    global.magic_storage_length -= 1;
++    global.magic_storage[global.magic_storage_length] = 0;
++}
++else if (argument2 == -1)
++{
++    for (i = argument0; i < (global.item_storage_length - 1); i += 1)
++    {
++        global.item_storage[i] = global.item_storage[i + 1];
++    }
++    global.item_storage_length -= 1;
++    global.item_storage[global.item_storage_length] = 0;
++}
++else
++{
++    global.flag[argument2 + 10] = argument1;
++    for (i = argument0; i < 10; i += 1)
++    {
++        global.flag[i + argument2] = global.flag[i + argument2 + 1];
++    }

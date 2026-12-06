@@ -1,0 +1,305 @@
+# vanilla 3ec1747684eb4dc288f465a458977333979a9480023f4ca2e8c41efd5d01e931
+@ 3 0
++global.alt_paths = 1;
+@ 4 0
++global.item_menu_type = 0;
+@ 5 0
++global.temflake = 0;
++global.ruinsplot = 0;
++global.orange_active = 0;
++global.snowdinplot = 0;
++global.room_has_locked_door = 0;
++global.waterfallplot = 0;
++global.hotlandplot = 0;
++global.coreplot = 0;
++global.tensionselect = 0;
++global.tension = 0;
++global.orange_spell_active = 0;
++global.cyan_spell_active = 0;
++global.cyan_spell_timer = 0;
++global.frozen_time = -999;
++global.item_small_info = undefined;
++global.item_small_info[1] = '* "Monster Candy" - Heals 10 HP';
++global.item_small_info[2] = '* "Croquet Roll" - Heals 15 HP';
++global.item_small_info[3] = '* "Stick" - Weapon AT 0';
++global.item_small_info[4] = '* "Bandage" - Heals 10 HP';
++global.item_small_info[5] = '* "Rock Candy" - Heals 1 HP';
++global.item_small_info[6] = '* "Pumpkin Rings" - Heals 8 HP';
++global.item_small_info[7] = '* "Spider Donut" - Heals 12 HP';
++global.item_small_info[8] = '* "Stoic Onion" - Heals 5 HP';
++global.item_small_info[9] = '* "Ghost Fruit" - Heals 16 HP';
++global.item_small_info[10] = '* "Spider Cider" - Heals 24 HP';
++global.item_small_info[11] = '* "Butterscotch Pie" - All HP';
++global.item_small_info[12] = '* "Faded Ribbon" - Armor DF 3';
++global.item_small_info[13] = '* "Toy Knife" - Weapon AT 3';
++global.item_small_info[14] = '* "Tough Glove" - Weapon AT 5';
++global.item_small_info[15] = '* "Manly Bandanna" - Armor DF 7';
++global.item_small_info[16] = '* "Snowman Piece" - Heals 45 HP';
++global.item_small_info[17] = '* "Nice Cream" - Heals 15 HP';
++global.item_small_info[18] = '* "Puppydough Icecream" - Heals 28 HP';
++global.item_small_info[19] = '* "Bisicle" - Heals 11 HP';
++global.item_small_info[20] = '* "Unisicle" - Heals 11 HP';
++global.item_small_info[21] = '* "Cinnamon Bunny" - Heals 22 HP';
++global.item_small_info[22] = '* "Temmie Flakes" - Heals 2 HP';
++global.item_small_info[23] = '* "Abandoned Quiche" - Heals 34 HP';
++global.item_small_info[24] = '* "Old Tutu" - Armor DF 10';
++global.item_small_info[25] = '* "Ballet Shoes" - Wpn AT 7';
++global.item_small_info[26] = '* "Punch Card" - Battle Item';
++global.item_small_info[27] = '* "Annoying Dog" - Dog';
++global.item_small_info[28] = '* "Dog Salad" - Heals ?? HP';
++global.item_small_info[29] = '* "Dog Residue" - Dog Item';
++global.item_small_info[30] = '* "Dog Residue" - Dog Item';
++global.item_small_info[31] = '* "Dog Residue" - Dog Item';
++global.item_small_info[32] = '* "Dog Residue" - Dog Item';
++global.item_small_info[33] = '* "Dog Residue" - Dog Item';
++global.item_small_info[34] = '* "Dog Residue" - Dog Item';
++global.item_small_info[35] = '* "Astronaut Food" - Heals 21 HP';
++global.item_small_info[36] = '* "Instant Noodles" - Heals HP';
++global.item_small_info[37] = '* "Crab Apple" - Heals 18 HP';
++global.item_small_info[38] = '* "Hot Dog...?" - Heals 20 HP';
++global.item_small_info[39] = '* "Hot Cat" - Heals 21 HP';
++global.item_small_info[40] = '* "Glamburger" - Heals 27 HP';
++global.item_small_info[41] = '* "Sea Tea" - Heals 10 HP#* Up SPEED';
++global.item_small_info[42] = '* "Starfait" - Heals 14 HP';
++global.item_small_info[43] = '* "Legendary Hero" - Heals 40 HP#* Up ATK';
++global.item_small_info[44] = '* "Cloudy Glasses" - Armor DF 6#* Up INV';
++global.item_small_info[45] = '* "Torn Notebook" - Weapon AT 2#* Up INV';
++global.item_small_info[46] = '* "Stained Apron" - Armor DF 11#* Passive HP';
++global.item_small_info[47] = '* "Burnt Pan" - Weapon AT 10#* Improved healing';
++global.item_small_info[48] = '* "Cowboy Hat" - Armor DF 12#* Up ATK';
++global.item_small_info[49] = '* "Empty Gun" - Weapon AT 12';
++global.item_small_info[50] = '* "Heart Locket" - Armor DF 15';
++global.item_small_info[51] = '* "Worn Dagger" - Weapon AT 15';
++global.item_small_info[52] = '* "Real Knife" - Weapon AT 99';
++global.item_small_info[53] = '* "The Locket" - Armor DF 99';
++global.item_small_info[54] = '* "Bad Memory" - Hurts 1 HP';
++global.item_small_info[55] = '* "Dream" - Heals 12 HP';
++global.item_small_info[56] = '* "Undyne' + "'" + 's Letter" - Unique';
++global.item_small_info[57] = '* "Undyne' + "'" + 's Letter EX" - Unique';
++global.item_small_info[58] = '* "Popato Chisps" - Heals 13 HP';
++global.item_small_info[59] = '* "Junk Food" - Heals 17 HP';
++global.item_small_info[60] = '* "Mystery Key" - Unique';
++global.item_small_info[61] = '* "Face Steak" - Heals 60 HP';
++global.item_small_info[62] = '* "Hush Puppy" - Heals 65 HP';
++global.item_small_info[63] = '* "Snail Pie" - Heals Some HP';
++global.item_small_info[64] = '* "temy armor" - Armor DF 20#* Up ATK and INV, passive HP';
+@ 8 20
+@ 29 0
++global.fakeplot = 0;
+@ 30 0
++global.shownroute = 0;
++global.secret_flags = undefined;
++for (var i = 0; i < 99; i++)
++{
++    global.secret_flags = 0;
++}
++global.freeze_length = 60;
++global.unlocked_buttons = undefined;
++for (var i = 0; i < 99; i++)
++{
++    global.unlocked_buttons[i] = 0;
++}
++global.bought_shops = undefined;
++for (var i = 0; i < 999; i++)
++{
++    global.bought_shops[i] = 0;
++}
++global.saw_warp_text = 0;
++global.item_storage_length = 0;
++global.item_storage = undefined;
++global.magic_storage_length = 0;
++global.magic_storage = undefined;
++global.team_players_length = 0;
++global.team_players = undefined;
+@ 35 0
++global.linkeddeath = 0;
+@ 36 0
++global.rt = -99;
++global.lvrando = 0;
++global.statrando = 0;
++global.gotlv = 1;
+@ 38 0
++global.introchara = 0;
+@ 44 0
++global.totalpieces = 0;
+@ 47 0
++possible_weapon_names = undefined;
++possible_armor_names = undefined;
++possible_weapon_desc = undefined;
++possible_armor_desc = undefined;
++possible_weapon_names[0] = "Knife";
++possible_armor_names[0] = "Badge";
++possible_weapon_desc[0] = "* Does stuff.";
++possible_armor_desc[0] = "* Does stuff.";
++global.generated_item_names = undefined;
++global.generated_item_desc = undefined;
++global.generated_item_stats = undefined;
++for (var i = 0; i < 200; i++)
++{
++    global.generated_item_names = possible_weapon_names[irandom(array_length_1d(possible_weapon_names) - 1)];
++    global.generated_item_desc = possible_weapon_desc[irandom(array_length_1d(possible_weapon_desc) - 1)];
++    global.generated_item_stats = irandom_range(2, 50);
++}
++for (var i = 200; i < 400; i++)
++{
++    global.generated_item_names = possible_armor_names[irandom(array_length_1d(possible_armor_names) - 1)];
++    global.generated_item_desc = possible_armor_desc[irandom(array_length_1d(possible_armor_desc) - 1)];
++    global.generated_item_stats = irandom_range(2, 50);
++}
++global.gotcheck = undefined;
++for (var i = 0; i < 9999; i++)
++{
++    global.gotcheck[i] = "-1";
++}
++global.gotsavedcheck = undefined;
++for (var i = 0; i < 9999; i++)
++{
++    global.gotsavedcheck[i] = "-1";
++}
++global.gotnegacheck = undefined;
++for (var i = 0; i < 9999; i++)
++{
++    global.gotnegacheck[i] = "-9999";
++}
+@ 48 1
++for (var i = 0; i < 8; i += 1)
+@ 51 1
+@ 58 1
++for (var i = 0; i < 24; i += 1)
+@ 62 1
++for (var i = 0; i < 99; i += 1)
+@ 67 1
++for (var i = 0; i <= 999; i += 1)
+@ 71 1
++global.flag[300] = 0;
+@ 74 0
++global.roomrando = 0;
+@ 83 1
++for (var i = 0; i < 3; i += 1)
+@ 104 0
++global.spelled = 0;
+@ 153 2
++global.phone[0] = 222;
++global.phone[1] = 224;
+@ 164 2
++global.menuchoice[2] = 1;
++global.menuchoice[3] = 1;
++global.menuchoice[4] = 0;
++global.menuchoice[5] = 0;
++global.menuchoice[6] = 0;
++global.losstension = 0;
++global.menuchoice[7] = 0;
+@ 170 1
++global.filechoice = "file" + string(global.whatfile);
+@ 178 0
++global.tension = 0;
++global.maxtension = 250;
+@ 179 0
++global.gotplot = undefined;
++for (var i = 0; i < 99; i += 1)
++{
++    global.gotplot[i] = "False";
++}
++global.custom_savedata = undefined;
++for (var i = 0; i < 999; i += 1)
++{
++    global.custom_savedata[i] = 0;
++}
++global.warp_savedata = undefined;
++for (var i = 0; i < 99; i += 1)
++{
++    global.warp_savedata[i] = -1;
++}
++global.warp_name_savedata = undefined;
++for (var i = 0; i < 99; i += 1)
++{
++    global.warp_name_savedata[i] = "";
++}
++global.pieces = 0;
++global.geno = 0;
++global.sprites = undefined;
++global.spritesId = undefined;
++global.sprites[0] = 0;
++global.spritesId[0] = 0;
++var names = undefined;
++names[0] = "";
++var file_name = file_find_first("Custom Sprites\*", 16);
++while (file_name != "")
++{
++    names[array_length_1d(names)] = file_name;
++    file_name = file_find_next();
++}
++file_find_close();
++for (var ee = 1; ee < array_length_1d(names); ee++)
++{
++    var allfolders = undefined;
++    allfolders[0] = "";
++    var allfoldersname = undefined;
++    allfoldersname[0] = "";
++    file_name = file_find_first("Custom Sprites\" + names[ee] + "\*", 16);
++    while (file_name != "")
++    {
++        allfolders[array_length_1d(allfolders)] = "Custom Sprites\" + names[ee] + "\" + file_name;
++        allfoldersname[array_length_1d(allfoldersname)] = file_name;
++        global.debug2 = file_name;
++        file_name = file_find_next();
++    }
++    file_find_close();
++    var allsprites = undefined;
++    allsprites[0] = "";
++    var allspritesname = undefined;
++    allspritesname[0] = "";
++    var allspriteslength = undefined;
++    allspriteslength[0] = "";
++    for (var i = 1; i < array_length_1d(allfolders); i++)
++    {
++        var createdFile = "";
++        file_name = file_find_first(allfolders[i] + "\" + "*.png", 0);
++        var lnspr = 1;
++        var sprs = sprite_add(allfolders[i] + "\" + file_name, 1, false, false, 0, 0);
++        file_name = file_find_next();
++        while (file_name != "")
++        {
++            var addingspr = sprite_add(allfolders[i] + "\" + file_name, 1, false, false, 0, 0);
++            sprite_merge(sprs, addingspr);
++            sprite_delete(addingspr);
++            lnspr += 1;
++            file_name = file_find_next();
++        }
++        sprite_save_strip(sprs, allfoldersname[i] + "_" + names[ee] + ".png");
++        createdFile = string_replace(allfoldersname[i], "_" + names[ee], "") + ".png";
++        sprite_delete(sprs);
++        allspriteslength[array_length_1d(allsprites)] = lnspr;
++        allsprites[array_length_1d(allsprites)] = string_replace(createdFile, ".png", "") + "_" + names[ee] + ".png";
++        allspritesname[array_length_1d(allspritesname)] = createdFile;
++        file_find_close();
++    }
++    for (var i = 1; i < array_length_1d(allsprites); i++)
++    {
++        file_name = allsprites[i];
++        var asset_name = string_replace(allspritesname[i], ".png", "");
++        global.debug1 = asset_name;
++        if (sprite_exists(asset_get_index(asset_name)))
++        {
++            var asset_id = asset_get_index(asset_name);
++            var pastxoff = sprite_get_xoffset(asset_id);
++            var pastyoff = sprite_get_yoffset(asset_id);
++            var pastwidth = sprite_get_width(asset_id);
++            var pastheight = sprite_get_height(asset_id);
++            var pastbboxmode = sprite_get_bbox_mode(1131);
++            var pastbboxleft = sprite_get_bbox_left(asset_id);
++            var pastbboxtop = sprite_get_bbox_top(asset_id);
++            var pastbboxright = sprite_get_bbox_right(asset_id);
++            var pastbboxbottom = sprite_get_bbox_bottom(asset_id);
++            global.sprites[array_length_1d(global.sprites)] = sprite_get_name(asset_id) + "_" + names[ee];
++            global.debug3 = sprite_get_name(asset_id) + "_" + names[ee];
++            global.spritesId[array_length_1d(global.spritesId)] = sprite_add(file_name, allspriteslength[i], false, false, sprite_get_xoffset(asset_id), sprite_get_yoffset(asset_id));
++            var proportionx = (sprite_get_width(global.spritesId[array_length_1d(global.spritesId) - 1]) - pastwidth) / 2;
++            var proportiony = sprite_get_height(global.spritesId[array_length_1d(global.spritesId) - 1]) - pastheight;
++            sprite_set_offset(global.spritesId[array_length_1d(global.spritesId) - 1], pastxoff + proportionx, pastyoff + proportiony);
++            sprite_set_bbox_mode(global.spritesId[array_length_1d(global.spritesId) - 1], 2);
++            sprite_set_bbox(global.spritesId[array_length_1d(global.spritesId) - 1], pastbboxleft + proportionx, pastbboxtop + proportiony, pastbboxright + proportionx, pastbboxbottom + proportiony);
++        }
++        file_delete(file_name);
++    }
++}

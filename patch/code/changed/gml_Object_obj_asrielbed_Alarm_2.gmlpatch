@@ -1,0 +1,3 @@
+# vanilla d45ed74e5ae77ebe0d8c30e7a430527ef6af20a761149c45e31a351153c18845
+@ 59 1
++    if (global.flag[103] == 0)

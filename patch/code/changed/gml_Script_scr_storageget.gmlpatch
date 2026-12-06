@@ -1,0 +1,36 @@
+# vanilla ef14073e934d279d07ec1a2e7d2a5f719b47c8a03d698ceb82b5983f5bb9fdbc
+@ 4 2
++if (argument1 == -1)
+@ 7 1
++    if (argument0 > 0)
+@ 9 2
++        global.item_storage[global.item_storage_length] = argument0;
++        global.item_storage_length += 1;
+@ 12 1
++}
++else if (argument1 == -5)
++{
++    global.magic_storage[global.magic_storage_length] = argument0;
++    global.magic_storage_length += 1;
++}
++else
++{
++    global.flag[argument1 + 10] = 999;
++    while (loop == 1)
+@ 14 2
++        if (global.flag[i + argument1] == 0)
++        {
++            global.flag[i + argument1] = argument0;
++            break;
++        }
++        else if (i == 10)
++        {
++            script_execute(scr_itemnospace);
++            break;
++        }
++        else
++        {
++            i += 1;
++            continue;
++        }
+@ 17 1

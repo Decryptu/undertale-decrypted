@@ -1,0 +1,15 @@
+# vanilla a9866dd96aeebd6a5de9a3520181a92c37a12a069fa0bdfe903189f36f1f9111
+@ 13 3
++if (global.unlocked_buttons[19] == 1)
++{
++    draw_line_width((x - (cos(t) * r)) + (-sin(t) * r), y + (sin(t) * r) + (-cos(t) * r), x + (-cos(t) * r) + (sin(t) * r), y + (sin(t) * r) + (cos(t) * r), 3);
++    draw_set_color(x_blue);
++    draw_line_width((x - (cos(t) * r)) + (-sin(t) * r), y + (sin(t) * r) + (-cos(t) * r), x + ((-cos(t - 0.2) * r) / 2) + ((sin(t - 0.2) * r) / 2), y + ((sin(t - 0.2) * r) / 2) + ((cos(t - 0.2) * r) / 2), 3);
++}
+@ 132 1
++if (global.unlocked_buttons[19] == 1)
+@ 134 1
++    if (col != -4)
++    {
++        event_user(4);
++    }

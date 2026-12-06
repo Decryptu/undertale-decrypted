@@ -1,0 +1,18 @@
+# vanilla 8ad7bca7520fe3e5b8632e493b92c48106e3df5ea6910dd7c73faa337041c068
+@ 2 1
++if (global.geno == 1)
+@ 5 60
+@ 69 1
++    mrd = 1;
++}
++if (global.flag[26] <= -999)
++{
++    mrd = 0;
++}
++if (mrd == 1 && global.geno != 1)
++{
++    mrd = 0;
++}
++if (global.flag[27] != 0)
++{
++    mrd = 0;

@@ -1,0 +1,13 @@
+# vanilla cb0dea00e8a71cf79dcc13e9845c57b2dff6b6f7c32dbf6d390d86e4c0f13575
+@ 20 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 304 1
++    if (global.plot < 43)
++    {
++        global.plot = 43;
++    }
+@ 471 1
++    if (global.plot < 43)
++    {
++        global.plot = 43;
++    }

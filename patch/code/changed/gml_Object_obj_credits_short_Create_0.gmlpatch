@@ -1,0 +1,8 @@
+# vanilla 4e171b81452074fd2055d07a11980c09803e3a99d36b26bf7760b58720e06bb4
+@ 7 4
++global.filechoice = "file" + string(global.whatfile);
++ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 14 0
++file_delete("undertalefile666.ini");
+@ 15 0
++file_text_close(file_text_open_write("neutral.victory"));

@@ -1,0 +1,6 @@
+# vanilla 4a6dda136739a31cb731932de41f9e083bff43ff2767cc792a48300b586e89a1
+@ 13 1
++if (room == room_fire_hotelfront_1)
+@ 16 11
+@ 32 1
++if (scr_murderlv())

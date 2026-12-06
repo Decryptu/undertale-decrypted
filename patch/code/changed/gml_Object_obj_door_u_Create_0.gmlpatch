@@ -1,0 +1,61 @@
+# vanilla ff0ca518ad2fa241c3a33bc3d73608fc6fddd18136d6020b0a5d784c8980e084
+@ 2 0
++my_wall = instance_create(x, y, obj_lockbox_wall);
++my_wall.image_xscale = image_xscale;
++my_wall.image_yscale = image_yscale;
++if (room == room_tundra_town)
++{
++    my_wall.second_room_id = 74;
++}
++if (room == room_tundra_library)
++{
++    my_wall.second_room_id = 68;
++}
++if (room == room_water13)
++{
++    my_wall.second_room_id = 97;
++}
++if (room == room_water12)
++{
++    my_wall.second_room_id = 273;
++}
++if (room == room_fire7)
++{
++    my_wall.second_room_id = 151;
++}
++if (room == room_fire9)
++{
++    my_wall.second_room_id = 148;
++}
++if (room == room_fire_core_center)
++{
++    my_wall.second_room_id = 200;
++}
++if (room == room_fire_core_top)
++{
++    my_wall.second_room_id = 204;
++}
++if (room == room_fire_core_branch)
++{
++    my_wall.second_room_id = 203;
++}
++if (room == room_fire_core_bottomright)
++{
++    my_wall.second_room_id = 196;
++}
++if (room == room_truelab_hall3)
++{
++    my_wall.second_room_id = 260;
++}
++if (room == room_truelab_fan)
++{
++    my_wall.second_room_id = 254;
++}
++if (room == room_fire_core_premett)
++{
++    my_wall.second_room_id = 189;
++}
++if (room == room_fire_core1)
++{
++    my_wall.second_room_id = 210;
++}

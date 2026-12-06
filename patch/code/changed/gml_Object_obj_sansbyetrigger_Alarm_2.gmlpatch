@@ -1,0 +1,8 @@
+# vanilla 3d268f21301c238b88b56b4b0482cea678efa19cd8076210e48aa4f0d6bfabc4
+@ 1 1
++if (global.plot < 37)
++{
++    global.plot = 37;
++}
+@ 3 1
++if (scr_murderlv())

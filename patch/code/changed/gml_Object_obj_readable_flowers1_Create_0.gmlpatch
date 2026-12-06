@@ -1,0 +1,7 @@
+# vanilla e6b6c28f293bfc16dde841759870084bbbd6041b020dc0b5af744d93c908237f
+@ 4 0
++caster_stop(global.batmusic);
++caster_free(global.batmusic);
++caster_stop(global.currentsong);
++caster_free(global.currentsong);
++global.flag[15] = 0;

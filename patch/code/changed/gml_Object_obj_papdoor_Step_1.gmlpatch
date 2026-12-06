@@ -1,0 +1,3 @@
+# vanilla 2e0f592fe482fc67f376903c8f7a367c5f8b441687bfb733e4a5eb51d7489d3e
+@ 1 1
++if (dooract == 1 && !scr_ap_doorlock_check(room_get_name(room), room_get_name(room_tundra_paproom)))

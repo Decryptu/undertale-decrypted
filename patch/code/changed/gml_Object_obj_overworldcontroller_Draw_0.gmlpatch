@@ -1,0 +1,691 @@
+# vanilla 1dbd8a96e08f3358cc186fd5afda9efb27c2e1dbd1fb96902b36789cf7f488d0
+@ 2 0
++var keys_list = 0;
++var keys_info = undefined;
++var keys_name = undefined;
++keys_name[keys_list] = "";
++keys_info[keys_list] = "";
++if (global.item[0] == 0 && global.menuno == 1)
++{
++    global.menuno = 912;
++    global.item_menu_type = 1;
++}
++if (global.gotplot[11] == "True" && global.gotplot[12] == "True")
++{
++    keys_name[keys_list] = "Pair of New Home Keys";
++    keys_info[keys_list] = "  Unlocks the chain in New Home.";
++    keys_list += 1;
++}
++else if (global.pieces > 0)
++{
++    if (global.pieces > 1)
++    {
++        keys_name[keys_list] = "Key Pieces x" + string(global.pieces);
++    }
++    else
++    {
++        keys_name[keys_list] = "Key Piece x1";
++    }
++    keys_info[keys_list] = "  Unlocks the chain in New Home#  once you have all of them.#  You need " + string(global.totalpieces) + " total.";
++    keys_list += 1;
++}
++else if (global.gotplot[11] == "True" || global.gotplot[12] == "True")
++{
++    keys_name[keys_list] = "New Home Key";
++    keys_info[keys_list] = "  Unlocks the chain in New Home once you have the other.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[4] == 1)
++{
++    keys_name[keys_list] = "Ruins Key";
++    keys_info[keys_list] = "  Unlocks the door into The Ruins.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[5] == 1)
++{
++    keys_name[keys_list] = "Snowdin Key";
++    keys_info[keys_list] = "  Unlocks the door into Snowdin.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[6] == 1)
++{
++    keys_name[keys_list] = "Waterfall Key";
++    keys_info[keys_list] = "  Unlocks the door into Waterfall.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[7] == 1)
++{
++    keys_name[keys_list] = "Hotland Key";
++    keys_info[keys_list] = "  Unlocks the door into Hotland.";
++    keys_list += 1;
++}
++if (global.gotplot[3] == "True")
++{
++    keys_name[keys_list] = "Complete Skeleton";
++    keys_info[keys_list] = "  Can be used to access Papyrus's House#  2nd Floor.";
++    keys_list += 1;
++}
++if (global.gotplot[4] == "True")
++{
++    keys_name[keys_list] = "Fish";
++    keys_info[keys_list] = "  Can be used to access Undyne's House.";
++    keys_list += 1;
++}
++if (global.gotplot[5] == "True")
++{
++    keys_name[keys_list] = "Undyne Letter";
++    keys_info[keys_list] = "  Can be slid under the lab door after talking#  to Undyne in Snowdin.";
++    keys_list += 1;
++}
++if (global.gotplot[6] == "True")
++{
++    keys_name[keys_list] = "DT Extractor";
++    keys_info[keys_list] = "  Can be used to access the True Lab.";
++    keys_list += 1;
++}
++if (global.gotplot[7] == "True")
++{
++    keys_name[keys_list] = "Mystery Key";
++    keys_info[keys_list] = "  Unlocks the house beside Napstablook's.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[9] == 1)
++{
++    keys_name[keys_list] = "Jump";
++    keys_info[keys_list] = "  Unlocks the ability to Jump while Blue.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[8] == 1)
++{
++    keys_name[keys_list] = "Bullets";
++    keys_info[keys_list] = "  Unlocks the ability to Shoot while Yellow.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[19] == 1)
++{
++    keys_name[keys_list] = "Shield";
++    keys_info[keys_list] = "  Unlocks the ability to Block while Green.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[20] == 1)
++{
++    keys_name[keys_list] = "Strings";
++    keys_info[keys_list] = "  Unlocks the ability to Swap Strings while Purple.";
++    keys_list += 1;
++}
++if (global.unlocked_buttons[2] == 1)
++{
++    keys_name[keys_list] = "ITEM";
++    keys_info[keys_list] = "  Unlocks the ability use items in battle.";
++    keys_list += 1;
++}
++if (keys_list > 0)
++{
++    keys_list -= 1;
++}
++if (global.menuno == 912)
++{
++    if (keys_list < global.menucoord[1])
++    {
++        global.menucoord[1] = keys_list;
++    }
++}
++if (file_exists("loverando.lv"))
++{
++    global.lvrando = 1;
++}
++if (file_exists("statrando.lv"))
++{
++    global.statrando = 1;
++}
++if (global.charname == "FRCHTS")
++{
++    global.debug = 1;
++}
++if (file_exists("welcometothedead.youdied"))
++{
++    global.hp = 0;
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
++    g_o = ini_read_real("General", "Gameover", 0);
++    ossafe_ini_close();
++    audio_stop_all();
++    caster_stop(all);
++    caster_free(all);
++    global.linkeddeath = 1;
++    if (instance_exists(obj_mainchara))
++    {
++        global.myxb = obj_mainchara.x;
++        global.myyb = obj_mainchara.y;
++    }
++    file_delete("welcometothedead.youdied");
++    room_goto(room_gameover);
++}
++if (global.debug == 1)
++{
++    if (keyboard_check(ord("R")))
++    {
++        xx = view_xview[view_current];
++        yy = view_yview[view_current] + 10;
++        scr_setfont(fnt_small);
++        scr_draw_text_outlined("ROOM: " + room_get_name(room), xx, yy, 16777215);
++        scr_draw_text_outlined("Current Plot: " + string(global.plot), xx, yy + 10, 16777215);
++        scr_draw_text_outlined("Ruins Plot: " + string(global.ruinsplot), xx, yy + 20, 16777215);
++        scr_draw_text_outlined("Snowdin Plot: " + string(global.snowdinplot), xx, yy + 30, 16777215);
++        scr_draw_text_outlined("Waterfall Plot: " + string(global.waterfallplot), xx, yy + 40, 16777215);
++        scr_draw_text_outlined("Hotland Plot: " + string(global.hotlandplot), xx, yy + 50, 16777215);
++        scr_draw_text_outlined("New Home Plot: " + string(global.coreplot), xx, yy + 60, 16777215);
++    }
++    if (keyboard_check(ord("P")))
++    {
++        if (keyboard_check(ord("E")))
++        {
++            if (keyboard_check_pressed(ord("Z")))
++            {
++                global.flag[493] = 10;
++                global.flag[7] = 0;
++                global.gotplot[6] = "True";
++                global.hotlandplot = -999;
++                global.plot = 990;
++                room_goto(room_fire_lab1);
++            }
++        }
++    }
++    if (keyboard_check_pressed(vk_numpad7))
++    {
++        if (instance_exists(obj_mainchara))
++        {
++            obj_mainchara.x = mouse_x - 10;
++            obj_mainchara.y = mouse_y - 16;
++        }
++    }
++}
++if (global.interact == 0 && global.menuno == -1 && (global.roomrando == 1 || global.room_has_locked_door == 1))
++{
++    if (keyboard_check_pressed(ord("W")))
++    {
++        global.menuno = -1;
++        global.interact = 1;
++        global.menucoord[4] = 0;
++        myinteract = 5;
++        var ii = instance_create(0, 0, obj_itemswapper);
++        ii.spec = 0;
++        ii.boxtype = 777;
++    }
++}
++if (global.roomrando == 1)
++{
++    if (global.plot > global.custom_savedata[0])
++    {
++        global.custom_savedata[0] = global.plot;
++    }
++    if (global.plot < global.custom_savedata[0])
++    {
++        global.plot = global.custom_savedata[0];
++    }
++}
++else
++{
++    if (global.ruinsplot == -999 && global.plot > global.custom_savedata[0])
++    {
++        global.custom_savedata[0] = global.plot;
++    }
++    if (global.snowdinplot == -999 && global.plot > global.custom_savedata[1])
++    {
++        global.custom_savedata[1] = global.plot;
++    }
++    if (global.waterfallplot == -999 && global.plot > global.custom_savedata[2])
++    {
++        global.custom_savedata[2] = global.plot;
++    }
++    if (global.hotlandplot == -999 && global.plot > global.custom_savedata[3])
++    {
++        global.custom_savedata[3] = global.plot;
++    }
++    if (global.coreplot == -999 && global.plot > global.custom_savedata[4])
++    {
++        global.custom_savedata[4] = global.plot;
++    }
++    if (global.ruinsplot == -999 && global.plot < global.custom_savedata[0])
++    {
++        global.plot = global.custom_savedata[0];
++    }
++    if (global.snowdinplot == -999 && global.plot < global.custom_savedata[1])
++    {
++        global.plot = global.custom_savedata[1];
++    }
++    if (global.waterfallplot == -999 && global.plot < global.custom_savedata[2])
++    {
++        global.plot = global.custom_savedata[2];
++    }
++    if (global.hotlandplot == -999 && global.plot < global.custom_savedata[3])
++    {
++        global.plot = global.custom_savedata[3];
++    }
++    if (global.coreplot == -999 && global.plot < global.custom_savedata[4])
++    {
++        global.plot = global.custom_savedata[4];
++    }
++}
+@ 12 4
+@ 21 1
++        if (global.menuno == 1 || global.menuno == 5 || global.menuno == 6 || global.menuno == 912)
+@ 45 1
++        if (global.menuno == 1 || global.menuno == 5 || global.menuno == 6 || global.menuno == 912)
+@ 92 4
+@ 98 1
++            if (global.item[0] == 0)
++            {
++                draw_text(42 + xx0, 84 + yy, "KEYS");
++            }
++            else
++            {
++                draw_text(42 + xx0, 84 + yy, scr_gettext("field_menu_item"));
++            }
+@ 111 1
++            key_item_scrolling_offset = 0;
++            for (var i = 0; i < 8; i += 1)
+@ 118 0
++            draw_set_color(c_white);
++            draw_rectangle(94 + xx, (16 + yy) - 25, 266 + xx, 17 + yy, false);
++            draw_rectangle(view_xview[view_current] + 16, view_yview[view_current] + 160 + 36, view_xview[view_current] + 304, view_yview[view_current] + 235, false);
++            draw_set_color(c_black);
++            draw_rectangle(97 + xx, ((16 + yy) - 25) + 3, (266 + xx) - 3, (17 + yy) - 3, false);
++            draw_rectangle(view_xview[view_current] + 19, view_yview[view_current] + 163 + 36, view_xview[view_current] + 301, view_yview[view_current] + 232, false);
++            draw_set_color(c_white);
++            draw_text(view_xview[view_current] + 16 + 4, view_yview[view_current] + 160 + 36 + 4, global.item_small_info[global.item[global.menucoord[1]]]);
++            draw_set_halign(fa_left);
++            draw_set_color(c_yellow);
++            draw_text(97 + xx + 4, ((16 + yy) - 25) + 4, "ITEM");
++            draw_set_color(c_white);
++            draw_set_halign(fa_right);
++            draw_text((265 + xx) - 4, ((16 + yy) - 25) + 4, "KEYS");
++            draw_set_halign(fa_left);
++            draw_set_color(c_white);
++        }
++        else if (global.menuno == 912)
++        {
++            for (var i = key_item_scrolling_offset; i < (keys_list + 1) && i < (9 + key_item_scrolling_offset); i += 1)
++            {
++                draw_text(116 + xx, 22 + yy + ((i - key_item_scrolling_offset) * 16), keys_name[i]);
++            }
++            draw_set_color(c_white);
++            draw_rectangle(94 + xx, (16 + yy) - 25, 266 + xx, 17 + yy, false);
++            draw_rectangle(view_xview[view_current] + 16, (view_yview[view_current] + 160 + 36) - 16, view_xview[view_current] + 304, view_yview[view_current] + 235, false);
++            draw_set_color(c_black);
++            draw_rectangle(97 + xx, ((16 + yy) - 25) + 3, (266 + xx) - 3, (17 + yy) - 3, false);
++            draw_rectangle(view_xview[view_current] + 19, (view_yview[view_current] + 163 + 36) - 16, view_xview[view_current] + 301, view_yview[view_current] + 232, false);
++            draw_set_color(c_white);
++            draw_text(view_xview[view_current] + 16 + 4, ((view_yview[view_current] + 160 + 36) - 16) + 4, keys_info[global.menucoord[1] + key_item_scrolling_offset]);
++            draw_set_color(c_white);
++            draw_set_halign(fa_left);
++            if (global.item[0] == 0)
++            {
++                draw_set_color(c_gray);
++            }
++            draw_text(97 + xx + 4, ((16 + yy) - 25) + 4, "ITEM");
++            draw_set_halign(fa_right);
++            draw_set_color(c_yellow);
++            draw_text((265 + xx) - 4, ((16 + yy) - 25) + 4, "KEYS");
++            draw_set_halign(fa_center);
++            draw_set_color(c_white);
++            scr_setfont(fnt_small);
++            if (key_item_scrolling_offset > 0)
++            {
++                draw_sprite_ext(spr_tilearrow, 0, (xx + 162 + 116) - 32, (yy + 40) - 10, 1, 1, 90, c_white, 1);
++            }
++            if ((key_item_scrolling_offset + 9) <= keys_list)
++            {
++                draw_sprite_ext(spr_tilearrow, 0, (xx + 162 + 116) - 32, (yy + 40 + 144) - 16 - 8, 1, 1, -90, c_white, 1);
++            }
++            draw_text(xx + 184, ((16 + yy) - 25) + 4, "HOLD C TO SCROLL");
++            scr_setfont(fnt_maintext);
++            draw_set_halign(fa_left);
++        }
++        else
++        {
++            key_item_scrolling_offset = 0;
++            draw_set_halign(fa_center);
++            scr_setfont(fnt_small);
++            var xx_draw = xx + (view_wview[view_current] / 2);
++            var yy_draw = 210 + yy;
++            scr_draw_text_outlined("Press Q outside the menu to encounter something if possible.#Press V to receive items.", xx_draw, yy_draw, 16777215);
++            scr_setfont(fnt_maintext);
++            draw_set_halign(fa_left);
+@ 122 1
++        for (var i = 0; i < 7; i += 1)
+@ 130 1
++        for (var i = 0; i < 8; i += 1)
+@ 138 1
++        for (var i = 0; i < 10; i += 1)
+@ 167 0
++        if (keyboard_check(ord("U")))
++        {
++            if (keyboard_check(ord("Y")))
++            {
++                if (keyboard_check(ord("J")))
++                {
++                    global.debug = 1;
++                }
++                if (keyboard_check(ord("T")))
++                {
++                    global.debug = 0;
++                }
++            }
++        }
+@ 168 1
++        draw_text(stat_x, lv_y - 16, "LV " + string(global.lv));
+@ 180 1
++        if (scr_murderlv())
+@ 198 0
++        var currentlevel = global.lv;
++        if (global.lvrando)
++        {
++            if (global.xp < 10)
++            {
++                global.lv = 1;
++            }
++            if (global.xp >= 10)
++            {
++                global.lv = 2;
++            }
++            if (global.xp >= 30)
++            {
++                global.lv = 3;
++            }
++            if (global.xp >= 70)
++            {
++                global.lv = 4;
++            }
++            if (global.xp >= 120)
++            {
++                global.lv = 5;
++            }
++            if (global.xp >= 200)
++            {
++                global.lv = 6;
++            }
++            if (global.xp >= 300)
++            {
++                global.lv = 7;
++            }
++            if (global.xp >= 500)
++            {
++                global.lv = 8;
++            }
++            if (global.xp >= 800)
++            {
++                global.lv = 9;
++            }
++            if (global.xp >= 1200)
++            {
++                global.lv = 10;
++            }
++            if (global.xp >= 1700)
++            {
++                global.lv = 11;
++            }
++            if (global.xp >= 2500)
++            {
++                global.lv = 12;
++            }
++            if (global.xp >= 3500)
++            {
++                global.lv = 13;
++            }
++            if (global.xp >= 5000)
++            {
++                global.lv = 14;
++            }
++            if (global.xp >= 7000)
++            {
++                global.lv = 15;
++            }
++            if (global.xp >= 10000)
++            {
++                global.lv = 16;
++            }
++            if (global.xp >= 15000)
++            {
++                global.lv = 17;
++            }
++            if (global.xp >= 25000)
++            {
++                global.lv = 18;
++            }
++            if (global.xp >= 50000)
++            {
++                global.lv = 19;
++            }
++            if (global.xp >= 99999)
++            {
++                global.lv = 20;
++            }
++        }
+@ 278 0
++        if (global.lvrando)
++        {
++            draw_text(stat_x, lv_y, "CHECKED LV " + string(global.lv));
++        }
++        global.lv = currentlevel;
+@ 279 0
++        draw_set_halign(fa_right);
++        progkeys = undefined;
++        progkeys[0] = 77777;
++        if (file_exists("pacifist.route"))
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Goal: Pacifist", 0.5, 0.5, 0);
++        }
++        else if (file_exists("neutral.route"))
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Goal: Neutral", 0.5, 0.5, 0);
++        }
++        else if (file_exists("genocide.route"))
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Goal: Genocide", 0.5, 0.5, 0);
++        }
++        else if (file_exists("all_routes.route"))
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Goal: All Major Routes", 0.5, 0.5, 0);
++        }
++        else
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Goal: Unknown", 0.5, 0.5, 0);
++        }
++        progkeys[array_length_1d(progkeys)] = -1;
++        if (global.rt == 1)
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Route: Pacifist", 0.5, 0.5, 0);
++        }
++        else if (global.rt == 0)
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Route: Neutral", 0.5, 0.5, 0);
++        }
++        else if (global.rt == -1)
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Route: Genocide", 0.5, 0.5, 0);
++        }
++        else
++        {
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Route: Unknown", 0.5, 0.5, 0);
++        }
++        progkeys[array_length_1d(progkeys)] = -1;
++        if (global.rt == -1)
++        {
++            if (file_exists("kill_sanity.flag"))
++            {
++                progkeys[array_length_1d(progkeys)] = -1;
++                draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Ruins killed: " + string(global.flag[202]) + "/" + string(global.unlocked_buttons[10]), 0.5, 0.5, 0);
++                progkeys[array_length_1d(progkeys)] = -1;
++                draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Snowdin killed: " + string(global.flag[203]) + "/" + string(global.unlocked_buttons[11]), 0.5, 0.5, 0);
++                progkeys[array_length_1d(progkeys)] = -1;
++                draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Waterfall killed: " + string(global.flag[204]) + "/" + string(global.unlocked_buttons[12]), 0.5, 0.5, 0);
++                progkeys[array_length_1d(progkeys)] = -1;
++                draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Hotland/Core killed: " + string(global.flag[205]) + "/" + string(global.unlocked_buttons[13]), 0.5, 0.5, 0);
++            }
++        }
++        else if (file_exists("spare_sanity.flag"))
++        {
++            progkeys[array_length_1d(progkeys)] = -1;
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Ruins spared: " + string(global.flag[800]) + "/" + string(global.unlocked_buttons[15]), 0.5, 0.5, 0);
++            progkeys[array_length_1d(progkeys)] = -1;
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Snowdin spared: " + string(global.flag[801]) + "/" + string(global.unlocked_buttons[16]), 0.5, 0.5, 0);
++            progkeys[array_length_1d(progkeys)] = -1;
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Waterfall spared: " + string(global.flag[802]) + "/" + string(global.unlocked_buttons[17]), 0.5, 0.5, 0);
++            progkeys[array_length_1d(progkeys)] = -1;
++            draw_text_transformed(kills_x + 70, (name_y + (array_length_1d(progkeys) * 5)) - 15, "Hotland/Core spared: " + string(global.flag[803]) + "/" + string(global.unlocked_buttons[18]), 0.5, 0.5, 0);
++        }
++        draw_set_halign(fa_left);
+@ 282 1
++        iniread = ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 327 8
++        draw_text(namepos, 80 + yy, "W to open Warp Menu");
++        draw_text(namepos, 90 + yy, "R to choose a new save slot");
+@ 403 0
++        if (keyboard_check_pressed(ord("W")))
++        {
++            global.menuno = -1;
++            global.interact = 1;
++            global.menucoord[4] = 0;
++            myinteract = 5;
++            var ii = instance_create(0, 0, obj_itemswapper);
++            ii.spec = 0;
++            ii.boxtype = 777;
++        }
++        if (keyboard_check_pressed(ord("R")))
++        {
++            game_restart();
++        }
+@ 416 0
++        if (global.language == "ja")
++        {
++            heart_y -= 1;
++        }
++        draw_sprite(spr_heartsmall, 0, 104 + xx, heart_y + yy + (16 * global.menucoord[1]));
++    }
++    if (global.menuno == 912)
++    {
++        var heart_y = 26;
+@ 488 1
++                if (global.item[global.menucoord[1]] != 23 && global.item[global.menucoord[1]] != 27 && global.item[global.menucoord[1]] != 54 && global.item[global.menucoord[1]] != 56 && global.item[global.menucoord[1]] != 57 && (global.item[global.menucoord[1]] < 29 || global.item[global.menucoord[1]] > 34))
+@ 497 0
++                    }
++                    if (global.item[global.menucoord[1]] >= 29 && global.item[global.menucoord[1]] <= 34)
++                    {
++                        totaldogs = 0;
++                        for (var i = 0; i < 8; i++)
++                        {
++                            if (global.item[i] >= 29 && global.item[i] <= 34)
++                            {
++                                totaldogs += 1;
++                            }
++                        }
++                        if (totaldogs > 1)
++                        {
++                            script_execute(scr_writetext, 12, "x", 0, 0);
++                        }
++                        else
++                        {
++                            script_execute(scr_writetext, 0, "* (You refuse to throw the&  Dog Residue away.^1)&* (You don't have any others.)/%%", 0, 0);
++                            dontthrow = 1;
++                        }
+@ 531 0
++                        dontthrow = 1;
++                    }
++                    if (global.item[global.menucoord[1]] == 60)
++                    {
++                        script_execute(scr_writetext, 0, "* (The key is too powerful to&  throw away.^1)&* (It gets the better of you.)/%%", 0, 0);
+@ 596 1
++                global.menuno = 912;
++                global.item_menu_type = 1;
+@ 614 0
++            }
++        }
++        if (global.menuno == 912)
++        {
++            if (keyboard_check(ord("C")))
++            {
++                key_item_scrolling_offset -= 9;
++                if (key_item_scrolling_offset < 0)
++                {
++                    key_item_scrolling_offset = 0;
++                }
++            }
++            else if (global.menucoord[1] > 0)
++            {
++                global.menucoord[1] -= 1;
++                if (global.menucoord[1] < 0)
++                {
++                    key_item_scrolling_offset -= 1;
++                    global.menucoord[1] += 1;
++                    if (key_item_scrolling_offset < 0)
++                    {
++                        key_item_scrolling_offset = 0;
++                    }
++                }
++            }
++            else if (key_item_scrolling_offset > 0)
++            {
++                key_item_scrolling_offset -= 1;
++                if (key_item_scrolling_offset < 0)
++                {
++                    key_item_scrolling_offset = 0;
++                }
+@ 660 0
++        if (global.menuno == 912)
++        {
++            if (keyboard_check(ord("C")))
++            {
++                key_item_scrolling_offset += 9;
++                if (keys_list < (key_item_scrolling_offset + 8))
++                {
++                    key_item_scrolling_offset = keys_list - 8;
++                }
++            }
++            else if (keys_list > (global.menucoord[1] + key_item_scrolling_offset))
++            {
++                global.menucoord[1] += 1;
++                if (global.menucoord[1] >= 9)
++                {
++                    key_item_scrolling_offset += 1;
++                    global.menucoord[1] -= 1;
++                }
++            }
++        }
+@ 702 0
++        else if (global.menuno == 912)
++        {
++            global.menuno = 0;
++            global.item_menu_type = 0;
++        }
+@ 716 0
++        else if (global.menuno == 1 || global.menuno == 912)
++        {
++            global.item_menu_type += 1;
++            global.menucoord[1] = 0;
++            if (global.item_menu_type > 1)
++            {
++                global.item_menu_type = 0;
++            }
++        }
+@ 724 0
++            }
++        }
++        else if (global.menuno == 1 || global.menuno == 912)
++        {
++            global.item_menu_type -= 1;
++            global.menucoord[1] = 0;
++            if (global.item_menu_type < 0)
++            {
++                global.item_menu_type = 1;
+@ 747 0
++if (global.menuno == 1 || global.menuno == 912)
++{
++    if (global.item_menu_type == 0)
++    {
++        global.menuno = 1;
++    }
++    else if (global.item_menu_type == 1)
++    {
++        global.menuno = 912;
++    }
++}

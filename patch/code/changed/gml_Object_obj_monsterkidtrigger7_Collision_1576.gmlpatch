@@ -1,0 +1,13 @@
+# vanilla 9e43b28d66eec560676ac037e1a57e18cc4b8296a987ddad7517ccc884e58621
+@ 6 0
++    if (scr_murderlv() && global.flag[27] == 0)
++    {
++        if ((18 - global.flag[204]) <= 0)
++        {
++            murder = 1;
++        }
++        else
++        {
++            global.flag[26] = -999;
++        }
++    }

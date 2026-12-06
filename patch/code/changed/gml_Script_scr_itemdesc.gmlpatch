@@ -1,0 +1,25 @@
+# vanilla cb450cb8b9b314aaee89d83bd1ed35e7f151a5b2e69b17bc5f2b416eaf09a269
+@ 2 1
++var i = 0;
++while (1)
+@ 4 2
++    if (argument0 < 0)
+@ 7 0
++        var desc = global.generated_item_desc[1 - argument0];
++        global.msg[i] = desc;
++        i++;
+@ 9 1
++    else
++    {
++        var desc = scr_gettext("item_desc_" + string(argument0) + "_" + string(i));
++        if (string_length(desc) == 0)
++        {
++            break;
++        }
++        else
++        {
++            global.msg[i] = desc;
++            i++;
++            continue;
++        }
++    }

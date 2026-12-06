@@ -1,0 +1,108 @@
+# vanilla 869541a6a50f630969ff9c01ea4a88b38e9c7dbab7e50f4a81b86c7d8cb7fe56
+@ 31 1
++for (var i = 0; i < 8; i += 1)
+@ 38 0
++var has_ap_box = 0;
++for (var i = 0; i < 8; i += 1)
++{
++    if (global.phone[i] == 222)
++    {
++        has_ap_box = 1;
++    }
++}
++if (has_ap_box == 0)
++{
++    scr_phoneget(222);
++}
+@ 42 1
++for (var i = 0; i <= 999; i += 1)
+@ 49 1
++for (var i = 0; i < 3; i += 1)
+@ 61 0
++for (var i = 0; i < 9999; i++)
++{
++    global.gotcheck[i] = ossafe_file_text_read_string(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++global.fakeplot = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++for (var i = 0; i < 99; i++)
++{
++    global.gotplot[i] = ossafe_file_text_read_string(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++for (var i = 0; i < 9999; i++)
++{
++    global.gotnegacheck[i] = ossafe_file_text_read_string(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++global.pieces = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.geno = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.gotlv = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.lvrando = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.statrando = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.shownroute = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.rt = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++for (var i = 0; i < 99; i++)
++{
++    global.unlocked_buttons[i] = ossafe_file_text_read_real(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++global.ruinsplot = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.snowdinplot = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.waterfallplot = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.hotlandplot = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.coreplot = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++global.frozen_time = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++for (var i = 0; i < 999; i++)
++{
++    global.custom_savedata[i] = ossafe_file_text_read_real(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++global.item_storage_length = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++for (var i = 0; i < global.item_storage_length; i++)
++{
++    global.item_storage[i] = ossafe_file_text_read_real(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++for (var i = 3; i < 8; i += 1)
++{
++    global.menuchoice[i] = ossafe_file_text_read_real(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++global.magic_storage_length = ossafe_file_text_read_real(myfileid);
++ossafe_file_text_readln(myfileid);
++for (var i = 0; i < global.magic_storage_length; i++)
++{
++    global.magic_storage[i] = ossafe_file_text_read_real(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++for (var i = 0; i < 99; i++)
++{
++    global.warp_savedata[i] = ossafe_file_text_read_real(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++for (var i = 0; i < 99; i++)
++{
++    global.warp_name_savedata[i] = ossafe_file_text_read_string(myfileid);
++    ossafe_file_text_readln(myfileid);
++}
++for (var i = 0; i < 999; i++)
++{
++    global.bought_shops[i] = ossafe_file_text_read_real(myfileid);
++    ossafe_file_text_readln(myfileid);
++}

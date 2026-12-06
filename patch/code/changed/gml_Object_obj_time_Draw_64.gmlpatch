@@ -1,0 +1,12 @@
+# vanilla b08e47b4c0ec9ae6e2c80762ff88145ba1efd5074b211eb29eccfa9c7cdb118f
+@ 1 1
++draw_set_font(fnt_maintext);
++draw_set_color(c_white);
++if (!file_exists("connected"))
+@ 3 1
++    draw_set_color(c_red);
++    draw_set_halign(fa_center);
++    draw_text_transformed(window_get_width() / 2, window_get_height() / 2, "DISCONNECTED FROM SERVER", 4, 4, 0);
++    draw_text_transformed(window_get_width() / 2, (window_get_height() / 2) + 60, "CONNECT THE CLIENT", 4, 4, 0);
+@ 5 2
++    draw_set_halign(fa_left);

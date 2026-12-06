@@ -1,0 +1,5 @@
+# vanilla 73ada2297238ef5c3473b56c524d01b339d1c55ffd6670e96e2d7245ba255937
+@ 3 1
++global.flag[200] = 0;
+@ 18 1
++if (scr_murderlv())

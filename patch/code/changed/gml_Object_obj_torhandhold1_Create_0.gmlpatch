@@ -1,0 +1,6 @@
+# vanilla 67fdb0ddae826425d5cf9d43144a42e93f2878a3f4a358a30e475bcfffe90928
+@ 2 1
++if (global.plot < 7.5)
++{
++    global.plot = 7.5;
++}

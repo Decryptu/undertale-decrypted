@@ -1,0 +1,10 @@
+# vanilla a9752da01c639658920716b0458ed15ee907404f5934dc98dbab841752f17874
+@ 4 1
++    var credits_path = "credits.txt";
+@ 13 2
++        else
++        {
++            creditname[credamt++] = thiscred;
++            file_text_readln(credfile);
++            continue;
++        }

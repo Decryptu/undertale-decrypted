@@ -1,0 +1,17 @@
+# vanilla 5a0c0ac3119c12af936817a4210e0e603c2e2d12d0e48e78c5e3aefd52d94a8c
+@ 72 1
++if (!instance_exists(obj_battler) && t == 10)
+@ 77 1
++        if (global.plot < 51)
++        {
++            global.plot = 51;
++        }
+@ 97 1
++if (!instance_exists(obj_battler) && t == 12)
+@ 101 1
++    if (global.flag[53] == 999 || global.flag[53] == 0 || global.flag[53] == 2)
+@ 133 1
++    if (global.plot < 51)
++    {
++        global.plot = 51;
++    }

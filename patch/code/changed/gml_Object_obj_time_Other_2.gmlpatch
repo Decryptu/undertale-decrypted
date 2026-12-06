@@ -1,0 +1,27 @@
+# vanilla 01b17fdb7926ea654b5e53b1e494e23104aee037ba4defbe592ace0a4b50b42d
+@ 1 0
++global.debug1 = 0;
++global.debug2 = 0;
++global.debug3 = 0;
++ossafe_ini_open("undertalefile666.ini");
++fskip = ini_read_real("FFFFF", "E", -1);
++ftime = ini_read_real("FFFFF", "F", -1);
++ossafe_ini_close();
++sksk = 0;
++if (ftime == 1)
++{
++    sksk = 1;
++    global.whatfile = 666;
++    global.filechoice = "file666";
++    get_integer("What save slot?", 666);
++    show_message("ERROR: Corrupt save data, loading replacement. =)");
++    room_goto(room_f_start);
++}
++else
++{
++    global.whatfile = get_integer("What save slot?", 1);
++    if (global.whatfile < 1 || global.whatfile > 99)
++    {
++        game_end();
++    }
++}

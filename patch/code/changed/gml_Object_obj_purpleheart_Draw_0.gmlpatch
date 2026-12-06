@@ -1,0 +1,18 @@
+# vanilla 9c54349c64629d8b6d36da79e5552f295c3db4a2fc14a98e4c95519e721f9d88
+@ 9 1
++if (global.frozen_time > 0)
++{
++    draw_sprite(spr_heartaqua, image_index, x - 8, y - 8);
++}
++else
++{
++    sprite_index = scr_charasetsprite(sprite_index);
++    draw_sprite(sprite_index, image_index, x, y);
++    sprite_index = pastind;
++    x -= 8;
++    y -= 8;
++    scr_orange_scripts_draw();
++    scr_cyan_scripts_draw();
++    x += 8;
++    y += 8;
++}

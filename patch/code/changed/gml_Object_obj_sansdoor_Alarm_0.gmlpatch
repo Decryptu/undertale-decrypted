@@ -1,0 +1,3 @@
+# vanilla 16d0e93b546bf0a6abe914745f722359e0ed268f42bf2a5959e260409c900599
+@ 7 1
++if (global.flag[497] >= 1 || global.roomrando == 1)

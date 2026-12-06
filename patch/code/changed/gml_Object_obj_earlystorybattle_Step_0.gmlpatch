@@ -1,0 +1,41 @@
+# vanilla 4de14657231239d70e6853037bfdef3eabcc4612ec83436f7ab24fb97a4a6211
+@ 5 5
+@ 12 1
++        if ((global.flag[455] + global.flag[456]) == 1)
++        {
++            global.flag[450] = 1;
++        }
++        if ((global.flag[455] + global.flag[456]) == 2)
++        {
++            global.flag[450] = 2;
++        }
+@ 19 5
+@ 26 1
++        if ((global.flag[455] + global.flag[456]) == 1)
++        {
++            global.flag[450] = 1;
++        }
++        if ((global.flag[455] + global.flag[456]) == 2)
++        {
++            global.flag[450] = 2;
++        }
+@ 33 5
+@ 40 1
++        if ((global.flag[455] + global.flag[456]) == 1)
++        {
++            global.flag[450] = 1;
++        }
++        if ((global.flag[455] + global.flag[456]) == 2)
++        {
++            global.flag[450] = 2;
++        }
+@ 47 5
+@ 54 1
++        if ((global.flag[455] + global.flag[456]) == 1)
++        {
++            global.flag[450] = 1;
++        }
++        if ((global.flag[455] + global.flag[456]) == 2)
++        {
++            global.flag[450] = 2;
++        }

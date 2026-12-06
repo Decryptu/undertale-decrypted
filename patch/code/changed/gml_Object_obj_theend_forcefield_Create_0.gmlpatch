@@ -1,0 +1,6 @@
+# vanilla a5c708d688d5491c8d03ea79b6b361093d0df34ef9f2b2341f63da9e774951fa
+@ 15 0
++if (global.roomrando == 1)
++{
++    ended = 1;
++}

@@ -1,0 +1,21 @@
+# vanilla d29600010697f1d58ffce295e237a5a8cae369065f114dec33f389ad09ecde00
+@ 56 1
++    if (global.flag[250] == 0)
+@ 58 25
++        myinteract = 3;
++        global.msc = 0;
++        global.typer = 5;
++        global.facechoice = 0;
++        global.faceemotion = 0;
++        mouth = 1;
++        global.msg[0] = scr_gettext("obj_nicecreamguy_183");
++        global.msg[1] = scr_gettext("obj_nicecreamguy_184");
++        global.msg[2] = scr_gettext("obj_nicecreamguy_185");
++        mydialoguer = instance_create(0, 0, obj_dialoguer);
++        conversation = 1;
+@ 86 1
++        instance_create(0, 0, obj_golddisplay);
+@ 88 0
++        global.msc = 273;
+@ 91 31
++        global.msg[0] = scr_gettext("obj_nicecreamguy_197");

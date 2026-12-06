@@ -1,0 +1,3 @@
+# vanilla dd6083486d157bbf05ceba7e7bc5272e911a35d73c03a2c2689404f74cae8c0c
+@ 37 1
++    if (instance_number(obj_heartshot) < 3 && global.unlocked_buttons[8] == 1)

@@ -1,0 +1,57 @@
+# vanilla e13495de30ee07c9faf423313a28c9458a05f29cc36cf369ecb56bdf7f9ab9d4
+@ 564 1
++ds_map_add(global.text_data_en, "SCR_TEXT_568", "* (You got a check.)/%%");
+@ 572 1
++ds_map_add(global.text_data_en, "SCR_TEXT_594", "* (You got a check.)/%%");
+@ 608 1
++ds_map_add(global.text_data_en, "SCR_TEXT_682", "* Here you go^1!&* Have a super-duper day^1!&* (You got a check.)/%%");
+@ 634 1
++ds_map_add(global.text_data_en, "SCR_TEXT_777", "* Super^1! Here you go^1!&* Your Card's in the box!&* (You got a check.)/%%");
+@ 766 1
++ds_map_add(global.text_data_en, "SCR_TEXT_1045", "* (You got a check.)/%%");
+@ 774 1
++ds_map_add(global.text_data_en, "SCR_TEXT_1081", "* (You got a check.)/%%");
+@ 785 5
++ds_map_add(global.text_data_en, "SCR_TEXT_1120", "* (You got a check.)/%%");
++ds_map_add(global.text_data_en, "SCR_TEXT_1121", "* (All games must end one day.^1)&* (You got a check.)/%%");
++ds_map_add(global.text_data_en, "SCR_TEXT_1122", "* (Happiness is fleeting.^1)&* (You got a check.)/%%");
++ds_map_add(global.text_data_en, "SCR_TEXT_1123", "* (The house collapses.^1)&* (You got a check.)/%%");
++ds_map_add(global.text_data_en, "SCR_TEXT_1124", "* (You got a check.)/%%");
+@ 796 1
++ds_map_add(global.text_data_en, "SCR_TEXT_1160", "* (You got a check.)/%%");
+@ 816 1
++ds_map_add(global.text_data_en, "SCR_TEXT_1258", "* (You got a check.)/%%");
+@ 823 1
++ds_map_add(global.text_data_en, "SCR_TEXT_1294", "* (You got a check.)/%%");
+@ 830 1
++ds_map_add(global.text_data_en, "SCR_TEXT_1329", "* (You got a check.)/%%");
+@ 837 1
++ds_map_add(global.text_data_en, "SCR_TEXT_1363", "* (You got a check.)/%%");
+@ 851 2
++ds_map_add(global.text_data_en, "SCR_TEXT_1431", "* (You got a check.)/%%");
++ds_map_add(global.text_data_en, "SCR_TEXT_1432", "* (You got a check.)/%%");
+@ 859 2
++ds_map_add(global.text_data_en, "SCR_TEXT_1470", "* (You got a check.)/%%");
++ds_map_add(global.text_data_en, "SCR_TEXT_1471", "* (You got a check.)/%%");
+@ 872 1
++ds_map_add(global.text_data_en, "SCR_TEXT_1520", "* Here^1.&* (You got a check.)/%%");
+@ 1276 1
++ds_map_add(global.text_data_en, "SCR_TEXT_2726", "* (You got a check.)/%%");
+@ 2413 1
++ds_map_add(global.text_data_en, "SCR_TEXT_5714", "* (You got a check.)/%%");
+@ 5706 0
++ds_map_add(global.text_data_en, "obj_heartdefeated_302_0", "  Don't kill/%%");
+@ 8238 1
++ds_map_add(global.text_data_en, "obj_nicesnowman_163", "* (You got a check.)/%%");
+@ 8241 1
++ds_map_add(global.text_data_en, "obj_nicesnowman_169", "* (You got a check.)/%%");
+@ 8243 1
++ds_map_add(global.text_data_en, "obj_nicesnowman_174", "* (You got a check.)/%%");
+@ 13288 1
++ds_map_add(global.text_data_en, "obj_undyne_friendc_136", "* (You got a check.)/%%");
+@ 13301 1
++ds_map_add(global.text_data_en, "obj_undyne_friendc_165", "* (You got a check.)/");
+@ 13539 1
++ds_map_add(global.text_data_en, "obj_undynedate_afterward_156", "* (You got a check.)/");
+@ 15565 0
++ds_map_add(global.text_data_en, "roomname_water19", "Waterfall - Before Undyne");

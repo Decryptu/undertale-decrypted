@@ -1,0 +1,29 @@
+# vanilla 241cb3574ce46801ba40393e904b128fcdf8c60ad6df1a63f4de3c5079965fdf
+@ 3 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 134 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 161 1
++    if (ossafe_file_exists("filefile" + string(global.whatfile)) == 0)
+@ 185 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 201 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 225 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 262 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 290 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 311 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 352 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 379 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 403 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 432 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 457 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");

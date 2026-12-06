@@ -1,0 +1,7 @@
+# vanilla d9596c5abf49cb1ed4c9df20029e956bcf31b398ec36882ad63ebd58baddeae4
+@ 40 1
++    draw_text(290 + (max(global.maxhp, global.hp) * 1.2), 400, hpwrite + " / " + string(global.maxhp));
+@ 58 1
++    draw_sprite(spr_krmeter, 0, 265 + (max(global.maxhp, global.hp) * 1.2), 405);
+@ 74 1
++    draw_text(305 + (max(global.maxhp, global.hp) * 1.2), 400, hpwrite + " / " + string(global.maxhp));

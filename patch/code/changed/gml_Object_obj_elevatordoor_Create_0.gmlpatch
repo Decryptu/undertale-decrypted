@@ -1,0 +1,15 @@
+# vanilla 5b09d8895e51668da5eaf9b9b52000d89fbf10560a4c07970c33351506d6ddbe
+@ 1 1
++if (room == room_castle_elevatorout && x < (room_width / 2) && global.flag[493] >= 12 && global.flag[7] == 0 && global.roomrando == 0)
+@ 31 1
++    global.flag[200] = 0;
+@ 46 1
++    if (global.flag[418] == 1 || global.flag[419] == 1 || global.flag[420] == 1 || global.roomrando == 1)
+@ 53 1
++    global.flag[200] = 0;
+@ 75 1
++    if (scr_murderlv() && global.roomrando == 0)
+@ 83 1
++    if (scr_murderlv() && global.roomrando == 0)
+@ 94 1
++    if (scr_murderlv() && global.roomrando == 0)

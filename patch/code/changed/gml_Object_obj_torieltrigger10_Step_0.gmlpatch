@@ -1,0 +1,8 @@
+# vanilla cce9fbe99afa0c1d0fe904e3ebeddcc619fc120590e515a6bd42492254fa4ce9
+@ 2 1
++if (global.plot <= 22 && dingus == 2)
+@ 12 1
++    if (global.plot < 23)
++    {
++        global.plot = 23;
++    }

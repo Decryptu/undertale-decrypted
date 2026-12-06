@@ -1,0 +1,3 @@
+# vanilla 6cd719ca7f5812510aa5238864bc80d6fd8c353642a8ec88a31327cbe4eac0a5
+@ 1 1
++if (global.plot > 126 || scr_murderlv())

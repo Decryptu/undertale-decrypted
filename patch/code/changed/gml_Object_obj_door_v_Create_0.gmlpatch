@@ -1,0 +1,17 @@
+# vanilla ff0ca518ad2fa241c3a33bc3d73608fc6fddd18136d6020b0a5d784c8980e084
+@ 2 0
++my_wall = instance_create(x, y, obj_lockbox_wall);
++my_wall.image_xscale = image_xscale;
++my_wall.image_yscale = image_yscale;
++if (room == room_tundra_garage)
++{
++    my_wall.second_room_id = 68;
++}
++if (room == room_water_friendlyhub)
++{
++    my_wall.second_room_id = 122;
++}
++if (room == room_water_farm)
++{
++    my_wall.second_room_id = 116;
++}

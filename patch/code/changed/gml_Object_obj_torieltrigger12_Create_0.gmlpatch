@@ -1,0 +1,3 @@
+# vanilla 4609b7cbbf6a92739a68e2908707e81a3e18004ae326f80270df03c508add871
+@ 5 1
++if (global.custom_savedata[5] == 1)

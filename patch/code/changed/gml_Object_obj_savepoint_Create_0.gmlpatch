@@ -1,0 +1,32 @@
+# vanilla 556fc67635b4039d536e48d057fbd80a4ab12ceb0558e9a6bda08d8f13bab674
+@ 5 1
++my_warp_name = scr_roomname(room);
++var rr = room;
++found_myself = 0;
++if (my_warp_name == " ")
+@ 7 1
++    my_warp_name = "MISSING NAME: " + room_get_name(room);
++}
++if (room == room_area1)
++{
++    my_warp_name = "Hub";
++}
++for (var i = 0; i < 99; i += 1)
++{
++    if (global.warp_savedata[i] == room)
+@ 9 1
++        found_myself = 1;
+@ 11 1
++}
++if (found_myself == 0)
++{
++    for (var i = 0; i < 99; i += 1)
+@ 13 13
++        if (global.warp_savedata[i] == -1)
++        {
++            global.warp_savedata[i] = room;
++            global.warp_name_savedata[i] = my_warp_name;
++            i = 999;
++        }
+@ 30 1
++    if (!scr_murderlv() || global.flag[27] == 1)

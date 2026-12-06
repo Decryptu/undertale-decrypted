@@ -1,0 +1,13 @@
+# vanilla 1be1029de68ef9312ee635df474abeba2bf2ee7871e62ed5cd51cc5d53a88100
+@ 221 0
++    global.flag[200] = 0;
+@ 350 1
++    if (global.plot < 165)
++    {
++        global.plot = 165;
++    }
+@ 357 1
++        if (global.plot < 185)
++        {
++            global.plot = 185;
++        }

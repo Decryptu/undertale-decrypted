@@ -1,0 +1,6 @@
+# vanilla ee0991e748f6042c865c29f73b3d9c87592731f5ff01e4b2e5a3e42f2eac2485
+@ 14 0
++if (global.armor < 0)
++{
++    global.adef = global.generated_item_stats[1 - global.armor];
++}

@@ -1,0 +1,14 @@
+# vanilla 8e325418d7aa94a9cce4d4eb00adf7594a271e69ac39a14cd92d1c05a22cbc17
+@ 2 0
++if (room == room_ruins15B && global.plot < 14 && global.gotplot[19] == "True")
++{
++    global.plot = 14;
++}
++if (room == room_ruins15C && global.plot < 15 && global.gotplot[20] == "True")
++{
++    global.plot = 15;
++}
++if (room == room_ruins15D && global.plot < 16 && global.gotplot[21] == "True")
++{
++    global.plot = 16;
++}

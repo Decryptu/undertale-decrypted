@@ -1,0 +1,5 @@
+# vanilla 61e8474755085660080a7f65794de81a11075c4c91b6b03f55a26cc770b6dea9
+@ 13 1
++if (ossafe_file_exists("undertale" + string(global.filechoice) + ".ini"))
+@ 15 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");

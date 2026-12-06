@@ -1,0 +1,37 @@
+# vanilla 4cb00dcf68275e54372540d6f49fb1aa9848ffcfe18e5c92b134504b909a6ed0
+@ 370 1
++        if (!scr_murderlv())
+@ 390 1
++        if (scr_murderlv())
+@ 1289 1
++        if (global.custom_savedata[9] == 0)
++        {
++            global.msg[0] = " * The heroine appears.";
++        }
++        else
++        {
++            global.msg[0] = " * The heroine appears.&   TP gain reduced.";
++        }
+@ 1357 1
++        if (global.custom_savedata[9] == 0)
++        {
++            global.msg[0] = " * ASGORE attacks!";
++        }
++        else
++        {
++            global.msg[0] = " * ASGORE attacks!&   TP gain reduced!";
++        }
+@ 1599 0
++    case 141:
++        global.monstertype[0] = 18;
++        global.monstertype[1] = 0;
++        global.monstertype[2] = 0;
++        global.batmusic = caster_load("music/battle1.ogg");
++        caster_loop(global.batmusic, 0.5, 1);
++        global.msc = 0;
++        global.battlelv = 0;
++        global.actfirst = 0;
++        global.extraintro = 0;
++        global.msg[0] = scr_gettext("scr_battlegroup_450");
++        global.monsterinstance[0] = instance_create(216, 38, obj_snowdrake);
++        break;

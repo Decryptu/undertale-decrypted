@@ -1,0 +1,5 @@
+# vanilla eaa27cfe2f84405e112f80171548345e08d3b3591cb1c62c10c2303f1e1ab248
+@ 9 1
++if (global.plot > 166 || global.roomrando == 1)
+@ 29 1
++ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");

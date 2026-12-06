@@ -1,0 +1,7 @@
+# vanilla e1b07a46c88a08acc7e3c68547be54bc88196fb5b87f9a3b2e5c5dfe89e47301
+@ 1 4
+@ 10 0
++if (global.weapon < 0)
++{
++    global.wstrength = global.generated_item_stats[1 - global.weapon];
++}

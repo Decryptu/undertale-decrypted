@@ -1,0 +1,78 @@
+# vanilla 48339bf93c58b56ef88fba896d923cd4f4e1f74faae8207739e44a0ede86d53a
+@ 5 1
++        if (global.bmenuno == 1 || global.bmenuno == 11 || global.bmenuno == 979)
+@ 34 0
++        if (global.bmenuno == 2)
++        {
++            var oldcoord = global.bmenucoord[1];
++            global.bmenucoord[1] -= 1;
++            if (global.custom_savedata[9] == 0)
++            {
++                if (global.bmenucoord[1] < 0)
++                {
++                    global.bmenucoord[1] = 2;
++                }
++                if (global.bmenucoord[1] == 2 && global.monster[2] == 0)
++                {
++                    global.bmenucoord[1] = 1;
++                }
++                if (global.bmenucoord[1] == 1 && global.monster[1] == 0)
++                {
++                    global.bmenucoord[1] = 0;
++                }
++                if (global.bmenucoord[1] == 0 && global.monster[0] == 0)
++                {
++                    global.bmenucoord[1] = 2;
++                }
++            }
++            else
++            {
++                if (global.bmenucoord[1] < 0)
++                {
++                    global.bmenucoord[1] = 3;
++                }
++                if (global.bmenucoord[1] == 3 && global.monster[2] == 0)
++                {
++                    global.bmenucoord[1] = 2;
++                }
++                if (global.bmenucoord[1] == 2 && global.monster[1] == 0)
++                {
++                    global.bmenucoord[1] = 1;
++                }
++                if (global.bmenucoord[1] == 1 && global.monster[0] == 0)
++                {
++                    global.bmenucoord[1] = 0;
++                }
++            }
++            if (global.bmenucoord[1] != oldcoord)
++            {
++                snd_play(snd_squeak);
++            }
++        }
+@ 56 0
++            }
++            if (global.bmenucoord[2] != oldcoord)
++            {
++                snd_play(snd_squeak);
++            }
++        }
++        if (global.bmenuno == 100)
++        {
++            var oldcoord = global.bmenucoord[2];
++            if ((global.bmenucoord[2] - 2) >= 0)
++            {
++                if (global.choices[global.bmenucoord[2] - 2] == 1)
++                {
++                    global.bmenucoord[2] -= 2;
++                }
+@ 114 1
++            if (global.bmenucoord[4] == 1)
++            {
++                global.bmenucoord[4] = 0;
++            }
++            else if (global.bmenucoord[4] == 0 && global.mercy < 1 && global.custom_savedata[9] != 0)
++            {
++                global.bmenucoord[4] = 2;
++            }
++            else if (global.mercy < 1 || global.custom_savedata[9] != 0)
+@ 117 4

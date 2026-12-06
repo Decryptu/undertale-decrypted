@@ -1,0 +1,60 @@
+# vanilla a5dec74e502b9d52c3aa4fe8cfec5f2601e994ff7577b000f80d73972c30125d
+@ 3 1
++myid = -1;
++for (i = 0; i < array_length_1d(global.doors_origin); i++)
+@ 5 1
++    if (global.doors_origin[i] == (room_get_name(room) + "V"))
++    {
++        myid = i;
++        i = 99999;
++    }
+@ 7 1
++if (myid != -1)
+@ 9 1
++    if (global.doors_room[myid] == "room_area1")
++    {
++        if (global.ruinsplot == -999)
++        {
++            global.ruinsplot = global.plot;
++        }
++        if (global.snowdinplot == -999)
++        {
++            global.snowdinplot = global.plot;
++        }
++        if (global.waterfallplot == -999)
++        {
++            global.waterfallplot = global.plot;
++        }
++        if (global.hotlandplot == -999)
++        {
++            global.hotlandplot = global.plot;
++        }
++        if (global.coreplot == -999)
++        {
++            global.coreplot = global.plot;
++        }
++        global.plot = 0;
++        global.entrance = global.entrances_dest[myid];
++        global.flag[15] = 0;
++        room_goto(room_area1);
++    }
++    else if (myid != -1)
++    {
++        global.entrance = global.entrances_dest[myid];
++        room_goto(asset_get_index(global.doors_room[myid]));
++    }
+@ 11 1
++else
+@ 13 1
++    if (room == room_tundra_garage)
++    {
++        scr_room_goto_lockcheck(68);
++    }
++    if (room == room_water_friendlyhub)
++    {
++        scr_room_goto_lockcheck(122);
++    }
++    if (room == room_water_farm)
++    {
++        scr_room_goto_lockcheck(116);
++    }

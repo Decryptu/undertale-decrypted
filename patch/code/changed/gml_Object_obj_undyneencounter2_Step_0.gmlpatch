@@ -1,0 +1,8 @@
+# vanilla cc02492b32b92960f13f2b63c5c927a569262deffd8a164c0c71a8df7ba2bd53
+@ 21 1
++    if (cn == 1 && obj_mainchara.x > 550 && global.interact == 0)
+@ 314 1
++        if (global.plot < 110)
++        {
++            global.plot = 110;
++        }

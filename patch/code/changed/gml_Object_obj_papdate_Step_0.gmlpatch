@@ -1,0 +1,5 @@
+# vanilla 4a081bb253a0289abf258892713d7ba78a4c6c04b94487a22ae62cbba777ba4f
+@ 1365 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 1368 0
++    scr_checkspot(67056);

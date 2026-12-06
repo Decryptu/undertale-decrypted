@@ -1,0 +1,10 @@
+# vanilla 4b2cc19b67fe1441b1977818c7b132a00f42aa1991e6979db819480dbd8ba781
+@ 47 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 262 1
++    if (scr_murderlv())
+@ 284 1
++    if (global.plot < 40)
++    {
++        global.plot = 40;
++    }

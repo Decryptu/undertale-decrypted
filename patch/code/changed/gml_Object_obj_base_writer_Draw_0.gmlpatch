@@ -1,0 +1,38 @@
+# vanilla 55193d46d451a0d508555c949759dee0f74a1e5936647bc1916e5ce6eb0d0c64
+@ 11 1
++var n = 1;
++while (n <= stringpos)
+@ 18 0
++        n++;
++        continue;
+@ 90 0
++        else if (ch == "s")
++        {
++            n++;
++            shake = real(string_char_at(originalstring, n));
++        }
+@ 135 0
++                }
++                if (newtyper == "e")
++                {
++                    global.typer = 24;
+@ 271 0
++        n++;
++        continue;
+@ 275 0
++        n++;
++        continue;
+@ 301 7
++        else
++        {
++            stringno++;
++            originalstring = scr_replace_buttons_pc(mystring[stringno]);
++            stringpos = 0;
++            myx = writingx;
++            myy = writingy;
++            alarm[0] = textspeed;
++            break;
++        }
+@ 613 0
++        n++;
++        continue;

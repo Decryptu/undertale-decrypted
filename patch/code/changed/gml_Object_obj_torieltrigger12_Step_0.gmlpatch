@@ -1,0 +1,13 @@
+# vanilla 733c54a8f816ed8e47fb81d98fb104fc99241f8dd308c98798bd8dd96f2cde59
+@ 2 1
++if (global.plot <= 24 && dingus == 2)
+@ 54 1
++    if (global.plot < 25)
++    {
++        global.plot = 25;
++    }
++    global.custom_savedata[5] = 1;
+@ 67 0
++        scr_checkspot(67054);
+@ 73 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");

@@ -1,0 +1,41 @@
+# vanilla 0b40486f337df20016b722f4b144b343db73617aa66f146a7631c1ae805aebb6
+@ 8 19
+@ 102 2
++        if (global.bought_shops[i + 0] == 1)
+@ 105 1
++            itemcost[i] = 0;
++            var cost = string(itemcost[i]);
++            var itmname;
++            if (murder == 1)
++            {
++                itmname = "(Stolen)";
++            }
++            else
++            {
++                itmname = "(Bought)";
++            }
++            draw_text(30, 130 + (20 * i), itmname);
+@ 109 1
++            var cost;
++            if (murder == 1)
++            {
++                cost = "00";
++            }
++            else
++            {
++                cost = string(itemcost[i]);
++            }
++            if (file_exists(string(item[i]) + ".hint"))
++            {
++                var thisitm = file_text_open_read(string(item[i]) + ".hint");
++                var itmname = file_text_read_string(thisitm);
++                file_text_close(thisitm);
++                draw_text(30, 130 + (20 * i), itmname + ": " + string(cost));
++            }
+@ 111 1
+@ 211 1
++                    script_execute(scr_checkspot, item[menuc[1]]);
+@ 214 0
++                        global.bought_shops[menuc[1] + 0] = 1;
+@ 419 1
++        if (control_check_pressed(1) || control_check(2))

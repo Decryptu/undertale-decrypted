@@ -1,0 +1,6 @@
+# vanilla 65810c1795d40743f534a7f79c15b0b707069bde4b72dbbd0db9a5e88dcbd49c
+@ 14 0
++if (global.roomrando == 1)
++{
++    trigger = 2;
++}

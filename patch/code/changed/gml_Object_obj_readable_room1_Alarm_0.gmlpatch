@@ -1,0 +1,24 @@
+# vanilla f3dceaa3ab656f4bf03ddbfbbed6ffe03448160593b863efc1095c484d54a28d
+@ 64 1
++    if (scr_murderlv())
+@ 100 1
++    if (scr_murderlv())
+@ 128 1
++    if (scr_murderlv())
+@ 156 1
++    if (scr_murderlv())
+@ 187 1
++    if (scr_murderlv())
+@ 214 1
++    if (scr_murderlv())
+@ 273 1
++    if (global.plot < 126 && !scr_murderlv())
+@ 548 1
++    global.msg[0] = "* (It's locked.)/%%";
++    if (global.gotplot[7] == "True")
++    {
++        global.msg[0] = "* (It's locked.)/";
++        global.msg[1] = "* (You use the Mystery Key, and&  the door clicks.)/%%";
++        global.gotplot[7] = "Used";
++        global.flag[433] = 1;
++    }

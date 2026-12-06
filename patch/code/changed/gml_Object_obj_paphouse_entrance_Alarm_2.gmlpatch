@@ -1,0 +1,50 @@
+# vanilla bef44a41b36e5b742f4e8d670bbf834ca3d5db76484f4aee27e56b8c52481b4c
+@ 3 1
++myid = -1;
++for (i = 0; i < array_length_1d(global.doors_origin); i++)
++{
++    if (global.doors_origin[i] == (room_get_name(room) + "S"))
++    {
++        myid = i;
++        i = 99999;
++    }
++}
++if (myid != -1)
++{
++    if (global.doors_room[myid] == "room_area1")
++    {
++        if (global.ruinsplot == -999)
++        {
++            global.ruinsplot = global.plot;
++        }
++        if (global.snowdinplot == -999)
++        {
++            global.snowdinplot = global.plot;
++        }
++        if (global.waterfallplot == -999)
++        {
++            global.waterfallplot = global.plot;
++        }
++        if (global.hotlandplot == -999)
++        {
++            global.hotlandplot = global.plot;
++        }
++        if (global.coreplot == -999)
++        {
++            global.coreplot = global.plot;
++        }
++        global.plot = 0;
++        global.entrance = global.entrances_dest[myid];
++        global.flag[15] = 0;
++        room_goto(room_area1);
++    }
++    else if (myid != -1)
++    {
++        global.entrance = global.entrances_dest[myid];
++        room_goto(asset_get_index(global.doors_room[myid]));
++    }
++}
++else if (!scr_ap_doorlock_check(room_get_name(room), room_get_name(room_tundra_sanshouse)))
++{
++    room_goto(room_tundra_sanshouse);
++}

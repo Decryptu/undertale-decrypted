@@ -1,0 +1,6 @@
+# vanilla 2918326b5aa01542f1c1b6b07eb0c6dbaca33e7b7a35d541f9ee3c7f24c747fe
+@ 2 1
++touched = 0;
++if (global.custom_savedata[7] == 1)
+@ 6 1
+@ 9 4

@@ -1,0 +1,7 @@
+# vanilla 7a32960afc38eb07a0f6e76f72d65afcc5681ead5dbc32978f6cd1c30b1fe112
+@ 10 1
++dogdoor = instance_create(212, 57, obj_doorXmusicfade);
++with (dogdoor)
+@ 12 5
++    instance_destroy();
+@ 42 8

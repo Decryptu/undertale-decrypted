@@ -1,0 +1,3 @@
+# vanilla 900e74bc22cbb8d5fd0b2238635d13cc854a72e8ba0c6adc5289911b41b99755
+@ 44 0
++        scr_tensionheal(round(15 * ((myscore / 160) * (4 / num))));

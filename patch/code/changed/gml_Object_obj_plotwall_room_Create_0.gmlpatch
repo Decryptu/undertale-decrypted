@@ -1,0 +1,9 @@
+# vanilla 10f444f9a7c2380221e9267f3045d6def48d4020c79ab89bdea75ec3eedaa6ed
+@ 3 0
++uses_flag = 0;
+@ 6 0
++    uses_flag = 1;
+@ 12 0
++    uses_flag = 1;
+@ 15 0
++    uses_flag = 1;

@@ -1,0 +1,5 @@
+# vanilla b522b3d82f3aa4466dd1e0bd2af294c33b829949dbccd0dc7550ff728e139d8e
+@ 4 1
++    scr_room_goto_lockcheck(325);
+@ 8 1
++    scr_room_goto_lockcheck(239);

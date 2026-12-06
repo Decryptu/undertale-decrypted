@@ -1,0 +1,11 @@
+# vanilla 0e08d771e36a469339e4f4e70f754ac74b377e895f1527cf61aa9f969e4e1529
+@ 32 1
++        if (global.plot < 5.5)
++        {
++            global.plot = 5.5;
++        }
+@ 55 1
++    if (global.plot < 7)
++    {
++        global.plot = 7;
++    }

@@ -1,0 +1,6 @@
+# vanilla ed600d19f424a66096897375442d151a96186f412caa8fc8a060c0958b6de948
+@ 17 1
++    if (global.plot < (xplot - 1))
++    {
++        global.plot = xplot - 1;
++    }

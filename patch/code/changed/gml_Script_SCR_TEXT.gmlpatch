@@ -1,0 +1,446 @@
+# vanilla f81936770b1a847d84d0bfa760238a8cf2c139db1cffdaa8989a4637091bc924
+@ 17 0
++        if (global.bmenuno == 2 && global.custom_savedata[9] != 0)
++        {
++            global.msg[0] = "\W";
++            global.msg[0] += scr_gettext("battle_name_header") + "SPELLS";
++            global.msg[0] += "\W &";
++        }
++        else
++        {
++            global.msg[0] = "";
++        }
+@ 19 0
++            global.msg[0] += "\W";
+@ 23 2
++            if (global.monsterinstance[0].mercy < 0 && global.flag[22] == 0)
+@ 26 8
++                global.msg[0] += "\Y";
+@ 35 1
++            if (global.monsterinstance[0].mercy < 0 && global.flag[22] == 2)
++            {
++                global.msg[0] += "\p";
++            }
+@ 107 0
++        if (global.custom_savedata[9] != 0)
++        {
++            global.msg[0] += " &\W   * Defend";
++        }
+@ 603 1
++            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 611 1
++            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 679 19
++            global.msg[0] += "%%";
+@ 711 11
++            scr_checkspot(67100);
++            global.msg[0] = scr_gettext("SCR_TEXT_593");
++            global.msg[1] = "* (You got a check.)/%%";
++            global.flag[56] = 1;
+@ 788 2
++            global.msg[2] = scr_gettext("SCR_TEXT_656");
++            global.msg[3] = scr_gettext("SCR_TEXT_657");
+@ 801 1
++                    script_execute(scr_checkspot, 67001);
+@ 833 0
++        if (global.temflake)
++        {
++            scr_itemcheck(22);
++        }
+@ 869 4
++            if (global.temflake)
++            {
++                global.msg[0] = "* Hey^1!&* You have 3 Temmie Flakes!/";
++                global.msg[1] = "* How about redeeming them&  for some Nice Cream!?/";
++                global.msg[2] = "* It's free!& &         Yes         No \C";
++                global.msg[3] = " ";
++            }
++            else
++            {
++                global.msg[0] = scr_gettext("SCR_TEXT_736");
++                global.msg[1] = scr_gettext("SCR_TEXT_737");
++                global.msg[2] = scr_gettext("SCR_TEXT_738");
++                global.msg[3] = scr_gettext("SCR_TEXT_739");
++            }
+@ 877 0
++        if (global.temflake)
++        {
++            scr_itemcheck(22);
++        }
+@ 894 1
++                        script_execute(scr_checkspot, 67002);
+@ 914 1
++                global.msg[0] = "* Super^1! Here you go^1!&* Your Card's in the box!/%%";
+@ 940 1
++                if (global.temflake)
++                {
++                    if (global.item[n] == 22 && rem < 3)
++                    {
++                        scr_itemshift(n, 0);
++                        rem += 1;
++                        g = 1;
++                    }
++                }
++                else if (global.item[n] == 26 && rem < 3)
+@ 947 2
++            scr_checkspot(67003);
++            global.msg[0] = "* Here^1! A free Nice Cream^1!/%%";
+@ 1171 1
++                script_execute(scr_checkspot, 67004);
+@ 1175 1
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1208 1
++                script_execute(scr_checkspot, 67005);
+@ 1212 1
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1261 1
++                script_execute(scr_checkspot, 67006);
+@ 1265 17
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1313 1
++                script_execute(scr_checkspot, 67007);
+@ 1317 1
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1371 1
++                noroom = 1;
+@ 1373 1
+@ 1420 1
++                script_execute(scr_checkspot, 67008);
+@ 1424 1
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1456 1
++                script_execute(scr_checkspot, 67009);
+@ 1460 1
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1492 1
++                script_execute(scr_checkspot, 67010);
+@ 1496 1
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1528 1
++                script_execute(scr_checkspot, 67011);
+@ 1532 1
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1576 1
++            if (!scr_murderlv())
+@ 1599 8
++                script_execute(scr_checkspot, 67012);
+@ 1610 5
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1646 8
++                script_execute(scr_checkspot, 67013);
+@ 1657 5
++                global.msg[0] = "* (You got a check.)/%%";
+@ 1704 1
+@ 1715 1
++            global.msg[0] = "* Here^1.&* (You got the NOTHING.)/%%";
+@ 1828 1
++                    script_execute(scr_checkspot, 67014 + global.flag[34]);
+@ 1901 1
++                    noroom = 1;
+@ 1925 0
++        file = file_text_open_append("scout");
++        file_text_write_string(file, "67018");
++        file_text_close(file);
+@ 1937 1
++                    script_execute(scr_checkspot, 67018);
+@ 1966 0
++        file = file_text_open_append("scout");
++        file_text_write_string(file, "67019");
++        file_text_close(file);
+@ 1978 1
++                    script_execute(scr_checkspot, 67019);
+@ 2007 1
++            script_execute(scr_checkspot, 67020);
+@ 2014 1
++        global.msg[0] = "* You got a check./%%";
+@ 2084 1
++            script_execute(scr_checkspot, 67021);
+@ 2091 1
++        global.msg[0] = "* You found a check./%%";
+@ 2121 1
++                script_execute(scr_checkspot, 67022);
+@ 2138 1
++                script_execute(scr_checkspot, 67022);
+@ 2159 1
++        if (global.plot < 19.1)
++        {
++            global.plot = 19.1;
++        }
+@ 2186 1
++        if (global.plot < 19.2)
++        {
++            global.plot = 19.2;
++        }
+@ 2206 1
++        if (global.plot < 19.3)
++        {
++            global.plot = 19.3;
++        }
+@ 2234 1
++        if (global.plot < 19.4)
++        {
++            global.plot = 19.4;
++        }
+@ 2244 1
++                if (global.plot < 19.9)
++                {
++                    global.plot = 19.9;
++                }
+@ 2265 1
++            if (global.plot < 19.9)
++            {
++                global.plot = 19.9;
++            }
+@ 2282 1
++        if (scr_murderlv())
+@ 2380 0
++            scr_checkspot(67067);
+@ 2736 1
++        if (scr_murderlv())
+@ 2938 10
++        global.msg[0] = "* (No need.)/%%";
+@ 3075 1
++                script_execute(scr_checkspot, (67023 + global.flag[108]) - 1);
+@ 3083 1
++                global.msg[0] = "* (You got a check.)/%%";
+@ 3110 1
++            if (global.lv <= 1)
+@ 3944 0
++        file = file_text_open_append("scout");
++        for (i = 0; i <= 4; i++)
++        {
++            file_text_write_string(file, string(67026 + i));
++        }
++        file_text_close(file);
+@ 3989 2
++                    if (global.flag[379] <= 4)
+@ 3992 10
++                        doak = 1;
++                        script_execute(scr_checkspot, 67026 + global.flag[379]);
++                        if (noroom == 0)
++                        {
++                            global.gold -= 30;
++                            global.flag[378] += 30;
++                        }
+@ 4693 1
++                    script_execute(scr_checkspot, 67019);
+@ 4698 1
+@ 4735 1
++                    script_execute(scr_checkspot, 67018);
+@ 4740 1
+@ 4948 1
++                if (global.flag[998] && global.flag[997])
++                {
++                    global.msg[0] = scr_gettext("SCR_TEXT_4680");
++                }
++                else if (global.flag[998])
++                {
++                    global.msg[0] = "* Where will we go today?& &                     Waterfall\C";
++                }
++                else if (global.flag[997])
++                {
++                    global.msg[0] = "* Where will we go today?& &         Snowdin              \C";
++                }
++                else
++                {
++                    global.msg[0] = "* Where will we go today?& &                              \C";
++                }
+@ 4952 1
++                if (global.flag[999] && global.flag[997])
++                {
++                    global.msg[0] = scr_gettext("SCR_TEXT_4682");
++                }
++                else if (global.flag[999])
++                {
++                    global.msg[0] = "* Where will we go today?& &                     Hotland\C";
++                }
++                else if (global.flag[997])
++                {
++                    global.msg[0] = "* Where will we go today?& &         Snowdin            \C";
++                }
++                else
++                {
++                    global.msg[0] = "* Where will we go today?& &                            \C";
++                }
+@ 4956 1
++                if (global.flag[999] && global.flag[998])
++                {
++                    global.msg[0] = scr_gettext("SCR_TEXT_4684");
++                }
++                else if (global.flag[999])
++                {
++                    global.msg[0] = "* Where will we go today?& &                     Hotland\C";
++                }
++                else if (global.flag[998])
++                {
++                    global.msg[0] = "* Where will we go today?& &         Waterfall          \C";
++                }
++                else
++                {
++                    global.msg[0] = "* Where will we go today?& &                            \C";
++                }
+@ 4966 0
++        global.flag[459] = -999;
+@ 4970 1
++                if (global.flag[997])
++                {
++                    global.flag[459] = 1;
++                }
+@ 4974 1
++                if (global.flag[998])
++                {
++                    global.flag[459] = 2;
++                }
+@ 4981 1
++                if (global.flag[999])
++                {
++                    global.flag[459] = 3;
++                }
+@ 4985 1
++                if (global.flag[998])
++                {
++                    global.flag[459] = 2;
++                }
+@ 4988 1
++        if (global.flag[459] != -999)
+@ 4990 1
++            if (global.ruinsplot == -999)
++            {
++                global.ruinsplot = global.plot;
++            }
++            if (global.snowdinplot == -999)
++            {
++                global.snowdinplot = global.plot;
++            }
++            if (global.waterfallplot == -999)
++            {
++                global.waterfallplot = global.plot;
++            }
++            if (global.hotlandplot == -999)
++            {
++                global.hotlandplot = global.plot;
++            }
++            if (global.coreplot == -999)
++            {
++                global.coreplot = global.plot;
++            }
++            global.plot = 0;
++            if (instance_exists(obj_dogboat_thing))
++            {
++                obj_dogboat_thing.con = 0.1;
++            }
++            global.msg[0] = scr_gettext("SCR_TEXT_4713");
+@ 4992 1
++        else
++        {
++            global.flag[459] = 0;
++            global.msg[0] = "* Then perhaps you don't have a&  place in mind./%%";
++        }
+@ 5512 1
++                    script_execute(scr_checkspot, 67031);
+@ 5541 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 5563 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 5600 1
++            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 5928 5
+@ 5973 0
++            scr_itemcheck(38);
++            if (global.temflake)
++            {
++                scr_itemcheck(22);
++            }
++            if (haveit == 1 && global.flag[264] == 0)
++            {
++                type = 1;
++            }
+@ 5975 12
++                if (global.temflake)
++                {
++                    scr_itemremove(22);
++                }
++                else
++                {
++                    scr_itemremove(38);
++                }
++                scr_checkspot(67032);
++                if (global.temflake)
++                {
++                    global.msg[0] = "* (You put a Temmie Flake in&  front of the door.)/";
++                    global.msg[1] = scr_gettext("SCR_TEXT_5706");
++                    global.msg[2] = "* (It tries to pull the TemFlak&  into its room...)/";
++                    global.msg[3] = "* (But it keeps pressing down too&  hard^1, and the TemFlak keeps&  spinning away.)/";
++                    global.msg[4] = scr_gettext("SCR_TEXT_5709");
++                    global.msg[5] = scr_gettext("SCR_TEXT_5710");
++                    global.msg[6] = scr_gettext("SCR_TEXT_5711");
++                    global.msg[7] = scr_gettext("SCR_TEXT_5712");
++                    global.msg[8] = scr_gettext("SCR_TEXT_5713");
++                    global.msg[9] = scr_gettext("SCR_TEXT_5714");
++                }
++                else
++                {
++                    global.msg[0] = scr_gettext("SCR_TEXT_5705");
++                    global.msg[1] = scr_gettext("SCR_TEXT_5706");
++                    global.msg[2] = scr_gettext("SCR_TEXT_5707");
++                    global.msg[3] = scr_gettext("SCR_TEXT_5708");
++                    global.msg[4] = scr_gettext("SCR_TEXT_5709");
++                    global.msg[5] = scr_gettext("SCR_TEXT_5710");
++                    global.msg[6] = scr_gettext("SCR_TEXT_5711");
++                    global.msg[7] = scr_gettext("SCR_TEXT_5712");
++                    global.msg[8] = scr_gettext("SCR_TEXT_5713");
++                    global.msg[9] = scr_gettext("SCR_TEXT_5714");
++                }
+@ 6638 1
++        if (scr_murderlv())
+@ 7246 0
++    case 1300:
++        global.msg[0] = "  ";
++        global.choices[0] = 0;
++        global.choices[1] = 0;
++        global.choices[2] = 0;
++        global.choices[3] = 0;
++        global.choices[4] = 0;
++        global.choices[5] = 0;
++        var spellcount_temp = 0;
++        while (spellcount_temp < 6)
++        {
++            spellcount_temp += 1;
++            if (spellcount_temp == 3 || spellcount_temp == 5)
++            {
++                global.msg[0] += "&  ";
++            }
++            if (spellcount_temp == 2 || spellcount_temp == 4 || spellcount_temp == 6)
++            {
++                var strSplit = string_split(global.msg[0], "&");
++                var char_to_add = 20 - string_length(strSplit[array_length_1d(strSplit) - 1]);
++                while (char_to_add > 0)
++                {
++                    global.msg[0] += " ";
++                    char_to_add -= 1;
++                }
++            }
++            if (global.custom_savedata[8 + spellcount_temp] > 0)
++            {
++                scr_spell_info(global.custom_savedata[8 + spellcount_temp]);
++                if (spell_cost <= global.tension)
++                {
++                    global.msg[0] += "\W" + string(round((spell_cost / 250) * 100)) + " " + spell_name;
++                }
++                else
++                {
++                    global.msg[0] += "\R" + string(round((spell_cost / 250) * 100)) + " " + spell_name;
++                }
++                global.choices[spellcount_temp - 1] = 1;
++            }
++        }
++        break;
+@ 7409 0
++    case 1511:
++        global.msg[0] = "* (This can only be used in the &Hub.)/%%";
++        break;
++    case 1512:
++        global.msg[0] = "* (This can only be used with &gifting enabled.)/%%";
++        break;
+@ 7461 0
++    default:

@@ -1,0 +1,33 @@
+# vanilla 62528bdab578989ba6f3e187c4f7f40a28ffbf94375d1c08d6ea1b184727409c
+@ 260 0
++    if (global.unlocked_buttons[8] == 0)
++    {
++        alarm[4] = 120;
++    }
+@ 283 0
++    if (global.unlocked_buttons[8] == 0)
++    {
++        with (OBJ_WRITER)
++        {
++            instance_destroy();
++        }
++        with (shblcon)
++        {
++            instance_destroy();
++        }
++        shblcon = instance_create(phone.x + 10, phone.y, obj_blconsm);
++        shblcon.sprite_index = spr_shockblcon2;
++        shake = 1;
++        global.typer = 49;
++        global.msg[0] = "... Y-You can't????";
++        instance_create(phone.x - 100, phone.y - 140, OBJ_WRITER);
++        con = 24;
++        alarm[4] = 120;
++    }
+@ 294 1
++    if (global.unlocked_buttons[8] == 1)
+@ 296 1
++        with (obj_heartshot)
++        {
++            instance_destroy();
++        }

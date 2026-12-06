@@ -1,0 +1,9 @@
+# vanilla 5a3192363ba52a23114fb69810058942caa8f57221aa7d2de46f2ca8f361db6d
+@ 53 0
++        scr_checkspot(67058);
+@ 237 1
++            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 247 1
++            if (global.flag[98] == 2 || global.flag[98] == 999)
+@ 355 0
++            global.flag[352] = -999;

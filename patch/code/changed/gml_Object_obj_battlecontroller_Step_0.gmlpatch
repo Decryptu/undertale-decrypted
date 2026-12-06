@@ -1,0 +1,289 @@
+# vanilla 684692982516de492c8712401e6940e30a359f8e4ef6c0e62986a03f0d4fd8a2
+@ 3 0
++var extra_border_if_spell = 0;
++if (global.custom_savedata[9] != 0)
++{
++    extra_border_if_spell = -16;
++}
++if (grazenoise == 1)
++{
++    snd_play(snd_graze);
++    grazenoise = 0;
++}
+@ 15 0
++                global.at = endtoat;
++                global.df = endtodf;
+@ 16 0
++                endtoat = global.at;
++                endtodf = global.df;
++                global.orange_spell_active = 0;
++                global.orange_active = 0;
++                global.cyan_spell_active = 0;
++                global.cyan_spell_timer = 0;
+@ 22 1
++                if (levelup == 1)
+@ 99 0
++    if (global.bmenucoord[0] == 0 && global.unlocked_buttons[0] == 0)
++    {
++        global.bmenucoord[0] = 1;
++    }
++    if (global.bmenucoord[0] == 1 && global.unlocked_buttons[1] == 0)
++    {
++        global.bmenucoord[0] = 2;
++    }
++    if (global.bmenucoord[0] == 2 && global.unlocked_buttons[2] == 0)
++    {
++        global.bmenucoord[0] = 3;
++    }
++    if (global.bmenucoord[0] == 3 && global.unlocked_buttons[3] == 0)
++    {
++        global.bmenucoord[0] = 0;
++    }
+@ 109 0
++                    var extra_border = 0;
+@ 139 1
++                    if (global.bmenuno == 979 || global.bmenuno == 1 || global.bmenuno == 2 || global.bmenuno == 11)
+@ 142 1
++                        global.bmenucoord[1] = 0;
++                        if (global.monster[0] == 0 && global.bmenucoord[1] == 0)
+@ 144 1
++                            global.bmenucoord[1] = 1;
+@ 146 1
++                        if (global.monster[1] == 0 && global.bmenucoord[1] == 1)
+@ 148 1
++                            global.bmenucoord[1] = 2;
+@ 169 0
++                        }
++                        if (global.bmenuno == 2)
++                        {
++                            extra_border = extra_border_if_spell;
++                        }
++                        if (global.bmenuno == 2 && global.custom_savedata[9] != 0)
++                        {
++                            global.bmenucoord[1] = 0;
+@ 219 1
++                    instance_create(global.idealborder[0], global.idealborder[2] + extra_border, OBJ_INSTAWRITER);
+@ 232 0
++                    control_clear(0);
++                }
++                if (global.bmenuno == 979)
++                {
++                    global.mytarget = global.bmenucoord[1];
++                    OBJ_WRITER.halt = 3;
++                    OBJ_INSTAWRITER.halt = 3;
++                    snd_play(snd_select);
++                    global.myfight = 1;
++                    obj_heart.x = -200;
++                    global.bmenuno = 999;
++                    global.tension -= spell_cost;
++                    scr_cast_spell(global.custom_savedata[9 + global.spelled]);
+@ 249 0
++                if (global.bmenuno == 100)
++                {
++                    scr_spell_info(global.custom_savedata[9 + global.bmenucoord[2]]);
++                    if (spell_cost <= global.tension)
++                    {
++                        global.spelled = global.bmenucoord[2];
++                        if (req_target == 1)
++                        {
++                            OBJ_WRITER.halt = 3;
++                            OBJ_INSTAWRITER.halt = 3;
++                            global.bmenuno = 2;
++                            global.typer = 1;
++                            global.bmenuno = 979;
++                            global.talked = -1;
++                            global.bmenucoord[2] = 0;
++                            global.msc = 3;
++                            global.bmenucoord[1] = 0;
++                            if (global.monster[global.bmenucoord[1]] == 0)
++                            {
++                                global.bmenucoord[1] += 1;
++                            }
++                            if (global.monster[global.bmenucoord[1]] == 0)
++                            {
++                                global.bmenucoord[1] += 1;
++                            }
++                            if (global.monster[0] == 0 && global.monster[2] == 0)
++                            {
++                                global.bmenucoord[1] = 1;
++                            }
++                            if (global.bmenucoord[1] > 2)
++                            {
++                                global.bmenucoord[1] = 0;
++                                if (global.monster[0] == 0)
++                                {
++                                    global.bmenucoord[1] = 1;
++                                }
++                                if (global.monster[1] == 0)
++                                {
++                                    global.bmenucoord[1] = 2;
++                                }
++                                if (global.monster[2] == 0)
++                                {
++                                    global.bmenucoord[1] = 0;
++                                }
++                            }
++                            snd_play(snd_select);
++                            with (OBJ_WRITER)
++                            {
++                                halt = 3;
++                            }
++                            with (OBJ_INSTAWRITER)
++                            {
++                                halt = 3;
++                            }
++                            instance_create(global.idealborder[0], global.idealborder[2], OBJ_INSTAWRITER);
++                            control_clear(0);
++                        }
++                        else
++                        {
++                            OBJ_WRITER.halt = 3;
++                            OBJ_INSTAWRITER.halt = 3;
++                            snd_play(snd_select);
++                            global.myfight = 1;
++                            obj_heart.x = -200;
++                            global.bmenuno = 999;
++                            global.tension -= spell_cost;
++                            scr_cast_spell(global.custom_savedata[9 + global.bmenucoord[2]]);
++                        }
++                    }
++                    else
++                    {
++                        snd_play(snd_mtt_hit);
++                    }
++                    control_clear(0);
++                }
+@ 251 9
++                    if (global.bmenucoord[1] > 0 || global.custom_savedata[9] == 0)
+@ 261 1
++                        global.mytarget = global.bmenucoord[1];
++                        if (global.custom_savedata[9] != 0)
++                        {
++                            global.mytarget -= 1;
++                        }
++                        OBJ_WRITER.halt = 3;
++                        OBJ_INSTAWRITER.halt = 3;
++                        global.bmenuno = 10;
++                        global.msc = 1000 + global.monstertype[global.mytarget];
++                        instance_create(global.idealborder[0], global.idealborder[2], OBJ_INSTAWRITER);
++                        control_clear(0);
++                        SCR_TEXT(global.msc);
++                        if (global.choices[global.bmenucoord[2]] == 0)
++                        {
++                            global.bmenucoord[2] = 0;
++                        }
++                    }
++                    else
++                    {
++                        global.mytarget = -1;
++                        OBJ_WRITER.halt = 3;
++                        OBJ_INSTAWRITER.halt = 3;
++                        global.bmenuno = 100;
++                        global.msc = 1300;
++                        spell_text_object = instance_create(global.idealborder[0], global.idealborder[2], OBJ_INSTAWRITER);
++                        control_clear(0);
++                        SCR_TEXT(global.msc);
++                        if (global.choices[global.bmenucoord[2]] == 0)
++                        {
++                            global.bmenucoord[2] = 0;
++                        }
+@ 281 3
++                    if (global.bmenucoord[4] == 0 && scr_murderlv())
+@ 285 2
++                        snd_play(snd_hurt1);
+@ 288 1
++                    else
+@ 290 1
++                        OBJ_WRITER.halt = 3;
++                        global.mercyuse = global.bmenucoord[4];
++                        if (global.custom_savedata[9] != 0)
++                        {
++                            if (global.bmenucoord[4] == 1)
++                            {
++                                global.mercyuse = 2;
++                            }
++                            else if (global.bmenucoord[4] == 2)
++                            {
++                                global.mercyuse = 1;
++                            }
++                        }
++                        if (global.mercyuse == 1)
++                        {
++                            script_execute(scr_runaway);
++                            global.talked = 90;
++                        }
++                        if (global.bmenucoord[4] == 1)
++                        {
++                            scr_tensionheal(40);
++                        }
++                        if (runaway == 0)
++                        {
++                            snd_play(snd_select);
++                        }
++                        global.myfight = 4;
++                        obj_heart.x = -200;
+@ 292 2
+@ 331 1
++                instance_create(global.idealborder[0], global.idealborder[2] + extra_border_if_spell, OBJ_INSTAWRITER);
++                control_clear(1);
++            }
++            if (global.bmenuno == 100)
++            {
++                OBJ_WRITER.halt = 3;
++                OBJ_INSTAWRITER.halt = 3;
++                global.bmenuno = 2;
++                global.typer = 1;
++                global.msc = 3;
++                instance_create(global.idealborder[0], global.idealborder[2] + extra_border_if_spell, OBJ_INSTAWRITER);
+@ 346 1
++    if (global.bmenuno == 1 || global.bmenuno == 979 || global.bmenuno == 2 || global.bmenuno == 11)
+@ 350 0
++        if (global.bmenuno == 2)
++        {
++            obj_heart.y += extra_border_if_spell;
++        }
+@ 368 0
++        }
++    }
++    if (global.bmenuno == 100)
++    {
++        if (global.bmenucoord[2] == 0 || global.bmenucoord[2] == 2 || global.bmenucoord[2] == 4)
++        {
++            obj_heart.x = global.idealborder[0] + 32;
++        }
++        else
++        {
++            obj_heart.x = global.idealborder[0] + 292;
++        }
++        if (global.bmenucoord[2] == 0 || global.bmenucoord[2] == 2 || global.bmenucoord[2] == 4)
++        {
++            obj_heart.y = scr_battlemenu_cursor_y(global.bmenucoord[2] / 2);
++        }
++        else
++        {
++            obj_heart.y = scr_battlemenu_cursor_y((global.bmenucoord[2] - 1) / 2);
++        }
++        global.msc = 1300;
++        SCR_TEXT(global.msc);
++        with (spell_text_object)
++        {
++            for (var n = 0; global.msg[n] != "%%%"; n++)
++            {
++                mystring[n] = global.msg[n];
++            }
++            originalstring = scr_replace_buttons_pc(mystring[0]);
+@ 429 0
++        global.orange_spell_active -= 1;
++        global.cyan_spell_active -= 1;
++        global.cyan_spell_timer = 0;
++        global.grazecount = 5;
++        global.second_grazecount = 50;
+@ 433 0
++        scr_get_freeze_items();
+@ 477 0
++if (file_exists("welcometothedead.youdied"))
++{
++    global.hp = 0;
++    global.linkeddeath = 1;
++    file_delete("WelcomeToTheDead.youDied");
++}

@@ -1,0 +1,25 @@
+# vanilla e09180cf5f7ae4db381bfbfc86b6e900694b9c8f6704529ef4909343d0783b36
+@ 169 28
+@ 509 1
++    if (global.bmenuno == 1 || global.bmenuno == 979 || global.bmenuno == 2)
+@ 513 0
++        var add_spell_extra = 0;
+@ 522 0
++        if (global.bmenuno == 2 && global.custom_savedata[9] != 0)
++        {
++            add_spell_extra = 1;
++        }
+@ 526 0
++        if (add_spell_extra == 1)
++        {
++            OBJ_INSTAWRITER.originalstring = "\W" + scr_gettext("battle_name_header") + "SPELLS" + "\W &" + OBJ_INSTAWRITER.originalstring;
++        }
+@ 529 0
++        var texty = 0;
++        if (add_spell_extra == 1)
++        {
++            texty += 16;
++            textx -= 16;
++        }
+@ 538 1
++            draw_text_transformed(textx + (sin((siner + i) / 5) * 8), 270 + texty + (cos((siner + i) / 5) * 4), letter, 1, 1, 0);

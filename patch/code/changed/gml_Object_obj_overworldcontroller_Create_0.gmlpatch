@@ -1,0 +1,91 @@
+# vanilla 3c9bf3c84c6c561cd79d0d90f0ba156346d0e9998b21c791c4e5ab89b0a91fe2
+@ 3 0
++key_item_scrolling_offset = 0;
+@ 4 0
++instance_create(0, 0, obj_multichara);
++global.doors_origin = array_create(0);
++global.doors_room = array_create(0);
++global.entrances_dest = array_create(0);
++if (file_exists("entrance_rando.dest"))
++{
++    fl = file_text_open_read("entrance_rando.dest");
++    while (!file_text_eof(fl))
++    {
++        var temporigin = file_text_read_string(fl);
++        file_text_readln(fl);
++        var tempentre = file_text_read_string(fl);
++        file_text_readln(fl);
++        var origin_room = array_get(string_split(temporigin, " -> "), 0);
++        var destination_room = array_get(string_split(temporigin, " -> "), 1);
++        var orig_orig = get_room_letter(origin_room, destination_room);
++        if (orig_orig == "A")
++        {
++            orig_orig = "B";
++        }
++        else if (orig_orig == "B")
++        {
++            orig_orig = "A";
++        }
++        else if (orig_orig == "C")
++        {
++            orig_orig = "D";
++        }
++        else if (orig_orig == "D")
++        {
++            orig_orig = "C";
++        }
++        temporigin = origin_room + orig_orig;
++        origin_room = array_get(string_split(tempentre, " -> "), 0);
++        destination_room = array_get(string_split(tempentre, " -> "), 1);
++        var temp_dest_dest = get_room_letter(origin_room, destination_room);
++        tempentre = origin_room;
++        if (temp_dest_dest == "A")
++        {
++            temp_dest_dest = 1;
++        }
++        if (temp_dest_dest == "B")
++        {
++            temp_dest_dest = 2;
++        }
++        if (temp_dest_dest == "C")
++        {
++            temp_dest_dest = 4;
++        }
++        if (temp_dest_dest == "D")
++        {
++            temp_dest_dest = 5;
++        }
++        if (temp_dest_dest == "R")
++        {
++            temp_dest_dest = 18;
++        }
++        if (temp_dest_dest == "S")
++        {
++            temp_dest_dest = 19;
++        }
++        if (temp_dest_dest == "T")
++        {
++            temp_dest_dest = 20;
++        }
++        if (temp_dest_dest == "U")
++        {
++            temp_dest_dest = 21;
++        }
++        if (temp_dest_dest == "V")
++        {
++            temp_dest_dest = 22;
++        }
++        if (temp_dest_dest == "W")
++        {
++            temp_dest_dest = 23;
++        }
++        if (temp_dest_dest == "X")
++        {
++            temp_dest_dest = 24;
++        }
++        global.doors_origin[array_length_1d(global.doors_origin)] = temporigin;
++        global.doors_room[array_length_1d(global.doors_room)] = tempentre;
++        global.entrances_dest[array_length_1d(global.entrances_dest)] = temp_dest_dest;
++    }
++    file_text_close(fl);
++}

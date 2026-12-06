@@ -1,0 +1,42 @@
+# vanilla f661cd37d646c60131464859a29a4d058f88da0ef9ce6c828d2148255036a4b0
+@ 1 1
++if (global.frozen_time > 0)
+@ 3 1
++    global.frozen_time -= 1;
+@ 5 1
++if (global.frozen_time <= 0 && global.frozen_time > -999)
+@ 7 1
++    global.frozen_time = -999;
+@ 9 1
++if (global.frozen_time <= 0)
+@ 11 15
++    if (x > global.idealborder[0] && obj_time.left)
++    {
++        x -= 4;
++    }
++    if (x < (global.idealborder[1] - 16) && obj_time.right)
++    {
++        x += 4;
++    }
++    if (y > global.idealborder[2] && obj_time.up)
++    {
++        y -= 4;
++    }
++    if (y < (global.idealborder[3] - 16) && obj_time.down)
++    {
++        y += 4;
++    }
++    shot = 0;
++    if (instance_exists(obj_heartshot) == 0 || charge < 0)
++    {
++        shot = 1;
++    }
++    if (keyboard_check_pressed(ord("Z")) && shot == 1 && global.unlocked_buttons[8] == 1)
++    {
++        instance_create(x + 4, y + 2, obj_heartshot);
++        charge = 30;
++    }
+@ 38 0
++scr_orange_scripts_step();
++scr_cyan_scripts_step();
++scr_previous_pos();

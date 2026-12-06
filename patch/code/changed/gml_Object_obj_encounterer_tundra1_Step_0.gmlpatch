@@ -1,0 +1,5 @@
+# vanilla 3deb0954bf40e02a05beb8c9f7373fb4f4d6b5a80636b1b29eac4783a0b55425
+@ 20 1
++                global.battlegroup = 141;
+@ 35 1
++            if (scr_murderlv() && global.flag[70] == 2)

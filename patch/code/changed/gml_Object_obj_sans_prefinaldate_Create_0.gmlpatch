@@ -1,0 +1,3 @@
+# vanilla 112334e98cd40056a1b4bccfd3e3d227359f6ba596f87216e141b7a55ad00386
+@ 25 1
++if (global.plot > 200 || global.roomrando == 1)

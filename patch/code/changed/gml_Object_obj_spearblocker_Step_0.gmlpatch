@@ -1,0 +1,6 @@
+# vanilla 0aaa6a1a61f048e9ddb9692e806fc62b9a9efc505367ce915124fbfdd89b8cab
+@ 66 0
++else if (dir != idealdir)
++{
++    global.cyan_spell_timer = 0;
++}

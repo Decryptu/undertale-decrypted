@@ -1,0 +1,17 @@
+# vanilla 99b4561d723a22133f3ce1d5f71b0eeecf5340f9d1a49519983a6a9822c1b11a
+@ 5 0
++    file_text_close(file_text_open_write("genocide.victory"));
+@ 72 0
++    global.msg[0] = "Strange./";
++    global.msg[1] = ".../";
++    global.msg[2] = "This world was not the same./";
++    global.msg[3] = "You have tampered with it./";
++    global.msg[4] = ".../";
++    global.msg[5] = "Then.../";
++    global.msg[6] = "Erasing is pointless./";
++    global.msg[7] = ".../";
++    global.msg[8] = "Although.../";
++    global.msg[9] = "You are still not in control./";
++    global.msg[10] = "Neither am I./%%";
+@ 74 0
++    con = 22;

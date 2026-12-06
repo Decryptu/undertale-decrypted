@@ -1,0 +1,11 @@
+myinteract = 3;
+global.msc = 0;
+global.typer = 5;
+global.facechoice = 0;
+global.faceemotion = 0;
+var my_door_name = scr_ap_doorlock_name_find(room_get_name(room), room_get_name(second_room_id));
+global.msg[0] = "* (It is locked.)/";
+global.msg[1] = "* (You must find or be given the&  key to proceed.)/";
+global.msg[2] = "* This door is called&'" + my_door_name + "'/%%";
+mydialoguer = instance_create(0, 0, obj_dialoguer);
+talkedto += 1;

@@ -1,0 +1,153 @@
+# vanilla 5f06a195c520c56d9be36f326b57c050e523da52fdfdd9f6ce63c52a1669f4b1
+@ 2 1
++myid = -1;
++for (i = 0; i < array_length_1d(global.doors_origin); i++)
+@ 4 1
++    if (room == room_tundra_town && x < 1000)
++    {
++        if (global.doors_origin[i] == (room_get_name(room) + "R"))
++        {
++            myid = i;
++            i = 99999;
++        }
++    }
++    else if (global.doors_origin[i] == (room_get_name(room) + "X"))
++    {
++        myid = i;
++        i = 99999;
++    }
+@ 6 1
++if (myid != -1)
+@ 8 1
++    if (global.doors_room[myid] == "room_area1")
++    {
++        if (global.ruinsplot == -999)
++        {
++            global.ruinsplot = global.plot;
++        }
++        if (global.snowdinplot == -999)
++        {
++            global.snowdinplot = global.plot;
++        }
++        if (global.waterfallplot == -999)
++        {
++            global.waterfallplot = global.plot;
++        }
++        if (global.hotlandplot == -999)
++        {
++            global.hotlandplot = global.plot;
++        }
++        if (global.coreplot == -999)
++        {
++            global.coreplot = global.plot;
++        }
++        global.plot = 0;
++        global.entrance = global.entrances_dest[myid];
++        global.flag[15] = 0;
++        room_goto(room_area1);
++    }
++    else if (myid != -1)
++    {
++        if (room == room_area1)
++        {
++            global.plot = global.coreplot;
++            global.coreplot = -999;
++        }
++        global.entrance = global.entrances_dest[myid];
++        room_goto(asset_get_index(global.doors_room[myid]));
++    }
+@ 10 1
++else
+@ 12 71
++    if (room == room_area1)
++    {
++        if (!scr_ap_doorlock_check(room_get_name(room), room_get_name(room_castle_elevatorout)))
++        {
++            global.plot = global.coreplot;
++            global.coreplot = -999;
++            global.entrance = 19;
++            room_goto(room_castle_elevatorout);
++        }
++    }
++    if (room == room_tundra_town && x < 1000)
++    {
++        scr_room_goto_lockcheck(311);
++    }
++    if (room == room_tundra_town && x > (room_width - 80))
++    {
++        scr_room_goto_lockcheck(81);
++    }
++    if (room == room_fogroom)
++    {
++        scr_room_goto_lockcheck(68);
++    }
++    if (room == room_tundra_iceexit)
++    {
++        scr_room_goto_lockcheck(265);
++        exit;
++    }
++    if (room == room_icecave1)
++    {
++        scr_room_goto_lockcheck(65);
++        exit;
++    }
++    if (room == room_water_bird)
++    {
++        scr_room_goto_lockcheck(116);
++    }
++    if (room == room_water_friendlyhub)
++    {
++        scr_room_goto_lockcheck(99);
++    }
++    if (room == room_water_shop)
++    {
++        scr_room_goto_lockcheck(312);
++    }
++    if (room == room_fire_hotelfront_2)
++    {
++        scr_room_goto_lockcheck(313);
++    }
++    if (room == room_fire_hotelfront_1)
++    {
++        scr_room_goto_lockcheck(187);
++    }
++    if (room == room_fire_elevator_r3)
++    {
++        scr_room_goto_lockcheck(181);
++    }
++    if (room == room_fire_precore)
++    {
++        scr_room_goto_lockcheck(183);
++    }
++    if (room == room_fire_hotellobby)
++    {
++        scr_room_goto_lockcheck(188);
++    }
++    if (room == room_asghouse1)
++    {
++        scr_room_goto_lockcheck(226);
++    }
++    if (room == room_basement1_final)
++    {
++        scr_room_goto_lockcheck(220);
++    }
++    if (room == room_castle_finalshoehorn)
++    {
++        scr_room_goto_lockcheck(235);
++    }
++    if (room == room_castle_throneroom)
++    {
++        scr_room_goto_lockcheck(232);
++    }
++    if (room == room_water_temvillage)
++    {
++        scr_room_goto_lockcheck(315);
++    }
++    if (room == room_dogshrine)
++    {
++        scr_room_goto_lockcheck(76);
++    }
++    if (room == room_tundra_sanshouse)
++    {
++        scr_room_goto_lockcheck(335);
++    }

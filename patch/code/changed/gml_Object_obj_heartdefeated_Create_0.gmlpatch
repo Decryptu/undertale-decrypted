@@ -1,0 +1,9 @@
+# vanilla 5d19159d2ccf06984a6be78050bc709ac791c077d70c06207b3d0297a30d5a8b
+@ 1 1
++alarm[0] = 5;
+@ 12 0
++    }
++    if (global.linkeddeath == 0 && global.flag[463] == 0)
++    {
++        f = file_text_open_write("dontbemad.mad");
++        file_text_close(f);

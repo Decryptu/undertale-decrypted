@@ -1,0 +1,68 @@
+# vanilla c7a085b4511aa53983af45cfba8a077e9fa1b225c9e415bfb2cd8fa37f651724
+@ 1 0
++if (global.frozen_time > 0 && movement > 0)
++{
++    global.frozen_time -= 1;
++}
++if (global.frozen_time <= 0 && global.frozen_time > -999)
++{
++    global.frozen_time = -999;
++}
+@ 11 1
++if (global.frozen_time <= 0)
+@ 13 1
++    if (obj_time.left)
+@ 15 1
++        if (movement == 1)
+@ 17 5
++            if (control_check(1) == 1)
++            {
++                x -= (global.sp / 2);
++            }
++            else
++            {
++                x -= global.sp;
++            }
+@ 24 4
++    if (obj_time.right)
+@ 29 1
++        if (movement == 1)
+@ 31 5
++            if (control_check(1) == 1)
++            {
++                x += (global.sp / 2);
++            }
++            else
++            {
++                x += global.sp;
++            }
+@ 38 4
++    if (obj_time.up)
+@ 43 1
++        if (movement == 1)
+@ 45 5
++            if (control_check(1) == 1)
++            {
++                y -= (global.sp / 2);
++            }
++            else
++            {
++                y -= global.sp;
++            }
+@ 52 4
++    if (obj_time.down)
+@ 57 1
++        if (movement == 1)
+@ 59 5
++            if (control_check(1) == 1)
++            {
++                y += (global.sp / 2);
++            }
++            else
++            {
++                y += global.sp;
++            }
+@ 71 0
++scr_orange_scripts_step();
++scr_cyan_scripts_step();
++scr_previous_pos();

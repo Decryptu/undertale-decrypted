@@ -1,0 +1,3 @@
+# vanilla bd1d5736ad79ea8ffe9fbc3c2a944dd32eb3b177b079357f5dbbb36dbdecf1aa
+@ 1 1
++if (global.plot < 5.4 || global.plot > 6.5 || global.roomrando == 1)

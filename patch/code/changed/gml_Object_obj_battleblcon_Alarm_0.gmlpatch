@@ -1,0 +1,45 @@
+# vanilla 75ce8806e1c0e32811e25d8d1b0cb06c47ae36170477b554a18ee63cb70d62dc
+@ 26 0
++    if (global.flag[200] != 0 && global.rt == -1)
++    {
++        if ((global.flag[200] - 202) == 0)
++        {
++            if (global.unlocked_buttons[10] <= global.flag[202] && global.flag[202] < 20)
++            {
++                global.interact = 0;
++                obj_mainchara.depth = 100;
++                instance_destroy();
++                exit;
++            }
++        }
++        else if ((global.flag[200] - 202) == 1)
++        {
++            if (global.unlocked_buttons[11] <= global.flag[203] && global.flag[203] < 16)
++            {
++                global.interact = 0;
++                obj_mainchara.depth = 100;
++                instance_destroy();
++                exit;
++            }
++        }
++        else if ((global.flag[200] - 202) == 2)
++        {
++            if (global.unlocked_buttons[12] <= global.flag[204] && global.flag[204] < 18)
++            {
++                global.interact = 0;
++                obj_mainchara.depth = 100;
++                instance_destroy();
++                exit;
++            }
++        }
++        else if ((global.flag[200] - 202) == 3)
++        {
++            if (global.unlocked_buttons[13] <= global.flag[205] && global.flag[205] < 40)
++            {
++                global.interact = 0;
++                obj_mainchara.depth = 100;
++                instance_destroy();
++                exit;
++            }
++        }
++    }

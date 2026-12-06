@@ -1,0 +1,11 @@
+# vanilla c2a0a4d4eb5056e240d2700189663b89a4b85890695432587ca399c8e224e71c
+@ 45 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 83 1
++            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 111 1
++        if (scr_murderlv())
+@ 113 1
++            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 169 1
++            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");

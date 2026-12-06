@@ -1,0 +1,8 @@
+# vanilla e3c326bbc24f5cd518ee4a888c167dedc50ec6dc00053ecda44db024f0b72a56
+@ 18 1
++if (ossafe_file_exists("undertale" + string(global.filechoice) + ".ini"))
+@ 20 2
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
++    if (ossafe_file_exists("filefile" + string(global.filechoice)))
+@ 31 1
++        if (Won || BW || CP || BP)

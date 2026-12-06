@@ -1,0 +1,5 @@
+# vanilla 06de92f4d2ca72526c6ad12ac00831214ac4578716e314cd249a381bcb0bc25c
+@ 31 1
++        ossafe_fill_rectangle(x - 1, ystart + 7, x + round((global.monstermaxhp[saved_target] * stretchfactor) + 1), ystart + 21);
+@ 33 1
++        ossafe_fill_rectangle(x, ystart + 8, x + round(global.monstermaxhp[saved_target] * stretchfactor), ystart + 20);

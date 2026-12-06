@@ -1,0 +1,9 @@
+# vanilla feaeea0992484accc33ad77bbfd6fa26d5a9ef327456600fa74e7c083cfc7272
+@ 4 1
++if (room == room_castle_front && !scr_murderlv())
+@ 8 1
++if (room == room_sanscorridor && !scr_murderlv())
+@ 12 1
++if (room == room_fire_hotellobby && !scr_murderlv())
+@ 16 0
++instance_destroy();

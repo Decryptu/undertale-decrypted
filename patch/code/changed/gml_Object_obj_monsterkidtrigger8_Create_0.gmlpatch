@@ -1,0 +1,3 @@
+# vanilla 1bba75a50058d8c347178d5ff16418ef689a991f82f07eb11781fad94549a9d1
+@ 1 1
++if (global.plot > 119 || (global.flag[98] > 0 && global.flag[98] < 999))

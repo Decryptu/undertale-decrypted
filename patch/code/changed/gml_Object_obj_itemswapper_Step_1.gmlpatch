@@ -1,0 +1,10 @@
+# vanilla 1f3269013efb8f53595adfa794c2b270227b50359a303f0cd6920fa93e50fad4
+@ 2 0
++if (boxtype == 777)
++{
++    boxno = -777;
++}
++if (boxno == -777)
++{
++    column = 1;
++}

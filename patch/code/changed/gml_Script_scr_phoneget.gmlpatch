@@ -1,0 +1,22 @@
+# vanilla eacc39f41a7acbbf9ec2c00f540c6ae6a00cfe5ff33a405a5aed2a73b08d5ba5
+@ 4 1
++if (argument0 > 205)
+@ 6 1
++    while (loop == 1)
+@ 8 2
++        if (global.phone[i] == 0)
++        {
++            global.phone[i] = argument0;
++            break;
++        }
++        else if (i == 8)
++        {
++            script_execute(scr_itemnospace);
++            break;
++        }
++        else
++        {
++            i += 1;
++            continue;
++        }
+@ 11 6

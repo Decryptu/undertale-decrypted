@@ -1,0 +1,130 @@
+# vanilla fc1532298640966fa499ff88516a6d319d3ddc35818ae45afab4c3b86bae26d7
+@ 1 1
++if (global.frozen_time > 0 && movement > 0)
+@ 3 1
++    global.frozen_time -= 1;
++}
++if (global.frozen_time <= 0 && global.frozen_time > -999)
++{
++    global.frozen_time = -999;
++}
++if (global.frozen_time <= 0)
++{
++    if (movement == 1)
+@ 5 29
++        if (obj_time.left)
+@ 35 2
++            x -= 5;
++        }
++        if (obj_time.right)
++        {
++            x += 5;
++        }
++        if (obj_time.down)
++        {
++            y += 5;
++        }
++        if (obj_time.up)
++        {
++            y -= 5;
+@ 39 5
++    if (movement == 2)
+@ 45 9
++        hspeed = 0;
++        if (obj_time.left)
+@ 55 2
++            x -= 5;
++        }
++        if (obj_time.right)
++        {
++            x += 5;
++        }
++        if (obj_time.up)
++        {
++            if (jumpstage == 1 && vspeed == 0)
++            {
++                jumpstage = 2;
++                vspeed = -6;
++            }
+@ 59 5
++    if (movement == 11)
+@ 65 9
++        vspeed = 0;
++        if (obj_time.up)
+@ 75 2
++            y -= 5;
++        }
++        if (obj_time.down)
++        {
++            y += 5;
++        }
++        if (obj_time.left)
++        {
++            if (jumpstage == 1 && hspeed == 0)
++            {
++                jumpstage = 2;
++                hspeed = -6;
++            }
+@ 79 5
++    if (movement == 12)
+@ 85 1
++        hspeed = 0;
++        if (obj_time.left)
++        {
++            x -= 5;
++        }
++        if (obj_time.right)
++        {
++            x += 5;
++        }
++        if (obj_time.down)
++        {
++            if (jumpstage == 1 && vspeed == 0)
++            {
++                jumpstage = 2;
++                vspeed = 6;
++            }
++        }
+@ 87 1
++    if (movement == 13)
+@ 89 5
++        vspeed = 0;
++        if (obj_time.up)
+@ 95 2
++            y -= 5;
++        }
++        if (obj_time.down)
++        {
++            y += 5;
++        }
++        if (obj_time.right)
++        {
++            if (jumpstage == 1 && hspeed == 0)
++            {
++                jumpstage = 2;
++                hspeed = 6;
++            }
+@ 247 0
++                if (global.unlocked_buttons[9] == 0)
++                {
++                    jumpstage = -1;
++                }
+@ 260 0
++                if (global.unlocked_buttons[9] == 0)
++                {
++                    jumpstage = -1;
++                }
+@ 273 0
++                if (global.unlocked_buttons[9] == 0)
++                {
++                    jumpstage = -1;
++                }
+@ 286 0
++                if (global.unlocked_buttons[9] == 0)
++                {
++                    jumpstage = -1;
++                }
+@ 342 0
++scr_orange_scripts_step();
++scr_cyan_scripts_step();
++scr_previous_pos();

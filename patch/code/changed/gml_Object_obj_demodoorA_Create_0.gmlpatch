@@ -1,0 +1,15 @@
+# vanilla 5666a67accab576a0b5cf64d0fe4a6ac8968a4e9b7d6975c26a05021b4e69528
+@ 4 1
++    if (global.flag[7] == 1 || global.plot >= 30 || global.roomrando == 1)
+@ 11 2
++        my_wall = instance_create(x, y, obj_lockbox_wall);
++        my_wall.image_xscale = image_xscale;
++        my_wall.image_yscale = image_yscale;
++        if (room == room_ruinsexit)
++        {
++            my_wall.second_room_id = 325;
++        }
++        if (room == room_castle_exit)
++        {
++            my_wall.second_room_id = 239;
++        }

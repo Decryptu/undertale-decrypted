@@ -1,0 +1,17 @@
+# vanilla 1fba7793dfbf9d06b92e3d4f6ff89d61a92cba8d64bdb89ff1c73e5d5d350e76
+@ 149 1
++    if (view_yview[0] <= (curview - 20) || view_yview[0] <= 20)
+@ 281 0
++    global.flag[200] = 0;
+@ 328 1
++    if (global.plot < 116)
++    {
++        global.plot = 116;
++    }
+@ 413 1
++    global.flag[200] = 0;
+@ 438 1
++    if (global.plot < 117)
++    {
++        global.plot = 117;
++    }

@@ -1,0 +1,46 @@
+# vanilla 42612036273ab6595389fc64ea270db945dc668dd3650a4bf12c7bf9dc19b849
+@ 1 0
++if (global.frozen_time > 0 && movement > 0)
++{
++    global.frozen_time -= 1;
++}
++if (global.frozen_time <= 0 && global.frozen_time > -999)
++{
++    global.frozen_time = -999;
++}
+@ 12 1
++    if (global.frozen_time <= 0)
+@ 14 1
++        if (obj_time.left)
+@ 16 1
++            if (x > (xmid - xlen))
++            {
++                x -= 4;
++            }
+@ 18 4
++        if (obj_time.right)
+@ 23 1
++            if (x < (xmid + xlen))
++            {
++                x += 4;
++            }
+@ 25 4
++        if (keyboard_check_pressed(vk_up) && global.unlocked_buttons[20] == 1)
+@ 30 1
++            if (moving == 0 && yno > 1)
++            {
++                moving = 1;
++            }
+@ 44 1
++    if (global.frozen_time <= 0)
+@ 46 1
++        if (keyboard_check_pressed(vk_down) && global.unlocked_buttons[20] == 1)
+@ 48 1
++            if (moving == 0 && yno < yamt)
++            {
++                moving = 2;
++            }
+@ 121 0
++scr_orange_scripts_step();
++scr_cyan_scripts_step();
++scr_previous_pos();

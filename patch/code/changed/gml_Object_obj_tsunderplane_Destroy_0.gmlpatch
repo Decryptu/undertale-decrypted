@@ -1,0 +1,43 @@
+# vanilla 9366b00d7a03a16e9629aa5a7e9794b79ed46e5a37c2d9281fb2b5aefe6cbce4
+@ 38 0
++    if (global.flag[200] != 0)
++    {
++        global.flag[(global.flag[200] - 202) + 800] += 1;
++        if (global.flag[(global.flag[200] - 202) + 800] > global.unlocked_buttons[(global.flag[200] - 202) + 15])
++        {
++            global.flag[(global.flag[200] - 202) + 800] = global.unlocked_buttons[(global.flag[200] - 202) + 15];
++        }
++        for (i = 0; i < global.flag[(global.flag[200] - 202) + 800]; i++)
++        {
++            if ((global.flag[200] - 202) == 0)
++            {
++                scr_checkspot((i + 78013) - 12000);
++            }
++            else if ((global.flag[200] - 202) == 1)
++            {
++                scr_checkspot((i + 78113) - 12000);
++            }
++            else if ((global.flag[200] - 202) == 2)
++            {
++                scr_checkspot((i + 78213) - 12000);
++            }
++            else if ((global.flag[200] - 202) == 3)
++            {
++                scr_checkspot((i + 78313) - 12000);
++            }
++        }
++    }
++}
++else if (file_exists("pacifist.route"))
++{
++    scr_gameoverb();
++}
++else if (file_exists("neutral.route"))
++{
++    if (global.flag[200] != 0)
++    {
++        if ((global.flag[global.flag[200]] + 1) >= global.unlocked_buttons[(global.flag[200] - 202) + 10])
++        {
++            scr_gameoverb();
++        }
++    }

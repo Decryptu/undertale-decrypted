@@ -1,0 +1,6 @@
+# vanilla 9805aa26095ad200efd6a67eb1266db353acc627b983a15255194cb9711e1456
+@ 5 0
++if (global.roomrando == 1 && obj_goofyrock.conversation > 7)
++{
++    instance_destroy();
++}

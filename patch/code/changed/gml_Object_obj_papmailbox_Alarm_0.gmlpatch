@@ -1,0 +1,6 @@
+# vanilla 5ef86d760b7ab1fd6c5c487f90347401b92406a19014f95e6831bcfe0c2bbfe4
+@ 22 2
++        haveit = 0;
++        if (global.gotplot[5] == "True")
+@ 25 5
++            haveit = 1;

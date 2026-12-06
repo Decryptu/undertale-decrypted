@@ -1,0 +1,11 @@
+# vanilla 374db28ede6c04fe6b94491b072a45fac92803a73940ef8d8f25790403cd38ff
+@ 16 1
++    if (global.plot < 180)
++    {
++        global.plot = 180;
++    }
+@ 76 1
++    if (global.plot < 181)
++    {
++        global.plot = 181;
++    }

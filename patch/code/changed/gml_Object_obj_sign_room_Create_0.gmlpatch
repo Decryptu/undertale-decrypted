@@ -1,0 +1,121 @@
+# vanilla 79b8550698739c9305b547f076569e2e4126ba9468eb59fd607f61faa35a1596
+@ 18 0
++specialcounter = 0;
++if (room == room_water19)
++{
++    if (!scr_murderlv() || global.flag[27] == 1 || file_exists("genonochest.flag"))
++    {
++        instance_destroy();
++    }
++}
++if (room == room_sanscorridor && !scr_murderlv())
++{
++    instance_destroy();
++}
++if (room == room_ruins1 && (global.plot < 9.2 || global.roomrando == 1))
++{
++    instance_destroy();
++}
++if (room == room_sanscorridor && file_exists("genonochest.flag"))
++{
++    instance_destroy();
++}
++if (room == room_ruins15E)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_asgoreroom)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_fire_core2)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_water_farm)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_castle_coffins2)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_fire_hoteldoors && x < 500)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_ruins10)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_fire_core_freebattle)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_tundra_town2)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_water3 && y > 200)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_torielroom)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_kitchen)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_tundra3A)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_tundra8A)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_tundra_icehole)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_tundra_inn)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_tundra_grillby)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_tundra_library)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_water_dogroom)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_water_blookhouse)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_fire_lab2)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_fire_restaurant)
++{
++    sprite_index = spr_treasurebox;
++}
++if (room == room_icecave1)
++{
++    sprite_index = spr_treasurebox;
++}
++if (sprite_index == spr_treasurebox)
++{
++    if (file_exists("no_chest"))
++    {
++        instance_destroy();
++    }
++}

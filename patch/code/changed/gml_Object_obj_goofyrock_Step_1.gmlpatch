@@ -1,0 +1,6 @@
+# vanilla 61b41e9c7181319a5f707298bd25f343b9167d271e47b0348881167fb29ad927
+@ 61 0
++if (global.gotplot[17] == "True")
++{
++    global.flag[33] = 1;
++}

@@ -1,0 +1,32 @@
+# vanilla c5c197581bdaa06e066779562cd6a2e898f484e1477eff10fa96b58ed3bb004e
+@ 12 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 64 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 89 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 127 1
++    if (pass > 0 && global.lv <= 1 && global.kills == 0)
+@ 167 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 235 1
++    if (global.plot < 201)
++    {
++        global.plot = 201;
++    }
+@ 241 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 309 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 397 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 481 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 488 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 495 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 515 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 697 0
++    global.flag[200] = 0;

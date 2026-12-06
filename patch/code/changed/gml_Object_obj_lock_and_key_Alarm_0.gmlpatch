@@ -1,0 +1,12 @@
+# vanilla 3249074b9bdfe39ced673d306d2cb26001721401b7d5a98c62c42e39645ff743
+@ 10 1
++if (scr_murderlv())
+@ 17 1
++    if (scr_murderlv())
+@ 22 1
++if (global.gotplot[11] == "True" && global.gotplot[12] == "True")
+@ 24 0
++    global.gotplot[11] = "Used";
++    global.gotplot[12] = "Used";
+@ 26 1
++    if (scr_murderlv())

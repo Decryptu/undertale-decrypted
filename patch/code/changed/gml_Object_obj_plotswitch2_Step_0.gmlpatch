@@ -1,0 +1,17 @@
+# vanilla 76fe4fb25216f0b8bf6e8031deeae5a102e55941987ef019dd18aac90745f926
+@ 3 0
++    global.gotplot[15] = "True";
+@ 6 7
++}
++if (global.gotplot[15] == "True")
++{
++    if (global.plot == 4.5)
++    {
++        global.interact = 99;
++        global.vshake = 0;
++        global.hshake = 4;
++        global.shakespeed = 2;
++        global.plot = 5;
++        instance_create(0, 0, obj_shaker);
++        snd_play(snd_screenshake);
++    }

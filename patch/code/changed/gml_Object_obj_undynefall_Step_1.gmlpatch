@@ -1,0 +1,9 @@
+# vanilla dbd5205862e2053b0fbbd74c459642faf49dbac9ae84940a43cac61ce9df137d
+@ 52 0
++    scr_checkspot(67068);
++    global.custom_savedata[8] = 1;
+@ 95 1
++    if (global.plot < 122)
++    {
++        global.plot = 122;
++    }

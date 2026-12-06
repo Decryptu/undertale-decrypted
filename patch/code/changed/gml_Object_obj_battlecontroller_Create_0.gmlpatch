@@ -1,0 +1,17 @@
+# vanilla 4b7738e0e4993437c2ba2771be2f3876d50037d7812369cfad5c634569a1fbb9
+@ 6 0
++global.orange_spell_active = 0;
++global.orange_active = 0;
++global.cyan_spell_active = 0;
++global.cyan_spell_timer = 0;
+@ 7 0
++grazenoise = 0;
+@ 8 0
++spell_text_object = undefined;
+@ 21 0
++instance_create(x + 10, y + 10, obj_grazebox);
+@ 25 13
++endtoat = global.at;
++endtodf = global.df;
+@ 43 0
++scr_get_freeze_items();

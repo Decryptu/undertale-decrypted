@@ -1,0 +1,12 @@
+# vanilla 8fb85391059e0508003dad06c1b3dd96e659ecc1401ec3183f0e14d5e44fda1a
+@ 6 1
++if (global.plot > 120 && (global.flag[352] != 0 || global.flag[251] != 0))
+@ 10 0
++else if (global.custom_savedata[8] == 1)
++{
++    instance_destroy();
++}
++else
++{
++    global.plot = 120;
++}

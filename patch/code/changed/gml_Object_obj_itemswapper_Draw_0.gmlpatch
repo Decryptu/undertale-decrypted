@@ -1,0 +1,627 @@
+# vanilla 36a91d6a08109597f868b7de8f55316eb9490fbd8b3ec97f76e91f33550b0597
+@ 3 0
++var max_warp_pos = 0;
++if (boxtype == 777)
++{
++    buffer = 999;
++}
+@ 9 0
++    }
++    if (boxtype == 2)
++    {
++        boxno = -1;
++    }
++    if (boxtype == 5)
++    {
++        boxno = -5;
++    }
++    if (boxtype == 777)
++    {
++        boxno = -777;
++    }
++    if (boxno == -777)
++    {
++        for (var i = max_warp_pos; i < 99; i += 1)
++        {
++            if (global.warp_savedata[i] != -1)
++            {
++                max_warp_pos = i;
++            }
++        }
+@ 27 2
++    if (boxno == -777)
+@ 31 2
++        scr_drawtext_centered(xx + 160, yy + 9, "WARPS");
++        for (var i = 0; i < 11; i += 1)
+@ 34 2
++            global.itemname[i] = " ";
++        }
++        for (var i = 0; i < 11; i += 1)
++        {
++            if ((i + ap_offset) < 99)
++            {
++                if (global.warp_savedata[i + ap_offset] != -1)
++                {
++                    global.itemname[i] = global.warp_name_savedata[i + ap_offset];
++                }
++            }
++        }
++        for (var i = 0; i < 10; i += 1)
++        {
++            if ((i + ap_offset) < 99)
++            {
++                if (global.warp_savedata[ap_offset + i] == -1)
++                {
++                    draw_set_color(c_white);
++                }
++                else
++                {
++                    draw_set_color(c_white);
++                    draw_text(xx + boxofs + 3 + itemofs, yy + 30 + (i * 16), global.itemname[i]);
++                }
++            }
++            else
++            {
++                draw_set_color(c_red);
++                draw_line(xx + boxofs + 3 + itemofs + 5, yy + 40 + (i * 16), xx + boxofs + 3 + itemofs + 95, yy + 40 + (i * 16));
++            }
++        }
++        draw_set_color(c_white);
++        if (ap_offset > 0)
++        {
++            draw_sprite_ext(spr_tilearrow, 0, xx + 162 + itemofs + 116, yy + 40, 1, 1, 90, c_white, 1);
++        }
++        if ((ap_offset + 10) <= max_warp_pos)
++        {
++            draw_sprite_ext(spr_tilearrow, 0, xx + 162 + itemofs + 116, yy + 40 + 144, 1, 1, -90, c_white, 1);
++        }
++    }
++    else if (boxno == -5)
++    {
++        scr_itemname();
++        for (var i = 0; i < 6; i += 1)
++        {
++            draw_set_color(c_white);
++            scr_spell_info(global.custom_savedata[i + 9]);
++            if (global.custom_savedata[i + 9] != 0)
++            {
++                draw_text(xx + boxofs + 3 + itemofs, yy + 30 + (i * 16), spell_name);
++            }
++            if (global.custom_savedata[i + 9] == 0)
++            {
++                draw_set_color(c_red);
++                draw_line(xx + boxofs + 3 + itemofs + 5, yy + 40 + (i * 16), xx + boxofs + 3 + itemofs + 95, yy + 40 + (i * 16));
++            }
++        }
++        draw_set_color(c_white);
++        scr_drawtext_centered(xx + boxofs + 3 + itemofs + 50, yy + 9, "EQUIPPED");
++        scr_drawtext_centered(xx + 162 + itemofs + 50, yy + 9, "STORED");
++        for (var i = 0; i < 11; i += 1)
++        {
++            global.itemname[i] = " ";
++        }
++        for (var i = 0; i < 11; i += 1)
++        {
++            if ((i + ap_offset) < global.magic_storage_length)
++            {
++                if (global.magic_storage[i + ap_offset] != 0)
++                {
++                    itemid = global.magic_storage[i + ap_offset];
++                    scr_spell_info(itemid);
++                    global.itemname[i] = spell_name;
++                }
++            }
++        }
++        for (var i = 0; i < 6; i += 1)
++        {
++            if ((i + ap_offset) < global.magic_storage_length)
++            {
++                draw_set_color(c_white);
++                draw_text(xx + 162 + itemofs, yy + 30 + (i * 16), global.itemname[i]);
++                if (global.magic_storage[ap_offset + i] == 0)
++                {
++                    draw_set_color(c_red);
++                    draw_line(xx + 162 + itemofs + 5, yy + 40 + (i * 16), xx + 162 + itemofs + 95, yy + 40 + (i * 16));
++                }
++            }
++            else
++            {
++                draw_set_color(c_red);
++                draw_line(xx + 162 + itemofs + 5, yy + 40 + (i * 16), xx + 162 + itemofs + 95, yy + 40 + (i * 16));
++            }
++        }
++        draw_set_color(c_white);
++        if (ap_offset > 0)
++        {
++            draw_sprite_ext(spr_tilearrow, 0, xx + 162 + itemofs + 116, yy + 40, 1, 1, 90, c_white, 1);
++        }
++        if ((ap_offset + 6) < global.magic_storage_length)
++        {
++            draw_sprite_ext(spr_tilearrow, 0, xx + 162 + itemofs + 116, yy + 40 + 80, 1, 1, -90, c_white, 1);
++        }
++    }
++    else
++    {
++        scr_itemname();
++        for (var i = 0; i < 8; i += 1)
++        {
++            draw_set_color(c_white);
++            draw_text(xx + boxofs + 3 + itemofs, yy + 30 + (i * 16), global.itemname[i]);
++            if (global.item[i] == 0)
++            {
++                draw_set_color(c_red);
++                draw_line(xx + boxofs + 3 + itemofs + 5, yy + 40 + (i * 16), xx + boxofs + 3 + itemofs + 95, yy + 40 + (i * 16));
++            }
++        }
++        draw_set_color(c_white);
++        scr_drawtext_centered(xx + boxofs + 3 + itemofs + 50, yy + 9, scr_gettext("itembox_title_inventory"));
++        if (boxno == -1)
++        {
++            scr_drawtext_centered(xx + 162 + itemofs + 50, yy + 9, "ENDLESS");
++            for (var i = 0; i < 9; i += 1)
++            {
++                global.itemname[i] = " ";
++            }
++            for (var i = 0; i < 9; i += 1)
++            {
++                if ((i + ap_offset) < global.item_storage_length)
++                {
++                    itemid = global.item_storage[i + ap_offset];
++                    global.itemname[i] = scr_gettext("item_name_" + string(itemid));
++                }
++            }
++            for (var i = 0; i < 8; i += 1)
++            {
++                if ((i + ap_offset) < global.item_storage_length)
++                {
++                    draw_set_color(c_white);
++                    draw_text(xx + 162 + itemofs, yy + 30 + (i * 16), global.itemname[i]);
++                    if (global.item_storage[ap_offset + i] == 0)
++                    {
++                        draw_set_color(c_red);
++                        draw_line(xx + 162 + itemofs + 5, yy + 40 + (i * 16), xx + 162 + itemofs + 95, yy + 40 + (i * 16));
++                    }
++                }
++                else
++                {
++                    draw_set_color(c_red);
++                    draw_line(xx + 162 + itemofs + 5, yy + 40 + (i * 16), xx + 162 + itemofs + 95, yy + 40 + (i * 16));
++                }
++            }
++            draw_set_color(c_white);
++            draw_rectangle(view_xview[view_current] + 16, ((view_yview[view_current] + 160 + 36) - 32) + 4, view_xview[view_current] + 304, ((view_yview[view_current] + 160 + 36) - 32) + 4, false);
++            draw_set_color(c_white);
++            if (column == 0)
++            {
++                if (global.item[c0y] > 0)
++                {
++                    draw_text(view_xview[view_current] + 16 + 4, ((view_yview[view_current] + 160 + 36) - 32) + 4, global.item_small_info[global.item[c0y]]);
++                }
++            }
++            if (column == 1)
++            {
++                if (global.item_storage_length > (c1y + ap_offset))
++                {
++                    if (global.item_storage[c1y + ap_offset] > 0)
++                    {
++                        draw_text(view_xview[view_current] + 16 + 4, ((view_yview[view_current] + 160 + 36) - 32) + 4, global.item_small_info[global.item_storage[c1y + ap_offset]]);
++                    }
++                }
++            }
++            draw_set_color(c_white);
++            if (ap_offset > 0)
++            {
++                draw_sprite_ext(spr_tilearrow, 0, xx + 162 + itemofs + 116, yy + 40, 1, 1, 90, c_white, 1);
++            }
++            if ((ap_offset + 8) < global.item_storage_length)
++            {
++                draw_sprite_ext(spr_tilearrow, 0, xx + 162 + itemofs + 116, yy + 40 + 112, 1, 1, -90, c_white, 1);
++            }
++        }
++        else
++        {
++            scr_drawtext_centered(xx + 162 + itemofs + 50, yy + 9, scr_gettext("itembox_title_box"));
++            scr_storagename(boxno);
++            for (var i = 0; i < 10; i += 1)
++            {
++                draw_set_color(c_white);
++                draw_text(xx + 162 + itemofs, yy + 30 + (i * 16), global.itemname[i]);
++                if (global.flag[boxno + i] == 0)
++                {
++                    draw_set_color(c_red);
++                    draw_line(xx + 162 + itemofs + 5, yy + 40 + (i * 16), xx + 162 + itemofs + 95, yy + 40 + (i * 16));
++                }
++            }
+@ 39 4
++    if (boxno == -777)
+@ 44 3
++    }
++    else if (boxno == -5)
++    {
++        draw_line(xx + 160, yy + 40, xx + 160, (yy + 190) - 70);
++        draw_line(xx + 161, yy + 40, xx + 161, (yy + 190) - 70);
++        itemid = 0;
++        if (column == 0)
+@ 48 2
++            itemid = global.custom_savedata[c0y + 9];
++        }
++        else if (global.magic_storage_length > (c1y + ap_offset))
++        {
++            itemid = global.magic_storage[c1y + ap_offset];
++        }
++        if (itemid != 0)
++        {
++            scr_spell_info(itemid);
++            scr_drawtext_centered(xx + 160, (yy + 192) - 64, spell_name + " : " + string(round((spell_cost / 250) * 100)) + "TP");
++            scr_drawtext_centered(xx + 160, ((yy + 192) - 64) + 16, spell_desc);
+@ 52 0
++    else if (boxno == -1)
++    {
++        draw_line(xx + 160, yy + 40, xx + 160, (yy + 190) - 40);
++        draw_line(xx + 161, yy + 40, xx + 161, (yy + 190) - 40);
++    }
++    else
++    {
++        draw_line(xx + 160, yy + 40, xx + 160, yy + 190);
++        draw_line(xx + 161, yy + 40, xx + 161, yy + 190);
++    }
++    draw_set_color(c_gray);
++    scr_drawtext_icons(xx + 100, yy + 192, scr_gettext("itembox_close"));
++    if (boxno == -1 || boxno == -5 || (boxno == -777 && max_warp_pos >= 10))
++    {
++        scr_drawtext_icons(xx + 30, yy + 197 + 7, "Hold \*C and press [UP] or [DOWN] to scroll");
++    }
+@ 53 3
+@ 70 1
++            if (boxno == -777)
++            {
++                column = 1;
++            }
++            else if (boxno == -5)
++            {
++                if (c0y > 5)
++                {
++                    c0y = 5;
++                }
++            }
++            else if (c0y > 7)
+@ 76 1
++    if (boxno == -1 && control_check(2))
+@ 78 1
++        if (keyboard_check_pressed(vk_up))
+@ 80 1
++            if (ap_offset > 0)
++            {
++                ap_offset -= 8;
++            }
++            if (ap_offset < 0)
++            {
++                ap_offset = 0;
++            }
+@ 82 1
++        if (keyboard_check_pressed(vk_down))
+@ 84 1
++            if ((ap_offset + 8) < global.item_storage_length)
++            {
++                ap_offset += 8;
++            }
++            if ((ap_offset + 8) > global.item_storage_length)
++            {
++                ap_offset = global.item_storage_length - 8;
++            }
++            if (ap_offset < 0)
++            {
++                ap_offset = 0;
++            }
+@ 87 1
++    else if (boxno == -5 && control_check(2))
+@ 89 1
++        if (keyboard_check_pressed(vk_up))
+@ 91 1
++            if (ap_offset > 0)
++            {
++                ap_offset -= 6;
++            }
++            if (ap_offset < 0)
++            {
++                ap_offset = 0;
++            }
+@ 93 1
++        if (keyboard_check_pressed(vk_down))
+@ 95 1
++            if ((ap_offset + 6) < global.magic_storage_length)
++            {
++                ap_offset += 6;
++            }
++            if ((ap_offset + 6) > global.magic_storage_length)
++            {
++                ap_offset = global.magic_storage_length - 6;
++            }
++            if (ap_offset < 0)
++            {
++                ap_offset = 0;
++            }
+@ 98 1
++    else if (boxno == -777 && control_check(2))
+@ 100 1
++        if (keyboard_check_pressed(vk_up))
++        {
++            if (ap_offset > 0)
++            {
++                ap_offset -= 10;
++            }
++            if (ap_offset < 0)
++            {
++                ap_offset = 0;
++            }
++        }
++        if (keyboard_check_pressed(vk_down))
++        {
++            if ((ap_offset + 10) < 99)
++            {
++                ap_offset += 10;
++            }
++            if ((ap_offset + 10) > max_warp_pos)
++            {
++                ap_offset = max(0, max_warp_pos - 9);
++            }
++            if (ap_offset < 0)
++            {
++                ap_offset = 0;
++            }
++        }
+@ 102 1
++    else
+@ 104 1
++        if (keyboard_check_pressed(vk_up))
++        {
++            if (column == 0 && c0y > 0)
++            {
++                c0y -= 1;
++            }
++            if (column == 1 && (boxno == -1 || boxno == -5 || boxno == -777))
++            {
++                if (c1y > 0)
++                {
++                    c1y -= 1;
++                }
++                else if (ap_offset > 0)
++                {
++                    ap_offset -= 1;
++                }
++            }
++            else if (column == 1 && c1y > 0)
++            {
++                c1y -= 1;
++            }
++        }
++        if (keyboard_check_pressed(vk_down))
++        {
++            if (column == 0)
++            {
++                if (boxno == -5)
++                {
++                    if (c0y < 5)
++                    {
++                        c0y += 1;
++                    }
++                }
++                else if (c0y < 7)
++                {
++                    c0y += 1;
++                }
++            }
++            if (column == 1 && boxno == -1)
++            {
++                if (c1y < 7)
++                {
++                    c1y += 1;
++                }
++                else if ((ap_offset + c1y + 1) < global.item_storage_length)
++                {
++                    ap_offset += 1;
++                }
++            }
++            else if (column == 1 && boxno == -5)
++            {
++                if (c1y < 5)
++                {
++                    c1y += 1;
++                }
++                else if ((ap_offset + c1y + 1) < global.magic_storage_length)
++                {
++                    ap_offset += 1;
++                }
++            }
++            else if (column == 1 && boxno == -777)
++            {
++                if (c1y < 9 && (c1y + 1 + ap_offset) <= max_warp_pos)
++                {
++                    c1y += 1;
++                }
++                else if ((ap_offset + c1y + 1) <= max_warp_pos)
++                {
++                    ap_offset += 1;
++                }
++            }
++            else if (column == 1 && c1y < 9)
++            {
++                c1y += 1;
++            }
++        }
++    }
++    if (boxno == -777)
++    {
++        draw_sprite(spr_heartsmall, 0, xx + boxofs + 3 + heartofs, yy + 35 + (16 * c1y));
++    }
++    else
++    {
++        if (column == 0)
++        {
++            draw_sprite(spr_heartsmall, 0, xx + boxofs + 3 + heartofs, yy + 35 + (16 * c0y));
++        }
++        if (column == 1)
++        {
++            draw_sprite(spr_heartsmall, 0, xx + 162 + heartofs, yy + 35 + (16 * c1y));
++        }
+@ 108 1
++        if (boxno == -777)
+@ 110 2
++            if (column == 1)
+@ 113 1
++                if (99 > (c1y + ap_offset))
++                {
++                    if (global.warp_savedata[c1y + ap_offset] != -1)
++                    {
++                        global.interact = 0;
++                        if (spec == 1)
++                        {
++                            global.menuno = 0;
++                        }
++                        if (global.ruinsplot == -999)
++                        {
++                            global.ruinsplot = global.plot;
++                        }
++                        if (global.snowdinplot == -999)
++                        {
++                            global.snowdinplot = global.plot;
++                        }
++                        if (global.waterfallplot == -999)
++                        {
++                            global.waterfallplot = global.plot;
++                        }
++                        if (global.hotlandplot == -999)
++                        {
++                            global.hotlandplot = global.plot;
++                        }
++                        if (global.coreplot == -999)
++                        {
++                            global.coreplot = global.plot;
++                        }
++                        global.plot = 0;
++                        if (string_pos("truelab", room_get_name(room)) != 0)
++                        {
++                            global.flag[480] = 0;
++                        }
++                        if (string_pos("ruins", room_get_name(global.warp_savedata[c1y + ap_offset])) != 0)
++                        {
++                            global.plot = global.ruinsplot;
++                            global.ruinsplot = -999;
++                        }
++                        else if (string_pos("tundra", room_get_name(global.warp_savedata[c1y + ap_offset])) != 0)
++                        {
++                            global.plot = global.snowdinplot;
++                            global.snowdinplot = -999;
++                        }
++                        else if (string_pos("water", room_get_name(global.warp_savedata[c1y + ap_offset])) != 0)
++                        {
++                            global.plot = global.waterfallplot;
++                            global.waterfallplot = -999;
++                        }
++                        else if (string_pos("fire", room_get_name(global.warp_savedata[c1y + ap_offset])) != 0 || string_pos("truelab", room_get_name(global.warp_savedata[c1y + ap_offset])) != 0)
++                        {
++                            if (string_pos("truelab", room_get_name(global.warp_savedata[c1y + ap_offset])) != 0)
++                            {
++                                global.flag[480] = 1;
++                            }
++                            global.plot = global.hotlandplot;
++                            global.hotlandplot = -999;
++                        }
++                        else if (string_pos("castle", room_get_name(global.warp_savedata[c1y + ap_offset])) != 0 || global.warp_savedata[c1y + ap_offset] == 231)
++                        {
++                            global.plot = global.coreplot;
++                            global.coreplot = -999;
++                        }
++                        caster_stop(all);
++                        global.currentsong = -1;
++                        global.flag[15] = 0;
++                        global.entrance = 0;
++                        global.border = 0;
++                        room_goto(global.warp_savedata[c1y + ap_offset]);
++                    }
++                }
+@ 116 1
++        else if (boxno == -5)
+@ 118 2
++            if (column == 0 && global.custom_savedata[c0y + 9] != 0)
+@ 121 1
++                noroom = 0;
++                script_execute(scr_storageget, global.custom_savedata[c0y + 9], boxno);
++                if (noroom == 0)
++                {
++                    var i = c0y + 9;
++                    while (i < 14)
++                    {
++                        global.custom_savedata[i] = global.custom_savedata[i + 1];
++                        i += 1;
++                    }
++                    global.custom_savedata[14] = 0;
++                }
++            }
++            if (column == 1)
++            {
++                if (global.magic_storage_length > (c1y + ap_offset))
++                {
++                    if (global.magic_storage[c1y + ap_offset] != 0)
++                    {
++                        var spellcount_temp = 1;
++                        while (spellcount_temp < 6 && global.custom_savedata[8 + spellcount_temp] != 0)
++                        {
++                            spellcount_temp += 1;
++                        }
++                        noroom = 0;
++                        if (global.custom_savedata[8 + spellcount_temp] == 0)
++                        {
++                            global.custom_savedata[8 + spellcount_temp] = global.magic_storage[c1y + ap_offset];
++                        }
++                        else
++                        {
++                            noroom = 1;
++                        }
++                        if (noroom == 0)
++                        {
++                            scr_storageshift(c1y + ap_offset, 0, boxno);
++                        }
++                    }
++                }
++            }
++        }
++        else if (boxno == -1)
++        {
++            if (column == 0)
++            {
++                script_execute(scr_storageget, global.item[c0y], boxno);
++                if (noroom == 0)
++                {
++                    script_execute(scr_itemshift, c0y, 0);
++                }
++            }
++            if (column == 1)
++            {
++                if (global.item_storage_length > (c1y + ap_offset))
++                {
++                    script_execute(scr_itemget, global.item_storage[c1y + ap_offset]);
++                    if (noroom == 0)
++                    {
++                        scr_storageshift(c1y + ap_offset, 0, boxno);
++                    }
++                }
++            }
++        }
++        else
++        {
++            if (column == 0)
++            {
++                script_execute(scr_storageget, global.item[c0y], boxno);
++                if (noroom == 0)
++                {
++                    script_execute(scr_itemshift, c0y, 0);
++                }
++            }
++            if (column == 1)
++            {
++                script_execute(scr_itemget, global.flag[c1y + boxno]);
++                if (noroom == 0)
++                {
++                    scr_storageshift(c1y, 0, boxno);
++                }

@@ -1,0 +1,5 @@
+# vanilla 4cd0bb44617da97581c6f7179501eb4d7cae5164618a90805a1f011be64a95be
+@ 9 1
++            if (collision_rectangle(bbox_left, bbox_top - 3, bbox_right, bbox_bottom, obj_solidparent, 0, 1) > 0)
+@ 30 1
++            if (collision_rectangle(bbox_left, bbox_top, bbox_right, bbox_bottom + 3, obj_solidparent, 0, 1) > 0)

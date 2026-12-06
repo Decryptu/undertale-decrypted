@@ -1,0 +1,6 @@
+# vanilla 3e97920feac5c822a623c73f94b153e8f8a14843e88f35744781a4be65113d32
+@ 1 1
++if (global.custom_savedata[6] == 1)
+@ 8 0
++    global.plot = 100;
+@ 14 4

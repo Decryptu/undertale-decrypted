@@ -1,0 +1,129 @@
+# vanilla ff0ca518ad2fa241c3a33bc3d73608fc6fddd18136d6020b0a5d784c8980e084
+@ 2 0
++my_wall = instance_create(x, y, obj_lockbox_wall);
++my_wall.image_xscale = image_xscale;
++my_wall.image_yscale = image_yscale;
++if (room == room_ruinsexit)
++{
++    my_wall.second_room_id = 4;
++}
++if (room == room_fire_core_final)
++{
++    my_wall.second_room_id = 4;
++}
++if (room == room_castle_elevatorout)
++{
++    my_wall.second_room_id = 4;
++}
++if (room == room_tundra1)
++{
++    my_wall.second_room_id = 4;
++}
++if (room == room_tundra_sansbasement)
++{
++    my_wall.second_room_id = 68;
++}
++if (room == room_tundra_town)
++{
++    my_wall.second_room_id = 80;
++}
++if (room == room_water12)
++{
++    my_wall.second_room_id = 99;
++}
++if (room == room_water_bird)
++{
++    my_wall.second_room_id = 116;
++}
++if (room == room_tundra_sanshouse)
++{
++    my_wall.second_room_id = 68;
++}
++if (room == room_water_blookyard)
++{
++    my_wall.second_room_id = 122;
++}
++if (room == room_water_farm)
++{
++    my_wall.second_room_id = 119;
++}
++if (room == room_water_friendlyhub)
++{
++    my_wall.second_room_id = 99;
++}
++if (room == room_water_bird)
++{
++    my_wall.second_room_id = 116;
++}
++if (room == room_water14)
++{
++    my_wall.second_room_id = 104;
++}
++if (room == room_water_statue)
++{
++    my_wall.second_room_id = 101;
++}
++if (room == room_fire_elevator_r1)
++{
++    my_wall.second_room_id = 213;
++}
++if (room == room_fire_elevator_r2)
++{
++    my_wall.second_room_id = 213;
++}
++if (room == room_fire_elevator_r3)
++{
++    my_wall.second_room_id = 213;
++}
++if (room == room_fire_elevator_l1)
++{
++    my_wall.second_room_id = 213;
++}
++if (room == room_fire_elevator_l2)
++{
++    my_wall.second_room_id = 213;
++}
++if (room == room_fire_elevator_l3)
++{
++    my_wall.second_room_id = 213;
++}
++if (room == room_castle_finalshoehorn)
++{
++    my_wall.second_room_id = 235;
++}
++if (room == room_castle_throneroom)
++{
++    my_wall.second_room_id = 232;
++}
++if (room == room_fire_lab1)
++{
++    my_wall.second_room_id = 242;
++}
++if (room == room_fire_labelevator)
++{
++    my_wall.second_room_id = 141;
++}
++if (room == room_truelab_hub)
++{
++    my_wall.second_room_id = 261;
++}
++if (room == room_truelab_castle_elevator)
++{
++    my_wall.second_room_id = 246;
++}
++if (room == room_fire_hotellobby)
++{
++    my_wall.second_room_id = 314;
++}
++if (room == room_castle_precastle)
++{
++    my_wall.second_room_id = 230;
++}
++if (room == room_lastruins_corridor)
++{
++    my_wall.second_room_id = 217;
++}
++if (room == room_mysteryman)
++{
++    my_wall.second_room_id = 268;
++}

@@ -1,0 +1,7 @@
+# vanilla e940957184783d84e41f480d77dfa7775d4eb20e04e3c9ad772ccd14e38d5c73
+@ 5 0
++scr_previous_pos();
++if (global.unlocked_buttons[9] == 0)
++{
++    jumpstage = -1;
++}

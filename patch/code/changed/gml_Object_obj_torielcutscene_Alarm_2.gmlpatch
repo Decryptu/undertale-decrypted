@@ -1,0 +1,6 @@
+# vanilla cbd623b96215815721dbd4fb996f948e0195dc740e4b61b88aa7cca470872c0e
+@ 2 1
++if (global.plot < 1)
++{
++    global.plot = 1;
++}

@@ -1,0 +1,21 @@
+# vanilla 362403dddbea2df9bb6d05c00e6aa7f6063e5c4f4849000f3046052743d045d2
+@ 4 1
++if (scr_murderlv() && room == room_fire_prelab)
+@ 6 2
++    if (global.roomrando == 0)
+@ 9 5
++        ff = instance_create(180, 60, obj_kitchenforcefield);
++        with (ff)
++        {
++            image_xscale = 3;
++        }
++        with (ff)
++        {
++            image_yscale = 1;
++        }
+@ 29 0
++if (global.roomrando == 1)
++{
++    instance_destroy();
++    exit;
++}

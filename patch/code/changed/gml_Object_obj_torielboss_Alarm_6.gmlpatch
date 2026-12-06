@@ -1,0 +1,12 @@
+# vanilla 5f6a4159914e8b51136554e22d340d03126643fcc1ed850054b107bfe2370aa7
+@ 168 1
++                ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 181 0
++                scr_checkspot(67066);
+@ 241 1
++    if (global.plot < 11)
++    {
++        global.plot = 11;
++    }
+@ 245 0
++    scr_checkspot(67066);

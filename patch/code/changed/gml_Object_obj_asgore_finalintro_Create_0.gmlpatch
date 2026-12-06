@@ -1,0 +1,8 @@
+# vanilla 092699548e23f2eb4e9329914a9335f46c01028b0bafc9258534f0bd073df8f5
+@ 3 1
++if (scr_murderlv())
+@ 6 0
++}
++if (scr_murderlv())
++{
++    instance_destroy(obj_tensionbar);

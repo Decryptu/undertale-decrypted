@@ -1,0 +1,6 @@
+# vanilla 8025c6b76a160d0beaf3e178d45ce682e9a69f993069a3f624754a099dbbc622
+@ 8 0
++}
++else
++{
++    global.flag[27] = 1;

@@ -1,0 +1,8 @@
+# vanilla 364c7179692eff51a27e955856b9f7c9abfafb9d5dc1b09a739cd72b9c2a1ce0
+@ 10 1
++iniread = ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 29 2
++ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
++m2 = ossafe_file_exists("filefile" + string(global.filechoice));
+@ 113 1
++if (global.osflavor >= 3 && !ossafe_file_exists("filefile" + string(global.filechoice)))

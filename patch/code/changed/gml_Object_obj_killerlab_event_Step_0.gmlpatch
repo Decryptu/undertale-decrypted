@@ -1,0 +1,9 @@
+# vanilla 677716ce09f885d548fe9a6e310018cd53c64bef82bcf3e7d74b9210b8dc5bea
+@ 88 1
+@ 97 0
++    global.flag[367] = 1;
+@ 98 1
++    if (global.plot < 160)
++    {
++        global.plot = 160;
++    }

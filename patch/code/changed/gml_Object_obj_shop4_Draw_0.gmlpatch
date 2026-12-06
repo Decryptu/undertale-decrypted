@@ -1,0 +1,40 @@
+# vanilla a543304e3dd7a2c6bcae4fdc3c7725d3e7858ad9d25f42bc972866596d8e029c
+@ 1 19
+@ 105 1
++    for (var i = 0; i < 4; i++)
+@ 107 2
++        if (global.bought_shops[i + 12] == 1)
+@ 110 6
++            itemcost[i] = 0;
++            var itmname = "(Bought)";
++            draw_text(30, 130 + (20 * i), itmname);
+@ 119 1
++            var pad = "  ";
++            if (global.language == "ja")
++            {
++                pad = " ";
++            }
++            var cost;
++            if (itemcost[i] < 100)
++            {
++                cost = pad + string(itemcost[i]);
++            }
++            else
++            {
++                cost = string(itemcost[i]);
++            }
++            if (file_exists(string(item[i]) + ".hint"))
++            {
++                thisitm = file_text_open_read(string(item[i]) + ".hint");
++                var itmname = file_text_read_string(thisitm);
++                file_text_close(thisitm);
++                draw_text(30, 130 + (20 * i), itmname + ": " + string(cost));
++            }
+@ 121 16
+@ 298 1
++                    script_execute(scr_checkspot, item[menuc[1]]);
+@ 301 0
++                        global.bought_shops[menuc[1] + 12] = 1;
+@ 751 1
++        if (control_check_pressed(1) || control_check(2))
+@ 801 16

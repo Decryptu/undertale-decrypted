@@ -1,0 +1,6 @@
+# vanilla 781cbd93813988a56db4698392d063d46c33dd5a72628962afa2d3432ea25059
+@ 6 1
++        if (global.plot < (obj_papyrus5.xplot + 1))
++        {
++            global.plot = obj_papyrus5.xplot + 1;
++        }

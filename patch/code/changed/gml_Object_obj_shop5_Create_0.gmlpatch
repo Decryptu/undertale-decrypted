@@ -1,0 +1,17 @@
+# vanilla 2d27a57e7068498be810ea839970f57134ac23f6fac5556495e965879cf710d5
+@ 2 1
++ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 5 1
++if (scr_murderlv())
+@ 34 5
++item[0] = 67050;
++item[1] = 67051;
++item[2] = 67052;
++item[3] = 67053;
++file = file_text_open_append("scout");
++for (i = 0; i < 4; i++)
+@ 40 1
++    file_text_write_string(file, string(item[i]));
++    file_text_writeln(file);
+@ 42 0
++file_text_close(file);

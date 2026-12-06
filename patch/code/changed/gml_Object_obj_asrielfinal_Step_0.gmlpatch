@@ -1,0 +1,3 @@
+# vanilla 6fc72fbe7b35abf0046f76acca9cc184317a6b200298a8a420fe175c11040cb7
+@ 303 1
++                        if (ossafe_file_exists("filefile" + string(global.whatfile)) == 0)

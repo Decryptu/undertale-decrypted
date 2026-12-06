@@ -1,0 +1,50 @@
+# vanilla 40aeae4e528f90124e85046f94b058a748892d5f0b7175a0acd17fbba8dec0e9
+@ 39 2
++    if (global.facing == 0)
+@ 42 1
++        sprito = 1088;
++    }
++    if (global.facing == 1)
++    {
++        sprito = 1092;
++    }
++    if (global.facing == 2)
++    {
++        sprito = 1090;
++    }
++    if (global.facing == 3)
++    {
++        sprito = 1091;
++    }
++    if (string_count("spr_maincharar_umbrella", sprite_get_name(obj_mainchara.rsprite)) >= 1)
++    {
++        if (global.facing == 0)
+@ 44 1
++            sprito = 1100;
+@ 46 16
++        if (global.facing == 1)
+@ 65 5
++        if (global.facing == 2)
+@ 73 1
++        if (global.facing == 3)
+@ 78 1
++    tempinde = sprite_index;
++    var fl = file_text_open_read("Custom Sprites/which_character.txt");
++    file_text_readln(fl);
++    var char = file_text_read_string(fl);
++    file_text_close(fl);
++    for (i = 1; i < array_length_1d(global.spritesId); i++)
+@ 80 1
++        if (global.sprites[i] == (sprite_get_name(sprito) + "_" + char))
+@ 82 13
++            sprito = global.spritesId[i];
+@ 97 0
++    sprite_index = tempinde;
+@ 104 1
++        if (global.facing == 0)
+@ 108 1
++        if (global.facing == 2)
+@ 112 1
++        if (global.facing == 1)
+@ 116 1
++        if (global.facing == 3)

@@ -1,0 +1,4 @@
+# vanilla 33e019915c63b3512e1b0a57961e5057e2499f5b4957b9cc4a1a27889d7fe3f3
+@ 14 1
++if (global.entrance == 20)
+@ 19 4

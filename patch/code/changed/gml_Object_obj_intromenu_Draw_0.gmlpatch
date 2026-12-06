@@ -1,0 +1,7 @@
+# vanilla a9739e7fd0ab7dace08fa87fdd6a57ed0473f0911c6dfa74c054b1524bfa584a
+@ 66 9
++    var version = "2.00";
+@ 77 1
++    scr_drawtext_centered(160, 232, "UNDERTALE AP v" + version + "  Mewlif 2023-2026");
++    draw_set_color(c_white);
++    scr_drawtext_centered(160, 212, "Press I and O to scale up and down the window");

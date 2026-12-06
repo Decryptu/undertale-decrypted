@@ -1,0 +1,5 @@
+# vanilla 181cfbbec2e1966bf0972e0a8efb7847f2bad207027d37b949aeaf8dbda6e2f3
+@ 95 0
++            scr_tensionheal(round(15));
+@ 99 0
++            scr_tensionheal(round(15 * global.stretch * 0.8));

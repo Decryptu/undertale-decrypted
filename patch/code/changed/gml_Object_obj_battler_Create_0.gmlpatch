@@ -1,0 +1,6 @@
+# vanilla b087278a594a59f3a28b3cef7886d92328bcee1952b6faccf0b24ffa5144145e
+@ 10 0
++if (global.flag[15] == 1 && global.roomrando == 1)
++{
++    global.flag[15] = 0;
++}

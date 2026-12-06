@@ -1,0 +1,92 @@
+# vanilla ee143c6ef7113b6c481ea9380204d6a1c771901140cfcc3bcad1c59f4225993f
+@ 41 1
++for (i = 0; i <= 999; i += 1)
+@ 58 0
++ossafe_file_text_writeln(myfileid);
++for (i = 0; i < 9999; i += 1)
++{
++    ossafe_file_text_write_string(myfileid, global.gotcheck[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++ossafe_file_text_write_real(myfileid, global.fakeplot);
++ossafe_file_text_writeln(myfileid);
++for (i = 0; i < 99; i += 1)
++{
++    ossafe_file_text_write_string(myfileid, global.gotplot[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++for (i = 0; i < 9999; i += 1)
++{
++    ossafe_file_text_write_string(myfileid, global.gotnegacheck[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++ossafe_file_text_write_real(myfileid, global.pieces);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.geno);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.gotlv);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.lvrando);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.statrando);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.shownroute);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.rt);
++ossafe_file_text_writeln(myfileid);
++for (i = 0; i < 99; i += 1)
++{
++    ossafe_file_text_write_real(myfileid, global.unlocked_buttons[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++ossafe_file_text_write_real(myfileid, global.ruinsplot);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.snowdinplot);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.waterfallplot);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.hotlandplot);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.coreplot);
++ossafe_file_text_writeln(myfileid);
++ossafe_file_text_write_real(myfileid, global.frozen_time);
++ossafe_file_text_writeln(myfileid);
++for (i = 0; i < 999; i += 1)
++{
++    ossafe_file_text_write_real(myfileid, global.custom_savedata[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++ossafe_file_text_write_real(myfileid, global.item_storage_length);
++ossafe_file_text_writeln(myfileid);
++for (i = 0; i < global.item_storage_length; i += 1)
++{
++    ossafe_file_text_write_real(myfileid, global.item_storage[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++for (i = 3; i < 8; i += 1)
++{
++    ossafe_file_text_write_real(myfileid, global.menuchoice[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++ossafe_file_text_write_real(myfileid, global.magic_storage_length);
++ossafe_file_text_writeln(myfileid);
++for (i = 0; i < global.magic_storage_length; i += 1)
++{
++    ossafe_file_text_write_real(myfileid, global.magic_storage[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++for (i = 0; i < 99; i += 1)
++{
++    ossafe_file_text_write_real(myfileid, global.warp_savedata[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++for (i = 0; i < 99; i += 1)
++{
++    ossafe_file_text_write_string(myfileid, global.warp_name_savedata[i]);
++    ossafe_file_text_writeln(myfileid);
++}
++for (i = 0; i < 999; i += 1)
++{
++    ossafe_file_text_write_real(myfileid, global.bought_shops[i]);
++    ossafe_file_text_writeln(myfileid);
++}

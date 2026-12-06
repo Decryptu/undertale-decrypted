@@ -1,0 +1,3 @@
+# vanilla b2b25fbb0350a927d7e955ad592b73379736170d71221c5013e51947e23b342e
+@ 1 1
++if ((movement == 1 || movement == 2) && global.frozen_time <= 0)

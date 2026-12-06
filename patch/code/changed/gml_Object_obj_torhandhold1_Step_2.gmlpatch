@@ -1,0 +1,6 @@
+# vanilla 5288ccc98fbd312fad0346cf67535d9b99fe81163ddcccf777a5eefc06272435
+@ 32 1
++    if (global.plot < 8)
++    {
++        global.plot = 8;
++    }

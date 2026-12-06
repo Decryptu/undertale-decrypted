@@ -1,0 +1,13 @@
+# vanilla fa1f61631f70830135f88d54d3d7d641333bab7827833dd9c93b5c53f64cb7b3
+@ 9 0
++if (global.custom_savedata[9] != 0)
++{
++    for (var spellcount_temp = 0; spellcount_temp < 6; spellcount_temp += 1)
++    {
++        if (global.custom_savedata[8 + spellcount_temp] != 0)
++        {
++            scr_storageget(global.custom_savedata[8 + spellcount_temp], -5);
++            global.custom_savedata[8 + spellcount_temp] = 0;
++        }
++    }
++}

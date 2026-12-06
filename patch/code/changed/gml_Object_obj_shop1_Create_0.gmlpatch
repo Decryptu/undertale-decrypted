@@ -1,0 +1,15 @@
+# vanilla e9b8f62ff727c8f80ce7d8be76ca0ee6300bddd27dd755626a7f6e8cae531752
+@ 2 1
++if (scr_murderlv())
+@ 28 4
++item[0] = 67034;
++item[1] = 67035;
++item[2] = 67036;
++item[3] = 67037;
++file = file_text_open_append("scout");
++for (var i = 0; i < 4; i++)
++{
++    file_text_write_string(file, string(item[i]));
++    file_text_writeln(file);
++}
++file_text_close(file);

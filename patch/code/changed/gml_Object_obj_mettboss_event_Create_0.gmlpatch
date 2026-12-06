@@ -1,0 +1,8 @@
+# vanilla fe9cee8bac6a8393093bdc33231a9d5867238921c436d017d1a44a8482f8d7fd
+@ 15 1
++if (scr_murderlv() && global.flag[27] == 0)
+@ 18 0
++}
++else
++{
++    global.flag[27] = 1;

@@ -1,0 +1,5 @@
+# vanilla 4461c772c95fa6a1dc80cc45127dc1cf2ffaa79b597d6347d5e9fbeb3d6a51ad
+@ 7 9
++global.msg[0] = "* let's hang out again&  sometime./";
++global.msg[1] = "* except i will remember &  it that time./%%";
++if (scr_murderlv())

@@ -1,0 +1,3 @@
+# vanilla aaf48d5833f3acfd17b9f5702b358e06e5dd7fd1a9dcf1dc71168d491b0b316c
+@ 4 1
++    if (global.entrance != 2)

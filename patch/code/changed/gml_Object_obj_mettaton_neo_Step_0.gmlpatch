@@ -1,0 +1,8 @@
+# vanilla cba956189175e3162cde2802dd4d6e9f6ded1f12a12292cc4d1f5ae8d1bc7280
+@ 168 1
++    if (!scr_murderlv() || (40 - global.flag[205]) > 0)
+@ 182 0
++        global.flag[26] = -999;
+@ 200 1
+@ 202 1
++    if (scr_murderlv() && (40 - global.flag[205]) <= 0)

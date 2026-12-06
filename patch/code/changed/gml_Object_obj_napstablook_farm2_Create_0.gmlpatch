@@ -1,0 +1,5 @@
+# vanilla 71bb053e0be3257182f1d3baa2dfa22a4b89be791ea02b91787f48260caa2df3
+@ 18 1
++if (!scr_murderlv())
+@ 46 1
++if (scr_murderlv())

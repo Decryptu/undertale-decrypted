@@ -1,0 +1,7 @@
+# vanilla 52b1fd03d5d306c3c86ddaf364162a25a7f75a267391089d20d55fb29be9d45a
+@ 10 1
++    if (scr_murderlv())
+@ 23 1
++    if (scr_murderlv())
+@ 39 1
++    if (global.plot < 126 && !scr_murderlv())

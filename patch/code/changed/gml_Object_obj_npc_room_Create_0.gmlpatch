@@ -1,0 +1,29 @@
+# vanilla 63658e59d1c1d097e737f2f36fa63e2c9ec9ebb0729cd56c543f7643c7cd14e2
+@ 54 1
++    if (scr_murderlv())
+@ 66 1
++    if (scr_murderlv())
+@ 74 1
++    if (scr_murderlv())
+@ 86 1
++    if (scr_murderlv())
+@ 125 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 150 1
++        if (scr_murderlv())
+@ 181 1
++    if (scr_murderlv())
+@ 200 1
++    if (scr_murderlv())
+@ 231 1
++    if (scr_murderlv())
+@ 243 1
++    if (scr_murderlv())
+@ 255 1
++    if (scr_murderlv())
+@ 262 1
++    if (scr_murderlv())
+@ 279 1
++    if (scr_murderlv())
+@ 287 1
++    if (global.osflavor != 4 || !scr_murderlv())

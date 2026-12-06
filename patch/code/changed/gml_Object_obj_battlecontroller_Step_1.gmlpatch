@@ -1,0 +1,6 @@
+# vanilla d15cb91ea188a5e60a8663b1fd58e1861dfd38bbd5c85868334cbf40e5149a76
+@ 5 0
++else if (control_check(2) == 1)
++{
++    event_user(0);
++}

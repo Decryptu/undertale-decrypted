@@ -1,0 +1,10 @@
+# vanilla dfec048e1025b7dc98ebc69966f9d187c47b1610a30a1849c0b4a514b55dfa81
+@ 8 1
++    if (global.flag[492] == 1 && global.flag[389] >= 4)
+@ 11 2
++        haveit = 0;
++        if (global.gotplot[5] == "True")
+@ 14 5
++            haveit = 1;
+@ 66 0
++    global.gotplot[5] = "Used";

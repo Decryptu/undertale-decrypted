@@ -1,0 +1,4 @@
+# vanilla d97dabf73b799d982c2867165bf32aa9958dbd3edb8a313a999e2f8045db1e06
+@ 18 1
+@ 20 0
++    global.gotplot[17] = "True";

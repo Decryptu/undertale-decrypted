@@ -1,0 +1,6 @@
+# vanilla 58e4398dd82be2c6b96f28e4166cd80824576d835f4b69e250f7537bf4ac44b3
+@ 9 0
++        }
++        if (global.orange_active == 1)
++        {
++            dmgamt = ceil(dmgamt / 4);

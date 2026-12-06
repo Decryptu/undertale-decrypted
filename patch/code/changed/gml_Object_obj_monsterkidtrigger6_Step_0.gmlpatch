@@ -1,0 +1,9 @@
+# vanilla dd22e6d60b718cd91a3b1a26ad3137d07857b4d4c8ef4f0ce082e3f8186d68ff
+@ 5 0
++        mkid = instance_create(obj_mainchara.x, obj_mainchara.y, obj_mkid_actor);
+@ 100 1
+@ 106 1
++if (con == 8)
+@ 161 1
++    if (scr_murderlv() && global.flag[27] == 0)
+@ 201 1

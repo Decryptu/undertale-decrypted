@@ -1,0 +1,7 @@
+# vanilla 9d0b47174544fb5764ce364419d04eed079cd338a2de7f42dc75e417e989c6a4
+@ 200 2
+@ 277 1
++            if (global.plot < 127)
++            {
++                global.plot = 127;
++            }

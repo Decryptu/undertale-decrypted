@@ -1,0 +1,8 @@
+# vanilla e469517c862aae84a01c542b57f7a05ac61418e3cfd33a4e738f2cf6eeec2a7f
+@ 1 1
++iniwrite = ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 22 0
++if (global.flag[463] == 1)
++{
++    msgnum = 302;
++}

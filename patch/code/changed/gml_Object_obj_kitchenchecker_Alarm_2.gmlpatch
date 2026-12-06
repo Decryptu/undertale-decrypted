@@ -1,0 +1,3 @@
+# vanilla 08750bc444d31613121a0345e81c1dea63e0db537728497df4c717222dd87162
+@ 12 8
++        dogdoor = instance_create(212, 57, obj_doorXmusicfade);

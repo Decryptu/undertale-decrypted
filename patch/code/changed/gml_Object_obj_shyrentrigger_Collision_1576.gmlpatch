@@ -1,0 +1,5 @@
+# vanilla 7da292d504a594cb393ba123c3da5df0be2bd35496280ed6e72dd3002efab063
+@ 5 0
++    global.flag[200] = 0;
+@ 10 0
++    global.flag[81] = 999;

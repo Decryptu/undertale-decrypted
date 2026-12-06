@@ -1,0 +1,5 @@
+# vanilla e592b8e6f12fd3ac6c4cec4501a41cf1e4186a11b623fe2a09b0f87fea8240aa
+@ 29 1
++        if (global.flag[7] == 1)
+@ 113 0
++    global.flag[200] = 0;

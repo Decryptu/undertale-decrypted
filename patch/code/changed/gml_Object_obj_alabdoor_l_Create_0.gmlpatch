@@ -1,0 +1,19 @@
+# vanilla a341122b38971f7afb9c01f0bece1c60c9c74301a479d3e63357af1fcb44566c
+@ 14 1
++    h = 0;
++    haveit = 0;
++    if (global.gotplot[5] == "True")
++    {
++        haveit = 1;
++        h = 1;
++    }
++    if (global.flag[492] == 1 && global.flag[389] >= 4 && h == 1)
+@ 33 1
++    h = 0;
++    haveit = 0;
++    if (global.gotplot[5] == "True")
++    {
++        haveit = 1;
++        h = 1;
++    }
++    if (global.flag[492] == 1 && global.flag[389] >= 4 && h == 1)

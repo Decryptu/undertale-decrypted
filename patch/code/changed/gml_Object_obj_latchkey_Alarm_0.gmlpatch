@@ -1,0 +1,5 @@
+# vanilla 04c0431632f85f7675c2d00432afc76cace32b2431348b088607161cddbe7ad7
+@ 11 0
++    scr_checkspot(67064);
+@ 15 0
++    scr_checkspot(67065);

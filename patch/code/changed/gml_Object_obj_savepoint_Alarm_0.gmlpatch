@@ -1,0 +1,39 @@
+# vanilla 9144eced741a86a091c7914b521e7da2e8369c422a5c4cb92afb32d99d0f066c
+@ 13 0
++if (room == room_area1)
++{
++    offroom = 1;
++}
+@ 45 1
++if (scr_murderlv() && global.flag[27] == 0)
+@ 57 1
++            if (scr_murderlv())
+@ 60 4
+@ 75 4
++    else if (room == room_water2 || room == room_water4 || room == room_water_savepoint1 || room == room_water_preundyne || room == room_water_trashsavepoint || room == room_water_friendlyhub || room == room_water_undynefinal || room == room_water19 || room == room_water_temvillage)
+@ 88 1
++            if (scr_murderlv())
+@ 98 4
++    else if (room == room_fire_prelab || room == room_fire6 || room == room_fire_savepoint1 || room == room_fire_mewmew2 || room == room_fire_savepoint2 || room == room_fire_hotellobby || room == room_fire_core_branch || room == room_fire_core_premett)
+@ 111 1
++            if (scr_murderlv())
+@ 121 0
++    else if (global.flag[27] == 0)
++    {
++        global.msc = 0;
++        pop = 20 - global.flag[202];
++        if (pop < 0)
++        {
++            pop = 0;
++        }
++        if (scr_murderlv())
++        {
++            global.msg[0] = scr_gettext("obj_savepoint_135", string(pop));
++        }
++        if (pop <= 0)
++        {
++            global.msg[0] = scr_gettext("obj_savepoint_137");
++        }
++    }
+@ 122 1
++else if (scr_murderlv())

@@ -1,0 +1,6 @@
+# vanilla d108e4b4b371f831b78f239a9981c2fc6c4b893768e54d684588870cc376cf2c
+@ 15 0
++if (global.unlocked_buttons[10] < 20)
++{
++    instance_destroy();
++}

@@ -1,0 +1,15 @@
+# vanilla e326c5e32a393e72660d9857be07c686e9fedca278ac4e731a760014ee6850d5
+@ 5 16
++undyne = instance_create(x, 140, obj_undynea_actor2);
++undyne.dsprite = spr_undyne_starkd;
++undyne.d = 1;
++undyne.depth = 1000090;
++undyne.image_alpha = 0;
++undyne.sprite_index = spr_undyne_starkd;
++stk = instance_create(0, 0, obj_starker);
++stk.subject = undyne;
++stk.sprite_index = spr_undyne_shad;
++stk.image_alpha = 0;
++active = 1;
++usong = caster_load("music/undynefast.ogg");
++ushock = caster_load("music/fearsting.ogg");

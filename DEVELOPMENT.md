@@ -7,7 +7,8 @@ Local setup, tools and conventions. [ROADMAP.md](ROADMAP.md) has what is planned
 | Path | Contents |
 |---|---|
 | `apworld/undertale_beta/` | The Archipelago world and its client, packaged as `undertale_beta.apworld` |
-| `apworld/undertale_beta/data/patch.bsdiff` | Binary patch from the Steam `data.win` to the randomizer game |
+| `apworld/undertale_beta/data/patch.bsdiff` | Binary patch from the Steam `data.win` to the randomizer game, built from `patch/` |
+| `patch/` | Game patch source: new GML, edits to vanilla code as `.gmlpatch` (no vanilla code), objects and rooms in `manifest.json` |
 | `site/` | GitHub Pages player hub (static, no build step) |
 | `tests/yamls/` | Player YAMLs that CI and `tools/apworld-test.ps1` generate |
 | `tools/` | Packaging, generation tests, schema export, publication checker, save backup, reference fetcher |
@@ -51,6 +52,15 @@ pwsh tools/apworld-test.ps1 -Tests                 # also Archipelago's generic 
 The first `apworld-test.ps1` run clones Archipelago 0.6.8 into `%LOCALAPPDATA%\undertale-decrypted\archipelago` with a Python 3.12 virtualenv. Each run copies the world into its `worlds/`, removes every other game, generates with seed `12345` and deletes the output. CI (`.github/workflows/apworld.yml`) does the same on Linux and uploads the `.apworld`.
 
 To test in game, install `dist/undertale_beta.apworld` in your Archipelago, run `/auto_patch` in the Undertale Beta Client, and play the patched copy. Back up saves first with `tools/backup-saves.ps1` (copies `%LOCALAPPDATA%\UNDERTALE` and `UNDERTALEAP` into `local/saves/<timestamp>/`).
+
+## Game patch
+
+```powershell
+python tools/build_patch.py               # rebuild and verify apworld/undertale_beta/data/patch.bsdiff
+python tools/build_patch.py --keep        # keep local/build/ (decompiled vanilla and patched code)
+```
+
+Needs the UndertaleModTool CLI 0.9.2.0 in `local/tools/utmt-cli/` and the Steam `data.win`. [patch/README.md](patch/README.md) covers the format and how to edit it. The build verifies its result and stops on any drift. Commit `patch/` and the rebuilt `patch.bsdiff` together.
 
 ## Player hub
 

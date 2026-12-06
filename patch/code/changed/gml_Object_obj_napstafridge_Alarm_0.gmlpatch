@@ -1,0 +1,5 @@
+# vanilla 3bbb1462399fe1bea165d2a8dd748192200ff171cafc2c686cf52b2c2f1b8407
+@ 8 1
++    if (scr_murderlv() || !instance_exists(obj_napstablook_actor))
+@ 28 1
++    if (global.plot < 126 && !scr_murderlv())

@@ -1,0 +1,8 @@
+# vanilla 7f9960da71e46e755b6b211816ef375b5d6968b33e4dcaa27ce25dcdd07a7750
+@ 35 1
++        if (global.hp >= global.maxhp)
+@ 67 1
++        if (global.plot < 17)
++        {
++            global.plot = 17;
++        }

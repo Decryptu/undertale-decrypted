@@ -1,0 +1,25 @@
+# vanilla 13480d893199ae20db1fb063a392bfa308bffa1cf12649bb8306aefd0f2f02f4
+@ 1 1
++if (myinteract == 1 && !scr_ap_doorlock_check(room_get_name(room), room_get_name(room_tundra_sansroom)))
+@ 13 0
++}
++if (scr_ap_doorlock_check(room_get_name(room), room_get_name(room_tundra_sansroom)) && (obj_kitchenchecker.level == 2 || obj_kitchenchecker.level == 1))
++{
++    x = -9999;
++    y = -9999;
++    myinteract = 0;
++}
++else
++{
++    x = my_x;
++    y = my_y;
++}
++if (obj_kitchenchecker.level == 2 || obj_kitchenchecker.level == 1)
++{
++    my_wall.lock_x = my_x;
++    my_wall.lock_y = my_y;
++}
++else
++{
++    my_wall.lock_x = -9999;
++    my_wall.lock_y = -9999;

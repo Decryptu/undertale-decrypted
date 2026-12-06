@@ -1,0 +1,23 @@
+# vanilla 30eb31378ea8ecff6881d1f680936c3704ea6d5f83998033ab13f3fdad576e64
+@ 41 0
++    if (global.ruinsplot == -999)
++    {
++        global.ruinsplot = global.plot;
++    }
++    if (global.snowdinplot == -999)
++    {
++        global.snowdinplot = global.plot;
++    }
++    if (global.waterfallplot == -999)
++    {
++        global.waterfallplot = global.plot;
++    }
++    if (global.hotlandplot == -999)
++    {
++        global.hotlandplot = global.plot;
++    }
++    if (global.coreplot == -999)
++    {
++        global.coreplot = global.plot;
++    }
++    global.coreplot = -999;

@@ -1,0 +1,5 @@
+# vanilla 6cc0626cd0e6b5ce01c1b08358a1531fd333220e15224fc4b612e5839a08ee04
+@ 2 0
++draw_set_color(c_gray);
++scr_setfont(fnt_small);
++scr_drawtext_centered_scaled(160, 150, "ARCHIPELAGO", 2, 2);

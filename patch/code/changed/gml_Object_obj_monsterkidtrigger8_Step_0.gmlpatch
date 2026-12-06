@@ -1,0 +1,6 @@
+# vanilla 6488a33ff67377d83fc49f367ccfd86f4ab03b55a59686d68bb36480f1bfa7c4
+@ 21 1
++    if (global.plot < 120)
++    {
++        global.plot = 120;
++    }

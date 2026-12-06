@@ -1,0 +1,3563 @@
+{
+  "game_name": "UNDERTALEAP",
+  "display_name": "UNDERTALEAP",
+  "file_name": "UNDERTALEAP",
+  "donor_sprites": [
+    "spr_cup",
+    "spr_firstroom_doors",
+    "spr_treasurebox",
+    "spr_apshopkeeper",
+    "spr_tensionbar",
+    "spr_tensionmarker",
+    "spr_tensionfilling",
+    "spr_tplogo",
+    "spr_grazeappear",
+    "spr_grazemask",
+    "sprite2593",
+    "spr_orangecover",
+    "spr_whitepoint",
+    "sprite2596",
+    "spr_lockbox",
+    "spr_cyancover",
+    "spr_close_ap_door"
+  ],
+  "donor_sounds": [
+    "snd_graze"
+  ],
+  "donor_backgrounds": [
+    "bg_firstroom",
+    "background249"
+  ],
+  "scripts": {
+    "scr_checkspot": "gml_Script_scr_checkspot",
+    "scr_findallfiles": "gml_Script_scr_findallfiles",
+    "scr_findallplayers": "gml_Script_script240",
+    "scr_charasetsprite": "gml_Script_script241",
+    "string_split": "gml_Script_script242",
+    "get_room_letter": "gml_Script_script243",
+    "scr_shop_draw_topmenu_custom": "gml_Script_script244",
+    "scr_giftitem": "gml_Script_script245",
+    "scr_checkifgift": "gml_Script_script246",
+    "script247": "gml_Script_script247",
+    "scr_send_cardgame_command": "gml_Script_scr_send_cardgame_command",
+    "scr_read_cardgame_command": "gml_Script_scr_read_cardgame_command",
+    "scr_cardgame_play_card": "gml_Script_scr_cardgame_play_card",
+    "scr_cardgame_set_stats": "gml_Script_scr_cardgame_set_stats",
+    "scr_spell_info": "gml_Script_scr_spell_info",
+    "scr_cast_spell": "gml_Script_scr_cast_spell",
+    "scr_tensionheal": "gml_Script_scr_tensionheal",
+    "scr_ap_doorlock_check": "gml_Script_scr_ap_doorlock_check",
+    "scr_room_goto_lockcheck": "gml_Script_scr_room_goto_lockcheck",
+    "scr_ap_doorlock_name_find": "gml_Script_scr_ap_doorlock_name_find",
+    "scr_room_has_lockeddoor": "gml_Script_scr_room_has_lockeddoor",
+    "scr_ap_has_added_doorlock_text": "gml_Script_scr_ap_has_added_doorlock_text",
+    "scr_cyan_scripts_step": "gml_Script_scr_cyan_scripts_step",
+    "scr_cyan_scripts_draw": "gml_Script_scr_cyan_scripts_draw",
+    "scr_cyan_scripts_draw_flipped": "gml_Script_scr_cyan_scripts_draw_flipped",
+    "scr_warp_menu_code": "gml_Script_scr_warp_menu_code",
+    "scr_orange_scripts_step": "gml_Script_scr_orange_scripts_step",
+    "scr_orange_scripts_draw": "gml_Script_scr_orange_scripts_draw",
+    "scr_orange_scripts_draw_flipped": "gml_Script_scr_orange_scripts_draw_flipped",
+    "scr_previous_pos": "gml_Script_scr_previous_pos",
+    "scr_previous_pos_step": "gml_Script_scr_previous_pos_step",
+    "scr_delete_saved_files": "gml_Script_scr_delete_saved_files",
+    "scr_get_freeze_items": "gml_Script_scr_get_freeze_items",
+    "scr_draw_text_outlined": "gml_Script_scr_draw_text_outlined",
+    "scr_cast_custom_spell": "gml_Script_scr_cast_custom_spell",
+    "scr_can_pacify": "gml_Script_scr_can_pacify"
+  },
+  "objects": {
+    "obj_battlecontroller": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": -450,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_battlecontroller_Create_0"
+          ]
+        },
+        {
+          "type": 1,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_battlecontroller_Destroy_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_battlecontroller_Alarm_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 5,
+          "code": [
+            "gml_Object_obj_battlecontroller_Alarm_5"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 1,
+          "code": [
+            "gml_Object_obj_battlecontroller_Step_1"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_battlecontroller_Step_0"
+          ]
+        },
+        {
+          "type": 5,
+          "subtype": 57,
+          "code": [
+            "gml_Object_obj_battlecontroller_Keyboard_57"
+          ]
+        },
+        {
+          "type": 5,
+          "subtype": 56,
+          "code": [
+            "gml_Object_obj_battlecontroller_Keyboard_56"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 10,
+          "code": [
+            "gml_Object_obj_battlecontroller_Other_10"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 5,
+          "code": [
+            "gml_Object_obj_battlecontroller_Other_5"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_battlecontroller_Draw_0"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 117,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_117"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 80,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_80"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 50,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_50"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 49,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_49"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 46,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_46"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 40,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_40"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 39,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_39"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 38,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_38"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 37,
+          "code": [
+            "gml_Object_obj_battlecontroller_KeyPress_37"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_risespearbullet": {
+      "sprite": "spr_risespearbullet",
+      "mask": null,
+      "parent": "blt_stupid_parent_spear",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_risespearbullet_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 1,
+          "code": [
+            "gml_Object_obj_risespearbullet_Alarm_1"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_risespearbullet_Alarm_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_risespearbullet_Step_0"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 744,
+          "code": [
+            "gml_Object_obj_risespearbullet_Collision_744"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_risespearbullet_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_spearbullet_follow": {
+      "sprite": "spr_whitespearbullet",
+      "mask": null,
+      "parent": "blt_stupid_parent_spear",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_spearbullet_follow_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_spearbullet_follow_Step_0"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_spearbullet_follow_Other_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_spearbullet_follow_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_rotspear": {
+      "sprite": "spr_followspear_2",
+      "mask": null,
+      "parent": "blt_stupid_parent_spear",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_rotspear_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_rotspear_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_rotspear_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_followspear_2": {
+      "sprite": "spr_followspear_2",
+      "mask": null,
+      "parent": "blt_stupid_parent_spear",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_followspear_2_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_followspear_2_Step_0"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_followspear_2_Other_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_followspear_2_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_heart_sansbattle": {
+      "sprite": "spr_heart_battle_pl",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_heart_sansbattle_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_heart_sansbattle_Step_0"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 17,
+          "code": [
+            "gml_Object_obj_heart_sansbattle_Other_17"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_heart_sansbattle_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_heart": {
+      "sprite": "spr_heart",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_heart_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_heart_Step_0"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 762,
+          "code": [
+            "gml_Object_obj_heart_Collision_762"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 761,
+          "code": [
+            "gml_Object_obj_heart_Collision_761"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 760,
+          "code": [
+            "gml_Object_obj_heart_Collision_760"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 759,
+          "code": [
+            "gml_Object_obj_heart_Collision_759"
+          ]
+        },
+        {
+          "type": 5,
+          "subtype": 40,
+          "code": [
+            "gml_Object_obj_heart_Keyboard_40"
+          ]
+        },
+        {
+          "type": 5,
+          "subtype": 39,
+          "code": [
+            "gml_Object_obj_heart_Keyboard_39"
+          ]
+        },
+        {
+          "type": 5,
+          "subtype": 38,
+          "code": [
+            "gml_Object_obj_heart_Keyboard_38"
+          ]
+        },
+        {
+          "type": 5,
+          "subtype": 37,
+          "code": [
+            "gml_Object_obj_heart_Keyboard_37"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 17,
+          "code": [
+            "gml_Object_obj_heart_Other_17"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_heart_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_fakeheart": {
+      "sprite": "spr_heart",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_fakeheart_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_fakeheart_Step_0"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 762,
+          "code": [
+            "gml_Object_obj_fakeheart_Collision_762"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 761,
+          "code": [
+            "gml_Object_obj_fakeheart_Collision_761"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 760,
+          "code": [
+            "gml_Object_obj_fakeheart_Collision_760"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 759,
+          "code": [
+            "gml_Object_obj_fakeheart_Collision_759"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_fakeheart_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_fightbt": {
+      "sprite": "spr_fightbt",
+      "mask": null,
+      "parent": "obj_btparent",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 2,
+      "events": [
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_fightbt_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_fightbt_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_talkbt": {
+      "sprite": "spr_talkbt",
+      "mask": null,
+      "parent": "obj_btparent",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 2,
+      "events": [
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_talkbt_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_talkbt_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_itembt": {
+      "sprite": "spr_itembt",
+      "mask": null,
+      "parent": "obj_btparent",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 2,
+      "events": [
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_itembt_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_itembt_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_sparebt": {
+      "sprite": "spr_sparebt",
+      "mask": null,
+      "parent": "obj_btparent",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 2,
+      "events": [
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_sparebt_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_sparebt_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_btparent": {
+      "sprite": "spr_fightbt",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 2,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_btparent_Create_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_btparent_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_door_s_musfade": {
+      "sprite": "spr_doorX",
+      "mask": null,
+      "parent": "obj_doorparent",
+      "visible": false,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_door_s_musfade_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 2,
+          "code": [
+            "gml_Object_obj_door_s_musfade_Alarm_2"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_door_s_musfade_Step_0"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 19,
+          "code": [
+            "gml_Object_obj_door_s_musfade_Other_19"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_doorXmusicfade": {
+      "sprite": "spr_doorX",
+      "mask": null,
+      "parent": "obj_doorA",
+      "visible": false,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_doorXmusicfade_Create_0"
+          ]
+        },
+        {
+          "type": 1,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_doorXmusicfade_Destroy_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 2,
+          "code": [
+            "gml_Object_obj_doorXmusicfade_Alarm_2"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_doorXmusicfade_Step_0"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 19,
+          "code": [
+            "gml_Object_obj_doorXmusicfade_Other_19"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_toroverworld3": {
+      "sprite": "spr_toriel_d",
+      "mask": null,
+      "parent": "obj_toroverworld1",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 3,
+          "subtype": 1,
+          "code": [
+            "gml_Object_obj_toroverworld3_Step_1"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_toroverworld3_Step_0"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 879,
+          "code": [
+            "gml_Object_obj_toroverworld3_Collision_879"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 7,
+          "code": [
+            "gml_Object_obj_toroverworld3_Other_7"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 4,
+          "code": [
+            "gml_Object_obj_toroverworld3_Other_4"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_toroverworld3_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_torhandhold1": {
+      "sprite": "spr_toriel_handhold_r",
+      "mask": null,
+      "parent": "obj_toroverworld3",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_torhandhold1_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_torhandhold1_Alarm_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 2,
+          "code": [
+            "gml_Object_obj_torhandhold1_Step_2"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_torhandhold1_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_darksans1": {
+      "sprite": "spr_sans_r_dark",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_darksans1_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 9,
+          "code": [
+            "gml_Object_obj_darksans1_Alarm_9"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 8,
+          "code": [
+            "gml_Object_obj_darksans1_Alarm_8"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 7,
+          "code": [
+            "gml_Object_obj_darksans1_Alarm_7"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 6,
+          "code": [
+            "gml_Object_obj_darksans1_Alarm_6"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 4,
+          "code": [
+            "gml_Object_obj_darksans1_Alarm_4"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 3,
+          "code": [
+            "gml_Object_obj_darksans1_Alarm_3"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 2,
+          "code": [
+            "gml_Object_obj_darksans1_Alarm_2"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_darksans1_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_darksans1_Draw_0"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 74,
+          "code": [
+            "gml_Object_obj_darksans1_KeyPress_74"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_undyne_actor": {
+      "sprite": "spr_undyne_d",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_undyne_actor_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 6,
+          "code": [
+            "gml_Object_obj_undyne_actor_Alarm_6"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_undyne_actor_Step_0"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 1074,
+          "code": [
+            "gml_Object_obj_undyne_actor_Collision_1074"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 12,
+          "code": [
+            "gml_Object_obj_undyne_actor_Other_12"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_undyne_actor_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_toriel_friendc": {
+      "sprite": "spr_toriel_dt",
+      "mask": null,
+      "parent": "obj_readablesolid",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_toriel_friendc_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_toriel_friendc_Alarm_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 1,
+          "code": [
+            "gml_Object_obj_toriel_friendc_Step_1"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 4,
+          "code": [
+            "gml_Object_obj_toriel_friendc_Other_4"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_toriel_friendc_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_mainchara_actor": {
+      "sprite": "spr_maincharad",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_mainchara_actor_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_mainchara_actor_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_mainchara_actor_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_npc_marker": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": false,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_npc_marker_Draw_0"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_mainchara": {
+      "sprite": "spr_maincharad",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 100,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_mainchara_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 2,
+          "code": [
+            "gml_Object_obj_mainchara_Step_2"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_mainchara_Step_0"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 1367,
+          "code": [
+            "gml_Object_obj_mainchara_Collision_1367"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 822,
+          "code": [
+            "gml_Object_obj_mainchara_Collision_822"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 13,
+          "code": [
+            "gml_Object_obj_mainchara_Collision_13"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 12,
+          "code": [
+            "gml_Object_obj_mainchara_Collision_12"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 11,
+          "code": [
+            "gml_Object_obj_mainchara_Collision_11"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 10,
+          "code": [
+            "gml_Object_obj_mainchara_Collision_10"
+          ]
+        },
+        {
+          "type": 5,
+          "subtype": 83,
+          "code": [
+            "gml_Object_obj_mainchara_Keyboard_83"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 12,
+          "code": [
+            "gml_Object_obj_mainchara_Other_12"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 10,
+          "code": [
+            "gml_Object_obj_mainchara_Other_10"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_mainchara_Draw_0"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 120,
+          "code": [
+            "gml_Object_obj_mainchara_KeyPress_120"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 118,
+          "code": [
+            "gml_Object_obj_mainchara_KeyPress_118"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 46,
+          "code": [
+            "gml_Object_obj_mainchara_KeyPress_46"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 45,
+          "code": [
+            "gml_Object_obj_mainchara_KeyPress_45"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 33,
+          "code": [
+            "gml_Object_obj_mainchara_KeyPress_33"
+          ]
+        }
+      ],
+      "new": false
+    },
+    "obj_room_plotblock": {
+      "sprite": "spr_rock",
+      "mask": null,
+      "parent": "obj_readablesolid",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_plotblock_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_room_plotblock_Alarm_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_plotblock_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_room_plotblock_Draw_0"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_multichara": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 100,
+      "events": [
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_multichara_Draw_0"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_genoblock": {
+      "sprite": "spr_event",
+      "mask": null,
+      "parent": null,
+      "visible": false,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_genoblock_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_genoblock_Step_0"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 1576,
+          "code": [
+            "gml_Object_obj_genoblock_Collision_1576"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_firstroom_doors": {
+      "sprite": "spr_firstroom_doors",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [],
+      "new": true
+    },
+    "obj_ruinstp_mewlif": {
+      "sprite": "spr_npc_sign",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [],
+      "new": true
+    },
+    "obj_apshop": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_apshop_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 3,
+          "code": [
+            "gml_Object_obj_apshop_Alarm_3"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 2,
+          "code": [
+            "gml_Object_obj_apshop_Alarm_2"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 11,
+          "code": [
+            "gml_Object_obj_apshop_Other_11"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_apshop_Draw_0"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_item_donater": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_item_donater_Create_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_item_donater_Draw_0"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_cardgame_handler": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_cardgame_handler_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_cardgame_handler_Step_0"
+          ]
+        },
+        {
+          "type": 7,
+          "subtype": 10,
+          "code": [
+            "gml_Object_obj_cardgame_handler_Other_10"
+          ]
+        },
+        {
+          "type": 9,
+          "subtype": 27,
+          "code": [
+            "gml_Object_obj_cardgame_handler_KeyPress_27"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_failed_cardgame_init_drawer": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_failed_cardgame_init_drawer_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_failed_cardgame_init_drawer_Alarm_0"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "object1718": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [],
+      "new": true
+    },
+    "obj_tensionbar": {
+      "sprite": "spr_tensionbar",
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_tensionbar_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 5,
+          "code": [
+            "gml_Object_obj_tensionbar_Alarm_5"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_tensionbar_Step_0"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_tensionbar_Draw_0"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_grazebox": {
+      "sprite": "spr_grazeappear",
+      "mask": "spr_grazemask",
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_grazebox_Create_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 2,
+          "code": [
+            "gml_Object_obj_grazebox_Step_2"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 680,
+          "code": [
+            "gml_Object_obj_grazebox_Collision_680"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 498,
+          "code": [
+            "gml_Object_obj_grazebox_Collision_680"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 464,
+          "code": [
+            "gml_Object_obj_grazebox_Collision_680"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 593,
+          "code": [
+            "gml_Object_obj_grazebox_Collision_680"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 414,
+          "code": [
+            "gml_Object_obj_grazebox_Collision_680"
+          ]
+        },
+        {
+          "type": 4,
+          "subtype": 1723,
+          "code": [
+            "gml_Object_obj_grazebox_Collision_680"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_grazebox_Draw_0"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_quickwarp_room_obj": {
+      "sprite": "spr_whitepoint",
+      "mask": null,
+      "parent": "obj_readable",
+      "visible": true,
+      "solid": true,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_quickwarp_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_quickwarp_Alarm_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 1,
+          "code": [
+            "gml_Object_obj_quickwarp_Step_1"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_quickwarp_Draw_0"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "obj_lockbox_wall": {
+      "sprite": "spr_lockbox",
+      "mask": null,
+      "parent": "obj_readablesolid",
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [
+        {
+          "type": 0,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_lockbox_wall_Create_0"
+          ]
+        },
+        {
+          "type": 2,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_lockbox_wall_Alarm_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_lockbox_wall_Step_0"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 1,
+          "code": [
+            "gml_Object_obj_lockbox_wall_Step_1"
+          ]
+        },
+        {
+          "type": 3,
+          "subtype": 2,
+          "code": [
+            "gml_Object_obj_lockbox_wall_Step_2"
+          ]
+        }
+      ],
+      "new": true
+    },
+    "blt_stupid_parent_spear": {
+      "sprite": null,
+      "mask": null,
+      "parent": null,
+      "visible": true,
+      "solid": false,
+      "persistent": false,
+      "depth": 0,
+      "events": [],
+      "new": true
+    }
+  },
+  "rooms": {
+    "room_area1": {
+      "instances_remove": [
+        100011,
+        100020,
+        100023,
+        100024,
+        100029
+      ],
+      "instances_add": [
+        {
+          "id": 100020,
+          "object": "obj_solidsmall",
+          "x": 280,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 100024,
+          "object": "obj_doorAmusicfade",
+          "x": 310,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 100029,
+          "object": "obj_solidlong",
+          "x": 300,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113975,
+          "object": "obj_doorXmusicfade",
+          "x": 630,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113976,
+          "object": "obj_doorCmusicfade",
+          "x": 470,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113977,
+          "object": "obj_doorDmusicfade",
+          "x": 550,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113979,
+          "object": "obj_markerC",
+          "x": 540,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113980,
+          "object": "obj_markerD",
+          "x": 460,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113982,
+          "object": "obj_markerX",
+          "x": 620,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113983,
+          "object": "obj_doorBmusicfade",
+          "x": 390,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113984,
+          "object": "obj_markerB",
+          "x": 300,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113985,
+          "object": "obj_markerA",
+          "x": 380,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113986,
+          "object": "obj_savepoint",
+          "x": 140,
+          "y": 80,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 114006,
+          "object": "obj_door_w",
+          "x": 130,
+          "y": 40,
+          "scale_x": 1.8,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 114007,
+          "object": "obj_markerw",
+          "x": 140,
+          "y": 60,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 114011,
+          "object": "obj_quickwarp_room_obj",
+          "x": 60,
+          "y": 80,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": "gml_RoomCC_room_area1_114011_PreCreate"
+        },
+        {
+          "id": 114024,
+          "object": "obj_room_plotblock",
+          "x": 300,
+          "y": 104,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 114025,
+          "object": "obj_room_plotblock",
+          "x": 379,
+          "y": 104,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 114026,
+          "object": "obj_room_plotblock",
+          "x": 458,
+          "y": 104,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 114027,
+          "object": "obj_room_plotblock",
+          "x": 537,
+          "y": 104,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ],
+      "tiles_add": [
+        {
+          "id": 10068817,
+          "background": "background249",
+          "x": 0,
+          "y": 0,
+          "source_x": 0,
+          "source_y": 0,
+          "width": 680,
+          "height": 260,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        },
+        {
+          "id": 10068818,
+          "background": "bg_hoteldoor",
+          "x": 130,
+          "y": 12,
+          "source_x": 0,
+          "source_y": 0,
+          "width": 36,
+          "height": 48,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        }
+      ]
+    },
+    "room_ruins1": {
+      "instances_add": [
+        {
+          "id": 113990,
+          "object": "obj_sign_room",
+          "x": 180,
+          "y": 200,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_ruins7": {
+      "instances_add": [
+        {
+          "id": 113964,
+          "object": "obj_sansbox",
+          "x": 520,
+          "y": 80,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 114013,
+          "object": "obj_quickwarp_room_obj",
+          "x": 240,
+          "y": 80,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_ruins10": {
+      "instances_add": [
+        {
+          "id": 114016,
+          "object": "obj_sign_room",
+          "x": 520,
+          "y": 620,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_ruins15E": {
+      "instances_add": [
+        {
+          "id": 113992,
+          "object": "obj_sign_room",
+          "x": 40,
+          "y": 80,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_torielroom": {
+      "instances_add": [
+        {
+          "id": 113993,
+          "object": "obj_sign_room",
+          "x": 220,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_kitchen": {
+      "instances_add": [
+        {
+          "id": 113994,
+          "object": "obj_sign_room",
+          "x": 160,
+          "y": 192,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_ruinsexit": {
+      "instances_add": [
+        {
+          "id": 113928,
+          "object": "obj_room_plotblock",
+          "x": 140,
+          "y": 165,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113929,
+          "object": "obj_room_plotblock",
+          "x": 160,
+          "y": 165,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_tundra3A": {
+      "instances_add": [
+        {
+          "id": 113995,
+          "object": "obj_sign_room",
+          "x": 120,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_tundra_icehole": {
+      "instances_add": [
+        {
+          "id": 113996,
+          "object": "obj_sign_room",
+          "x": 60,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_tundra_town": {
+      "instances_remove": [
+        103187
+      ],
+      "instances_add": [
+        {
+          "id": 103187,
+          "object": "obj_markerr",
+          "x": 460,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113971,
+          "object": "obj_genoblock",
+          "x": 2540,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 6,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_tundra_town2": {
+      "instances_add": [
+        {
+          "id": 114018,
+          "object": "obj_sign_room",
+          "x": 440,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_tundra_inn": {
+      "instances_add": [
+        {
+          "id": 113997,
+          "object": "obj_sign_room",
+          "x": 100,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_tundra_grillby": {
+      "instances_add": [
+        {
+          "id": 113998,
+          "object": "obj_sign_room",
+          "x": 80,
+          "y": 208,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_tundra_library": {
+      "instances_add": [
+        {
+          "id": 113999,
+          "object": "obj_sign_room",
+          "x": 40,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_tundra_sanshouse": {
+      "instances_add": [
+        {
+          "id": 113933,
+          "object": "obj_room_plotblock",
+          "x": 10,
+          "y": 115,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113934,
+          "object": "obj_room_plotblock",
+          "x": 25,
+          "y": 115,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113935,
+          "object": "obj_room_plotblock",
+          "x": 40,
+          "y": 115,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113936,
+          "object": "obj_room_plotblock",
+          "x": 55,
+          "y": 115,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fogroom": {
+      "instances_add": [
+        {
+          "id": 113930,
+          "object": "obj_room_plotblock",
+          "x": 840,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113931,
+          "object": "obj_room_plotblock",
+          "x": 840,
+          "y": 135,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113932,
+          "object": "obj_room_plotblock",
+          "x": 840,
+          "y": 150,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water3": {
+      "instances_add": [
+        {
+          "id": 114019,
+          "object": "obj_sign_room",
+          "x": 400,
+          "y": 300,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water9": {
+      "instances_remove": [
+        104779,
+        104784,
+        104842,
+        104846,
+        104847,
+        104850
+      ],
+      "instances_add": [
+        {
+          "id": 104779,
+          "object": "obj_solidlongleft",
+          "x": 715,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 104784,
+          "object": "obj_markerB",
+          "x": 800,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 104842,
+          "object": "obj_solidsmall",
+          "x": 715,
+          "y": 180,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 104846,
+          "object": "obj_solidsmall",
+          "x": 765,
+          "y": 180,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 104847,
+          "object": "obj_solidsmall",
+          "x": 765,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 104850,
+          "object": "obj_solidsmall",
+          "x": 715,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water11": {
+      "instances_remove": [
+        104990
+      ],
+      "instances_add": [
+        {
+          "id": 104990,
+          "object": "obj_markerX",
+          "x": 20,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water14": {
+      "instances_remove": [
+        105370
+      ],
+      "instances_add": [
+        {
+          "id": 105370,
+          "object": "obj_markers",
+          "x": 680,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water_dogroom": {
+      "instances_add": [
+        {
+          "id": 114000,
+          "object": "obj_sign_room",
+          "x": 60,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water_friendlyhub": {
+      "instances_remove": [
+        106144
+      ],
+      "instances_add": [
+        {
+          "id": 106144,
+          "object": "obj_markers",
+          "x": 20,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113968,
+          "object": "obj_room_plotblock",
+          "x": 120,
+          "y": 40,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113969,
+          "object": "obj_room_plotblock",
+          "x": 140,
+          "y": 40,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113970,
+          "object": "obj_room_plotblock",
+          "x": 160,
+          "y": 40,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water_blookhouse": {
+      "instances_add": [
+        {
+          "id": 114001,
+          "object": "obj_sign_room",
+          "x": 60,
+          "y": 119,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water_farm": {
+      "instances_add": [
+        {
+          "id": 114020,
+          "object": "obj_sign_room",
+          "x": 420,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water_prebird": {
+      "instances_remove": [
+        106466
+      ],
+      "instances_add": [
+        {
+          "id": 106466,
+          "object": "obj_readable_room3",
+          "x": 280,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water_temvillage": {
+      "instances_remove": [
+        106836
+      ],
+      "instances_add": [
+        {
+          "id": 106836,
+          "object": "obj_markerX",
+          "x": 340,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_water19": {
+      "instances_add": [
+        {
+          "id": 113966,
+          "object": "obj_sign_room",
+          "x": 120,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire2": {
+      "instances_remove": [
+        107441,
+        107442
+      ],
+      "instances_add": [
+        {
+          "id": 107441,
+          "object": "obj_doorAmusicfade",
+          "x": 300,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 107442,
+          "object": "obj_doorAmusicfade",
+          "x": 300,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113941,
+          "object": "obj_room_plotblock",
+          "x": 270,
+          "y": 90,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113942,
+          "object": "obj_room_plotblock",
+          "x": 270,
+          "y": 105,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113943,
+          "object": "obj_room_plotblock",
+          "x": 270,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_prelab": {
+      "instances_remove": [
+        107492,
+        107493
+      ],
+      "instances_add": [
+        {
+          "id": 107492,
+          "object": "obj_doorBmusicfade",
+          "x": -15,
+          "y": 105,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 107493,
+          "object": "obj_doorBmusicfade",
+          "x": -15,
+          "y": 115,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_lab1": {
+      "instances_remove": [
+        107567
+      ],
+      "instances_add": [
+        {
+          "id": 113961,
+          "object": "obj_room_plotblock",
+          "x": 875,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113962,
+          "object": "obj_room_plotblock",
+          "x": 890,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113963,
+          "object": "obj_room_plotblock",
+          "x": 905,
+          "y": 100,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ],
+      "tiles_add": [
+        {
+          "id": 10068820,
+          "background": "bg_labtiles",
+          "x": 980,
+          "y": 80,
+          "source_x": 0,
+          "source_y": 20,
+          "width": 20,
+          "height": 20,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        },
+        {
+          "id": 10068821,
+          "background": "bg_labtiles",
+          "x": 980,
+          "y": 60,
+          "source_x": 0,
+          "source_y": 20,
+          "width": 20,
+          "height": 20,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        },
+        {
+          "id": 10068822,
+          "background": "bg_labtiles",
+          "x": 980,
+          "y": 40,
+          "source_x": 0,
+          "source_y": 20,
+          "width": 20,
+          "height": 20,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        },
+        {
+          "id": 10068823,
+          "background": "bg_labtiles",
+          "x": 980,
+          "y": 20,
+          "source_x": 0,
+          "source_y": 20,
+          "width": 20,
+          "height": 20,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        },
+        {
+          "id": 10068824,
+          "background": "bg_labtiles",
+          "x": 980,
+          "y": 0,
+          "source_x": 0,
+          "source_y": 20,
+          "width": 20,
+          "height": 20,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        }
+      ]
+    },
+    "room_fire_lab2": {
+      "instances_remove": [
+        107640
+      ],
+      "instances_add": [
+        {
+          "id": 114002,
+          "object": "obj_sign_room",
+          "x": 120,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ],
+      "tiles_remove": [
+        10041790
+      ],
+      "tiles_add": [
+        {
+          "id": 10041790,
+          "background": "bg_conveyor_markers",
+          "x": -40,
+          "y": 0,
+          "source_x": 0,
+          "source_y": 0,
+          "width": 20,
+          "height": 20,
+          "depth": 800000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        }
+      ]
+    },
+    "room_fire_turn": {
+      "instances_add": [
+        {
+          "id": 113944,
+          "object": "obj_room_plotblock",
+          "x": 225,
+          "y": 75,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113945,
+          "object": "obj_room_plotblock",
+          "x": 225,
+          "y": 90,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113946,
+          "object": "obj_room_plotblock",
+          "x": 225,
+          "y": 105,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113947,
+          "object": "obj_room_plotblock",
+          "x": 225,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_mewmew2": {
+      "instances_add": [
+        {
+          "id": 113948,
+          "object": "obj_room_plotblock",
+          "x": 140,
+          "y": 115,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113949,
+          "object": "obj_room_plotblock",
+          "x": 140,
+          "y": 130,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113950,
+          "object": "obj_room_plotblock",
+          "x": 140,
+          "y": 145,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113951,
+          "object": "obj_room_plotblock",
+          "x": 140,
+          "y": 160,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_hotellobby": {
+      "instances_remove": [
+        110028
+      ],
+      "instances_add": [
+        {
+          "id": 110028,
+          "object": "obj_markert",
+          "x": 280,
+          "y": 260,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_restaurant": {
+      "instances_add": [
+        {
+          "id": 114003,
+          "object": "obj_sign_room",
+          "x": 760,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_hoteldoors": {
+      "instances_add": [
+        {
+          "id": 114021,
+          "object": "obj_sign_room",
+          "x": 240,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_precore": {
+      "instances_add": [
+        {
+          "id": 113952,
+          "object": "obj_room_plotblock",
+          "x": 140,
+          "y": 315,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113953,
+          "object": "obj_room_plotblock",
+          "x": 160,
+          "y": 315,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_core2": {
+      "instances_add": [
+        {
+          "id": 114015,
+          "object": "obj_sign_room",
+          "x": 180,
+          "y": 200,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_core_freebattle": {
+      "instances_add": [
+        {
+          "id": 114014,
+          "object": "obj_sign_room",
+          "x": 200,
+          "y": 60,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_core_premett": {
+      "instances_add": [
+        {
+          "id": 113954,
+          "object": "obj_room_plotblock",
+          "x": 130,
+          "y": 95,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113955,
+          "object": "obj_room_plotblock",
+          "x": 150,
+          "y": 95,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113956,
+          "object": "obj_room_plotblock",
+          "x": 170,
+          "y": 95,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_fire_core_metttest": {
+      "instances_add": [
+        {
+          "id": 113973,
+          "object": "obj_genoblock",
+          "x": 140,
+          "y": 880,
+          "scale_x": 2,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ],
+      "tiles_remove": [
+        10056895,
+        10056922,
+        10056991
+      ],
+      "tiles_add": [
+        {
+          "id": 10056895,
+          "background": "bg_m_darktiles",
+          "x": 220,
+          "y": 680,
+          "source_x": 60,
+          "source_y": 20,
+          "width": 20,
+          "height": 20,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        },
+        {
+          "id": 10056922,
+          "background": "bg_m_darktiles",
+          "x": 160,
+          "y": 700,
+          "source_x": 20,
+          "source_y": 20,
+          "width": 20,
+          "height": 20,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        }
+      ]
+    },
+    "room_asgoreroom": {
+      "instances_add": [
+        {
+          "id": 114017,
+          "object": "obj_sign_room",
+          "x": 100,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_sanscorridor": {
+      "instances_add": [
+        {
+          "id": 113967,
+          "object": "obj_sign_room",
+          "x": 200,
+          "y": 120,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_castle_coffins2": {
+      "instances_add": [
+        {
+          "id": 114022,
+          "object": "obj_sign_room",
+          "x": 20,
+          "y": 140,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_truelab_determination": {
+      "instances_remove": [
+        112661,
+        112669,
+        112670,
+        112672
+      ],
+      "instances_add": [
+        {
+          "id": 112661,
+          "object": "obj_solidexwide",
+          "x": 100,
+          "y": 200,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 112669,
+          "object": "obj_solidexwide",
+          "x": 40,
+          "y": 180,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 112670,
+          "object": "obj_solidexwide",
+          "x": -40,
+          "y": 180,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        },
+        {
+          "id": 113974,
+          "object": "obj_solidexwide",
+          "x": 180,
+          "y": 200,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ],
+      "tiles_add": [
+        {
+          "id": 10068816,
+          "background": "bg_truelab_tiles",
+          "x": 120,
+          "y": 180,
+          "source_x": 20,
+          "source_y": 0,
+          "width": 20,
+          "height": 20,
+          "depth": 1000000,
+          "scale_x": 1,
+          "scale_y": 1,
+          "color": 4294967295
+        }
+      ]
+    },
+    "room_icecave1": {
+      "instances_add": [
+        {
+          "id": 114004,
+          "object": "obj_sign_room",
+          "x": 60,
+          "y": 180,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_battle": {
+      "instances_add": [
+        {
+          "id": 114010,
+          "object": "obj_tensionbar",
+          "x": 0,
+          "y": 0,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ]
+    },
+    "room_apshop": {
+      "caption": "",
+      "width": 320,
+      "height": 240,
+      "speed": 30,
+      "persistent": false,
+      "color": 4278190080,
+      "draw_color": true,
+      "flags": 3,
+      "creation_code": null,
+      "backgrounds": [],
+      "views": [
+        {
+          "index": 0,
+          "view": [
+            0,
+            0,
+            320,
+            240
+          ],
+          "port": [
+            0,
+            0,
+            640,
+            480
+          ],
+          "border": [
+            32,
+            32
+          ],
+          "speed": [
+            -1,
+            -1
+          ],
+          "follow": null
+        }
+      ],
+      "instances": [
+        {
+          "id": 114005,
+          "object": "obj_apshop",
+          "x": 0,
+          "y": 0,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ],
+      "tiles": [],
+      "new": true
+    },
+    "room_minigame": {
+      "caption": "",
+      "width": 320,
+      "height": 240,
+      "speed": 30,
+      "persistent": false,
+      "color": 4278190080,
+      "draw_color": true,
+      "flags": 3,
+      "creation_code": null,
+      "backgrounds": [],
+      "views": [
+        {
+          "index": 0,
+          "view": [
+            0,
+            0,
+            320,
+            240
+          ],
+          "port": [
+            0,
+            0,
+            640,
+            480
+          ],
+          "border": [
+            32,
+            32
+          ],
+          "speed": [
+            -1,
+            -1
+          ],
+          "follow": null
+        }
+      ],
+      "instances": [
+        {
+          "id": 114009,
+          "object": "obj_cardgame_handler",
+          "x": 0,
+          "y": 0,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ],
+      "tiles": [],
+      "new": true
+    },
+    "room_failed_cardgame_init": {
+      "caption": "",
+      "width": 320,
+      "height": 240,
+      "speed": 30,
+      "persistent": false,
+      "color": 4278190080,
+      "draw_color": true,
+      "flags": 3,
+      "creation_code": null,
+      "backgrounds": [],
+      "views": [
+        {
+          "index": 0,
+          "view": [
+            0,
+            0,
+            320,
+            240
+          ],
+          "port": [
+            0,
+            0,
+            640,
+            480
+          ],
+          "border": [
+            32,
+            32
+          ],
+          "speed": [
+            -1,
+            -1
+          ],
+          "follow": null
+        }
+      ],
+      "instances": [
+        {
+          "id": 114008,
+          "object": "obj_failed_cardgame_init_drawer",
+          "x": 0,
+          "y": 0,
+          "scale_x": 1,
+          "scale_y": 1,
+          "rotation": 0,
+          "color": 4294967295,
+          "creation_code": null,
+          "pre_create_code": null
+        }
+      ],
+      "tiles": [],
+      "new": true
+    }
+  }
+}

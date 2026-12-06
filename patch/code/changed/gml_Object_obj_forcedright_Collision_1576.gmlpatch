@@ -1,0 +1,5 @@
+# vanilla 0f9b58984fadede1b25e25232da27a0b6b25322a810e66c5e78eca8948b5d489
+@ 1 1
++if (global.flag[53] == 0 && t == 0)
+@ 12 0
++    global.flag[53] = 999;

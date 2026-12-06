@@ -1,0 +1,3 @@
+# vanilla fe8fa1e254705e7e735ae2ed7f831edb44d3bc6ce0b1383ed7dbb78eb918d14c
+@ 9 1
++        if (scr_murderlv() && global.flag[27] == 0)

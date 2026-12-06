@@ -1,0 +1,10 @@
+# vanilla 15d9fb056f001420cfa84fa61bb89c3793abb57978cccd71615f152797dfeedd
+@ 8 1
++if (global.flag[88] > 1 || global.roomrando == 1)
+@ 12 0
++my_wall = instance_create(x, y, obj_lockbox_wall);
++my_wall.image_xscale = 2;
++my_wall.image_yscale = 3;
++my_wall.second_room_id = 76;
++my_x = x;
++my_y = y;

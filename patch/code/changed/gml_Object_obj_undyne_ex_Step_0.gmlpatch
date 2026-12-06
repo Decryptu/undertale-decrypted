@@ -1,0 +1,7 @@
+# vanilla 4853a6c6da25d0b8221d6d7bd0251d7387e44260abdab735f480c611298e207c
+@ 406 1
++    scr_checkspot(67068);
++    if (global.plot < 122)
++    {
++        global.plot = 122;
++    }

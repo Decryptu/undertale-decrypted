@@ -1,0 +1,12 @@
+# vanilla aab249d9eaed871c490621efd49d3ad99f522b05381ab73e6d17a5bf4a0229e1
+@ 82 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 117 1
++        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 230 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 372 0
++        if (global.unlocked_buttons[9] == 0)
++        {
++            jumpstage = -1;
++        }

@@ -1,0 +1,5 @@
+# vanilla eee2d91850ae266a666a7af4743ecd81eddb5d7a9155c0e5b839580a6dd2d0d0
+@ 43 1
++if (scr_murderlv())
+@ 49 1
++        scr_checkspot(67100 + global.flag[253]);

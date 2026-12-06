@@ -1,0 +1,7 @@
+# vanilla 7b22dfadd156264e335d89054fdf0d9b0f4dd7360cf32ac7c9176592f6d4657f
+@ 81 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 297 1
++    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 419 0
++    global.custom_savedata[6] = 1;

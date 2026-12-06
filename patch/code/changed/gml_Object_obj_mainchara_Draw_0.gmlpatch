@@ -1,0 +1,49 @@
+# vanilla 6bf673ce254b0fb9b87a0881a62ae9e63ef6c419b705ce608bfeda26aee88c6f
+@ 1 0
++var fl = file_text_open_read("Custom Sprites/which_character.txt");
++file_text_readln(fl);
++var char = file_text_read_string(fl);
++file_text_close(fl);
++var pastind = sprite_index;
++var sprite_to_write = sprite_get_name(sprite_index);
++for (var i = 1; i < array_length_1d(global.spritesId); i++)
++{
++    if (global.sprites[i] == (sprite_get_name(sprite_index) + "_" + char))
++    {
++        sprite_to_write = global.sprites[i];
++        sprite_index = global.spritesId[i];
++    }
++}
+@ 7 1
++    draw_sprite_part_ext(sprite_index, image_index, 0, 0, sprite_width, sprite_height - 5, x, y + 5, 1, 1, image_blend, image_alpha);
+@ 13 1
++    draw_sprite(spr_waterripple, 0, x, y + (sprite_height - 30));
+@ 17 1
++    draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, image_angle, image_blend, image_alpha);
++}
++if (sprite_exists(sprite_index))
++{
++    file = file_text_open_write("spots.mine");
++    file_text_write_string(file, string(x));
++    file_text_writeln(file);
++    file_text_write_string(file, string(y));
++    file_text_writeln(file);
++    file_text_write_string(file, string(room_get_name(room)));
++    file_text_writeln(file);
++    file_text_write_string(file, string(sprite_to_write));
++    file_text_writeln(file);
++    if (image_index < image_number)
++    {
++        file_text_write_string(file, string(image_index));
++    }
++    else
++    {
++        file_text_write_string(file, "0");
++    }
++    file_text_writeln(file);
++    file_text_close(file);
++}
++if (keyboard_check(ord("P")))
++{
++    draw_rectangle_color((sprite_get_bbox_left(sprite_index) + x) - sprite_xoffset, (sprite_get_bbox_top(sprite_index) + y) - sprite_yoffset, (sprite_get_bbox_right(sprite_index) + x) - sprite_xoffset, (sprite_get_bbox_bottom(sprite_index) + y) - sprite_yoffset, c_red, c_red, c_red, c_red, 0);
++    draw_rectangle(x, y, x, y, false);

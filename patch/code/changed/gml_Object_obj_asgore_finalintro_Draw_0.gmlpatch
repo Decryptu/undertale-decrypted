@@ -1,0 +1,10 @@
+# vanilla b8a1095d836bd011d1783204f60a16bc094e130a6a89d37e51b968afa2a5d3ee
+@ 303 1
++            if (global.custom_savedata[9] == 0)
++            {
++                global.msg[0] = " * ASGORE attacks!";
++            }
++            else
++            {
++                global.msg[0] = " * ASGORE attacks!&   TP gain reduced!";
++            }

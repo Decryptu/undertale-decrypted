@@ -1,0 +1,22 @@
+# vanilla 5ccb3aa6914bec4afc361259f33eb732d9330f470fe786b00a0f0c658a2126d1
+@ 37 1
++    scr_checkspot(67033);
++    if (noroom == 1)
+@ 40 27
++        global.msg[0] = scr_gettext("obj_undyne_friendc_121");
++        global.msg[1] = scr_gettext("obj_undyne_friendc_122");
+@ 68 1
++    else
+@ 70 28
++        global.faceemotion = 1;
++        global.msg[0] = scr_gettext("obj_undyne_friendc_127");
++        global.msg[1] = scr_gettext("obj_undyne_friendc_128");
++        global.msg[2] = scr_gettext("obj_undyne_friendc_129");
++        global.msg[3] = scr_gettext("obj_undyne_friendc_130");
++        global.msg[4] = scr_gettext("obj_undyne_friendc_131");
++        global.msg[5] = scr_gettext("obj_undyne_friendc_132");
++        global.msg[6] = scr_gettext("obj_undyne_friendc_133");
++        global.msg[7] = scr_gettext("obj_undyne_friendc_134");
++        global.msg[8] = scr_gettext("obj_undyne_friendc_135");
++        global.msg[9] = scr_gettext("obj_undyne_friendc_136");
++        global.flag[494] = 3;

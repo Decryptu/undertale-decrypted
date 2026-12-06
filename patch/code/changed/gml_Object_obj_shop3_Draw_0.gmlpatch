@@ -1,0 +1,39 @@
+# vanilla c193c1f13e6ded7cf8e500b90ecdb9cd0202c45af9a53d83822be9835c1bd537
+@ 1 39
+@ 149 2
++        if (global.bought_shops[i + 8] == 1)
+@ 152 15
++            itemcost[i] = 0;
++            var pad = "  ";
++            if (global.language == "ja")
++            {
++                pad = " ";
++            }
++            var cost = string(itemcost[i]);
++            var itmname;
++            if (murder == 1)
++            {
++                itmname = "(Stolen)";
++            }
++            else
++            {
++                itmname = "(Bought)";
++            }
++            draw_text(30, 130 + (20 * i), itmname);
+@ 195 1
++            if (file_exists(string(item[i]) + ".hint"))
++            {
++                thisitm = file_text_open_read(string(item[i]) + ".hint");
++                var itmname = file_text_read_string(thisitm);
++                file_text_close(thisitm);
++                draw_text(30, 130 + (20 * i), itmname + ": " + string(cost));
++            }
+@ 246 21
++            menu = 2;
+@ 317 1
++                    script_execute(scr_checkspot, item[menuc[1]]);
+@ 322 0
++                        global.bought_shops[menuc[1] + 8] = 1;
+@ 2123 1
++        if (control_check_pressed(1) || control_check(2))
+@ 2185 12

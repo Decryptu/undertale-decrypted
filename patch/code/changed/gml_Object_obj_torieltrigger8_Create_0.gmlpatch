@@ -1,0 +1,3 @@
+# vanilla 3daed7898a13a2ddad9f3e8f9c905b7278dd4d69c063ee6219dfd79b76622a7b
+@ 3 1
++if (global.plot > 19.9 || global.roomrando == 1)

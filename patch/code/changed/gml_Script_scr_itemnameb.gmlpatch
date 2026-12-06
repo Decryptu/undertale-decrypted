@@ -1,0 +1,7 @@
+# vanilla e98a7830b08eca9fd9f4468479cf7745f8e5834c2440dfece5748cb9345a1ebe
+@ 5 1
++    if (itemid < 0)
++    {
++        name = global.generated_item_names[1 - itemid];
++    }
++    else if (global.seriousbattle == 1)

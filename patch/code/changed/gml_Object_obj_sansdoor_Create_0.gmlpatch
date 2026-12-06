@@ -1,0 +1,8 @@
+# vanilla c28abcc1c2f2f9a44c44b93ba00bdb49ae09f094100b836e14b1ddc7e71556fe
+@ 19 0
++my_wall = instance_create(x, y, obj_lockbox_wall);
++my_wall.image_xscale = 2;
++my_wall.image_yscale = 3;
++my_wall.second_room_id = 78;
++my_x = x;
++my_y = y;

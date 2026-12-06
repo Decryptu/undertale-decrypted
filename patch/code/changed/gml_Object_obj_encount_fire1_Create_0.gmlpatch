@@ -1,0 +1,3 @@
+# vanilla 2f91f24a12b1779e28ce3cdc24c1c2ea54b6a857af152877e871d45b4057ba4c
+@ 1 1
++if (global.flag[7] == 1)

@@ -1,0 +1,6 @@
+# vanilla d9851eeded0e86475988e6651b40d1a2b21771c8799dabbd24fe33695f3c4c05
+@ 8 0
++        if (global.unlocked_buttons[9] == 0)
++        {
++            jumpstage = -1;
++        }
