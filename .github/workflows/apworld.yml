@@ -52,6 +52,10 @@ jobs:
           python world/tools/build_apworld.py undertale_beta.apworld
       - name: Check the site's option schema
         run: python world/tools/export_yaml_schema.py --archipelago archipelago --check
+      - name: Run client unit tests
+        env:
+          ARCHIPELAGO_PATH: ${{ github.workspace }}/archipelago
+        run: python -m unittest -v world/tests/test_client.py
       - name: Generate each test YAML, then all of them together
         working-directory: archipelago
         env:

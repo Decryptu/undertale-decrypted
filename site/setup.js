@@ -52,15 +52,12 @@
       add("world", "Add the Undertale Beta world",
         `<p>Download ${apworldLink()} and double-click it, or drag it onto the Archipelago Launcher window. Close and reopen the Launcher: it now lists <b>Undertale Beta Client</b>.</p><p class="muted">Archipelago ${world.archipelago} also has an older world called just "Undertale". Ignore it: everything here uses <b>Undertale Beta</b>.</p>`);
       if (linux) {
-        add("patch", "Patch a copy of the game", `<p>The client's automatic patch looks for the native Linux game, so do it by hand for now:</p>
-          <p>1. Find the Windows game folder: in Steam, right-click UNDERTALE → <b>Manage → Browse local files</b>.<br>
-          2. Copy everything in it into a folder named <code>Undertale</code> in the folder you start Archipelago from.<br>
-          3. Open the Launcher, click <b>Undertale Beta Client</b>, and type:</p>${cmd("/patch")}
-          <p>4. Point the client at the Proton save folder (replace the start of the path with your Steam library):</p>${cmd("/savepath ~/.steam/steam/steamapps/compatdata/391540/pfx/drive_c/users/steamuser/AppData/Local/UNDERTALEAP")}
-          <p class="muted">Run the patched <code>UNDERTALE.exe</code> from that <code>Undertale</code> folder with Proton or Wine. Fixing automatic patching on Linux is on the roadmap.</p>`, "Experimental");
+        add("patch", "Patch a copy of the game", `<p>Open Archipelago Launcher and click <b>Undertale Beta Client</b>. In the box at the bottom of the client, type:</p>${cmd("/auto_patch")}
+          <p>The client finds your Steam Proton install (or pass the folder path: <code>/auto_patch /path/to/Undertale</code>), copies it into <code>~/Archipelago/Undertale</code>, patches that copy, and detects the Proton <code>UNDERTALEAP</code> save folder automatically.</p>
+          <p class="muted">If the client cannot find your Proton prefix, point it at the save folder with <code>/savepath ~/.local/share/Steam/steamapps/compatdata/391540/pfx/drive_c/users/steamuser/AppData/Local/UNDERTALEAP</code>.</p>`);
       } else {
-        add("patch", "Patch a copy of the game", `<p>Open Archipelago Launcher and click <b>Undertale Beta Client</b>. In the box at the bottom of the client, type:</p>${cmd(`/auto_patch ${STEAM_DIR}`)}
-          <p>Use your own path if Steam installed the game elsewhere (Steam → right-click UNDERTALE → <b>Manage → Browse local files</b>). The client copies the game into an <code>Undertale</code> folder inside the Archipelago folder and patches that copy. Your Steam install and your normal saves are not changed.</p>`);
+        add("patch", "Patch a copy of the game", `<p>Open Archipelago Launcher and click <b>Undertale Beta Client</b>. In the box at the bottom of the client, type:</p>${cmd("/auto_patch")}
+          <p>If Steam installed the game in a custom location, pass the folder path (<code>/auto_patch ${STEAM_DIR}</code>). The client copies the game into an <code>Undertale</code> folder inside your Archipelago folder and patches that copy. Your Steam install and your normal saves are not changed.</p>`);
       }
     } else {
       add("update", "Check for updates",
@@ -91,7 +88,7 @@
     }
 
     add("launch", "Start the client, then the game",
-      `<p>Open the Launcher and click <b>Undertale Beta Client</b>. Then start <b>the patched game</b>, ${linux ? "<code>UNDERTALE.exe</code> in your <code>Undertale</code> copy, with Proton or Wine" : "<code>UNDERTALEAP.exe</code> in the <code>Undertale</code> folder inside the Archipelago folder"}. Do not use Steam's Play button: that is the unpatched game.</p><p class="muted">Keep the client open the whole time. The game and the client exchange items through the save folder.</p>`);
+      `<p>Open the Launcher and click <b>Undertale Beta Client</b>, then type <code>/launch</code> to start <b>the patched game</b> (or run <code>UNDERTALEAP.exe</code> from the <code>Undertale</code> folder inside your Archipelago folder${linux ? " with Proton or Wine" : ""}). Do not use Steam's Play button: that is the unpatched game.</p><p class="muted">Keep the client open the whole time. The game and the client exchange items through the save folder.</p>`);
     const address = !hosting ? "the address your host sent" : room === "web" ? "the room address, for example <code>archipelago.gg:38281</code>" : room === "local" ? "<code>localhost:38281</code>" : "your server's address and port";
     add("connect", "Connect to the room",
       `<p>In the client's top box, type ${address} and press <b>Connect</b>. When it asks, type your slot name in the bottom box${hosting && role === "solo" ? "" : ", and the room password if there is one"}. The client says when you have joined.</p><p>In game, start a new file. You begin in the flower room hub with the Cell: read <a href="#play">what is different</a>.</p>`);

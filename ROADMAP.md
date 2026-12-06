@@ -15,16 +15,11 @@ Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.b
 In priority order.
 
 1. **Play the baseline.** A full Neutral run and the first areas of Pacifist and Genocide on a fresh `UNDERTALEAP` save, with a live room: items received in the Infinite Box, checks sent, hub keys, the save-point warp menu, reconnecting after a restart. Write down every bug before changing code.
-2. **Client reliability.**
-   - Patch into Archipelago's user folder (`Utils.user_path`) instead of the client's working directory, which depends on how the Launcher was started.
-   - A `/launch` command, or launching the patched game after connecting.
-   - Stop network spam from core fixes never ported to Beta: throttle `multi_watcher` position bounces to active Undertale players in the same room (Archipelago PR #5990), and use `check_locations` in `game_watcher` instead of resending all checked locations every 100ms (Archipelago PR #5993).
-   - Linux and Steam Deck: `/auto_patch` looks for the native Linux game (`assets/game.unx`), but the patch needs the Windows build under Proton. Detect the Proton install and its save folder (Archipelago issue #5940), and verify case-sensitive item exchange paths on Linux (Archipelago issue #6370).
-3. **Follow upstream.** The `undertale-beta` branch has unreleased work after `3.2-fix` (a rule parser with `data/location_rules.json`, location rewrites). Port each upstream release file by file once it is tagged (game changes: re-run the extractors against its `patch.bsdiff`), and offer our fixes back.
-4. **World tests.** Archipelago `WorldTestBase` tests for each route goal, option conflicts (Genocide with the yellow shot, door-lock caps, trap counts) and that every location is reachable with `accessibility: full`.
-5. **Tracking.** A PopTracker pack with Archipelago auto-tracking, and Universal Tracker support (`interpret_slot_data` exists; reference Archipelago PR #5899 for client integration and PR #3493 for tracker layout). Then a location list per area on the site.
-6. **Up-to-date in-world docs.** `docs/en_Undertale.md` and `docs/setup_en.md` still describe 1.x. Cover the hub shop, spells, door locks, sanity packs and the Beta client.
-7. **Finish the hidden options.** `entrance_rando` and `gifting` exist in `Options.py` but are commented out upstream. Evaluate them now that the patch source is in `patch/`.
+2. **Follow upstream.** The `undertale-beta` branch has unreleased work after `3.2-fix` (a rule parser with `data/location_rules.json`, location rewrites). Port each upstream release file by file once it is tagged (game changes: re-run the extractors against its `patch.bsdiff`), and offer our fixes back.
+3. **World tests.** Archipelago `WorldTestBase` tests for each route goal, option conflicts (Genocide with the yellow shot, door-lock caps, trap counts) and that every location is reachable with `accessibility: full`.
+4. **Tracking.** A PopTracker pack with Archipelago auto-tracking, and Universal Tracker support (`interpret_slot_data` exists; reference Archipelago PR #5899 for client integration and PR #3493 for tracker layout). Then a location list per area on the site.
+5. **Up-to-date in-world docs.** `docs/en_Undertale.md` and `docs/setup_en.md` still describe 1.x. Cover the hub shop, spells, door locks, sanity packs and the Beta client.
+6. **Finish the hidden options.** `entrance_rando` and `gifting` exist in `Options.py` but are commented out upstream. Evaluate them now that the patch source is in `patch/`.
 
 ## Decisions
 

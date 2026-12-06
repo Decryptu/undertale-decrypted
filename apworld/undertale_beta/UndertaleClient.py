@@ -1,9 +1,14 @@
 # Ported from jonloveslegos/Archipelago, worlds/undertale_beta/UndertaleClient.py
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
-# Changed: patch_game checks the data.win hashes from data/patch.json; connecting warns about an outdated patch.
+# Changed: patch into Utils.user_path with hash checks; add /launch and /resync; detect Steam libraries
+# and Linux Proton installs/saves; throttle multi_watcher bounces and use check_locations; fix
+# ReceivedItems rebuild, spare_sanity flag, and client file handling.
 from __future__ import annotations
 import os
+import re
 import asyncio
+import subprocess
+import time
 import typing
 import bsdiff4
 import hashlib
@@ -15,7 +20,7 @@ import uuid
 
 import Utils
 
-from typing import List, Tuple
+from typing import Dict, List, Optional, Tuple
 from NetUtils import NetworkItem, ClientStatus
 from . import data_path
 from .Locations import advancement_table
@@ -25,15 +30,277 @@ from CommonClient import CommonContext, server_loop, \
     gui_enabled, ClientCommandProcessor, logger, get_base_parser
 from Utils import async_start
 
+UNDERTALE_STEAM_APP_ID = "391540"
+UNDERTALE_STATUS_INTERVAL = 30.0
+UNDERTALE_ONLINE_TIMEOUT = 60.0
+UNDERTALE_ROOM_STATUS_KEY = "undertale_beta_room_status"
+
+
 def patch_info() -> dict:
     """Version and data.win hashes of the bundled patch, written by tools/build_patch.py."""
     return json.loads(data_path("patch.json"))
 
 
-def check_patched_game() -> None:
+def patched_game_dir() -> str:
+    """Directory holding the patched copy of UNDERTALE, independent of the working directory."""
+    return Utils.user_path("Undertale")
+
+
+def _clean_user_path(raw: Optional[str]) -> str:
+    if not raw:
+        return ""
+    cleaned = raw.strip()
+    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in ("'", '"'):
+        cleaned = cleaned[1:-1].strip()
+    return os.path.expandvars(os.path.expanduser(cleaned))
+
+
+def _dedupe_existing_dirs(paths: List[str]) -> List[str]:
+    seen: set[str] = set()
+    result: List[str] = []
+    for path in paths:
+        expanded = os.path.expandvars(os.path.expanduser(path))
+        if not os.path.isdir(expanded):
+            continue
+        key = os.path.normcase(os.path.realpath(expanded))
+        if key not in seen:
+            seen.add(key)
+            result.append(expanded)
+    return result
+
+
+def _steam_roots(system: Optional[str] = None) -> List[str]:
+    sys_name = system or platform.system()
+    if sys_name == "Linux":
+        candidates = [
+            "~/.local/share/Steam",
+            "~/.steam/steam",
+            "~/.steam/root",
+            "~/.var/app/com.valvesoftware.Steam/.local/share/Steam",
+            "~/snap/steam/common/.local/share/Steam",
+        ]
+    elif sys_name == "Windows":
+        candidates = [
+            r"C:\Program Files (x86)\Steam",
+            r"C:\Program Files\Steam",
+        ]
+    else:
+        candidates = []
+    return _dedupe_existing_dirs(candidates)
+
+
+def _steam_library_folders(system: Optional[str] = None) -> List[str]:
+    sys_name = system or platform.system()
+    roots = _steam_roots(sys_name)
+    libraries = list(roots)
+    for root in roots:
+        vdf = os.path.join(root, "steamapps", "libraryfolders.vdf")
+        if not os.path.isfile(vdf):
+            continue
+        try:
+            with open(vdf, "r", encoding="utf-8", errors="ignore") as f:
+                text = f.read()
+        except OSError:
+            continue
+        for match in re.finditer(r'"path"\s+"([^"]+)"', text):
+            lib_path = match.group(1)
+            if sys_name == "Windows":
+                lib_path = lib_path.replace("\\\\", "\\")
+            libraries.append(lib_path)
+    return _dedupe_existing_dirs(libraries)
+
+
+def find_steam_undertale_dir(
+    hint: Optional[str] = None,
+    system: Optional[str] = None,
+) -> Tuple[Optional[str], Optional[str]]:
+    """Locate the Windows Steam install of UNDERTALE (data.win).
+
+    Returns (windows_install_dir, native_linux_dir). If only the native Linux build
+    (assets/game.unx) is found on Linux, windows_install_dir is None and native_linux_dir
+    points to it so callers can explain how to switch to Proton.
+    """
+    sys_name = system or platform.system()
+    native_linux_dir: Optional[str] = None
+    candidates: List[str] = []
+
+    cleaned = _clean_user_path(hint)
+    if cleaned:
+        candidates.append(cleaned)
+    for lib in _steam_library_folders(sys_name):
+        candidates.append(os.path.join(lib, "steamapps", "common", "Undertale"))
+
+    seen: set[str] = set()
+    for candidate in candidates:
+        if not os.path.isdir(candidate):
+            continue
+        key = os.path.normcase(os.path.realpath(candidate))
+        if key in seen:
+            continue
+        seen.add(key)
+        if os.path.isfile(os.path.join(candidate, "data.win")):
+            return candidate, None
+        if sys_name == "Linux" and os.path.isfile(os.path.join(candidate, "assets", "game.unx")):
+            if native_linux_dir is None:
+                native_linux_dir = candidate
+
+    return None, native_linux_dir
+
+
+def find_proton_compatdata(system: Optional[str] = None) -> Optional[str]:
+    """Locate the Steam Proton compatdata directory for UNDERTALE (app 391540) on Linux."""
+    sys_name = system or platform.system()
+    if sys_name != "Linux":
+        return None
+    fallback: Optional[str] = None
+    for lib in _steam_library_folders("Linux"):
+        compat = os.path.join(lib, "steamapps", "compatdata", UNDERTALE_STEAM_APP_ID)
+        appdata_local = os.path.join(compat, "pfx", "drive_c", "users", "steamuser", "AppData", "Local")
+        if os.path.isdir(os.path.join(appdata_local, "UNDERTALEAP")):
+            return compat
+        if fallback is None and os.path.isdir(appdata_local):
+            fallback = compat
+    return fallback
+
+
+def detect_save_game_folder(system: Optional[str] = None) -> Tuple[str, bool]:
+    """Return (save_game_folder, is_detected) for UNDERTALEAP exchange files."""
+    sys_name = system or platform.system()
+    if sys_name == "Linux":
+        compat = find_proton_compatdata("Linux")
+        if compat:
+            folder = os.path.join(
+                compat, "pfx", "drive_c", "users", "steamuser", "AppData", "Local", "UNDERTALEAP"
+            )
+            os.makedirs(folder, exist_ok=True)
+            return folder, True
+        return platformdirs.user_config_dir(appname="UNDERTALEAP", ensure_exists=True, appauthor=False), False
+    return platformdirs.user_config_dir(appname="UNDERTALEAP", ensure_exists=True, appauthor=False), True
+
+
+def find_proton_launcher(
+    compatdata: Optional[str] = None,
+    system: Optional[str] = None,
+) -> Optional[Tuple[List[str], Dict[str, str]]]:
+    """Find a command prefix and environment to run a Windows .exe on Linux via Proton or Wine."""
+    sys_name = system or platform.system()
+    if sys_name != "Linux":
+        return None
+    env = Utils.env_cleared_lib_path() if hasattr(Utils, "env_cleared_lib_path") else os.environ.copy()
+    prefix = os.path.join(compatdata, "pfx") if compatdata else None
+
+    umu = shutil.which("umu-run")
+    if umu:
+        env["GAMEID"] = f"umu-{UNDERTALE_STEAM_APP_ID}"
+        if prefix:
+            env["WINEPREFIX"] = prefix
+        return [umu], env
+
+    if compatdata:
+        steam_roots = _steam_roots("Linux")
+        client_root = steam_roots[0] if steam_roots else os.path.expanduser("~/.steam/steam")
+        proton_bins: List[str] = []
+        for lib in _steam_library_folders("Linux"):
+            common = os.path.join(lib, "steamapps", "common")
+            if not os.path.isdir(common):
+                continue
+            try:
+                entries = sorted(os.listdir(common), reverse=True)
+            except OSError:
+                continue
+            for name in entries:
+                if name.startswith("Proton"):
+                    script = os.path.join(common, name, "proton")
+                    if os.path.isfile(script):
+                        if "Experimental" in name:
+                            proton_bins.insert(0, script)
+                        else:
+                            proton_bins.append(script)
+        if proton_bins:
+            env["STEAM_COMPAT_DATA_PATH"] = compatdata
+            env["STEAM_COMPAT_CLIENT_INSTALL_PATH"] = client_root
+            return [proton_bins[0], "run"], env
+
+    wine = shutil.which("wine")
+    if wine:
+        if prefix:
+            env["WINEPREFIX"] = prefix
+        return [wine], env
+
+    return None
+
+
+def launch_patched_game(
+    game_dir: Optional[str] = None,
+    system: Optional[str] = None,
+) -> Tuple[bool, str]:
+    """Start the patched UNDERTALEAP.exe from the patched game directory."""
+    sys_name = system or platform.system()
+    target_dir = game_dir or patched_game_dir()
+    exe_path = os.path.join(target_dir, "UNDERTALEAP.exe")
+    if not os.path.isfile(exe_path):
+        fallback_exe = os.path.join(target_dir, "UNDERTALE.exe")
+        if os.path.isfile(fallback_exe):
+            exe_path = fallback_exe
+        else:
+            return False, (
+                f"Cannot find patched game executable in {target_dir}. "
+                "Run /auto_patch first."
+            )
+
+    data_win = os.path.join(target_dir, "data.win")
+    if not os.path.isfile(data_win):
+        return False, f"Cannot find data.win in {target_dir}. Run /auto_patch first."
+
+    info = patch_info()
+    with open(data_win, "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    if digest == info["vanilla_sha256"]:
+        return False, f"The game in {target_dir} is not patched yet. Run /auto_patch first."
+    if digest != info["patched_sha256"]:
+        logger.warning(
+            f"The game in {target_dir} is not Undertale Decrypted {info['version']} "
+            "(another version or another patch). Run /auto_patch to update it."
+        )
+
+    if sys_name == "Windows":
+        subprocess.Popen([exe_path], cwd=target_dir)
+        return True, f"Launched {exe_path}"
+    if sys_name == "Linux":
+        launcher = find_proton_launcher(find_proton_compatdata("Linux"), "Linux")
+        if launcher is None:
+            return False, (
+                f"Could not find Proton or Wine to launch {exe_path}. "
+                "Start it manually with Proton or Wine."
+            )
+        cmd_prefix, env = launcher
+        subprocess.Popen(cmd_prefix + [exe_path], cwd=target_dir, env=env)
+        return True, f"Launched {exe_path} via {os.path.basename(cmd_prefix[0])}"
+    return False, f"Automatic launch is not supported on {sys_name}. Start {exe_path} manually."
+
+
+def atomic_write_text(path: str, content: str) -> None:
+    """Write text atomically so the game never reads a half-written exchange file."""
+    tmp_path = f"{path}.tmp"
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        f.write(content)
+    try:
+        os.replace(tmp_path, path)
+    except PermissionError:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+        try:
+            os.remove(tmp_path)
+        except OSError:
+            pass
+
+
+def check_patched_game(game_dir: Optional[str] = None) -> None:
     """Warn when the patched copy in Undertale/ is missing, unpatched or from another build."""
-    game = os.path.join(os.getcwd(), "Undertale", "data.win")
+    target_dir = game_dir or patched_game_dir()
+    game = os.path.join(target_dir, "data.win")
     if not os.path.isfile(game):
+        logger.info(f"No patched game found in {target_dir}. Run /auto_patch to set up UNDERTALE.")
         return
     info = patch_info()
     with open(game, "rb") as f:
@@ -41,9 +308,9 @@ def check_patched_game() -> None:
     if digest == info["patched_sha256"]:
         return
     if digest == info["vanilla_sha256"]:
-        logger.warning("The game in the Undertale folder is not patched yet. Run /auto_patch.")
+        logger.warning(f"The game in {target_dir} is not patched yet. Run /auto_patch.")
     else:
-        logger.warning(f"The game in the Undertale folder is not Undertale Decrypted {info['version']} (another "
+        logger.warning(f"The game in {target_dir} is not Undertale Decrypted {info['version']} (another "
                        "version or another patch). Run /auto_patch to update it.")
 
 
@@ -676,10 +943,15 @@ async def pop_gift(ctx):
             elif "Speed" in traits:
                 item_to_write = "41"
             elif any(x in traits for x in ["Consumable", "Food", "Heal", "Health"]):
+                target_quality = next(
+                    (q for t, q in zip(traits, qualities) if t in ("Consumable", "Food", "Heal", "Health")),
+                    0,
+                )
                 closeness = 999999
                 for item in undertale_gifts:
-                    if abs(undertale_gifts[item]["Traits"][0]["Quality"]-qualities[traits.index("Consumable")]) < closeness:
-                        closeness = abs(undertale_gifts[item]["Traits"][0]["Quality"]-qualities[traits.index("Consumable")])
+                    diff = abs(undertale_gifts[item]["Traits"][0]["Quality"] - target_quality)
+                    if diff < closeness:
+                        closeness = diff
                         item_to_write = item
             filename = f"add.gift"
             # print(str(item_to_write))
@@ -726,70 +998,76 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
     #         async_start(update_object(self.ctx, f"Giftboxes;{self.ctx.team}",
     #                                  {f"{self.ctx.slot}": {"IsOpen": self.ctx.gifting, **undertale_gifting_options}}))
 
+    def _cmd_resync(self):
+        """Manually trigger a resync of items and checked locations."""
+        if isinstance(self.ctx, UndertaleContext):
+            self.output("Syncing items.")
+            self.ctx.syncing = True
+
     def _cmd_patch(self):
         """Patch the game. Only use this command if /auto_patch fails."""
         if isinstance(self.ctx, UndertaleContext):
-            os.makedirs(name=os.path.join(os.getcwd(), "Undertale"), exist_ok=True)
+            os.makedirs(name=patched_game_dir(), exist_ok=True)
             if self.ctx.patch_game():
-                self.output("Patched.")
+                self.output("Patched. Run /launch to start the game.")
 
+    @mark_raw
     def _cmd_savepath(self, directory: str):
-        """Redirect to proper save data folder. This is necessary for Linux users to use before connecting."""
+        """Redirect to proper save data folder."""
         if isinstance(self.ctx, UndertaleContext):
-            self.ctx.save_game_folder = directory
+            cleaned = _clean_user_path(directory)
+            if not cleaned:
+                self.output(f"Current save folder: {self.ctx.save_game_folder}")
+                return
+            os.makedirs(cleaned, exist_ok=True)
+            self.ctx.save_game_folder = cleaned
+            self.ctx.save_folder_detected = True
             self.output("Changed to the following directory: " + self.ctx.save_game_folder)
+
+    def _cmd_launch(self):
+        """Launch the patched copy of UNDERTALE."""
+        if isinstance(self.ctx, UndertaleContext):
+            ok, msg = launch_patched_game()
+            self.output(msg)
 
     @mark_raw
     def _cmd_auto_patch(self, steaminstall: typing.Optional[str] = ""):
         """Patch the game automatically."""
         if isinstance(self.ctx, UndertaleContext):
-            if platform.system() == "Linux":
-                os.makedirs(name=os.path.expanduser("~/Archipelago/Undertale/assets"), exist_ok=True)
-            else:
-                os.makedirs(name=os.path.join(os.getcwd(), "Undertale"), exist_ok=True)
-            tempInstall = steaminstall
-            if tempInstall is not None:
-                if platform.system() == "Linux":
-                    if not os.path.isfile(os.path.join(tempInstall, "assets", "game.unx")):
-                        tempInstall = None
+            target_dir = patched_game_dir()
+            os.makedirs(name=target_dir, exist_ok=True)
+            install_dir, native_linux_dir = find_steam_undertale_dir(steaminstall)
+            if install_dir is None:
+                if native_linux_dir is not None:
+                    self.output(
+                        f"ERROR: Found the native Linux build of UNDERTALE at {native_linux_dir} "
+                        "(assets/game.unx), but the patch requires the Windows build. In Steam, "
+                        "right-click UNDERTALE -> Properties -> Compatibility -> Force the use of "
+                        "a specific Steam Play compatibility tool (Proton), let Steam download "
+                        "the Windows version, then run /auto_patch again."
+                    )
                 else:
-                    if not os.path.isfile(os.path.join(tempInstall, "data.win")):
-                        tempInstall = None
-            if tempInstall is None:
-                if platform.system() == "Linux":
-                    tempInstall = os.path.expanduser("~/.steam/steam/steamapps/common/Undertale/")
-                else:
-                    tempInstall = "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Undertale"
-                    if not os.path.exists(tempInstall):
-                        tempInstall = "C:\\Program Files\\Steam\\steamapps\\common\\Undertale"
-            elif not os.path.exists(tempInstall) and platform.system() != "Linux":
-                tempInstall = "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Undertale"
-                if not os.path.exists(tempInstall):
-                    tempInstall = "C:\\Program Files\\Steam\\steamapps\\common\\Undertale"
-            if platform.system() == "Linux":
-                if not os.path.exists(tempInstall) or \
-                        not os.path.isfile(os.path.join(tempInstall, "assets", "game.unx")):
-                    self.output("ERROR: Cannot find Undertale. Please rerun the command with the correct folder."
-                                " command. \"/auto_patch (Undertale directory)\".")
-                else:
-                    shutil.copytree(os.path.join(tempInstall), os.path.expanduser("~/Archipelago/Undertale"),
-                                    dirs_exist_ok=True)
-                    if self.ctx.patch_game():
-                        self.output("Patching successful!")
-            else:
-                if not os.path.exists(tempInstall) or not os.path.isfile(os.path.join(tempInstall, "data.win")):
-                    self.output("ERROR: Cannot find Undertale. Please rerun the command with the correct folder."
-                                " command. \"/auto_patch (Undertale directory)\".")
-                else:
-                    shutil.copytree(os.path.join(tempInstall), os.path.join(os.getcwd(), "Undertale"),
-                                    dirs_exist_ok=True)
-                    for file_name in os.listdir(os.path.join(os.getcwd(), "Undertale")):
-                        if file_name == "steam_api.dll":
-                            os.remove(os.path.join(os.getcwd(), "Undertale", file_name))
-                        if file_name == "UNDERTALE.exe":
-                            os.rename(os.path.join(os.getcwd(), "Undertale", file_name), os.path.join(os.getcwd(), "Undertale", "UNDERTALEAP.exe"))
-                    if self.ctx.patch_game():
-                        self.output("Patching successful!")
+                    self.output(
+                        "ERROR: Cannot find Undertale (data.win). Please rerun the command with "
+                        "the correct folder: \"/auto_patch <Undertale directory>\"."
+                    )
+                return
+
+            shutil.copytree(install_dir, target_dir, dirs_exist_ok=True)
+            steam_api = os.path.join(target_dir, "steam_api.dll")
+            if os.path.isfile(steam_api):
+                os.remove(steam_api)
+            vanilla_exe = os.path.join(target_dir, "UNDERTALE.exe")
+            patched_exe = os.path.join(target_dir, "UNDERTALEAP.exe")
+            if os.path.isfile(vanilla_exe):
+                os.replace(vanilla_exe, patched_exe)
+
+            if self.ctx.patch_game():
+                if platform.system() == "Linux" and not self.ctx.save_folder_detected:
+                    folder, detected = detect_save_game_folder("Linux")
+                    self.ctx.save_game_folder = folder
+                    self.ctx.save_folder_detected = detected
+                self.output(f"Patching successful! Patched game is in {target_dir}. Run /launch to start the game.")
 
     def _cmd_online(self):
         """Toggles seeing other Undertale players."""
@@ -829,7 +1107,7 @@ class UndertaleContext(CommonContext):
     initialize_gifting = False
     entrances: List[Tuple[str, str]] = None
     locked_doors: List[str] = None
-    save_game_folder = platformdirs.user_config_dir(appname="UNDERTALEAP", ensure_exists=True, appauthor=False)
+    save_game_folder: str = ""
 
     def __init__(self, server_address, password):
         super().__init__(server_address, password)
@@ -840,6 +1118,7 @@ class UndertaleContext(CommonContext):
         self.finished_game = False
         self.game = "Undertale Beta"
         self.got_deathlink = False
+        self.syncing = False
         self.giftbox_key = ""
         self.motherbox_key = ""
         self.enable_gifting = False
@@ -848,41 +1127,49 @@ class UndertaleContext(CommonContext):
         self.deathlink_status = False
         self.tem_armor = False
         self.entrances = []
+        self.initial_locked_doors: List[str] = []
         self.locked_doors = []
         self.completed_count = 0
         self.completed_routes = {"pacifist": 0, "genocide": 0, "neutral": 0}
+        self.last_sent_position: Optional[tuple] = None
+        self.last_room: Optional[str] = None
+        self.last_status_write: float = 0.0
+        self.other_undertale_status: Dict[int, dict] = {}
         # self.save_game_folder: files go in this path to pass data between us and the actual game
-        self.save_game_folder = platformdirs.user_config_dir(appname="UNDERTALEAP", ensure_exists=True, appauthor=False)
-        # print(self.save_game_folder)
+        self.save_game_folder, self.save_folder_detected = detect_save_game_folder()
 
-    def patch_game(self) -> bool:
-        game = os.path.join(os.getcwd(), "Undertale", "data.win")
-        if os.path.isfile(game):
-            info = patch_info()
-            with open(game, "rb") as f:
-                original = f.read()
-            digest = hashlib.sha256(original).hexdigest()
-            if digest == info["patched_sha256"]:
-                logger.info(f"The game is already patched (Undertale Decrypted {info['version']}).")
-            elif digest != info["vanilla_sha256"]:
-                logger.error("Cannot patch: this data.win is not the Steam release of UNDERTALE this patch is made "
-                             "for (version 1.08, Steam build 4279148). If it is modded or already patched by another "
-                             "Undertale randomizer, let Steam verify the game files, then run /auto_patch again.")
+    def patch_game(self, game_dir: Optional[str] = None) -> bool:
+        target_dir = game_dir or patched_game_dir()
+        game = os.path.join(target_dir, "data.win")
+        if not os.path.isfile(game):
+            logger.error(f"Cannot patch: {game} not found. Run /auto_patch with your Steam UNDERTALE folder.")
+            return False
+        info = patch_info()
+        with open(game, "rb") as f:
+            original = f.read()
+        digest = hashlib.sha256(original).hexdigest()
+        if digest == info["patched_sha256"]:
+            logger.info(f"The game is already patched (Undertale Decrypted {info['version']}).")
+        elif digest != info["vanilla_sha256"]:
+            logger.error("Cannot patch: this data.win is not the Steam release of UNDERTALE this patch is made "
+                         "for (version 1.08, Steam build 4279148). If it is modded or already patched by another "
+                         "Undertale randomizer, let Steam verify the game files, then run /auto_patch again.")
+            return False
+        else:
+            patched = bsdiff4.patch(original, data_path("patch.bsdiff"))
+            if hashlib.sha256(patched).hexdigest() != info["patched_sha256"]:
+                logger.error("Patching produced an unexpected game file; the original was left unchanged.")
                 return False
-            else:
-                patched = bsdiff4.patch(original, data_path("patch.bsdiff"))
-                if hashlib.sha256(patched).hexdigest() != info["patched_sha256"]:
-                    logger.error("Patching produced an unexpected game file; the original was left unchanged.")
-                    return False
-                with open(game, "wb") as f:
-                    f.write(patched)
-                logger.info(f"Patched the game to Undertale Decrypted {info['version']}.")
-        os.makedirs(name=os.path.join(os.getcwd(), "Undertale", "Custom Sprites"), exist_ok=True)
-        with open(os.path.expandvars(os.path.join(os.getcwd(), "Undertale", "Custom Sprites",
-                                                  "which_character.txt")), "w") as f:
-            f.writelines(["// Put the folder name of the sprites you want to play as, make sure it is the only "
-                          "line other than this one.\n", "frisk"])
-            f.close()
+            with open(game, "wb") as f:
+                f.write(patched)
+            logger.info(f"Patched the game to Undertale Decrypted {info['version']}.")
+        custom_sprites_dir = os.path.join(target_dir, "Custom Sprites")
+        os.makedirs(name=custom_sprites_dir, exist_ok=True)
+        which_char = os.path.join(custom_sprites_dir, "which_character.txt")
+        if not os.path.isfile(which_char):
+            with open(which_char, "w", encoding="utf-8") as f:
+                f.writelines(["// Put the folder name of the sprites you want to play as, make sure it is the only "
+                              "line other than this one.\n", "frisk"])
         return True
 
     async def server_auth(self, password_requested: bool = False):
@@ -894,21 +1181,46 @@ class UndertaleContext(CommonContext):
     def clear_undertale_files(self):
         path = self.save_game_folder
         self.finished_game = False
-        for root, dirs, files in os.walk(path):
-            for file in files:
+        self.last_sent_position = None
+        self.last_room = None
+        self.last_status_write = 0.0
+        self.other_undertale_status = {}
+        if not path or not os.path.isdir(path):
+            return
+        exact_files = {
+            "total_pieces", "proc_spell_data.spell", "add.gift", "remove.gift", "fail.gift",
+            "doorlock.locked", "team_players", "doorcheck.doorspot", "check.spot", "scout",
+            "entrance_rando.dest", "roomrando.enabled", "spots.mine",
+        }
+        suffixes = (
+            "only_tem", "disconnected", "connected", ".item", "items.itsem", ".victory",
+            ".route", ".playerspot", ".mad", ".youdied", ".lv", ".flag", ".hint", ".pack",
+            "roomrando", "no_chest", "hub_shop_cost", "hub_shop_count", "allow_gifting",
+            "items.itsem.tmp", "doorlock.locked.tmp", ".playerspot.tmp",
+        )
+        try:
+            entries = list(os.scandir(path))
+        except OSError as error:
+            logger.warning(f"Could not scan save folder {path}: {error}")
+            return
+        for entry in entries:
+            if not entry.is_file():
+                continue
+            if entry.name in exact_files or entry.name.endswith(suffixes):
                 try:
-                    if "total_pieces" == file or "proc_spell_data.spell" == file or "add.gift" == file or "remove.gift" == file or "doorlock.locked" == file or "team_players" == file or "doorcheck.doorspot" == file or "check.spot" == file or "scout" == file or "entrance_rando.dest" == file or \
-                            "roomrando.enabled" == file:
-                        os.remove(os.path.join(root, file))
-                    elif file.endswith(("only_tem", "disconnected", "connected", ".item", "items.itsem", ".victory", ".route", ".playerspot", ".mad",
-                                        ".youdied", ".lv", ".flag", ".hint", ".pack", "roomrando", "no_chest", "hub_shop_cost", "hub_shop_count", "allow_gifting")):
-                        os.remove(os.path.join(root, file))
-                except Exception as error:
-                    print(str(error))
+                    os.remove(entry.path)
+                except OSError as error:
+                    logger.debug(f"Could not remove {entry.path}: {error}")
 
     async def connect(self, address: typing.Optional[str] = None):
         self.clear_undertale_files()
         check_patched_game()
+        if platform.system() == "Linux" and not self.save_folder_detected:
+            logger.warning(
+                f"No Steam Proton prefix found for UNDERTALE (app {UNDERTALE_STEAM_APP_ID}); "
+                f"using {self.save_game_folder}. If the game runs in Proton or Wine, point the "
+                "client at its UNDERTALEAP save folder with /savepath <path>."
+            )
         await super().connect(address)
 
     async def disconnect(self, allow_autoreconnect: bool = False):
@@ -917,9 +1229,10 @@ class UndertaleContext(CommonContext):
 
     async def connection_closed(self):
         self.clear_undertale_files()
-        filename = f"disconnected"
-        with open(os.path.join(self.save_game_folder, filename), "w") as f:
-            f.close()
+        if self.save_game_folder:
+            os.makedirs(self.save_game_folder, exist_ok=True)
+            with open(os.path.join(self.save_game_folder, "disconnected"), "w", encoding="utf-8"):
+                pass
         await super().connection_closed()
 
     async def shutdown(self):
@@ -957,467 +1270,459 @@ class UndertaleContext(CommonContext):
         super().on_deathlink(data)
 
 
+def _resolve_progressive_weapon(index: int, route: Optional[str]) -> int:
+    table = (77013, 77014, 77025, 77045, 77047, 77049)
+    if index < len(table):
+        return table[index]
+    if index == 6:
+        return 77052 if str(route) in ("genocide", "all_routes") else 77051
+    return 77003
+
+
+def _resolve_progressive_armor(index: int, route: Optional[str], tem_armor: bool) -> int:
+    route_str = str(route)
+    if index == 0:
+        return 77012
+    if index == 1:
+        return 77015
+    if index == 2:
+        return 77024
+    if index == 3:
+        return 77044
+    if index == 4:
+        return 77048 if route_str == "genocide" else 77046
+    if index == 5:
+        return 77053 if route_str == "genocide" else 77048
+    if index == 6 and (route_str != "genocide" or tem_armor):
+        if route_str == "all_routes":
+            return 77053
+        if route_str == "genocide":
+            return 77064
+        return 77050
+    if index == 7 and tem_armor and route_str != "genocide":
+        return 77064
+    return 77004
+
+
+def write_received_items(ctx: UndertaleContext) -> None:
+    """Rebuild items.itsem and doorlock.locked deterministically from ctx.items_received."""
+    os.makedirs(ctx.save_game_folder, exist_ok=True)
+    counter = -1
+    placed_weapon = 0
+    placed_armor = 0
+    key_pieces = 0
+    remaining_doors = list(ctx.initial_locked_doors)
+    lines: List[str] = []
+
+    for net_item in ctx.items_received:
+        itm_id = net_item.location
+        while net_item.location < 0 and counter <= itm_id:
+            itm_id -= 1
+        if net_item.location < 0:
+            counter -= 1
+
+        if net_item.item == 77000:
+            key_pieces += 1
+
+        if 1000 <= net_item.item <= 2000:
+            door_name = ctx.item_names.lookup_in_game(net_item.item).removeprefix("Door Unlock - ")
+            if door_name in remaining_doors:
+                remaining_doors.remove(door_name)
+        else:
+            lines.append(f"{itm_id}plr{net_item.player}.item\n")
+            if net_item.item == 77701:
+                resolved = _resolve_progressive_weapon(placed_weapon, ctx.route)
+                placed_weapon += 1
+            elif net_item.item == 77702:
+                resolved = _resolve_progressive_armor(placed_armor, ctx.route, ctx.tem_armor)
+                placed_armor += 1
+            else:
+                resolved = net_item.item
+            lines.append(f"{resolved}\n")
+
+    if ctx.pieces_needed and key_pieces >= ctx.pieces_needed > 0:
+        lines.append("-99999plr0.item\n77787\n")
+        lines.append("-99998plr0.item\n77789\n")
+
+    atomic_write_text(os.path.join(ctx.save_game_folder, "items.itsem"), "".join(lines))
+    ctx.locked_doors = remaining_doors
+    atomic_write_text(
+        os.path.join(ctx.save_game_folder, "doorlock.locked"),
+        "".join(f"{door}\n" for door in remaining_doors),
+    )
+
+
 async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
     if cmd == "Connected":
-        if not os.path.exists(ctx.save_game_folder):
-            os.mkdir(ctx.save_game_folder)
-        ctx.route = args["slot_data"]["route_required"]
-        ctx.pieces_needed = args["slot_data"]["key_pieces"]
-        with open(os.path.join(ctx.save_game_folder, "total_pieces"), "w") as f:
+        os.makedirs(ctx.save_game_folder, exist_ok=True)
+        slot_data = args["slot_data"]
+        ctx.route = slot_data["route_required"]
+        ctx.pieces_needed = slot_data["key_pieces"]
+        with open(os.path.join(ctx.save_game_folder, "total_pieces"), "w", encoding="utf-8") as f:
             f.write(str(ctx.pieces_needed))
-            f.close()
-        ctx.kill_pack_size = args["slot_data"]["kill_sanity_pack_size"]
-        ctx.spare_pack_size = args["slot_data"]["spare_sanity_pack_size"]
-        ctx.spare_max = args["slot_data"]["spare_sanity_max"]
-        ctx.tem_armor = args["slot_data"]["temy_include"]
-        ctx.locked_doors = args["slot_data"]["Locked Doors"]
-        if len(ctx.locked_doors) > 0:
-            with open(os.path.join(ctx.save_game_folder, "doorlock.locked"), "w") as f:
-                for item in ctx.locked_doors:
-                    f.write(item + "\n")
-                f.close()
+        ctx.kill_pack_size = slot_data["kill_sanity_pack_size"]
+        ctx.spare_pack_size = slot_data["spare_sanity_pack_size"]
+        ctx.spare_max = slot_data["spare_sanity_max"]
+        ctx.tem_armor = slot_data["temy_include"]
+        ctx.initial_locked_doors = list(slot_data["Locked Doors"])
+        ctx.locked_doors = list(ctx.initial_locked_doors)
+        if ctx.locked_doors:
+            atomic_write_text(
+                os.path.join(ctx.save_game_folder, "doorlock.locked"),
+                "".join(f"{item}\n" for item in ctx.locked_doors),
+            )
 
-        await ctx.send_msgs([{"cmd": "Get", "keys": [str(ctx.slot) + " RoutesDone neutral",
-                                                     str(ctx.slot) + " RoutesDone pacifist",
-                                                     str(ctx.slot) + " RoutesDone genocide"]}])
-        await ctx.send_msgs([{"cmd": "SetNotify", "keys": [str(ctx.slot) + " RoutesDone neutral",
-                                                           str(ctx.slot) + " RoutesDone pacifist",
-                                                           str(ctx.slot) + " RoutesDone genocide"]}])
-        if args["slot_data"]["only_flakes"]:
-            with open(os.path.join(ctx.save_game_folder, "genonochest.flag"), "w") as f:
-                f.close()
-        if args["slot_data"]["spare_sanity"]:
-            with open(os.path.join(ctx.save_game_folder, "spare_sanity.flag"), "w") as f:
-                f.close()
-        if args["slot_data"]["key_hunt"]:
-            with open(os.path.join(ctx.save_game_folder, "key_hunt.flag"), "w") as f:
-                f.close()
-        if args["slot_data"]["kill_sanity"] != "off":
-            with open(os.path.join(ctx.save_game_folder, "kill_sanity.flag"), "w") as f:
-                f.close()
-        if args["slot_data"]["entrance_rando"]:
-            ctx.entrances = args["slot_data"]["Entrance Rando"]
-            with open(os.path.join(ctx.save_game_folder, "roomrando.enabled"), "w") as f:
-                f.close()
-            filename = f"entrance_rando.dest"
-            with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
+        route_keys = [
+            f"{ctx.slot} RoutesDone neutral",
+            f"{ctx.slot} RoutesDone pacifist",
+            f"{ctx.slot} RoutesDone genocide",
+        ]
+        await ctx.send_msgs([{"cmd": "Get", "keys": route_keys}])
+        await ctx.send_msgs([{"cmd": "SetNotify", "keys": route_keys}])
+        if any(info.game == ctx.game and slot != ctx.slot for slot, info in ctx.slot_info.items()):
+            ctx.set_notify(UNDERTALE_ROOM_STATUS_KEY)
+        if slot_data["only_flakes"]:
+            open(os.path.join(ctx.save_game_folder, "genonochest.flag"), "w").close()
+        if slot_data["spare_sanity"] not in ("off", False, None, 0):
+            open(os.path.join(ctx.save_game_folder, "spare_sanity.flag"), "w").close()
+        if slot_data["key_hunt"]:
+            open(os.path.join(ctx.save_game_folder, "key_hunt.flag"), "w").close()
+        if slot_data["kill_sanity"] not in ("off", False, None, 0):
+            open(os.path.join(ctx.save_game_folder, "kill_sanity.flag"), "w").close()
+        if slot_data["entrance_rando"]:
+            ctx.entrances = slot_data["Entrance Rando"]
+            open(os.path.join(ctx.save_game_folder, "roomrando.enabled"), "w").close()
+            with open(os.path.join(ctx.save_game_folder, "entrance_rando.dest"), "w", encoding="utf-8") as f:
                 for item in ctx.entrances:
-                    f.write(item[0] + "\n" + item[1] + "\n")
-                f.close()
-        ctx.enable_gifting = bool(args["slot_data"]["gifting"])
+                    f.write(f"{item[0]}\n{item[1]}\n")
+        ctx.enable_gifting = bool(slot_data["gifting"])
 
-        if not args["slot_data"]["key_hunt"]:
+        if not slot_data["key_hunt"]:
             ctx.pieces_needed = 0
-        if args["slot_data"]["rando_love"]:
-            filename = f"loverando.lv"
-            with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-                f.close()
-        if args["slot_data"]["only_flakes"]:
-            filename = f"only_tem"
-            with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-                f.close()
-        with open(os.path.join(ctx.save_game_folder, f"allow_gifting"), "w") as f:
+        if slot_data["rando_love"]:
+            open(os.path.join(ctx.save_game_folder, "loverando.lv"), "w").close()
+        if slot_data["only_flakes"]:
+            open(os.path.join(ctx.save_game_folder, "only_tem"), "w").close()
+        with open(os.path.join(ctx.save_game_folder, "allow_gifting"), "w", encoding="utf-8") as f:
             f.write(str(ctx.enable_gifting))
-            f.close()
-        with open(os.path.join(ctx.save_game_folder, f"hub_shop_cost"), "w") as f:
-            f.write(str(args["slot_data"]["hub_shop_cost"]))
-            f.close()
+        with open(os.path.join(ctx.save_game_folder, "hub_shop_cost"), "w", encoding="utf-8") as f:
+            f.write(str(slot_data["hub_shop_cost"]))
         all_locs = ctx.server_locations
         counter = 1
         while counter in all_locs:
             counter += 1
         counter -= 1
-        with open(os.path.join(ctx.save_game_folder, f"hub_shop_count"), "w") as f:
+        with open(os.path.join(ctx.save_game_folder, "hub_shop_count"), "w", encoding="utf-8") as f:
             f.write(str(counter))
-            f.close()
-        if args["slot_data"]["rando_stats"]:
-            filename = f"statrando.lv"
-            with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-                f.close()
-        if not args["slot_data"]["bonus_locations"]:
-            filename = f"no_chest"
-            with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-                f.close()
-        filename = f"{ctx.route}.route"
-        with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-            f.close()
-        filename = f"kill_size.pack"
-        with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-            f.write(str(ctx.kill_pack_size) + "\n")
-            f.close()
-        filename = f"spare_size.pack"
-        with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-            f.write(str(ctx.spare_pack_size) + "\n")
-            f.close()
-        filename = f"spare_max.pack"
-        with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-            f.write(str(ctx.spare_max) + "\n")
-            f.close()
-        filename = f"check.spot"
-        with open(os.path.join(ctx.save_game_folder, filename), "a") as f:
+        if slot_data["rando_stats"]:
+            open(os.path.join(ctx.save_game_folder, "statrando.lv"), "w").close()
+        if not slot_data["bonus_locations"]:
+            open(os.path.join(ctx.save_game_folder, "no_chest"), "w").close()
+        open(os.path.join(ctx.save_game_folder, f"{ctx.route}.route"), "w").close()
+        with open(os.path.join(ctx.save_game_folder, "kill_size.pack"), "w", encoding="utf-8") as f:
+            f.write(f"{ctx.kill_pack_size}\n")
+        with open(os.path.join(ctx.save_game_folder, "spare_size.pack"), "w", encoding="utf-8") as f:
+            f.write(f"{ctx.spare_pack_size}\n")
+        with open(os.path.join(ctx.save_game_folder, "spare_max.pack"), "w", encoding="utf-8") as f:
+            f.write(f"{ctx.spare_max}\n")
+        with open(os.path.join(ctx.save_game_folder, "check.spot"), "a", encoding="utf-8") as f:
             for ss in set(args["checked_locations"]):
-                f.write(str(ss - 12000) + "\n")
-            f.close()
-        filename = f"team_players"
-        with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-            f.write(str(len(ctx.player_names))+"\n")
+                f.write(f"{ss - 12000}\n")
+        with open(os.path.join(ctx.save_game_folder, "team_players"), "w", encoding="utf-8") as f:
+            f.write(f"{len(ctx.player_names)}\n")
             for ss in ctx.player_names:
                 if ctx.player_names[ss] != "Archipelago":
-                    f.write(ctx.player_names[ss]+"\n")
-            f.close()
-        spell_data = args["slot_data"]["Procedural_Spells"]
-        with open(os.path.join(ctx.save_game_folder, "proc_spell_data.spell"), "w") as f:
-            temp_i = 1
-            for spl in spell_data:
-                f.write("Proc Spell "+str(temp_i)+"\n")
-                f.write(str(spl[0])+"\n")
-                f.write(str(spl[1])+"\n")
-                f.write(str(spl[2])+"\n")
-                f.write(str(round(spl[3]))+"\n")
-                f.write(str(spl[4])+"\n")
-                f.write(str(spl[5])+"\n")
-                f.write(str(spl[6])+"\n")
-                f.write(str(spl[7])+"\n")
-                f.write(str(spl[8])+"\n")
-                f.write(str(spl[9])+"\n")
-                f.write(str(spl[10])+"\n")
-                f.write(str(spl[11])+"\n")
-                f.write(str(spl[12])+"\n")
-                f.write(str(spl[13])+"\n")
-                f.write(str(spl[14])+"\n")
-                f.write(str(spl[15])+"\n")
-                f.write(str(spl[16])+"\n")
-                f.write(str(spl[17])+"\n")
-                f.write(str(spl[18])+"\n")
-                f.write(str(spl[19])+"\n")
-                f.write(str(spl[20])+"\n")
-                f.write(str(spl[21])+"\n")
-                f.write(str(spl[22])+"\n")
-                f.write(str(spl[23])+"\n")
-                f.write(str(spl[24])+"\n")
-                f.write(str(spl[25])+"\n")
-                f.write(str(spl[26])+"\n")
-                f.write(str(spl[27])+"\n")
-                temp_i += 1
-            f.close()
+                    f.write(f"{ctx.player_names[ss]}\n")
+        spell_data = slot_data["Procedural_Spells"]
+        with open(os.path.join(ctx.save_game_folder, "proc_spell_data.spell"), "w", encoding="utf-8") as f:
+            for temp_i, spl in enumerate(spell_data, start=1):
+                f.write(f"Proc Spell {temp_i}\n")
+                for idx in range(28):
+                    val = round(spl[idx]) if idx == 3 else spl[idx]
+                    f.write(f"{val}\n")
         ctx.giftbox_key = f"Giftbox;{ctx.team};{ctx.slot}"
         ctx.motherbox_key = f"Giftboxes;{ctx.team}"
         await initialize_giftboxes(ctx, ctx.giftbox_key, ctx.motherbox_key, ctx.enable_gifting)
         ctx.initialize_gifting = True
-        filename = f"connected"
-        with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-            f.close()
+        open(os.path.join(ctx.save_game_folder, "connected"), "w").close()
     elif cmd == "LocationInfo":
         for loc in args["locations"]:
-            locationid = NetworkItem(*loc).location
-            filename = f"{str(locationid - 12000)}.hint"
-            with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-                toDraw = ""
-                for i in range(20):
-                    if i < len(str(ctx.item_names.lookup_in_slot(NetworkItem(*loc).item, NetworkItem(*loc).player))):
-                        toDraw += str(ctx.item_names.lookup_in_slot(NetworkItem(*loc).item, NetworkItem(*loc).player))[i]
-                    else:
-                        break
-                f.write(toDraw)
-                f.close()
+            net_item = NetworkItem(*loc)
+            filename = f"{net_item.location - 12000}.hint"
+            item_name = str(ctx.item_names.lookup_in_slot(net_item.item, net_item.player))[:20]
+            with open(os.path.join(ctx.save_game_folder, filename), "w", encoding="utf-8") as f:
+                f.write(item_name)
     elif cmd == "Retrieved":
-        if str(ctx.slot) + " RoutesDone neutral" in args["keys"]:
-            if args["keys"][str(ctx.slot) + " RoutesDone neutral"] is not None:
-                ctx.completed_routes["neutral"] = args["keys"][str(ctx.slot) + " RoutesDone neutral"]
-        if str(ctx.slot) + " RoutesDone genocide" in args["keys"]:
-            if args["keys"][str(ctx.slot) + " RoutesDone genocide"] is not None:
-                ctx.completed_routes["genocide"] = args["keys"][str(ctx.slot) + " RoutesDone genocide"]
-        if str(ctx.slot) + " RoutesDone pacifist" in args["keys"]:
-            if args["keys"][str(ctx.slot) + " RoutesDone pacifist"] is not None:
-                ctx.completed_routes["pacifist"] = args["keys"][str(ctx.slot) + " RoutesDone pacifist"]
+        for route_name in ("neutral", "genocide", "pacifist"):
+            key = f"{ctx.slot} RoutesDone {route_name}"
+            if key in args["keys"] and args["keys"][key] is not None:
+                ctx.completed_routes[route_name] = args["keys"][key]
+        status = args["keys"].get(UNDERTALE_ROOM_STATUS_KEY)
+        if isinstance(status, dict):
+            ctx.other_undertale_status = {
+                int(key): val for key, val in status.items()
+                if int(key) != ctx.slot
+            }
     elif cmd == "SetReply":
-        if args["value"] is not None:
-            if str(ctx.slot) + " RoutesDone pacifist" == args["key"]:
-                ctx.completed_routes["pacifist"] = args["value"]
-            elif str(ctx.slot) + " RoutesDone genocide" == args["key"]:
-                ctx.completed_routes["genocide"] = args["value"]
-            elif str(ctx.slot) + " RoutesDone neutral" == args["key"]:
-                ctx.completed_routes["neutral"] = args["value"]
+        if args.get("value") is not None:
+            for route_name in ("pacifist", "genocide", "neutral"):
+                if f"{ctx.slot} RoutesDone {route_name}" == args["key"]:
+                    ctx.completed_routes[route_name] = args["value"]
+                    break
+        if args.get("key") == UNDERTALE_ROOM_STATUS_KEY and isinstance(args.get("value"), dict):
+            ctx.other_undertale_status = {
+                int(key): val for key, val in args["value"].items()
+                if int(key) != ctx.slot
+            }
     elif cmd == "ReceivedItems":
-        start_index = args["index"]
-
-        if start_index == 0:
-            ctx.items_received = []
-        elif start_index != len(ctx.items_received):
-            sync_msg = [{"cmd": "Sync"}]
-            if ctx.locations_checked:
-                sync_msg.append({"cmd": "LocationChecks",
-                                 "locations": list(ctx.locations_checked)})
-            await ctx.send_msgs(sync_msg)
-        if start_index == len(ctx.items_received):
-            counter = -1
-            placedWeapon = 0
-            placedArmor = 0
-            filename = "items.itsem"
-            with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-                f.close()
-            for item in args["items"]:
-                itm_id = NetworkItem(*item).location
-                while NetworkItem(*item).location < 0 and \
-                        counter <= itm_id:
-                    itm_id -= 1
-                if NetworkItem(*item).location < 0:
-                    counter -= 1
-                if 2000 >= NetworkItem(*item).item >= 1000:
-                    if ctx.item_names.lookup_in_game(NetworkItem(*item).item).removeprefix("Door Unlock - ") in ctx.locked_doors:
-                        ctx.locked_doors.remove(ctx.item_names.lookup_in_game(NetworkItem(*item).item).removeprefix("Door Unlock - "))
-                else:
-                    filename = "items.itsem"
-                    with open(os.path.join(ctx.save_game_folder, filename), "a") as f:
-                        f.write(f"{str(itm_id)}plr{str(NetworkItem(*item).player)}.item\n")
-                        if NetworkItem(*item).item == 77701:
-                            if placedWeapon == 0:
-                                f.write(str(77013))
-                            elif placedWeapon == 1:
-                                f.write(str(77014))
-                            elif placedWeapon == 2:
-                                f.write(str(77025))
-                            elif placedWeapon == 3:
-                                f.write(str(77045))
-                            elif placedWeapon == 4:
-                                f.write(str(77047))
-                            elif placedWeapon == 5:
-                                f.write(str(77049))
-                            elif placedWeapon == 6:
-                                if str(ctx.route) == "genocide" or str(ctx.route) == "all_routes":
-                                    f.write(str(77052))
-                                else:
-                                    f.write(str(77051))
-                            else:
-                                f.write(str(77003))
-                            placedWeapon += 1
-                        elif NetworkItem(*item).item == 77702:
-                            if placedArmor == 0:
-                                f.write(str(77012))
-                            elif placedArmor == 1:
-                                f.write(str(77015))
-                            elif placedArmor == 2:
-                                f.write(str(77024))
-                            elif placedArmor == 3:
-                                f.write(str(77044))
-                            elif placedArmor == 4:
-                                if str(ctx.route) == "genocide":
-                                    f.write(str(77048))
-                                else:
-                                    f.write(str(77046))
-                            elif placedArmor == 5:
-                                if str(ctx.route) == "genocide":
-                                    f.write(str(77053))
-                                else:
-                                    f.write(str(77048))
-                            elif placedArmor == 6 and ((not str(ctx.route) == "genocide") or ctx.tem_armor):
-                                if str(ctx.route) == "all_routes":
-                                    f.write(str(77053))
-                                elif str(ctx.route) == "genocide":
-                                    f.write(str(77064))
-                                else:
-                                    f.write(str(77050))
-                            elif placedArmor == 7 and ctx.tem_armor and not str(ctx.route) == "genocide":
-                                f.write(str(77064))
-                            else:
-                                f.write(str(77004))
-                            placedArmor += 1
-                        else:
-                            f.write(str(NetworkItem(*item).item))
-                        f.write("\n")
-                        f.close()
-                ctx.items_received.append(NetworkItem(*item))
-                if [item.item for item in ctx.items_received].count(77000) >= ctx.pieces_needed > 0:
-                    filename = "items.itsem"
-                    with open(os.path.join(ctx.save_game_folder, filename), "a") as f:
-                        f.write(f"{str(-99999)}plr{str(0)}.item")
-                        f.write("\n")
-                        f.write(str(77787))
-                        f.write("\n")
-                        f.close()
-                    with open(os.path.join(ctx.save_game_folder, filename), "a") as f:
-                        f.write(f"{str(-99998)}plr{str(0)}.item")
-                        f.write("\n")
-                        f.write(str(77789))
-                        f.write("\n")
-                        f.close()
-            with open(os.path.join(ctx.save_game_folder, "doorlock.locked"), "w") as ff:
-                    for item in ctx.locked_doors:
-                        ff.write(item + "\n")
-                    ff.close()
+        # CommonClient already updates ctx.items_received (and requests Sync on desync)
+        # before calling on_package, so rebuild items.itsem and doorlock.locked from it.
+        write_received_items(ctx)
         ctx.watcher_event.set()
-
     elif cmd == "RoomUpdate":
         if "checked_locations" in args:
-            filename = f"check.spot"
-            with open(os.path.join(ctx.save_game_folder, filename), "a") as f:
+            with open(os.path.join(ctx.save_game_folder, "check.spot"), "a", encoding="utf-8") as f:
                 for ss in set(args["checked_locations"]):
-                    f.write(str(ss - 12000) + "\n")
-                f.close()
-
+                    f.write(f"{ss - 12000}\n")
     elif cmd == "Bounced":
-        tags = args.get("tags", [])
-        if "Online" in tags:
-            data = args.get("data", {})
-            if data["player"] != ctx.slot and data["player"] is not None:
-                filename = f"frisk" + str(data["player"]) + ".playerspot"
-                with open(os.path.join(ctx.save_game_folder, filename), "w") as f:
-                    f.write(str(data["x"]) + str(data["y"]) + str(data["room"]) + str(
-                        data["spr"]) + str(data["frm"]))
-                    f.close()
+        data = args.get("data", {})
+        if isinstance(data, dict) and "x" in data and "room" in data:
+            player = data.get("player")
+            if player != ctx.slot and player is not None and "Online" in ctx.tags:
+                filename = f"frisk{player}.playerspot"
+                content = (
+                    f"{data['x']}{data['y']}{data['room']}"
+                    f"{data['spr']}{data['frm']}"
+                )
+                atomic_write_text(os.path.join(ctx.save_game_folder, filename), content)
 
 
 async def multi_watcher(ctx: UndertaleContext):
     while not ctx.exit_event.is_set():
-        path = ctx.save_game_folder
-        for root, dirs, files in os.walk(path):
-            for file in files:
-                if "spots.mine" in file and "Online" in ctx.tags:
-                    with open(os.path.join(root, file), "r") as mine:
+        if (
+            ctx.slot is not None
+            and ctx.server
+            and not ctx.server.socket.closed
+            and "Online" in ctx.tags
+            and any(info.game == ctx.game and slot != ctx.slot for slot, info in ctx.slot_info.items())
+        ):
+            spots_path = os.path.join(ctx.save_game_folder, "spots.mine")
+            if os.path.isfile(spots_path):
+                try:
+                    with open(spots_path, "r", encoding="utf-8") as mine:
                         this_x = mine.readline()
                         this_y = mine.readline()
                         this_room = mine.readline()
                         this_sprite = mine.readline()
                         this_frame = mine.readline()
-                        mine.close()
-                    message = [{"cmd": "Bounce", "tags": ["Online"],
-                                "data": {"player": ctx.slot, "x": this_x, "y": this_y, "room": this_room,
-                                         "spr": this_sprite, "frm": this_frame}}]
-                    await ctx.send_msgs(message)
+                except OSError:
+                    await asyncio.sleep(0.1)
+                    continue
+
+                if this_room:
+                    now = time.time()
+                    if this_room != ctx.last_room or now - ctx.last_status_write >= UNDERTALE_STATUS_INTERVAL:
+                        ctx.last_room = this_room
+                        ctx.last_status_write = now
+                        await ctx.send_msgs([{
+                            "cmd": "Set",
+                            "key": UNDERTALE_ROOM_STATUS_KEY,
+                            "default": {},
+                            "want_reply": False,
+                            "operations": [{
+                                "operation": "update",
+                                "value": {str(ctx.slot): {"room": this_room, "time": now}},
+                            }],
+                        }])
+
+                    for slot, entry in ctx.other_undertale_status.items():
+                        if (
+                            entry.get("room") != this_room
+                            or now - entry.get("time", now) > UNDERTALE_ONLINE_TIMEOUT
+                        ):
+                            playerspot = os.path.join(ctx.save_game_folder, f"frisk{slot}.playerspot")
+                            if os.path.exists(playerspot):
+                                try:
+                                    os.remove(playerspot)
+                                except OSError:
+                                    pass
+
+                    current_position = (this_x, this_y, this_room, this_sprite, this_frame)
+                    if current_position != ctx.last_sent_position:
+                        online_slots_in_room = [
+                            slot for slot, entry in ctx.other_undertale_status.items()
+                            if entry.get("room") == this_room
+                            and now - entry.get("time", now) <= UNDERTALE_ONLINE_TIMEOUT
+                        ]
+                        if not ctx.other_undertale_status or online_slots_in_room:
+                            bounce: Dict[str, typing.Any] = {
+                                "cmd": "Bounce",
+                                "data": {
+                                    "player": ctx.slot,
+                                    "x": this_x,
+                                    "y": this_y,
+                                    "room": this_room,
+                                    "spr": this_sprite,
+                                    "frm": this_frame,
+                                },
+                            }
+                            if online_slots_in_room:
+                                bounce["slots"] = online_slots_in_room
+                            else:
+                                bounce["games"] = [ctx.game]
+                            await ctx.send_msgs([bounce])
+                            ctx.last_sent_position = current_position
 
         await asyncio.sleep(0.1)
 
 
 async def game_watcher(ctx: UndertaleContext):
+    route_labels = (
+        ("neutral", "Neutral"),
+        ("pacifist", "Pacifist"),
+        ("genocide", "Genocide"),
+    )
     while not ctx.exit_event.is_set():
         await ctx.update_death_link(ctx.deathlink_status)
         path = ctx.save_game_folder
+        connected = ctx.slot is not None and ctx.server and not ctx.server.socket.closed
+
+        if ctx.syncing and connected:
+            await ctx.check_locations(ctx.locations_checked)
+            await ctx.send_msgs([{"cmd": "Sync"}])
+            ctx.syncing = False
+
         if ctx.got_deathlink:
             ctx.got_deathlink = False
-            with open(os.path.join(ctx.save_game_folder, "welcometothedead.youdied"), "w") as f:
-                f.close()
-        sending = []
+            if path:
+                os.makedirs(path, exist_ok=True)
+                open(os.path.join(path, "welcometothedead.youdied"), "w").close()
+
+        if not connected or not path or not os.path.isdir(path):
+            await asyncio.sleep(0.1)
+            continue
+
+        found_locations: set[int] = set()
         victory = False
-        found_routes = 0
-        if hasattr(ctx, "gifting") and ctx.gifting and ctx.initialize_gifting:
+        if getattr(ctx, "gifting", False) and ctx.initialize_gifting:
             await pop_gift(ctx)
-        for root, dirs, files in os.walk(path):
-            for file in files:
-                if "dontbemad.mad" in file:
-                    os.remove(os.path.join(root, file))
-                    if "DeathLink" in ctx.tags:
-                        await ctx.send_death()
-                if "remove.gift" in file:
-                    if hasattr(ctx, "gifting") and ctx.gifting and ctx.initialize_gifting:
-                        with open(os.path.join(root, file), "r") as f:
-                            lines = f.readlines()
-                        for lin in lines:
-                            await pick_gift_recipient(ctx, lin.rstrip('\n').rstrip(' '))
-                        os.remove(os.path.join(root, file))
-                if "scout" == file:
-                    sending = []
+
+        try:
+            entries = list(os.scandir(path))
+        except OSError:
+            await asyncio.sleep(0.1)
+            continue
+
+        for entry in entries:
+            if not entry.is_file():
+                continue
+            file = entry.name
+            full_path = entry.path
+
+            if "dontbemad.mad" in file:
+                try:
+                    os.remove(full_path)
+                except OSError:
+                    continue
+                if "DeathLink" in ctx.tags:
+                    await ctx.send_death()
+            if "remove.gift" in file:
+                if getattr(ctx, "gifting", False) and ctx.initialize_gifting:
                     try:
-                        with open(os.path.join(root, file), "r") as f:
+                        with open(full_path, "r", encoding="utf-8") as f:
                             lines = f.readlines()
                         for lin in lines:
-                            if ctx.server_locations.__contains__(int(lin) + 12000):
-                                sending = sending + [int(lin.rstrip('\n')) + 12000]
+                            await pick_gift_recipient(ctx, lin.rstrip("\n").rstrip(" "))
+                        os.remove(full_path)
                     except Exception as error:
-                        print(str(error))
-                    finally:
-                        await ctx.send_msgs([{"cmd": "LocationScouts", "locations": sending,
-                                              "create_as_hint": int(2)}])
-                        os.remove(root + "/" + file)
-                if "check.spot" in file:
-                    sending = []
+                        logger.warning(f"Error processing {file}: {error}")
+            if file == "scout":
+                scout_locations: List[int] = []
+                try:
+                    with open(full_path, "r", encoding="utf-8") as f:
+                        lines = f.readlines()
+                    for lin in lines:
+                        text = lin.strip()
+                        if not text:
+                            continue
+                        loc_id = int(text) + 12000
+                        if loc_id in ctx.server_locations:
+                            scout_locations.append(loc_id)
+                except Exception as error:
+                    logger.warning(f"Error reading scout file: {error}")
+                finally:
+                    if scout_locations:
+                        await ctx.send_msgs([{"cmd": "LocationScouts", "locations": scout_locations,
+                                              "create_as_hint": 2}])
                     try:
-                        with open(os.path.join(root, file), "r") as f:
-                            lines = f.readlines()
-                        for lin in lines:
-                            sending = sending + [(int(lin.rstrip('\n'))) + 12000]
-                        message = [{"cmd": "LocationChecks", "locations": sending}]
-                        await ctx.send_msgs(message)
-                    except Exception as error:
-                        print(str(error))
-                if "doorcheck.doorspot" in file:
-                    sending = []
-                    try:
-                        with open(os.path.join(root, file), "r") as f:
-                            lines = f.readlines()
-                        for lin in lines:
-                            if "Approach Door "+(lin.rstrip('\n')) in advancement_table:
-                                sending = sending + [advancement_table["Approach Door "+(lin.rstrip('\n'))].id]
-                        message = [{"cmd": "LocationChecks", "locations": sending}]
-                        await ctx.send_msgs(message)
-                    except Exception as error:
-                        print(str(error))
-                if "victory" in file and str(ctx.route) in file:
-                    victory = True
-                if ".playerspot" in file and "Online" not in ctx.tags:
-                    os.remove(os.path.join(root, file))
-                if "victory" in file:
-                    if str(ctx.route) == "all_routes":
-                        if "neutral" in file and ctx.completed_routes["neutral"] != 1:
-                            text = ""
-                            if not ctx.completed_routes["pacifist"]:
-                                text += "Pacifist"
-                            if not ctx.completed_routes["genocide"]:
-                                if len(text) > 0:
-                                    text += " and "
-                                text += "Genocide"
-                            if len(text) == 0:
-                                logger.info("Goal: Completed Neutral route! Nothing is left.")
-                            elif text.__contains__(", "):
-                                logger.info("Goal: Completed Neutral route! " + text + " are left.")
-                            else:
-                                logger.info("Goal: Completed Neutral route! Only " + text + " is left.")
-                            ctx.completed_routes["neutral"] = 1
-                            await ctx.send_msgs([{"cmd": "Set", "key": str(ctx.slot) + " RoutesDone neutral",
-                                                  "default": 0, "want_reply": True, "operations": [{"operation": "max",
-                                                                                                    "value": 1}]}])
-                        elif "pacifist" in file and ctx.completed_routes["pacifist"] != 1:
-                            text = ""
-                            if not ctx.completed_routes["neutral"]:
-                                text += "Neutral"
-                            if not ctx.completed_routes["genocide"]:
-                                if len(text) > 0:
-                                    text += " and "
-                                text += "Genocide"
-                            if len(text) == 0:
-                                logger.info("Goal: Completed Pacifist route! Nothing is left.")
-                            elif text.__contains__(", "):
-                                logger.info("Goal: Completed Pacifist route! " + text + " are left.")
-                            else:
-                                logger.info("Goal: Completed Pacifist route! Only " + text + " is left.")
-                            ctx.completed_routes["pacifist"] = 1
-                            await ctx.send_msgs([{"cmd": "Set", "key": str(ctx.slot) + " RoutesDone pacifist",
-                                                  "default": 0, "want_reply": True, "operations": [{"operation": "max",
-                                                                                                    "value": 1}]}])
-                        elif "genocide" in file and ctx.completed_routes["genocide"] != 1:
-                            text = ""
-                            if not ctx.completed_routes["pacifist"]:
-                                text += "Pacifist"
-                            if not ctx.completed_routes["neutral"]:
-                                if len(text) > 0:
-                                    text += " and "
-                                text += "Neutral"
-                            if len(text) == 0:
-                                logger.info("Goal: Completed Genocide route! Nothing is left.")
-                            elif text.__contains__(", "):
-                                logger.info("Goal: Completed Genocide route! " + text + " are left.")
-                            else:
-                                logger.info("Goal: Completed Genocide route! Only " + text + " is left.")
-                            ctx.completed_routes["genocide"] = 1
-                            await ctx.send_msgs([{"cmd": "Set", "key": str(ctx.slot) + " RoutesDone genocide",
-                                                  "default": 0, "want_reply": True, "operations": [{"operation": "max",
-                                                                                                    "value": 1}]}])
+                        os.remove(full_path)
+                    except OSError:
+                        pass
+            if "check.spot" in file:
+                try:
+                    with open(full_path, "r", encoding="utf-8") as f:
+                        for lin in f:
+                            text = lin.strip()
+                            if not text:
+                                continue
+                            try:
+                                found_locations.add(int(text) + 12000)
+                            except ValueError:
+                                continue
+                except OSError as error:
+                    logger.debug(f"Error reading {file}: {error}")
+            if "doorcheck.doorspot" in file:
+                try:
+                    with open(full_path, "r", encoding="utf-8") as f:
+                        for lin in f:
+                            door_key = "Approach Door " + lin.rstrip("\r\n")
+                            if door_key in advancement_table:
+                                found_locations.add(advancement_table[door_key].id)
+                except OSError as error:
+                    logger.debug(f"Error reading {file}: {error}")
+            if "victory" in file and str(ctx.route) in file:
+                victory = True
+            if ".playerspot" in file and "Online" not in ctx.tags:
+                try:
+                    os.remove(full_path)
+                except OSError:
+                    pass
+            if "victory" in file and str(ctx.route) == "all_routes":
+                for route_key, route_label in route_labels:
+                    if route_key in file and ctx.completed_routes[route_key] != 1:
+                        remaining = [
+                            label for other_key, label in route_labels
+                            if other_key != route_key and not ctx.completed_routes[other_key]
+                        ]
+                        if not remaining:
+                            logger.info(f"Goal: Completed {route_label} route! Nothing is left.")
+                        elif len(remaining) == 1:
+                            logger.info(f"Goal: Completed {route_label} route! Only {remaining[0]} is left.")
+                        else:
+                            logger.info(f"Goal: Completed {route_label} route! {' and '.join(remaining)} are left.")
+                        ctx.completed_routes[route_key] = 1
+                        await ctx.send_msgs([{
+                            "cmd": "Set",
+                            "key": f"{ctx.slot} RoutesDone {route_key}",
+                            "default": 0,
+                            "want_reply": True,
+                            "operations": [{"operation": "max", "value": 1}],
+                        }])
+                        break
+
+        if found_locations:
+            ctx.locations_checked |= found_locations
+            await ctx.check_locations(found_locations)
+
         if str(ctx.route) == "all_routes":
-            found_routes += ctx.completed_routes["neutral"]
-            found_routes += ctx.completed_routes["pacifist"]
-            found_routes += ctx.completed_routes["genocide"]
-        if str(ctx.route) == "all_routes" and found_routes >= 3:
-            victory = True
-        ctx.locations_checked = sending
+            found_routes = (
+                ctx.completed_routes["neutral"]
+                + ctx.completed_routes["pacifist"]
+                + ctx.completed_routes["genocide"]
+            )
+            if found_routes >= 3:
+                victory = True
+
         if (not ctx.finished_game) and victory:
             await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
             ctx.finished_game = True
@@ -1445,7 +1750,7 @@ def main():
 
     import colorama
 
-    colorama.init()
+    colorama.just_fix_windows_console()
 
     asyncio.run(_main())
     colorama.deinit()
