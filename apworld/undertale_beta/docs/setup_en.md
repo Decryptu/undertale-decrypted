@@ -1,82 +1,95 @@
-# Undertale Randomizer Setup Guide
+# Undertale Beta Randomizer Setup Guide
 
-### Required Software
+## Required Software
 
-- Undertale from the [Steam page](https://store.steampowered.com/app/391540)
-- Archipelago from the [Archipelago Releases Page](https://github.com/ArchipelagoMW/Archipelago/releases)
+- **UNDERTALE** (Windows Steam build) from the [Steam store page](https://store.steampowered.com/app/391540)
+- **Archipelago** (0.6.8 or newer) from the [Archipelago Releases Page](https://github.com/ArchipelagoMW/Archipelago/releases)
+- **`undertale_beta.apworld`** installed in your Archipelago `custom_worlds` folder
 
-### PLEASE READ!
+## Please Read First
 
-Please read the Game Info page in its entirety before asking questions! Most importantly, there is a list of 
-gameplay differences you are likely to need to know.
-[Undertale Game Info Page](/games/Undertale/info/en)
+Read the [Undertale Beta Game Info Page](/games/Undertale%20Beta/info/en) before playing. It explains the Hub,
+Infinite Box, Hub Shop, Spells, Door Locks, Entrance Rando, Sanity Packs, Gifting, and save-point warping.
 
-### First time setup
+## Install the World
 
-Start the Undertale client from your Archipelago folder and input `/auto_patch <Your Undertale Install Directory>` at the bottom. 
+1. Copy `undertale_beta.apworld` into your Archipelago `custom_worlds` directory (or double-click the `.apworld` file if
+   Archipelago is registered to install worlds).
+2. Open the **Archipelago Launcher** and start **Undertale Beta Client**.
+   - Note: Use **Undertale Beta Client**, not the older core `Undertale Client`.
 
-This directory is usually located at `C:\Program Files\Steam\steamapps\Undertale`, but it can be different depending on 
-your installation. You can easily find the directory by opening the Undertale directory through Steam by right-clicking 
-Undertale in your library and selecting `Manage -> Browse local files`. Then, on Windows you can see the directory that 
-you need at the top of the window that opens.
+## Patch the Game (First-Time Setup)
 
-After using the `/auto_patch` command, **Archipelago will make an Undertale folder within the Archipelago install location.** 
-That folder contains the version of Undertale you will use for Archipelago. (If you update Archipelago, 
-you will need to redo this set-up.)
+1. In **Undertale Beta Client**, run:
+   ```text
+   /auto_patch
+   ```
+   The client automatically searches your Steam libraries for UNDERTALE (including Steam Play / Proton libraries on
+   Linux). If it cannot find your install automatically, pass the folder explicitly:
+   ```text
+   /auto_patch C:\Program Files (x86)\Steam\steamapps\common\Undertale
+   ```
+   You can find this folder in Steam by right-clicking **UNDERTALE** -> `Manage -> Browse local files`.
+2. The client copies the game into Archipelago's own `Undertale` folder, replaces `UNDERTALE.exe` with
+   `UNDERTALEAP.exe`, applies `patch.bsdiff` to `data.win`, and verifies the patched file hash.
+   - Your Steam installation is **never modified**.
+   - Whenever you update `undertale_beta.apworld` to a newer patch version, run `/auto_patch` again.
 
-**Linux Users**: The Linux installation is mostly similar, however, Undertale will be installed on Steam as the Linux 
-variant. Since this randomizer only supports the Windows version, we must fix this, by right-click the game in Steam, 
-going to `Properties -> Compatibility`, and checking `Force the use of a specific Steam Play compatibility tool`. This
-downloads the Windows version of Undertale to use instead of the Linux version. If the play button is greyed out in 
-Steam, be sure to go to `Settings -> Compatibility` and toggle `Enable Steam Play for all other titles`.
+### Linux and Steam Deck Users
 
-### Connect to the MultiServer
+The randomizer patches the **Windows** Steam build of UNDERTALE.
 
-Make sure both Undertale **from the Archipelago folder** and its client are running. (Undertale will ask for a save slot
-to play on. Archipelago Undertale does not overwrite vanilla saves, but you may want to back up your save as a precaution.)
+1. In Steam, right-click **UNDERTALE** -> `Properties -> Compatibility` and enable **Force the use of a specific Steam
+   Play compatibility tool** (for example, Proton Experimental). Steam will download the Windows build.
+   - If the option is greyed out, enable Steam Play for all titles under `Steam -> Settings -> Compatibility`.
+2. Run `/auto_patch` in **Undertale Beta Client** (pass the Steam `Undertale` folder path if needed).
+3. The client automatically detects the Proton `compatdata/391540` save folder for `UNDERTALEAP`. If you use a custom
+   Wine or Proton prefix, run `/savepath <path/to/UNDERTALEAP>` before connecting:
+   - **Steam / Proton:** `<SteamLibrary>/steamapps/compatdata/391540/pfx/drive_c/users/steamuser/AppData/Local/UNDERTALEAP`
+   - **Wine:** `~/.wine/drive_c/users/<USER>/AppData/Local/UNDERTALEAP`
 
-In the top text box of the client, type the `IP Address` (or `Hostname`) and `Port` separated with a `:` symbol. 
-(Ex. `archipelago.gg:38281`)
+## Launch and Connect to the MultiServer
 
-The client will then ask for the slot name, input your slot name chosen during YAML creation in the text box at the 
-bottom of the client.
+1. Start the patched game using `/launch` in **Undertale Beta Client** (or run `UNDERTALEAP.exe` directly from the
+   Archipelago `Undertale` folder).
+   - Undertale Beta stores its saves in `%LOCALAPPDATA%\UNDERTALEAP`, separate from vanilla `UNDERTALE` saves.
+2. In the top bar of **Undertale Beta Client**, enter the server address and port (for example,
+   `archipelago.gg:38281`) and click **Connect**.
+3. Enter your slot name (and room password if prompted) in the bottom input box.
+4. Once the client reports that you are connected and synced, you are ready to play.
 
-Windows users are now ready to play!
+## Useful Client Commands
 
-Linux users will need the additional section down below.
+- `/auto_patch [Steam folder]` — Copy and patch UNDERTALE into Archipelago's `Undertale` folder.
+- `/launch` — Launch the patched game.
+- `/patch` — Manual fallback if `/auto_patch` cannot locate Steam.
+- `/savepath [folder]` — Show or override the `UNDERTALEAP` save directory.
+- `/resync` — Re-sync received items and checked locations with the server.
+- `/online` — Toggle seeing other Undertale Beta players in the same room.
+- `/deathlink` — Toggle DeathLink.
+- `/gift` — Toggle Archipelago Gifting during a session.
 
-### Linux Users
+## Troubleshooting
 
-When you start the client, it is likely that the save data path is incorrect, and how the game
-is played depends on where the save data folder is located.
+### The game opens in widescreen or freezes on the title screen
 
-*Linux through Steam (via Proton)*: This assumes the game is in a Steam Library folder.  Right-click Undertale, go to `Manage -> 
-Browse Local Files`. Go up the directories to the `steamapps` folder, open `compatdata/391540` (391540 is the "magic number" for
-Undertale in Steam).  Save data from here is at `/pfx/drive_c/users/steamuser/AppData/Local/UNDERTALEAP`.
+The vanilla Steam `data.win` was modified before patching. In Steam, right-click **UNDERTALE** -> `Properties ->
+Installed Files -> Verify integrity of game files`, then run `/auto_patch` again.
 
-*Linux through WINE directly*: This depends on the prefix used.  If it is default, then the save data is located at
-`/home/USERNAME/.wine/drive_c/users/USERNAME/AppData/Local/UNDERTALEAP`.
+### `/auto_patch` fails with a "Permission Denied" error
 
-Once the save data folder is located, run the `/savepath` command to redirect the client to the correct save data folder
-before connecting.
+Remove any leftover subdirectories inside your Steam `Undertale` folder, verify game files in Steam, and run
+`/auto_patch` again.
 
-### Play the game
+### The client warns that the patched game is a different version
 
-When the console tells you that you have joined the room, you're all set. Congratulations on successfully joining a
-multi-world game!
+Run `/auto_patch` to update your patched `Undertale` folder to match the installed `undertale_beta.apworld`.
 
-### The game opens in widescreen and doesn't go past the title?
+### Items or checks did not appear after reconnecting
 
-The vanilla installation of Undertale was modified before patching.
-Steam allows you to "Verify integrity of game files" using a button in the game properties, 
-which will fix all file issues.
+Run `/resync` in **Undertale Beta Client** and press **`V`** in-game if needed to pull queued items into your Infinite
+Box.
 
-### The "auto_patch" command fails with a "Permission Denied" error?
+## Where do I get a YAML file?
 
-The vanilla installation of Undertale was modified before patching.
-Steam will not be able to fix this one properly, but it is very simple to do so.
-Make sure there are no folders within the Steam installation of Undertale, and if there are any, delete them.
-
-### Where do I get a YAML file?
-
-You can customize your options by visiting the [Undertale Player Options Page](/games/Undertale/player-options)
+Configure and export your options from the [Undertale Beta Player Options Page](/games/Undertale%20Beta/player-options).

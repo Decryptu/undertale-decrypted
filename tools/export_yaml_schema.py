@@ -43,8 +43,8 @@ GROUPS: list[tuple[str, str, bool, list[str]]] = [
     ("goal", "Goal", False, ["route_required", "starting_area", "advanced_logic",
                              "key_hunt", "key_pieces", "extra_key_pieces"]),
     ("world", "Locations and doors", False, ["bonus_locations", "rando_dog_residue", "hub_shop_cost",
-                                             "guaranteed_filler", "door_locks", "mandatory_door_locks",
-                                             "excluded_door_locks"]),
+                                             "guaranteed_filler", "entrance_rando", "door_locks",
+                                             "mandatory_door_locks", "excluded_door_locks"]),
     ("soul", "SOUL abilities", False, ["rando_jump", "rando_shoot", "rando_strings", "rando_shield",
                                        "rando_item_button"]),
     ("spells", "Spells", True, ["enabled_spells", "procedural_spell_amount"]),
@@ -58,7 +58,7 @@ GROUPS: list[tuple[str, str, bool, list[str]]] = [
                                   "no_equips", "only_flakes"]),
     ("traps", "Traps", True, ["ice_traps", "love_reduction_traps", "max_hp_reduction_traps",
                               "atk_reduction_traps", "def_reduction_traps"]),
-    ("archipelago", "Archipelago", True, ["progression_balancing", "accessibility"]),
+    ("archipelago", "Archipelago", True, ["gifting", "progression_balancing", "accessibility"]),
 ]
 
 # When an option has an effect, from its own description. Each entry is a list of
@@ -66,6 +66,9 @@ GROUPS: list[tuple[str, str, bool, list[str]]] = [
 CONDITIONS: dict[str, list[tuple[str, list[Any]]]] = {
     "key_pieces": [("key_hunt", [True])],
     "extra_key_pieces": [("key_hunt", [True])],
+    "door_locks": [("entrance_rando", [False])],
+    "mandatory_door_locks": [("entrance_rando", [False])],
+    "excluded_door_locks": [("entrance_rando", [False])],
     "rando_shoot": [("route_required", ["neutral", "pacifist", "all_routes"])],
     "spare_sanity": [("route_required", SPARING)],
     "spare_sanity_max": [("route_required", SPARING), ("spare_sanity", ["unlocked", "locked"])],

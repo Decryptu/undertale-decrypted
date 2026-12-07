@@ -15,8 +15,6 @@ Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.b
 In priority order.
 
 1. **Play the baseline.** A full Neutral run and the first areas of Pacifist and Genocide on a fresh `UNDERTALEAP` save, with a live room: items received in the Infinite Box, checks sent, hub keys, the save-point warp menu, reconnecting after a restart. Write down every bug before changing code.
-2. **Up-to-date in-world docs.** `docs/en_Undertale.md` and `docs/setup_en.md` still describe 1.x. Cover the hub shop, spells, door locks, sanity packs and the Beta client.
-3. **Finish the hidden options.** `entrance_rando` and `gifting` are commented out in `Options.py` but already have substantial client and GML hooks in `patch/` (`global.roomrando`, `entrance_rando.dest`, `allow_gifting`, `add.gift`/`remove.gift`). Audit, fix and finish them (or drop gifting cleanly).
 
 ## Decisions
 

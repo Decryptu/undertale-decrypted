@@ -130,6 +130,14 @@
     if (value("spare_sanity") !== "off" && !active("spare_sanity_max").length && value("spare_sanity_max") > 25) out.push({ level: "warn", text: `Spare Sanity with ${value("spare_sanity_max")} spares per area adds up to ${value("spare_sanity_max") * 4} spare checks.` });
     if (value("no_equips") && (value("prog_weapons") || value("prog_armor"))) out.push({ level: "warn", text: "No Equippables removes weapons and armor, so the progressive settings do nothing." });
     if (value("route_required") === "genocide" && value("rando_shoot")) out.push({ level: "warn", text: "Yellow SOUL shooting is forced off when Genocide is the only goal." });
+    if (value("entrance_rando") && (value("door_locks") > 0 || value("mandatory_door_locks").length > 0)) {
+      out.push({
+        level: "warn",
+        text: "Door Locks are forced off while Entrance Rando is enabled.",
+        fix: "Clear door locks",
+        apply: () => { setValue("door_locks", 0); setValue("mandatory_door_locks", []); }
+      });
+    }
     const traps = ["love_reduction_traps", "max_hp_reduction_traps", "atk_reduction_traps", "def_reduction_traps"].reduce((n, k) => n + (active(k).length ? 0 : value(k)), 0);
     if (traps > 20) out.push({ level: "warn", text: `${traps} stat traps: high values move many items into the Hub shop.` });
     if (value("procedural_spell_amount") > 0) out.push({ level: "warn", text: "Procedural spells are an early feature upstream and may be unstable." });

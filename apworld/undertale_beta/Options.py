@@ -327,12 +327,15 @@ class AsgoreReqDef(Range):
 
 
 class EntranceRando(Toggle):
-    """Randomize the connections between scenes."""
+    """Randomize the connections between rooms (coupled two-way transitions).
+    Hub doors stay unchanged, and pressing W in any room warps you back to the hub to prevent softlocks.
+    Forces Door Locks off while enabled."""
     display_name = "Entrance Rando"
+    default = 0
 
 
 class Gifting(Toggle):
-    """Allows gifting items to other players."""
+    """Allows gifting consumable items to other players in the multiworld from the Cell menu in the hub, and receiving gifts in your Infinite Box."""
     display_name = "Gifting"
     default = 0
 
@@ -515,5 +518,5 @@ class UndertaleOptions(PerGameCommonOptions):
     max_hp_reduction_traps:                   MaxHPReductionTraps
     atk_reduction_traps:                      ATKReductionTraps
     def_reduction_traps:                      DEFReductionTraps
-    # gifting:                                  Gifting
-    # entrance_rando:                           EntranceRando
+    gifting:                                  Gifting
+    entrance_rando:                           EntranceRando

@@ -24,6 +24,7 @@
         "rando_dog_residue",
         "hub_shop_cost",
         "guaranteed_filler",
+        "entrance_rando",
         "door_locks",
         "mandatory_door_locks",
         "excluded_door_locks"
@@ -119,6 +120,7 @@
       "name": "Archipelago",
       "startCollapsed": true,
       "options": [
+        "gifting",
         "progression_balancing",
         "accessibility"
       ]
@@ -263,6 +265,13 @@
       "min": 0,
       "max": 20
     },
+    "entrance_rando": {
+      "key": "entrance_rando",
+      "displayName": "Entrance Rando",
+      "description": "Randomize the connections between rooms (coupled two-way transitions). Hub doors stay unchanged, and pressing W in any room warps you back to the hub to prevent softlocks. Forces Door Locks off while enabled.",
+      "kind": "toggle",
+      "default": false
+    },
     "door_locks": {
       "key": "door_locks",
       "displayName": "Door Locks Added",
@@ -273,7 +282,15 @@
       "max": 217,
       "specialValues": {
         "maximum": 217
-      }
+      },
+      "when": [
+        {
+          "option": "entrance_rando",
+          "values": [
+            false
+          ]
+        }
+      ]
     },
     "mandatory_door_locks": {
       "key": "mandatory_door_locks",
@@ -499,6 +516,14 @@
         "room_water_waterfall2 <-> room_water_waterfall3",
         "room_water_waterfall3 <-> room_water_waterfall4",
         "room_water_waterfall4 <-> room_water_preundyne"
+      ],
+      "when": [
+        {
+          "option": "entrance_rando",
+          "values": [
+            false
+          ]
+        }
       ]
     },
     "excluded_door_locks": {
@@ -725,6 +750,14 @@
         "room_water_waterfall2 <-> room_water_waterfall3",
         "room_water_waterfall3 <-> room_water_waterfall4",
         "room_water_waterfall4 <-> room_water_preundyne"
+      ],
+      "when": [
+        {
+          "option": "entrance_rando",
+          "values": [
+            false
+          ]
+        }
       ]
     },
     "rando_jump": {
@@ -1331,6 +1364,13 @@
           ]
         }
       ]
+    },
+    "gifting": {
+      "key": "gifting",
+      "displayName": "Gifting",
+      "description": "Allows gifting consumable items to other players in the multiworld from the Cell menu in the hub, and receiving gifts in your Infinite Box.",
+      "kind": "toggle",
+      "default": false
     },
     "progression_balancing": {
       "key": "progression_balancing",

@@ -29,7 +29,7 @@ def _regenerate_for_ut(slot_data: dict) -> tuple[MultiWorld, UndertaleWorld]:
     passthrough = world.interpret_slot_data(wire_slot_data)
     multiworld.re_gen_passthrough = {UndertaleWorld.game: passthrough}
 
-    for step in ("generate_early", "create_regions", "create_items", "set_rules"):
+    for step in ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances"):
         call_all(multiworld, step)
 
     return multiworld, world
@@ -156,3 +156,24 @@ class TestUTAllRoutesKeyHuntAndDoors(UndertaleTestBase):
         orig_locs = {loc.name: loc.address for loc in self.multiworld.get_locations(self.player)}
         ut_locs = {loc.name: loc.address for loc in ut_mw.get_locations(1)}
         self.assertEqual(ut_locs, orig_locs)
+
+
+class TestUTEntranceRandoAndGiftingPassthrough(UndertaleTestBase):
+    options = {
+        "route_required": "neutral",
+        "entrance_rando": True,
+        "gifting": True,
+    }
+
+    def test_ut_restores_entrance_pairings_and_gifting(self) -> None:
+        slot_data = self.world.fill_slot_data()
+        ut_mw, ut_world = _regenerate_for_ut(slot_data)
+
+        self.assertTrue(ut_world.options.entrance_rando.value)
+        self.assertTrue(ut_world.options.gifting.value)
+        self.assertEqual(ut_world.entrance_pairings, self.world.entrance_pairings)
+
+        for src, _dst in self.world.entrance_pairings[:25]:
+            orig_target = self.multiworld.get_entrance(src, self.player).connected_region.name
+            ut_target = ut_mw.get_entrance(src, 1).connected_region.name
+            self.assertEqual(ut_target, orig_target)

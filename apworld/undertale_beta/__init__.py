@@ -5,7 +5,7 @@ from .Items import UndertaleItem, item_table, required_armor, required_weapons, 
     junk_weights_cut_items, spells_attack, spells_heal, spells_gimmicks, spells_pacifist, spells_violent
 from .Locations import advancement_table, exclusion_table
 from .er_rules import set_er_location_rules
-from .er_scripts import create_er_regions_vanilla, UndertaleERLocation
+from .er_scripts import create_er_regions_vanilla, UndertaleERLocation, assemble_er, apply_er_pairings
 from .er_data import door_name_list, genocide_missing_rooms, neutral_missing_rooms
 from worlds.generic.Rules import exclusion_rules
 from BaseClasses import Tutorial, Item, MultiWorld
@@ -97,6 +97,7 @@ class UndertaleWorld(World):
         self.all_door_locks: List[str] = []
         self.procedural_spells_list: List[_undertale_procedural_spell] = []
         self.hub_shop_count: int = 0
+        self.entrance_pairings: List[tuple[str, str]] = []
 
     def _get_undertale_data(self):
         return {
@@ -128,10 +129,8 @@ class UndertaleWorld(World):
             "kill_sanity_pack_size": self.options.kill_sanity_pack_size.value,
             "ice_traps": self.options.ice_traps.value,
             "spare_sanity": self.options.spare_sanity.current_key,
-            "gifting": False,
-            # "gifting": bool(self.options.gifting.value),
-            "entrance_rando": False,
-            # "entrance_rando": bool(self.options.entrance_rando.value),
+            "gifting": bool(self.options.gifting.value),
+            "entrance_rando": bool(self.options.entrance_rando.value),
             "spare_sanity_max": self.options.spare_sanity_max.value,
             "spare_sanity_pack_size": self.options.spare_sanity_pack_size.value,
             "bonus_locations": bool(self.options.bonus_locations.value),
@@ -180,10 +179,6 @@ class UndertaleWorld(World):
         else:
             return "Temmie Flakes"
 
-        # if self.options.entrance_rando:
-            # self.undertale_portal_pairs = assemble_er(self)
-        # else:
-
     def generate_early(self):
         re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
         ut_slot_data: dict[str, Any] | None = (
@@ -207,6 +202,9 @@ class UndertaleWorld(World):
             self.options.kill_sanity_pack_size.value = 100
         if self.options.spare_sanity.value == 1:
             self.options.spare_sanity_pack_size.value = self.options.spare_sanity_max.value
+        if self.options.entrance_rando.value:
+            self.options.door_locks.value = 0
+            self.options.mandatory_door_locks.value = set()
 
         self.procedural_spells_list = []
         if ut_slot_data is None and self.options.procedural_spell_amount.value > 0:
@@ -529,6 +527,18 @@ class UndertaleWorld(World):
     def create_regions(self):
         create_er_regions_vanilla(self)
 
+    def connect_entrances(self) -> None:
+        re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
+        ut_slot_data = (
+            re_gen_passthrough[self.game]
+            if re_gen_passthrough and self.game in re_gen_passthrough
+            else None
+        )
+        if ut_slot_data is not None and ut_slot_data.get("entrance_rando") and "Entrance Rando" in ut_slot_data:
+            self.entrance_pairings = apply_er_pairings(self, ut_slot_data["Entrance Rando"])
+        elif self.options.entrance_rando.value:
+            self.entrance_pairings = assemble_er(self)
+
     def fill_slot_data(self):
         slot_data = self._get_undertale_data()
         temp_list: List = []
@@ -540,6 +550,8 @@ class UndertaleWorld(World):
         slot_data["Procedural_Spells"] = temp_list
         slot_data["Locked Doors"] = self.all_door_locks
         slot_data["hub_shop_count"] = self.hub_shop_count
+        if self.options.entrance_rando.value:
+            slot_data["Entrance Rando"] = [list(pair) for pair in self.entrance_pairings]
         return slot_data
 
     def create_item(self, name: str) -> Item:
@@ -603,6 +615,14 @@ class UndertaleWorld(World):
                 list_as_string += f"{item}, "
             list_as_string = list_as_string.removesuffix(", ")
             spoiler_handle.write(list_as_string)
+        if len(self.entrance_pairings) > 0:
+            spoiler_handle.write(f"\n\nRandomized Entrances ({player_name}):\n")
+            seen_pairs: set[tuple[str, str]] = set()
+            for src, dst in self.entrance_pairings:
+                if (dst, src) in seen_pairs:
+                    continue
+                seen_pairs.add((src, dst))
+                spoiler_handle.write(f"  {src} <=> {dst}\n")
         if len(self.procedural_spells_list) > 0:
             spoiler_handle.write(f"\n\nProcedural Spells ({player_name}): \n")
             list_as_string = " All spell totals are rounded down, and cannot be lower than zero.\n"

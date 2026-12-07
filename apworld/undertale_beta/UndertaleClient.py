@@ -317,7 +317,7 @@ def check_patched_game(game_dir: Optional[str] = None) -> None:
 undertale_gifting_options = {
     "AcceptsAnyGift": False,
     "DesiredTraits": [
-        "Trap", "Heal", "Speed", "Consumable", "Food", "Heal", "Health"
+        "Trap", "Heal", "Speed", "Consumable", "Food", "Health"
     ],
     "MinimumGiftVersion": 2,
 }
@@ -889,21 +889,36 @@ async def pop_object(ctx, key: str, value: str):
     ])
 
 
-async def pick_gift_recipient(ctx, gift):
-    gift_base = undertale_gifts[gift.split("]:::[", maxsplit=1)[0]]
-    most_applicable_slot: str = gift.split("]:::[", maxsplit=1)[1]
+async def pick_gift_recipient(ctx, gift: str):
+    if "]:::[" not in gift:
+        return
+    item_id, most_applicable_slot = gift.split("]:::[", maxsplit=1)
+    gift_base = undertale_gifts.get(item_id)
+    if gift_base is None:
+        return
     chosen_slot = ctx.slot
-    for slot in ctx.player_names:
-        if ctx.player_names[slot] == most_applicable_slot:
+    for slot, name in ctx.player_names.items():
+        if name == most_applicable_slot:
             chosen_slot = slot
             break
+    motherbox = ctx.stored_data.get(ctx.motherbox_key)
     found_giftee = False
-    for slot, info in ctx.stored_data[ctx.motherbox_key].items():
-        if int(slot) == chosen_slot:
-            found_giftee = True
-            desire = len(set(info["DesiredTraits"]).intersection([trait["Trait"] for trait in gift_base["Traits"]]))
-            if not info["IsOpen"] or (desire <= 0 and not info["AcceptsAnyGift"]):
-                chosen_slot = ctx.slot
+    if isinstance(motherbox, dict):
+        for slot, info in motherbox.items():
+            if not isinstance(info, dict):
+                continue
+            try:
+                slot_int = int(slot)
+            except (TypeError, ValueError):
+                continue
+            if slot_int == chosen_slot:
+                found_giftee = True
+                desired_traits = info.get("DesiredTraits") or []
+                desire = len(set(desired_traits).intersection(
+                    trait["Trait"] for trait in gift_base["Traits"]
+                ))
+                if not info.get("IsOpen", False) or (desire <= 0 and not info.get("AcceptsAnyGift", False)):
+                    chosen_slot = ctx.slot
     if not found_giftee:
         chosen_slot = ctx.slot
     item_uuid = uuid.uuid4().hex
@@ -913,16 +928,12 @@ async def pick_gift_recipient(ctx, gift):
         "Sender": ctx.player_names[ctx.slot],
         "Receiver": ctx.player_names[chosen_slot],
         "SenderTeam": ctx.team,
-        "ReceiverTeam": ctx.team,  # for the moment
+        "ReceiverTeam": ctx.team,
         "IsRefund": False
     }
-    # print(item)
-    # print(str(gift.split("]:::[", maxsplit=1)[0]))
     if chosen_slot == ctx.slot:
-        filename = f"fail.gift"
-        with open(os.path.join(ctx.save_game_folder, filename), "a") as f:
-            f.write(gift.split("]:::[", maxsplit=1)[0]+"\n")
-            f.close()
+        with open(os.path.join(ctx.save_game_folder, "fail.gift"), "a", encoding="utf-8") as f:
+            f.write(item_id + "\n")
     else:
         await update_object(ctx, f"Giftbox;{ctx.team};{chosen_slot}", {
             item_uuid: item,
@@ -930,34 +941,34 @@ async def pick_gift_recipient(ctx, gift):
 
 
 async def pop_gift(ctx):
-    if ctx.giftbox_key in ctx.stored_data.keys():
-        if ctx.stored_data[ctx.giftbox_key]:
-            key, gift = ctx.stored_data[ctx.giftbox_key].popitem()
-            await pop_object(ctx, ctx.giftbox_key, key)
-            # first, special cases
-            item_to_write = "22"
-            traits = [trait["Trait"] for trait in gift["Traits"]]
-            qualities = [quality["Quality"] for quality in gift["Traits"]]
-            if "Trap" in traits:
-                item_to_write = "trap"
-            elif "Speed" in traits:
-                item_to_write = "41"
-            elif any(x in traits for x in ["Consumable", "Food", "Heal", "Health"]):
-                target_quality = next(
-                    (q for t, q in zip(traits, qualities) if t in ("Consumable", "Food", "Heal", "Health")),
-                    0,
-                )
-                closeness = 999999
-                for item in undertale_gifts:
-                    diff = abs(undertale_gifts[item]["Traits"][0]["Quality"] - target_quality)
-                    if diff < closeness:
-                        closeness = diff
-                        item_to_write = item
-            filename = f"add.gift"
-            # print(str(item_to_write))
-            with open(os.path.join(ctx.save_game_folder, filename), "a") as f:
-                f.write(str(item_to_write)+"\n")
-                f.close()
+    giftbox = ctx.stored_data.get(ctx.giftbox_key)
+    if isinstance(giftbox, dict) and giftbox:
+        key, gift = giftbox.popitem()
+        await pop_object(ctx, ctx.giftbox_key, key)
+        if not isinstance(gift, dict):
+            return
+        # first, special cases
+        item_to_write = "22"
+        raw_traits = gift.get("Traits") or []
+        traits = [trait.get("Trait", "") for trait in raw_traits if isinstance(trait, dict)]
+        qualities = [trait.get("Quality", 1.0) for trait in raw_traits if isinstance(trait, dict)]
+        if "Trap" in traits:
+            item_to_write = "trap"
+        elif "Speed" in traits:
+            item_to_write = "41"
+        elif any(x in traits for x in ["Consumable", "Food", "Heal", "Health"]):
+            target_quality = next(
+                (q for t, q in zip(traits, qualities) if t in ("Consumable", "Food", "Heal", "Health")),
+                1.0,
+            )
+            closeness = 999999.0
+            for item in undertale_gifts:
+                diff = abs(undertale_gifts[item]["Traits"][0]["Quality"] - target_quality)
+                if diff < closeness:
+                    closeness = diff
+                    item_to_write = item
+        with open(os.path.join(ctx.save_game_folder, "add.gift"), "a", encoding="utf-8") as f:
+            f.write(str(item_to_write) + "\n")
 
 
 async def update_object(ctx, key: str, value: typing.Dict):
@@ -988,15 +999,22 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
     def __init__(self, ctx):
         super().__init__(ctx)
 
-    # def _cmd_gift(self):
-    #         """Toggles gifting for the current game."""
-    #         if not getattr(self.ctx, "gifting", None):
-    #             self.ctx.gifting = True
-    #         else:
-    #             self.ctx.gifting = not self.ctx.gifting
-    #         self.output(f"Gifting set to {self.ctx.gifting}")
-    #         async_start(update_object(self.ctx, f"Giftboxes;{self.ctx.team}",
-    #                                  {f"{self.ctx.slot}": {"IsOpen": self.ctx.gifting, **undertale_gifting_options}}))
+    def _cmd_gift(self):
+        """Toggles gifting for the current game."""
+        if not isinstance(self.ctx, UndertaleContext) or self.ctx.slot is None:
+            self.output("Connect to a multiworld room first before toggling gifting.")
+            return
+        self.ctx.gifting = not bool(getattr(self.ctx, "gifting", False))
+        self.ctx.enable_gifting = self.ctx.gifting
+        self.output(f"Gifting set to {self.ctx.gifting}")
+        if self.ctx.save_game_folder and os.path.isdir(self.ctx.save_game_folder):
+            with open(os.path.join(self.ctx.save_game_folder, "allow_gifting"), "w", encoding="utf-8") as f:
+                f.write(str(self.ctx.gifting))
+        async_start(update_object(
+            self.ctx,
+            f"Giftboxes;{self.ctx.team}",
+            {f"{self.ctx.slot}": {"IsOpen": self.ctx.gifting, **undertale_gifting_options}},
+        ))
 
     def _cmd_resync(self):
         """Manually trigger a resync of items and checked locations."""
@@ -1389,13 +1407,13 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             open(os.path.join(ctx.save_game_folder, "key_hunt.flag"), "w").close()
         if slot_data["kill_sanity"] not in ("off", False, None, 0):
             open(os.path.join(ctx.save_game_folder, "kill_sanity.flag"), "w").close()
-        if slot_data["entrance_rando"]:
+        if slot_data.get("entrance_rando") and slot_data.get("Entrance Rando"):
             ctx.entrances = slot_data["Entrance Rando"]
             open(os.path.join(ctx.save_game_folder, "roomrando.enabled"), "w").close()
             with open(os.path.join(ctx.save_game_folder, "entrance_rando.dest"), "w", encoding="utf-8") as f:
                 for item in ctx.entrances:
                     f.write(f"{item[0]}\n{item[1]}\n")
-        ctx.enable_gifting = bool(slot_data["gifting"])
+        ctx.enable_gifting = bool(slot_data.get("gifting", False))
 
         if not slot_data["key_hunt"]:
             ctx.pieces_needed = 0
@@ -1428,11 +1446,14 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         with open(os.path.join(ctx.save_game_folder, "check.spot"), "a", encoding="utf-8") as f:
             for ss in set(args["checked_locations"]):
                 f.write(f"{ss - 12000}\n")
+        gift_recipients = [
+            name for slot, name in ctx.player_names.items()
+            if slot != 0 and slot != ctx.slot and name != "Archipelago"
+        ]
         with open(os.path.join(ctx.save_game_folder, "team_players"), "w", encoding="utf-8") as f:
-            f.write(f"{len(ctx.player_names)}\n")
-            for ss in ctx.player_names:
-                if ctx.player_names[ss] != "Archipelago":
-                    f.write(f"{ctx.player_names[ss]}\n")
+            f.write(f"{len(gift_recipients)}\n")
+            for name in gift_recipients:
+                f.write(f"{name}\n")
         with open(os.path.join(ctx.save_game_folder, "kills.amount"), "w", encoding="utf-8") as f:
             f.write(f"{slot_data.get('ruins_kill_count', 20)}\n")
             f.write(f"{slot_data.get('snowdin_kill_count', 16)}\n")

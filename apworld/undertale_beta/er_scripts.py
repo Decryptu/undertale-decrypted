@@ -1,14 +1,19 @@
 # Ported from jonloveslegos/Archipelago, worlds/undertale_beta/er_scripts.py
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
-from typing import TYPE_CHECKING, List
-from BaseClasses import Item, Location, Region
+from typing import TYPE_CHECKING, Dict, List, Sequence, Tuple
+from BaseClasses import EntranceType, Item, Location, Region
+from entrance_rando import disconnect_entrance_for_randomization, randomize_entrances
 from .Locations import exclusion_table
 from .Locations import advancement_table as location_table
-from .er_data import undertale_er_regions, portal_mapping, Portal
+from .er_data import (
+    undertale_er_regions,
+    portal_mapping,
+    Portal,
+    excluded_rooms,
+    genocide_missing_rooms,
+    neutral_missing_rooms,
+)
 from .er_rules import set_er_region_rules
-import platformdirs
-import os
-from typing import Dict
 from rule_builder.rules import CanReachLocation, CanReachRegion
 
 if TYPE_CHECKING:
@@ -24,8 +29,6 @@ class UndertaleERLocation(Location):
 
 
 def create_er_regions_vanilla(world: "UndertaleWorld"):
-    temp_portal_mapping = portal_mapping.copy()
-
     regions: Dict[str, Region] = {}
 
     for region_name, region_data in undertale_er_regions.items():
@@ -95,21 +98,67 @@ def create_er_regions_vanilla(world: "UndertaleWorld"):
         world.multiworld.regions.append(region)
 
     set_er_region_rules(world)
-    created_info_dumps: List[str] = []
-    to_path = os.path.join(platformdirs.user_config_dir(appname="UNDERTALEAP", ensure_exists=True, appauthor=False), "room_door_names_list.txt")
-    with open(to_path, "w") as f:
-                f.close()
-    while len(temp_portal_mapping) > 0:
-        world.get_region(temp_portal_mapping[0].region).add_exits({temp_portal_mapping[0].destination: temp_portal_mapping[0].destination_string()})
-        if ((temp_portal_mapping[0].scene() + ":" + temp_portal_mapping[0].destination_scene()) not in created_info_dumps) and temp_portal_mapping[0].scene() != "room_area1" and temp_portal_mapping[0].destination_scene() != "room_area1":
-            with open(to_path, "a") as f:
-                f.write(temp_portal_mapping[0].scene() + ":" + temp_portal_mapping[0].destination_scene() + "\n")
-                created_info_dumps.append(temp_portal_mapping[0].scene() + ":" + temp_portal_mapping[0].destination_scene())
-                created_info_dumps.append(temp_portal_mapping[0].destination_scene() + ":" + temp_portal_mapping[0].scene())
-                f.close()
-        temp_portal_mapping.remove(temp_portal_mapping[0])
+    for portal in portal_mapping:
+        world.get_region(portal.region).add_exits({portal.destination: portal.destination_string()})
 
     undertale_er_add_extra_region_info(world, regions)
+
+
+def _excluded_er_rooms(world: "UndertaleWorld") -> set[str]:
+    excluded = set(excluded_rooms)
+    excluded.add("room_castle_throneroom")
+    route = world.options.route_required.current_key
+    if route == "neutral":
+        excluded.update(neutral_missing_rooms)
+    elif route == "genocide":
+        excluded.update(genocide_missing_rooms)
+    return excluded
+
+
+def assemble_er(world: "UndertaleWorld") -> List[Tuple[str, str]]:
+    excluded = _excluded_er_rooms(world)
+    randomizable_names = {
+        portal.destination_string()
+        for portal in portal_mapping
+        if portal.scene() not in excluded and portal.destination_scene() not in excluded
+    }
+    for region in world.multiworld.get_regions(world.player):
+        for ex in list(region.exits):
+            if ex.name in randomizable_names and ex.connected_region is not None:
+                ex.randomization_type = EntranceType.TWO_WAY
+                ex.randomization_group = 0
+                disconnect_entrance_for_randomization(ex)
+
+    er_state = randomize_entrances(
+        world,
+        coupled=True,
+        target_group_lookup={0: [0]},
+    )
+    return list(er_state.pairings)
+
+
+def apply_er_pairings(
+    world: "UndertaleWorld",
+    pairings: Sequence[Sequence[str]],
+) -> List[Tuple[str, str]]:
+    exit_by_name = {
+        ex.name: ex
+        for region in world.multiworld.get_regions(world.player)
+        for ex in region.exits
+    }
+    normalized: List[Tuple[str, str]] = [(str(src), str(dst)) for src, dst in pairings]
+    targets: Dict[str, Region] = {}
+    for src_name, dst_name in normalized:
+        if src_name in exit_by_name and dst_name in exit_by_name:
+            targets[src_name] = exit_by_name[dst_name].parent_region
+    for src_name in targets:
+        ex = exit_by_name[src_name]
+        if ex.connected_region is not None:
+            ex.connected_region.entrances.remove(ex)
+            ex.connected_region = None
+    for src_name, target_region in targets.items():
+        exit_by_name[src_name].connect(target_region)
+    return normalized
 
 
 def undertale_er_add_extra_region_info(world: "UndertaleWorld", regions: Dict[str, Region]):
@@ -123,6 +172,17 @@ def undertale_er_add_extra_region_info(world: "UndertaleWorld", regions: Dict[st
                                                  world.multiworld.get_entrance("Fire Door 2 Block", world.player))
     world.multiworld.register_indirect_condition(regions["room_fire_shootguy_4"],
                                                  world.multiworld.get_entrance("Fire Door 2 Block", world.player))
+
+    world.multiworld.register_indirect_condition(regions["room_water_undynefinal"],
+                                                 world.multiworld.get_entrance("room_water20 -> room_water21", world.player))
+    world.multiworld.register_indirect_condition(regions["room_fire_newsreport"],
+                                                 world.multiworld.get_entrance("room_fire_elevator -> room_fire_elevator_l2", world.player))
+    world.multiworld.register_indirect_condition(regions["room_fire_newsreport"],
+                                                 world.multiworld.get_entrance("room_fire_elevator -> room_fire_elevator_l3", world.player))
+    world.multiworld.register_indirect_condition(regions["room_fire_multitile"],
+                                                 world.multiworld.get_entrance("room_fire_elevator -> room_fire_elevator_r3", world.player))
+    world.multiworld.register_indirect_condition(regions["room_fire_spider"],
+                                                 world.multiworld.get_entrance("room_fire_elevator -> room_fire_elevator_r3", world.player))
 
     if world.options.route_required.current_key == "neutral":
         world.set_completion_rule(CanReachRegion("room_castle_throneroom"))
