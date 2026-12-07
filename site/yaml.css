@@ -15,18 +15,18 @@ input[type="text"], input[type="search"], input[type="number"], select {
 input[type="text"]:focus, input[type="search"]:focus, input[type="number"]:focus, select:focus { border-color: var(--yellow); outline: none; }
 select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--orange) 50%), linear-gradient(135deg, var(--orange) 50%, transparent 50%); background-position: calc(100% - 16px) 55%, calc(100% - 10px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 28px; }
 
-.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-.presets .btn { flex-direction: column; gap: 6px; min-height: 0; padding: 10px; text-transform: none; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+.presets .btn { flex-direction: column; gap: 6px; min-height: 0; height: 100%; padding: 10px; text-transform: none; }
 .presets .btn b { font: 11px/1.4 var(--pixel); color: inherit; text-transform: uppercase; }
 .presets .btn small { font: 18px/1.1 var(--text); color: var(--dim); }
 
 .gen-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 26px; align-items: start; }
 .opt-col .box { margin: 0 0 22px; }
-.out-col { position: sticky; top: 12px; margin: 0; max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
+.out-col { position: sticky; top: 12px; margin: 0; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; display: flex; flex-direction: column; }
 .out-col .row { margin-top: 10px; }
 @media (max-width: 900px) {
   .gen-layout { grid-template-columns: 1fr; }
-  .out-col { position: static; max-height: none; }
+  .out-col { position: static; max-height: none; overflow-y: visible; }
 }
 
 .group > summary { font: 13px/1.6 var(--pixel); padding: 0; }
@@ -52,7 +52,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 }
 
 /* Toggle: a box that holds the SOUL when on */
-.toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.toggle { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
 .toggle input { position: absolute; opacity: 0; pointer-events: none; }
 .toggle .tick { width: 26px; height: 26px; border: 3px solid var(--fg); display: grid; place-items: center; }
 .toggle .tick .soul { visibility: hidden; font-size: 16px; }
@@ -77,10 +77,10 @@ input[type="range"] { width: 100%; accent-color: var(--orange); background: tran
 .set-tools input { font-size: 19px; padding: 3px 6px; border-width: 2px; }
 .set-tools small { color: var(--dim); white-space: nowrap; }
 
-.seg { display: flex; gap: 8px; margin: 10px 0; }
-.seg label { flex: 1; cursor: pointer; }
+.seg { display: flex; gap: 8px; margin: 10px 0; align-items: stretch; }
+.seg label { position: relative; flex: 1; display: flex; cursor: pointer; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg span { display: block; text-align: center; border: 2px solid var(--faint); padding: 4px; font-size: 19px; }
+.seg span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; border: 2px solid var(--faint); padding: 4px; font-size: 19px; }
 .seg input:checked + span { border-color: var(--yellow); color: var(--yellow); }
 .seg input:focus-visible + span { outline: 2px dashed var(--yellow); outline-offset: 2px; }
 
@@ -88,7 +88,7 @@ input[type="range"] { width: 100%; accent-color: var(--orange); background: tran
 .issues li { border-left: 4px solid var(--orange); padding: 2px 8px; font-size: 19px; line-height: 1.15; }
 .issues li.error { border-color: var(--red); }
 .issues li button { font: 9px/1 var(--pixel); background: #000; color: var(--orange); border: 2px solid var(--orange); padding: 4px 6px; margin-left: 6px; cursor: pointer; }
-.yaml-out { flex: 1; min-height: 160px; overflow: auto; margin: 0; padding: 10px; background: #0b0b0b; border: 2px solid #333; color: var(--fg); font: 20px/1.15 var(--text); white-space: pre; }
+.yaml-out { flex: 1 1 auto; min-height: 140px; min-width: 0; overflow: auto; margin: 0; padding: 10px; background: #0b0b0b; border: 2px solid #333; color: var(--fg); font: 20px/1.15 var(--text); white-space: pre; }
 .yaml-out .k { color: var(--cyan); }
 .yaml-out .c { color: var(--faint); }
 .file { position: relative; overflow: hidden; }

@@ -141,10 +141,6 @@
     world = Object.assign(world, w);
     const dl = $("dl-world");
     if (dl && world.apworld) { dl.href = world.apworld; dl.removeAttribute("aria-disabled"); dl.lastChild.textContent = "Get the world"; }
-    const line = $("status-line");
-    if (line) line.textContent = world.release
-      ? `World ${world.game} ${world.release}, for Archipelago ${world.archipelago} or newer, on Windows.`
-      : `No release yet. The first Undertale Decrypted release will be linked here.`;
     render();
   }).catch(() => {});
   render();

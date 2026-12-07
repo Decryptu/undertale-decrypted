@@ -34,11 +34,13 @@
 .route-bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: stretch;
   gap: 8px;
 }
 
 .route-bar label {
   position: relative;
+  display: flex;
   cursor: pointer;
 }
 
@@ -49,7 +51,10 @@
 }
 
 .route-bar span {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   padding: 6px 12px;
   border: 2px solid var(--faint);
   color: var(--fg);
@@ -194,6 +199,7 @@
 }
 
 .loc-label {
+  position: relative;
   display: grid;
   grid-template-columns: 28px 1fr auto;
   gap: 8px 12px;
