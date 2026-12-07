@@ -1,8 +1,9 @@
 # Ported from jonloveslegos/Archipelago, worlds/undertale_beta/UndertaleClient.py
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
-# Changed: patch into Utils.user_path with hash checks; add /launch and /resync; detect Steam libraries
-# and Linux Proton installs/saves; throttle multi_watcher bounces and use check_locations; fix
-# ReceivedItems rebuild, spare_sanity flag, and client file handling.
+# Changed: patch into Utils.user_path with hash checks; add /launch, /resync, /profiles, /backup_save,
+# and /save_isolation; detect Steam libraries and Linux Proton installs/saves; throttle multi_watcher
+# bounces and use check_locations; fix ReceivedItems rebuild, spare_sanity flag, and atomic client IPC;
+# add per-seed save profile isolation.
 from __future__ import annotations
 import os
 import re
@@ -34,6 +35,29 @@ UNDERTALE_STEAM_APP_ID = "391540"
 UNDERTALE_STATUS_INTERVAL = 30.0
 UNDERTALE_ONLINE_TIMEOUT = 60.0
 UNDERTALE_ROOM_STATUS_KEY = "undertale_beta_room_status"
+
+PROFILES_DIR_NAME = "_ap_profiles"
+BACKUPS_DIR_NAME = "_backups"
+ACTIVE_PROFILE_FILE = "active.json"
+PROFILE_META_FILE = "meta.json"
+
+_EXCHANGE_EXACT_FILES = frozenset({
+    "total_pieces", "proc_spell_data.spell", "add.gift", "remove.gift", "fail.gift",
+    "doorlock.locked", "team_players", "doorcheck.doorspot", "check.spot", "scout",
+    "entrance_rando.dest", "roomrando.enabled", "spots.mine", "kills.amount",
+})
+_EXCHANGE_SUFFIXES = (
+    "only_tem", "disconnected", "connected", ".item", "items.itsem", ".victory",
+    ".route", ".playerspot", ".mad", ".youdied", ".lv", ".flag", ".hint", ".pack",
+    "roomrando", "no_chest", "hub_shop_cost", "hub_shop_count", "allow_gifting",
+    ".tmp",
+)
+
+
+def is_exchange_file(filename: str) -> bool:
+    """Return True if filename is an ephemeral client-game exchange file, not a player save."""
+    lower = filename.lower()
+    return lower in _EXCHANGE_EXACT_FILES or lower.endswith(_EXCHANGE_SUFFIXES)
 
 
 def patch_info() -> dict:
@@ -279,20 +303,244 @@ def launch_patched_game(
     return False, f"Automatic launch is not supported on {sys_name}. Start {exe_path} manually."
 
 
-def atomic_write_text(path: str, content: str) -> None:
+def atomic_write_text(path: str, content: str, retries: int = 3) -> None:
     """Write text atomically so the game never reads a half-written exchange file."""
-    tmp_path = f"{path}.tmp"
-    with open(tmp_path, "w", encoding="utf-8") as f:
-        f.write(content)
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp_path = f"{path}.{os.getpid()}.{uuid.uuid4().hex[:8]}.tmp"
     try:
-        os.replace(tmp_path, path)
-    except PermissionError:
-        with open(path, "w", encoding="utf-8") as f:
+        with open(tmp_path, "w", encoding="utf-8") as f:
             f.write(content)
+            f.flush()
+        for attempt in range(max(1, retries)):
+            try:
+                os.replace(tmp_path, path)
+                return
+            except PermissionError:
+                if attempt + 1 < retries:
+                    time.sleep(0.01 * (attempt + 1))
+                else:
+                    with open(path, "w", encoding="utf-8") as f:
+                        f.write(content)
+                        f.flush()
+                    return
+    finally:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+
+
+def safe_append_lines(path: str, lines: typing.Iterable[str], retries: int = 3) -> None:
+    """Append lines with brief retry on transient Windows file-lock errors."""
+    payload = "".join(lines)
+    if not payload:
+        return
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    for attempt in range(max(1, retries)):
         try:
-            os.remove(tmp_path)
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(payload)
+                f.flush()
+            return
         except OSError:
-            pass
+            if attempt + 1 >= retries:
+                raise
+            time.sleep(0.01 * (attempt + 1))
+
+
+def _sanitize_slug(raw: str, fallback: str = "player", max_len: int = 24) -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9_-]+", "_", (raw or "").strip()).strip("_-")
+    if not cleaned:
+        return fallback
+    return cleaned[:max_len]
+
+
+def make_profile_id(seed_name: str, team: int, slot: int, slot_name: str = "") -> str:
+    """Build a deterministic, filesystem-safe save profile ID for a seed and slot."""
+    slug = _sanitize_slug(slot_name, fallback="player")
+    seed_hash = hashlib.sha256(str(seed_name).encode("utf-8")).hexdigest()[:12]
+    return f"{slug}_t{team}_s{slot}_{seed_hash}"
+
+
+def list_save_files(save_folder: str) -> List[str]:
+    """Return sorted basenames of non-exchange player save files in save_folder."""
+    if not save_folder or not os.path.isdir(save_folder):
+        return []
+    result: List[str] = []
+    try:
+        entries = list(os.scandir(save_folder))
+    except OSError:
+        return []
+    for entry in entries:
+        if entry.is_file() and not is_exchange_file(entry.name):
+            result.append(entry.name)
+    result.sort()
+    return result
+
+
+def read_active_profile(save_folder: str) -> Optional[dict]:
+    """Read active profile metadata from _ap_profiles/active.json, if present."""
+    active_path = os.path.join(save_folder, PROFILES_DIR_NAME, ACTIVE_PROFILE_FILE)
+    if not os.path.isfile(active_path):
+        return None
+    try:
+        with open(active_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else None
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def backup_save_files(save_folder: str, label: str = "manual") -> Optional[str]:
+    """Copy current player save files into a timestamped backup folder under _ap_profiles/_backups."""
+    save_files = list_save_files(save_folder)
+    if not save_files:
+        return None
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    safe_label = _sanitize_slug(label, fallback="backup", max_len=32)
+    backups_root = os.path.join(save_folder, PROFILES_DIR_NAME, BACKUPS_DIR_NAME)
+    backup_dir = os.path.join(backups_root, f"{stamp}_{safe_label}")
+    if os.path.exists(backup_dir):
+        backup_dir = f"{backup_dir}_{uuid.uuid4().hex[:6]}"
+    os.makedirs(backup_dir, exist_ok=True)
+    for filename in save_files:
+        shutil.copy2(os.path.join(save_folder, filename), os.path.join(backup_dir, filename))
+    return backup_dir
+
+
+def snapshot_active_profile(save_folder: str, profile_id: Optional[str] = None) -> int:
+    """Snapshot current player save files into their profile archive directory."""
+    if not save_folder or not os.path.isdir(save_folder):
+        return 0
+    if not profile_id:
+        active = read_active_profile(save_folder)
+        profile_id = active.get("profile_id") if active else None
+    if not profile_id:
+        return 0
+    profile_dir = os.path.join(save_folder, PROFILES_DIR_NAME, profile_id)
+    os.makedirs(profile_dir, exist_ok=True)
+    current_files = list_save_files(save_folder)
+    current_set = set(current_files)
+    for filename in current_files:
+        shutil.copy2(os.path.join(save_folder, filename), os.path.join(profile_dir, filename))
+    # Remove files that no longer exist in the active save (except meta.json).
+    try:
+        for entry in os.scandir(profile_dir):
+            if entry.is_file() and entry.name != PROFILE_META_FILE and entry.name not in current_set:
+                try:
+                    os.remove(entry.path)
+                except OSError:
+                    pass
+    except OSError:
+        pass
+    return len(current_files)
+
+
+def switch_save_profile(
+    save_folder: str,
+    seed_name: str,
+    team: int,
+    slot: int,
+    slot_name: str = "",
+) -> Tuple[str, str, Optional[str]]:
+    """Switch active player saves in save_folder to the profile for (seed_name, team, slot).
+
+    Returns (profile_id, status, backup_path) where status is one of:
+    'unchanged', 'restored', 'created'.
+    """
+    os.makedirs(save_folder, exist_ok=True)
+    profiles_root = os.path.join(save_folder, PROFILES_DIR_NAME)
+    os.makedirs(profiles_root, exist_ok=True)
+
+    target_id = make_profile_id(seed_name, team, slot, slot_name)
+    active = read_active_profile(save_folder)
+    active_id = active.get("profile_id") if active else None
+    meta = {
+        "profile_id": target_id,
+        "seed_name": str(seed_name),
+        "slot_name": slot_name,
+        "team": team,
+        "slot": slot,
+        "updated_at": time.time(),
+    }
+    target_dir = os.path.join(profiles_root, target_id)
+    active_path = os.path.join(profiles_root, ACTIVE_PROFILE_FILE)
+
+    if active_id == target_id:
+        os.makedirs(target_dir, exist_ok=True)
+        atomic_write_text(os.path.join(target_dir, PROFILE_META_FILE), json.dumps(meta, indent=2) + "\n")
+        atomic_write_text(active_path, json.dumps(meta, indent=2) + "\n")
+        return target_id, "unchanged", None
+
+    backup_path: Optional[str] = None
+    current_files = list_save_files(save_folder)
+    if current_files:
+        if active_id:
+            snapshot_active_profile(save_folder, active_id)
+        else:
+            backup_path = backup_save_files(save_folder, label="untracked")
+        for filename in current_files:
+            try:
+                os.remove(os.path.join(save_folder, filename))
+            except OSError as error:
+                logger.warning(f"Could not move previous save file {filename}: {error}")
+
+    restored = False
+    if os.path.isdir(target_dir):
+        for entry in os.scandir(target_dir):
+            if entry.is_file() and entry.name != PROFILE_META_FILE:
+                shutil.copy2(entry.path, os.path.join(save_folder, entry.name))
+                restored = True
+    else:
+        os.makedirs(target_dir, exist_ok=True)
+
+    atomic_write_text(os.path.join(target_dir, PROFILE_META_FILE), json.dumps(meta, indent=2) + "\n")
+    atomic_write_text(active_path, json.dumps(meta, indent=2) + "\n")
+    return target_id, ("restored" if restored else "created"), backup_path
+
+
+def list_save_profiles(save_folder: str) -> List[dict]:
+    """List stored save profiles in save_folder/_ap_profiles."""
+    profiles_root = os.path.join(save_folder, PROFILES_DIR_NAME)
+    if not os.path.isdir(profiles_root):
+        return []
+    active = read_active_profile(save_folder)
+    active_id = active.get("profile_id") if active else None
+    profiles: List[dict] = []
+    for entry in sorted(os.scandir(profiles_root), key=lambda e: e.name):
+        if not entry.is_dir() or entry.name == BACKUPS_DIR_NAME:
+            continue
+        meta_path = os.path.join(entry.path, PROFILE_META_FILE)
+        meta: dict = {}
+        if os.path.isfile(meta_path):
+            try:
+                with open(meta_path, "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    meta = loaded
+            except (OSError, json.JSONDecodeError):
+                pass
+        if entry.name == active_id:
+            file_count = len(list_save_files(save_folder))
+        else:
+            file_count = sum(
+                1 for f in os.scandir(entry.path) if f.is_file() and f.name != PROFILE_META_FILE
+            )
+        profiles.append({
+            "profile_id": entry.name,
+            "seed_name": meta.get("seed_name", ""),
+            "slot_name": meta.get("slot_name", ""),
+            "team": meta.get("team"),
+            "slot": meta.get("slot"),
+            "active": entry.name == active_id,
+            "file_count": file_count,
+        })
+    return profiles
 
 
 def check_patched_game(game_dir: Optional[str] = None) -> None:
@@ -932,8 +1180,7 @@ async def pick_gift_recipient(ctx, gift: str):
         "IsRefund": False
     }
     if chosen_slot == ctx.slot:
-        with open(os.path.join(ctx.save_game_folder, "fail.gift"), "a", encoding="utf-8") as f:
-            f.write(item_id + "\n")
+        safe_append_lines(os.path.join(ctx.save_game_folder, "fail.gift"), [item_id + "\n"])
     else:
         await update_object(ctx, f"Giftbox;{ctx.team};{chosen_slot}", {
             item_uuid: item,
@@ -967,8 +1214,7 @@ async def pop_gift(ctx):
                 if diff < closeness:
                     closeness = diff
                     item_to_write = item
-        with open(os.path.join(ctx.save_game_folder, "add.gift"), "a", encoding="utf-8") as f:
-            f.write(str(item_to_write) + "\n")
+        safe_append_lines(os.path.join(ctx.save_game_folder, "add.gift"), [str(item_to_write) + "\n"])
 
 
 async def update_object(ctx, key: str, value: typing.Dict):
@@ -1008,8 +1254,10 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
         self.ctx.enable_gifting = self.ctx.gifting
         self.output(f"Gifting set to {self.ctx.gifting}")
         if self.ctx.save_game_folder and os.path.isdir(self.ctx.save_game_folder):
-            with open(os.path.join(self.ctx.save_game_folder, "allow_gifting"), "w", encoding="utf-8") as f:
-                f.write(str(self.ctx.gifting))
+            atomic_write_text(
+                os.path.join(self.ctx.save_game_folder, "allow_gifting"),
+                str(self.ctx.gifting),
+            )
         async_start(update_object(
             self.ctx,
             f"Giftboxes;{self.ctx.team}",
@@ -1105,6 +1353,43 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
             else:
                 self.output(f"Deathlink disabled.")
 
+    def _cmd_profiles(self):
+        """List stored per-seed save profiles in the save folder."""
+        if not isinstance(self.ctx, UndertaleContext):
+            return
+        folder = self.ctx.save_game_folder
+        profiles = list_save_profiles(folder)
+        if not profiles:
+            self.output(f"No save profiles stored in {folder} yet.")
+            return
+        self.output(f"Save profiles in {folder} (isolation={'on' if self.ctx.save_isolation else 'off'}):")
+        for prof in profiles:
+            marker = "*" if prof["active"] else " "
+            slot_label = prof["slot_name"] or f"slot {prof['slot']}"
+            seed_label = prof["seed_name"] or "unknown seed"
+            self.output(
+                f" {marker} {prof['profile_id']}  ({slot_label}, seed {seed_label}, {prof['file_count']} files)"
+            )
+
+    @mark_raw
+    def _cmd_backup_save(self, label: typing.Optional[str] = ""):
+        """Back up current UNDERTALEAP save files to _ap_profiles/_backups."""
+        if not isinstance(self.ctx, UndertaleContext):
+            return
+        backup_dir = backup_save_files(self.ctx.save_game_folder, label=label or "manual")
+        if backup_dir:
+            self.output(f"Backed up current save files to {backup_dir}")
+        else:
+            self.output(f"No player save files found in {self.ctx.save_game_folder} to back up.")
+
+    def _cmd_save_isolation(self):
+        """Toggle automatic per-seed save profile switching."""
+        if not isinstance(self.ctx, UndertaleContext):
+            return
+        self.ctx.save_isolation = not self.ctx.save_isolation
+        state = "enabled" if self.ctx.save_isolation else "disabled"
+        self.output(f"Per-seed save isolation {state}.")
+
 
 class UndertaleContext(CommonContext):
     tags = {"AP", "Online"}
@@ -1155,6 +1440,8 @@ class UndertaleContext(CommonContext):
         self.other_undertale_status: Dict[int, dict] = {}
         # self.save_game_folder: files go in this path to pass data between us and the actual game
         self.save_game_folder, self.save_folder_detected = detect_save_game_folder()
+        self.save_isolation: bool = True
+        self.active_profile_id: Optional[str] = None
 
     def patch_game(self, game_dir: Optional[str] = None) -> bool:
         target_dir = game_dir or patched_game_dir()
@@ -1196,6 +1483,13 @@ class UndertaleContext(CommonContext):
         await self.get_username()
         await self.send_connect()
 
+    def _snapshot_save_profile(self):
+        if self.save_isolation and self.active_profile_id and self.save_game_folder:
+            try:
+                snapshot_active_profile(self.save_game_folder, self.active_profile_id)
+            except OSError as error:
+                logger.warning(f"Could not snapshot save profile {self.active_profile_id}: {error}")
+
     def clear_undertale_files(self):
         path = self.save_game_folder
         self.finished_game = False
@@ -1205,17 +1499,6 @@ class UndertaleContext(CommonContext):
         self.other_undertale_status = {}
         if not path or not os.path.isdir(path):
             return
-        exact_files = {
-            "total_pieces", "proc_spell_data.spell", "add.gift", "remove.gift", "fail.gift",
-            "doorlock.locked", "team_players", "doorcheck.doorspot", "check.spot", "scout",
-            "entrance_rando.dest", "roomrando.enabled", "spots.mine", "kills.amount",
-        }
-        suffixes = (
-            "only_tem", "disconnected", "connected", ".item", "items.itsem", ".victory",
-            ".route", ".playerspot", ".mad", ".youdied", ".lv", ".flag", ".hint", ".pack",
-            "roomrando", "no_chest", "hub_shop_cost", "hub_shop_count", "allow_gifting",
-            "items.itsem.tmp", "doorlock.locked.tmp", ".playerspot.tmp",
-        )
         try:
             entries = list(os.scandir(path))
         except OSError as error:
@@ -1224,7 +1507,7 @@ class UndertaleContext(CommonContext):
         for entry in entries:
             if not entry.is_file():
                 continue
-            if entry.name in exact_files or entry.name.endswith(suffixes):
+            if is_exchange_file(entry.name):
                 try:
                     os.remove(entry.path)
                 except OSError as error:
@@ -1242,18 +1525,20 @@ class UndertaleContext(CommonContext):
         await super().connect(address)
 
     async def disconnect(self, allow_autoreconnect: bool = False):
+        self._snapshot_save_profile()
         self.clear_undertale_files()
         await super().disconnect(allow_autoreconnect)
 
     async def connection_closed(self):
+        self._snapshot_save_profile()
         self.clear_undertale_files()
         if self.save_game_folder:
             os.makedirs(self.save_game_folder, exist_ok=True)
-            with open(os.path.join(self.save_game_folder, "disconnected"), "w", encoding="utf-8"):
-                pass
+            atomic_write_text(os.path.join(self.save_game_folder, "disconnected"), "")
         await super().connection_closed()
 
     async def shutdown(self):
+        self._snapshot_save_profile()
         self.clear_undertale_files()
         await super().shutdown()
 
@@ -1373,11 +1658,28 @@ def write_received_items(ctx: UndertaleContext) -> None:
 async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
     if cmd == "Connected":
         os.makedirs(ctx.save_game_folder, exist_ok=True)
+        seed_name = getattr(ctx, "seed_name", None)
+        if ctx.save_isolation and seed_name and ctx.slot is not None:
+            slot_name = ctx.player_names.get(ctx.slot, "") if isinstance(ctx.player_names, dict) else ""
+            profile_id, status, backup_path = switch_save_profile(
+                ctx.save_game_folder,
+                str(seed_name),
+                ctx.team or 0,
+                ctx.slot,
+                slot_name,
+            )
+            ctx.active_profile_id = profile_id
+            if backup_path:
+                logger.info(f"Backed up previous untracked save to {backup_path}.")
+            if status == "restored":
+                logger.info(f"Restored save profile {profile_id}.")
+            elif status == "created":
+                logger.info(f"Started new save profile {profile_id}.")
+
         slot_data = args["slot_data"]
         ctx.route = slot_data["route_required"]
         ctx.pieces_needed = slot_data["key_pieces"]
-        with open(os.path.join(ctx.save_game_folder, "total_pieces"), "w", encoding="utf-8") as f:
-            f.write(str(ctx.pieces_needed))
+        atomic_write_text(os.path.join(ctx.save_game_folder, "total_pieces"), str(ctx.pieces_needed))
         ctx.kill_pack_size = slot_data["kill_sanity_pack_size"]
         ctx.spare_pack_size = slot_data["spare_sanity_pack_size"]
         ctx.spare_max = slot_data["spare_sanity_max"]
@@ -1400,84 +1702,85 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         if any(info.game == ctx.game and slot != ctx.slot for slot, info in ctx.slot_info.items()):
             ctx.set_notify(UNDERTALE_ROOM_STATUS_KEY)
         if slot_data["only_flakes"]:
-            open(os.path.join(ctx.save_game_folder, "genonochest.flag"), "w").close()
+            atomic_write_text(os.path.join(ctx.save_game_folder, "genonochest.flag"), "")
         if slot_data["spare_sanity"] not in ("off", False, None, 0):
-            open(os.path.join(ctx.save_game_folder, "spare_sanity.flag"), "w").close()
+            atomic_write_text(os.path.join(ctx.save_game_folder, "spare_sanity.flag"), "")
         if slot_data["key_hunt"]:
-            open(os.path.join(ctx.save_game_folder, "key_hunt.flag"), "w").close()
+            atomic_write_text(os.path.join(ctx.save_game_folder, "key_hunt.flag"), "")
         if slot_data["kill_sanity"] not in ("off", False, None, 0):
-            open(os.path.join(ctx.save_game_folder, "kill_sanity.flag"), "w").close()
+            atomic_write_text(os.path.join(ctx.save_game_folder, "kill_sanity.flag"), "")
         if slot_data.get("entrance_rando") and slot_data.get("Entrance Rando"):
             ctx.entrances = slot_data["Entrance Rando"]
-            open(os.path.join(ctx.save_game_folder, "roomrando.enabled"), "w").close()
-            with open(os.path.join(ctx.save_game_folder, "entrance_rando.dest"), "w", encoding="utf-8") as f:
-                for item in ctx.entrances:
-                    f.write(f"{item[0]}\n{item[1]}\n")
+            atomic_write_text(os.path.join(ctx.save_game_folder, "roomrando.enabled"), "")
+            atomic_write_text(
+                os.path.join(ctx.save_game_folder, "entrance_rando.dest"),
+                "".join(f"{item[0]}\n{item[1]}\n" for item in ctx.entrances),
+            )
         ctx.enable_gifting = bool(slot_data.get("gifting", False))
 
         if not slot_data["key_hunt"]:
             ctx.pieces_needed = 0
         if slot_data["rando_love"]:
-            open(os.path.join(ctx.save_game_folder, "loverando.lv"), "w").close()
+            atomic_write_text(os.path.join(ctx.save_game_folder, "loverando.lv"), "")
         if slot_data["only_flakes"]:
-            open(os.path.join(ctx.save_game_folder, "only_tem"), "w").close()
-        with open(os.path.join(ctx.save_game_folder, "allow_gifting"), "w", encoding="utf-8") as f:
-            f.write(str(ctx.enable_gifting))
-        with open(os.path.join(ctx.save_game_folder, "hub_shop_cost"), "w", encoding="utf-8") as f:
-            f.write(str(slot_data["hub_shop_cost"]))
+            atomic_write_text(os.path.join(ctx.save_game_folder, "only_tem"), "")
+        atomic_write_text(os.path.join(ctx.save_game_folder, "allow_gifting"), str(ctx.enable_gifting))
+        atomic_write_text(
+            os.path.join(ctx.save_game_folder, "hub_shop_cost"),
+            str(slot_data["hub_shop_cost"]),
+        )
         all_locs = ctx.server_locations
         counter = 1
         while counter in all_locs:
             counter += 1
         counter -= 1
-        with open(os.path.join(ctx.save_game_folder, "hub_shop_count"), "w", encoding="utf-8") as f:
-            f.write(str(counter))
+        atomic_write_text(os.path.join(ctx.save_game_folder, "hub_shop_count"), str(counter))
         if slot_data["rando_stats"]:
-            open(os.path.join(ctx.save_game_folder, "statrando.lv"), "w").close()
+            atomic_write_text(os.path.join(ctx.save_game_folder, "statrando.lv"), "")
         if not slot_data["bonus_locations"]:
-            open(os.path.join(ctx.save_game_folder, "no_chest"), "w").close()
-        open(os.path.join(ctx.save_game_folder, f"{ctx.route}.route"), "w").close()
-        with open(os.path.join(ctx.save_game_folder, "kill_size.pack"), "w", encoding="utf-8") as f:
-            f.write(f"{ctx.kill_pack_size}\n")
-        with open(os.path.join(ctx.save_game_folder, "spare_size.pack"), "w", encoding="utf-8") as f:
-            f.write(f"{ctx.spare_pack_size}\n")
-        with open(os.path.join(ctx.save_game_folder, "spare_max.pack"), "w", encoding="utf-8") as f:
-            f.write(f"{ctx.spare_max}\n")
-        with open(os.path.join(ctx.save_game_folder, "check.spot"), "a", encoding="utf-8") as f:
-            for ss in set(args["checked_locations"]):
-                f.write(f"{ss - 12000}\n")
+            atomic_write_text(os.path.join(ctx.save_game_folder, "no_chest"), "")
+        atomic_write_text(os.path.join(ctx.save_game_folder, f"{ctx.route}.route"), "")
+        atomic_write_text(os.path.join(ctx.save_game_folder, "kill_size.pack"), f"{ctx.kill_pack_size}\n")
+        atomic_write_text(os.path.join(ctx.save_game_folder, "spare_size.pack"), f"{ctx.spare_pack_size}\n")
+        atomic_write_text(os.path.join(ctx.save_game_folder, "spare_max.pack"), f"{ctx.spare_max}\n")
+        safe_append_lines(
+            os.path.join(ctx.save_game_folder, "check.spot"),
+            [f"{ss - 12000}\n" for ss in sorted(set(args["checked_locations"]))],
+        )
         gift_recipients = [
             name for slot, name in ctx.player_names.items()
             if slot != 0 and slot != ctx.slot and name != "Archipelago"
         ]
-        with open(os.path.join(ctx.save_game_folder, "team_players"), "w", encoding="utf-8") as f:
-            f.write(f"{len(gift_recipients)}\n")
-            for name in gift_recipients:
-                f.write(f"{name}\n")
-        with open(os.path.join(ctx.save_game_folder, "kills.amount"), "w", encoding="utf-8") as f:
-            f.write(f"{slot_data.get('ruins_kill_count', 20)}\n")
-            f.write(f"{slot_data.get('snowdin_kill_count', 16)}\n")
-            f.write(f"{slot_data.get('waterfall_kill_count', 18)}\n")
-            f.write(f"{slot_data.get('hotland_kill_count', 40)}\n")
+        atomic_write_text(
+            os.path.join(ctx.save_game_folder, "team_players"),
+            f"{len(gift_recipients)}\n" + "".join(f"{name}\n" for name in gift_recipients),
+        )
+        atomic_write_text(
+            os.path.join(ctx.save_game_folder, "kills.amount"),
+            f"{slot_data.get('ruins_kill_count', 20)}\n"
+            f"{slot_data.get('snowdin_kill_count', 16)}\n"
+            f"{slot_data.get('waterfall_kill_count', 18)}\n"
+            f"{slot_data.get('hotland_kill_count', 40)}\n",
+        )
         spell_data = slot_data.get("Procedural_Spells", [])
-        with open(os.path.join(ctx.save_game_folder, "proc_spell_data.spell"), "w", encoding="utf-8") as f:
-            for temp_i, spl in enumerate(spell_data, start=1):
-                f.write(f"Proc Spell {temp_i}\n")
-                for idx in range(28):
-                    val = round(spl[idx]) if idx == 3 else spl[idx]
-                    f.write(f"{val}\n")
+        spell_lines: List[str] = []
+        for temp_i, spl in enumerate(spell_data, start=1):
+            spell_lines.append(f"Proc Spell {temp_i}\n")
+            for idx in range(28):
+                val = round(spl[idx]) if idx == 3 else spl[idx]
+                spell_lines.append(f"{val}\n")
+        atomic_write_text(os.path.join(ctx.save_game_folder, "proc_spell_data.spell"), "".join(spell_lines))
         ctx.giftbox_key = f"Giftbox;{ctx.team};{ctx.slot}"
         ctx.motherbox_key = f"Giftboxes;{ctx.team}"
         await initialize_giftboxes(ctx, ctx.giftbox_key, ctx.motherbox_key, ctx.enable_gifting)
         ctx.initialize_gifting = True
-        open(os.path.join(ctx.save_game_folder, "connected"), "w").close()
+        atomic_write_text(os.path.join(ctx.save_game_folder, "connected"), "")
     elif cmd == "LocationInfo":
         for loc in args["locations"]:
             net_item = NetworkItem(*loc)
             filename = f"{net_item.location - 12000}.hint"
             item_name = str(ctx.item_names.lookup_in_slot(net_item.item, net_item.player))[:20]
-            with open(os.path.join(ctx.save_game_folder, filename), "w", encoding="utf-8") as f:
-                f.write(item_name)
+            atomic_write_text(os.path.join(ctx.save_game_folder, filename), item_name)
     elif cmd == "Retrieved":
         for route_name in ("neutral", "genocide", "pacifist"):
             key = f"{ctx.slot} RoutesDone {route_name}"
@@ -1507,9 +1810,10 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         ctx.watcher_event.set()
     elif cmd == "RoomUpdate":
         if "checked_locations" in args:
-            with open(os.path.join(ctx.save_game_folder, "check.spot"), "a", encoding="utf-8") as f:
-                for ss in set(args["checked_locations"]):
-                    f.write(f"{ss - 12000}\n")
+            safe_append_lines(
+                os.path.join(ctx.save_game_folder, "check.spot"),
+                [f"{ss - 12000}\n" for ss in sorted(set(args["checked_locations"]))],
+            )
     elif cmd == "Bounced":
         data = args.get("data", {})
         if isinstance(data, dict) and "x" in data and "room" in data:
@@ -1622,7 +1926,7 @@ async def game_watcher(ctx: UndertaleContext):
             ctx.got_deathlink = False
             if path:
                 os.makedirs(path, exist_ok=True)
-                open(os.path.join(path, "welcometothedead.youdied"), "w").close()
+                atomic_write_text(os.path.join(path, "welcometothedead.youdied"), "")
 
         if not connected or not path or not os.path.isdir(path):
             await asyncio.sleep(0.1)

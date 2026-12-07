@@ -76,9 +76,11 @@ class _DummyContext(uc.UndertaleContext):
         self.sent_msgs: list[list[dict]] = []
         self.notified_keys: list[tuple[str, ...]] = []
         self.checked_calls: list[set[int]] = []
+        self.deaths_sent: int = 0
         self.server = _FakeServer()
         self.slot = 1
         self.team = 0
+        self.seed_name = "seed-default-001"
         self.slot_info = {1: types.SimpleNamespace(game="Undertale Beta")}
         self.player_names = {1: "Player1"}
         self.item_names = _FakeItemNames({1001: "Door Unlock - Ruins <-> Snowdin"})
@@ -86,6 +88,7 @@ class _DummyContext(uc.UndertaleContext):
         self.missing_locations = {12001, 12002, 12003}
         self.checked_locations = set()
         self.locations_checked = set()
+        self.stored_data = {}
 
     async def send_msgs(self, msgs):
         self.sent_msgs.append(list(msgs))
@@ -94,7 +97,13 @@ class _DummyContext(uc.UndertaleContext):
         self.notified_keys.append(keys)
 
     async def update_death_link(self, death_link: bool):
-        pass
+        if death_link:
+            self.tags.add("DeathLink")
+        else:
+            self.tags.discard("DeathLink")
+
+    async def send_death(self, death_text: str = ""):
+        self.deaths_sent += 1
 
     async def check_locations(self, locations):
         new_locs = set(locations) & self.missing_locations
@@ -364,6 +373,296 @@ class ClientProtocolAndWatcherTests(unittest.TestCase):
             bounces = [m for batch in ctx.sent_msgs for m in batch if m.get("cmd") == "Bounce"]
             self.assertEqual(len(bounces), 1)
             self.assertEqual(bounces[0]["slots"], [2])
+
+
+def _minimal_slot_data() -> dict:
+    return {
+        "route_required": "neutral",
+        "key_pieces": 0,
+        "kill_sanity_pack_size": 5,
+        "spare_sanity_pack_size": 2,
+        "spare_sanity_max": 10,
+        "temy_include": False,
+        "Locked Doors": [],
+        "only_flakes": False,
+        "spare_sanity": "off",
+        "key_hunt": False,
+        "kill_sanity": "off",
+        "entrance_rando": False,
+        "gifting": False,
+        "rando_love": False,
+        "hub_shop_cost": 50,
+        "rando_stats": False,
+        "bonus_locations": True,
+        "Procedural_Spells": [],
+    }
+
+
+class AtomicIpcTests(unittest.TestCase):
+    def test_atomic_write_retries_on_transient_permission_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "items.itsem"
+            real_replace = os.replace
+            attempts = {"count": 0}
+
+            def flaky_replace(src, dst):
+                attempts["count"] += 1
+                if attempts["count"] == 1:
+                    raise PermissionError("locked by game")
+                return real_replace(src, dst)
+
+            with mock.patch.object(uc.os, "replace", side_effect=flaky_replace):
+                uc.atomic_write_text(str(target), "hello\n", retries=3)
+
+            self.assertEqual(attempts["count"], 2)
+            self.assertEqual(target.read_text(encoding="utf-8"), "hello\n")
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["items.itsem"])
+
+    def test_atomic_write_falls_back_and_cleans_temp_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "total_pieces"
+            with mock.patch.object(uc.os, "replace", side_effect=PermissionError("always locked")):
+                uc.atomic_write_text(str(target), "5", retries=2)
+
+            self.assertEqual(target.read_text(encoding="utf-8"), "5")
+            self.assertEqual([p.name for p in Path(tmp).iterdir()], ["total_pieces"])
+
+    def test_safe_append_lines_retries_on_oserror(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "check.spot"
+            real_open = open
+            attempts = {"count": 0}
+
+            def flaky_open(file, mode="r", *args, **kwargs):
+                if str(file) == str(target) and "a" in mode:
+                    attempts["count"] += 1
+                    if attempts["count"] == 1:
+                        raise PermissionError("locked")
+                return real_open(file, mode, *args, **kwargs)
+
+            with mock.patch("builtins.open", side_effect=flaky_open):
+                uc.safe_append_lines(str(target), ["1\n", "2\n"], retries=3)
+
+            self.assertEqual(attempts["count"], 2)
+            self.assertEqual(target.read_text(encoding="utf-8"), "1\n2\n")
+
+    def test_is_exchange_file_and_clear_preserves_saves_and_profiles(self):
+        self.assertTrue(uc.is_exchange_file("items.itsem"))
+        self.assertTrue(uc.is_exchange_file("WelcomeToTheDead.youDied"))
+        self.assertTrue(uc.is_exchange_file("total_pieces.123.abcd1234.tmp"))
+        self.assertFalse(uc.is_exchange_file("file0"))
+        self.assertFalse(uc.is_exchange_file("filefile0"))
+        self.assertFalse(uc.is_exchange_file("undertale0.ini"))
+        self.assertFalse(uc.is_exchange_file("system_information_962"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "file0").write_text("save-data", encoding="utf-8")
+            (root / "undertale0.ini").write_text("[General]", encoding="utf-8")
+            (root / "items.itsem").write_text("12001plr1.item\n", encoding="utf-8")
+            (root / "connected.999.tmp").write_text("", encoding="utf-8")
+            (root / uc.PROFILES_DIR_NAME).mkdir()
+            (root / uc.PROFILES_DIR_NAME / "active.json").write_text("{}", encoding="utf-8")
+
+            ctx = _DummyContext(tmp)
+            ctx.clear_undertale_files()
+
+            self.assertTrue((root / "file0").is_file())
+            self.assertTrue((root / "undertale0.ini").is_file())
+            self.assertTrue((root / uc.PROFILES_DIR_NAME / "active.json").is_file())
+            self.assertFalse((root / "items.itsem").exists())
+            self.assertFalse((root / "connected.999.tmp").exists())
+
+
+class SaveIsolationTests(unittest.TestCase):
+    def test_switch_backs_up_untracked_saves_and_isolates_seeds(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Pre-existing untracked save before save isolation was enabled.
+            (root / "file0").write_text("legacy-save", encoding="utf-8")
+            (root / "undertale0.ini").write_text("legacy-ini", encoding="utf-8")
+
+            # Connect to Seed A -> legacy save is backed up, Seed A starts clean.
+            pid_a, status_a, backup_path = uc.switch_save_profile(tmp, "SEED-AAA", 0, 1, "Frisk")
+            self.assertEqual(status_a, "created")
+            self.assertIsNotNone(backup_path)
+            self.assertTrue((Path(backup_path) / "file0").is_file())
+            self.assertEqual((Path(backup_path) / "file0").read_text(encoding="utf-8"), "legacy-save")
+            self.assertEqual(uc.list_save_files(tmp), [])
+
+            # Player plays Seed A and creates save files.
+            (root / "file0").write_text("seed-a-progress", encoding="utf-8")
+            (root / "undertale0.ini").write_text("seed-a-ini", encoding="utf-8")
+
+            # Reconnecting to Seed A keeps active save untouched.
+            pid_a2, status_a2, backup2 = uc.switch_save_profile(tmp, "SEED-AAA", 0, 1, "Frisk")
+            self.assertEqual(pid_a2, pid_a)
+            self.assertEqual(status_a2, "unchanged")
+            self.assertIsNone(backup2)
+            self.assertEqual((root / "file0").read_text(encoding="utf-8"), "seed-a-progress")
+
+            # Switch to Seed B -> Seed A archived, Seed B starts clean.
+            pid_b, status_b, backup_b = uc.switch_save_profile(tmp, "SEED-BBB", 0, 1, "Frisk")
+            self.assertNotEqual(pid_a, pid_b)
+            self.assertEqual(status_b, "created")
+            self.assertIsNone(backup_b)
+            self.assertEqual(uc.list_save_files(tmp), [])
+            (root / "file0").write_text("seed-b-progress", encoding="utf-8")
+
+            # Switch back to Seed A -> Seed A restored, Seed B archived.
+            pid_a3, status_a3, _ = uc.switch_save_profile(tmp, "SEED-AAA", 0, 1, "Frisk")
+            self.assertEqual(pid_a3, pid_a)
+            self.assertEqual(status_a3, "restored")
+            self.assertEqual((root / "file0").read_text(encoding="utf-8"), "seed-a-progress")
+            self.assertEqual((root / "undertale0.ini").read_text(encoding="utf-8"), "seed-a-ini")
+
+            profiles = uc.list_save_profiles(tmp)
+            self.assertEqual(len(profiles), 2)
+            by_id = {p["profile_id"]: p for p in profiles}
+            self.assertTrue(by_id[pid_a]["active"])
+            self.assertEqual(by_id[pid_a]["file_count"], 2)
+            self.assertFalse(by_id[pid_b]["active"])
+            self.assertEqual(by_id[pid_b]["file_count"], 1)
+
+    def test_connected_and_commands_manage_profiles_and_backups(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            ctx.seed_name = "SEED-ONE"
+            ctx.player_names = {1: "Chara"}
+            proc = uc.UndertaleCommandProcessor(ctx)
+            out: list[str] = []
+            proc.output = out.append  # type: ignore[method-assign]
+
+            asyncio.run(uc.process_undertale_cmd(ctx, "Connected", {
+                "slot_data": _minimal_slot_data(),
+                "checked_locations": [],
+            }))
+            first_pid = ctx.active_profile_id
+            self.assertIsNotNone(first_pid)
+
+            (root / "file0").write_text("chara-run-1", encoding="utf-8")
+            proc._cmd_backup_save("before_sans")
+            self.assertTrue(any("Backed up current save files" in line for line in out))
+
+            out.clear()
+            proc._cmd_profiles()
+            self.assertTrue(any(first_pid in line and "*" in line for line in out))
+
+            # Disabling save isolation leaves saves alone when switching seeds.
+            proc._cmd_save_isolation()
+            self.assertFalse(ctx.save_isolation)
+            ctx.seed_name = "SEED-TWO"
+            asyncio.run(uc.process_undertale_cmd(ctx, "Connected", {
+                "slot_data": _minimal_slot_data(),
+                "checked_locations": [],
+            }))
+            self.assertEqual((root / "file0").read_text(encoding="utf-8"), "chara-run-1")
+
+
+class ResyncDeathLinkGiftingTests(unittest.TestCase):
+    def test_resync_and_deathlink_and_scout_in_game_watcher(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            ctx.route = "neutral"
+            ctx.locations_checked = {12001}
+            proc = uc.UndertaleCommandProcessor(ctx)
+            out: list[str] = []
+            proc.output = out.append  # type: ignore[method-assign]
+
+            proc._cmd_resync()
+            self.assertTrue(ctx.syncing)
+            proc._cmd_deathlink()
+            self.assertTrue(ctx.deathlink_status)
+
+            # Simulate incoming deathlink, outgoing death file, and scout request.
+            ctx.on_deathlink({"source": "OtherPlayer", "time": time.time()})
+            (root / "dontbemad.mad").write_text("", encoding="utf-8")
+            (root / "scout").write_text("1\n2\n", encoding="utf-8")
+
+            async def run_once():
+                task = asyncio.create_task(uc.game_watcher(ctx))
+                await asyncio.sleep(0.15)
+                ctx.exit_event.set()
+                await task
+
+            asyncio.run(run_once())
+
+            self.assertFalse(ctx.syncing)
+            self.assertTrue((root / "welcometothedead.youdied").is_file())
+            self.assertFalse((root / "dontbemad.mad").exists())
+            self.assertFalse((root / "scout").exists())
+            self.assertEqual(ctx.deaths_sent, 1)
+            cmds = [m["cmd"] for batch in ctx.sent_msgs for m in batch]
+            self.assertIn("Sync", cmds)
+            self.assertIn("LocationScouts", cmds)
+
+    def test_location_info_writes_truncated_hint_atomically(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.item_names = _FakeItemNames({99999: "A Very Long Progressive Item Name"})
+            asyncio.run(uc.process_undertale_cmd(ctx, "LocationInfo", {
+                "locations": [(99999, 12042, 1, 0)],
+            }))
+            hint_file = Path(tmp) / "42.hint"
+            self.assertTrue(hint_file.is_file())
+            self.assertEqual(hint_file.read_text(encoding="utf-8"), "A Very Long Progress")
+
+    def test_gifting_send_fail_and_pop_gift(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            ctx.player_names = {1: "Player1", 2: "Player2", 3: "Player3"}
+            ctx.giftbox_key = "Giftbox;0;1"
+            ctx.motherbox_key = "Giftboxes;0"
+            ctx.stored_data[ctx.motherbox_key] = {
+                "2": {"IsOpen": True, "DesiredTraits": ["Heal"], "AcceptsAnyGift": False},
+                "3": {"IsOpen": False, "DesiredTraits": ["Heal"], "AcceptsAnyGift": True},
+            }
+
+            # Valid open recipient -> sends Set update to Player2's giftbox.
+            asyncio.run(uc.pick_gift_recipient(ctx, "11]:::[Player2"))
+            sent_keys = [m.get("key") for batch in ctx.sent_msgs for m in batch if m.get("cmd") == "Set"]
+            self.assertIn("Giftbox;0;2", sent_keys)
+            self.assertFalse((root / "fail.gift").exists())
+
+            # Closed recipient -> falls back to fail.gift.
+            asyncio.run(uc.pick_gift_recipient(ctx, "11]:::[Player3"))
+            self.assertEqual((root / "fail.gift").read_text(encoding="utf-8").splitlines(), ["11"])
+
+            # Pop trap, speed, and heal gifts into add.gift.
+            ctx.stored_data[ctx.giftbox_key] = {
+                "g1": {"Traits": [{"Trait": "Trap", "Quality": 1.0}]},
+                "g2": {"Traits": [{"Trait": "Speed", "Quality": 1.0}]},
+                "g3": {"Traits": [{"Trait": "Heal", "Quality": 4.5}]},
+            }
+            for _ in range(3):
+                asyncio.run(uc.pop_gift(ctx))
+            received = set((root / "add.gift").read_text(encoding="utf-8").splitlines())
+            self.assertEqual(received, {"trap", "41", "11"})
+
+    def test_all_routes_victory_sends_client_goal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            ctx.route = "all_routes"
+            ctx.completed_routes = {"neutral": 1, "pacifist": 1, "genocide": 0}
+            (root / "genocide.victory").write_text("", encoding="utf-8")
+
+            async def run_once():
+                task = asyncio.create_task(uc.game_watcher(ctx))
+                await asyncio.sleep(0.15)
+                ctx.exit_event.set()
+                await task
+
+            asyncio.run(run_once())
+
+            self.assertTrue(ctx.finished_game)
+            self.assertEqual(ctx.completed_routes["genocide"], 1)
+            status_updates = [m for batch in ctx.sent_msgs for m in batch if m.get("cmd") == "StatusUpdate"]
+            self.assertEqual(len(status_updates), 1)
+            self.assertEqual(status_updates[0]["status"], uc.ClientStatus.CLIENT_GOAL)
 
 
 if __name__ == "__main__":
