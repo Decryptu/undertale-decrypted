@@ -2,7 +2,7 @@
   "game": "Undertale Beta",
   "worldVersion": "2.0.0",
   "archipelago": "0.6.8",
-  "release": "0.1.0",
-  "apworld": "https://github.com/Decryptu/undertale-decrypted/releases/download/v0.1.0/undertale_beta.apworld",
-  "apworldSha256": "d658c9242570f986f3d712ab639d0fcca1aab6b01e512855c6564e5ac389b1fa"
+  "release": "0.2.0",
+  "apworld": "https://github.com/Decryptu/undertale-decrypted/releases/download/v0.2.0/undertale_beta.apworld",
+  "apworldSha256": "b8f962347656a5b163db6857d21b6e2e1b0804b8b24548d07dfd60feeb0dc2a8"
 }
