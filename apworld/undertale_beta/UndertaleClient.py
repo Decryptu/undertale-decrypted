@@ -1,9 +1,9 @@
 # Ported from jonloveslegos/Archipelago, worlds/undertale_beta/UndertaleClient.py
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
 # Changed: patch into Utils.user_path with hash checks; add /launch, /resync, /profiles, /backup_save,
-# and /save_isolation; detect Steam libraries and Linux Proton installs/saves; throttle multi_watcher
-# bounces and use check_locations; fix ReceivedItems rebuild, spare_sanity flag, and atomic client IPC;
-# add per-seed save profile isolation.
+# /save_isolation, and /notifications; detect Steam libraries and Linux Proton installs/saves; throttle
+# multi_watcher bounces and use check_locations; fix ReceivedItems rebuild, spare_sanity flag, and atomic
+# client IPC; add per-seed save profile isolation and in-game HUD notifications.
 from __future__ import annotations
 import os
 import re
@@ -41,10 +41,14 @@ BACKUPS_DIR_NAME = "_backups"
 ACTIVE_PROFILE_FILE = "active.json"
 PROFILE_META_FILE = "meta.json"
 
+NOTIFY_FILE_NAME = "ap_notify.msg"
+_VALID_NOTIFY_TAGS = frozenset({"prog", "useful", "trap", "send", "normal"})
+
 _EXCHANGE_EXACT_FILES = frozenset({
     "total_pieces", "proc_spell_data.spell", "add.gift", "remove.gift", "fail.gift",
     "doorlock.locked", "team_players", "doorcheck.doorspot", "check.spot", "scout",
     "entrance_rando.dest", "roomrando.enabled", "spots.mine", "kills.amount",
+    NOTIFY_FILE_NAME,
 })
 _EXCHANGE_SUFFIXES = (
     "only_tem", "disconnected", "connected", ".item", "items.itsem", ".victory",
@@ -1390,6 +1394,14 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
         state = "enabled" if self.ctx.save_isolation else "disabled"
         self.output(f"Per-seed save isolation {state}.")
 
+    def _cmd_notifications(self):
+        """Toggle in-game HUD item and check notifications."""
+        if not isinstance(self.ctx, UndertaleContext):
+            return
+        self.ctx.notifications_enabled = not self.ctx.notifications_enabled
+        state = "enabled" if self.ctx.notifications_enabled else "disabled"
+        self.output(f"In-game notifications {state}.")
+
 
 class UndertaleContext(CommonContext):
     tags = {"AP", "Online"}
@@ -1442,6 +1454,8 @@ class UndertaleContext(CommonContext):
         self.save_game_folder, self.save_folder_detected = detect_save_game_folder()
         self.save_isolation: bool = True
         self.active_profile_id: Optional[str] = None
+        self.notifications_enabled: bool = True
+        self.notified_item_count: Optional[int] = None
 
     def patch_game(self, game_dir: Optional[str] = None) -> bool:
         target_dir = game_dir or patched_game_dir()
@@ -1497,6 +1511,7 @@ class UndertaleContext(CommonContext):
         self.last_room = None
         self.last_status_write = 0.0
         self.other_undertale_status = {}
+        self.notified_item_count = None
         if not path or not os.path.isdir(path):
             return
         try:
@@ -1704,6 +1719,70 @@ def _resolve_progressive_armor(index: int, route: Optional[str], tem_armor: bool
     return 77004
 
 
+def item_notification_tag(flags: int) -> str:
+    """Map Archipelago NetworkItem flags to an in-game HUD notification color tag."""
+    if flags & 0b001:
+        return "prog"
+    if flags & 0b100:
+        return "trap"
+    if flags & 0b010:
+        return "useful"
+    return "normal"
+
+
+def format_toast_line(tag: str, message: str, max_len: int = 56) -> str:
+    """Format a single sanitized notification line for ap_notify.msg."""
+    clean_tag = tag if tag in _VALID_NOTIFY_TAGS else "normal"
+    cleaned = re.sub(r"\s+", " ", (message or "").replace("|", "/")).strip()
+    if not cleaned:
+        return ""
+    if max_len > 3 and len(cleaned) > max_len:
+        cleaned = cleaned[:max_len - 3].rstrip() + "..."
+    # Escape '#' because GameMaker Studio 1.4 draw_text treats '#' as a newline.
+    cleaned = cleaned.replace("#", r"\#")
+    return f"{clean_tag}|{cleaned}\n"
+
+
+def queue_game_notification(ctx: UndertaleContext, tag: str, message: str) -> bool:
+    """Append an in-game HUD toast to ap_notify.msg when notifications are enabled."""
+    if not getattr(ctx, "notifications_enabled", True):
+        return False
+    folder = getattr(ctx, "save_game_folder", "")
+    if not folder:
+        return False
+    line = format_toast_line(tag, message)
+    if not line:
+        return False
+    try:
+        safe_append_lines(os.path.join(folder, NOTIFY_FILE_NAME), [line])
+        return True
+    except OSError as error:
+        logger.debug(f"Could not write notification to {NOTIFY_FILE_NAME}: {error}")
+        return False
+
+
+def _lookup_item_name(ctx: UndertaleContext, item_id: int, slot: Optional[int]) -> str:
+    item_names = getattr(ctx, "item_names", None)
+    if item_names is not None:
+        try:
+            if slot is not None and hasattr(item_names, "lookup_in_slot"):
+                return str(item_names.lookup_in_slot(item_id, slot))
+            if hasattr(item_names, "lookup_in_game"):
+                return str(item_names.lookup_in_game(item_id))
+        except Exception:
+            pass
+    return f"Item {item_id}"
+
+
+def _lookup_player_name(ctx: UndertaleContext, slot: Optional[int]) -> str:
+    player_names = getattr(ctx, "player_names", None)
+    if isinstance(player_names, dict) and slot in player_names:
+        name = str(player_names[slot]).strip()
+        if name:
+            return name
+    return f"Player {slot}" if slot is not None else "Player"
+
+
 def write_received_items(ctx: UndertaleContext) -> None:
     """Rebuild items.itsem and doorlock.locked deterministically from ctx.items_received."""
     os.makedirs(ctx.save_game_folder, exist_ok=True)
@@ -1873,6 +1952,7 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         ctx.motherbox_key = f"Giftboxes;{ctx.team}"
         await initialize_giftboxes(ctx, ctx.giftbox_key, ctx.motherbox_key, ctx.enable_gifting)
         ctx.initialize_gifting = True
+        ctx.notified_item_count = None
         atomic_write_text(os.path.join(ctx.save_game_folder, "connected"), "")
     elif cmd == "LocationInfo":
         for loc in args["locations"]:
@@ -1906,7 +1986,49 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         # CommonClient already updates ctx.items_received (and requests Sync on desync)
         # before calling on_package, so rebuild items.itsem and doorlock.locked from it.
         write_received_items(ctx)
+        total_items = len(ctx.items_received)
+        if ctx.notified_item_count is None or total_items < ctx.notified_item_count:
+            # First sync after connect (or a resync shrink): establish baseline without flooding.
+            ctx.notified_item_count = total_items
+        elif total_items > ctx.notified_item_count:
+            for net_item in ctx.items_received[ctx.notified_item_count:]:
+                item_name = _lookup_item_name(ctx, net_item.item, ctx.slot)
+                tag = item_notification_tag(getattr(net_item, "flags", 0))
+                if net_item.player == ctx.slot:
+                    msg = f"Found {item_name}"
+                elif net_item.player == 0:
+                    msg = f"Received {item_name}"
+                else:
+                    sender = _lookup_player_name(ctx, net_item.player)
+                    msg = f"Got {item_name} from {sender}"
+                queue_game_notification(ctx, tag, msg)
+            ctx.notified_item_count = total_items
         ctx.watcher_event.set()
+    elif cmd == "PrintJSON":
+        if args.get("type") == "ItemSend" and ctx.slot is not None:
+            raw_item = args.get("item")
+            receiving = args.get("receiving")
+            net_item = None
+            if isinstance(raw_item, NetworkItem):
+                net_item = raw_item
+            elif isinstance(raw_item, (list, tuple)) and len(raw_item) >= 4:
+                net_item = NetworkItem(*raw_item[:4])
+            elif isinstance(raw_item, dict) and "item" in raw_item and "player" in raw_item:
+                net_item = NetworkItem(
+                    raw_item["item"],
+                    raw_item.get("location", 0),
+                    raw_item["player"],
+                    raw_item.get("flags", 0),
+                )
+            if (
+                net_item is not None
+                and net_item.player == ctx.slot
+                and receiving is not None
+                and receiving != ctx.slot
+            ):
+                item_name = _lookup_item_name(ctx, net_item.item, receiving)
+                receiver = _lookup_player_name(ctx, receiving)
+                queue_game_notification(ctx, "send", f"Sent {item_name} to {receiver}")
     elif cmd == "RoomUpdate":
         if "checked_locations" in args:
             safe_append_lines(

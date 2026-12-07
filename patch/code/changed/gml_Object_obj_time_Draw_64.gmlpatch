@@ -10,3 +10,163 @@
 +    draw_text_transformed(window_get_width() / 2, (window_get_height() / 2) + 60, "CONNECT THE CLIENT", 4, 4, 0);
 @ 5 2
 +    draw_set_halign(fa_left);
+@ 8 0
++if (!variable_global_exists("ap_notify_init"))
++{
++    global.ap_notify_init = 1;
++    global.ap_notify_tick = 0;
++    global.ap_toast_count = 0;
++    global.ap_q_count = 0;
++}
++global.ap_notify_tick += 1;
++if (global.ap_notify_tick >= 6)
++{
++    global.ap_notify_tick = 0;
++    if (file_exists("ap_notify.msg"))
++    {
++        ap_nf = file_text_open_read("ap_notify.msg");
++        while (!file_text_eof(ap_nf))
++        {
++            ap_line = file_text_read_string(ap_nf);
++            file_text_readln(ap_nf);
++            if (ap_line != "")
++            {
++                ap_sep = string_pos("|", ap_line);
++                if (ap_sep > 0)
++                {
++                    ap_tag = string_copy(ap_line, 1, ap_sep - 1);
++                    ap_msg = string_copy(ap_line, ap_sep + 1, string_length(ap_line) - ap_sep);
++                }
++                else
++                {
++                    ap_tag = "normal";
++                    ap_msg = ap_line;
++                }
++                if (ap_msg != "")
++                {
++                    ap_col = 16777215;
++                    if (ap_tag == "prog")
++                    {
++                        ap_col = make_color_rgb(255, 224, 96);
++                    }
++                    else if (ap_tag == "useful")
++                    {
++                        ap_col = make_color_rgb(104, 216, 255);
++                    }
++                    else if (ap_tag == "trap")
++                    {
++                        ap_col = make_color_rgb(255, 96, 96);
++                    }
++                    else if (ap_tag == "send")
++                    {
++                        ap_col = make_color_rgb(120, 235, 140);
++                    }
++                    if (global.ap_q_count >= 24)
++                    {
++                        for (ap_j = 0; ap_j < (global.ap_q_count - 1); ap_j += 1)
++                        {
++                            global.ap_q_text[ap_j] = global.ap_q_text[ap_j + 1];
++                            global.ap_q_col[ap_j] = global.ap_q_col[ap_j + 1];
++                        }
++                        global.ap_q_count -= 1;
++                    }
++                    global.ap_q_text[global.ap_q_count] = ap_msg;
++                    global.ap_q_col[global.ap_q_count] = ap_col;
++                    global.ap_q_count += 1;
++                }
++            }
++        }
++        file_text_close(ap_nf);
++        file_delete("ap_notify.msg");
++    }
++}
++while (global.ap_toast_count < 4 && global.ap_q_count > 0)
++{
++    global.ap_toast_text[global.ap_toast_count] = global.ap_q_text[0];
++    global.ap_toast_col[global.ap_toast_count] = global.ap_q_col[0];
++    global.ap_toast_timer[global.ap_toast_count] = 135;
++    global.ap_toast_age[global.ap_toast_count] = 0;
++    global.ap_toast_count += 1;
++    for (ap_j = 0; ap_j < (global.ap_q_count - 1); ap_j += 1)
++    {
++        global.ap_q_text[ap_j] = global.ap_q_text[ap_j + 1];
++        global.ap_q_col[ap_j] = global.ap_q_col[ap_j + 1];
++    }
++    global.ap_q_count -= 1;
++}
++ap_i = 0;
++while (ap_i < global.ap_toast_count)
++{
++    global.ap_toast_timer[ap_i] -= 1;
++    global.ap_toast_age[ap_i] += 1;
++    if (global.ap_toast_timer[ap_i] <= 0)
++    {
++        for (ap_j = ap_i; ap_j < (global.ap_toast_count - 1); ap_j += 1)
++        {
++            global.ap_toast_text[ap_j] = global.ap_toast_text[ap_j + 1];
++            global.ap_toast_col[ap_j] = global.ap_toast_col[ap_j + 1];
++            global.ap_toast_timer[ap_j] = global.ap_toast_timer[ap_j + 1];
++            global.ap_toast_age[ap_j] = global.ap_toast_age[ap_j + 1];
++        }
++        global.ap_toast_count -= 1;
++    }
++    else
++    {
++        ap_i += 1;
++    }
++}
++if (global.ap_toast_count > 0)
++{
++    ap_gui_w = display_get_gui_width();
++    ap_sc = max(1, ap_gui_w / 640);
++    draw_set_font(fnt_maintext);
++    draw_set_halign(fa_left);
++    draw_set_valign(fa_top);
++    ap_margin = round(10 * ap_sc);
++    ap_pad_x = round(10 * ap_sc);
++    ap_pad_y = round(5 * ap_sc);
++    ap_accent_w = round(4 * ap_sc);
++    ap_border = max(1, round(2 * ap_sc));
++    ap_gap = round(6 * ap_sc);
++    ap_cur_y = ap_margin;
++    for (ap_i = 0; ap_i < global.ap_toast_count; ap_i += 1)
++    {
++        ap_alpha = 1;
++        if (global.ap_toast_age[ap_i] < 8)
++        {
++            ap_alpha = global.ap_toast_age[ap_i] / 8;
++        }
++        if (global.ap_toast_timer[ap_i] < 18)
++        {
++            ap_alpha = min(ap_alpha, global.ap_toast_timer[ap_i] / 18);
++        }
++        ap_slide = 0;
++        if (global.ap_toast_age[ap_i] < 8)
++        {
++            ap_slide = round((1 - (global.ap_toast_age[ap_i] / 8)) * 24 * ap_sc);
++        }
++        ap_tw = string_width(global.ap_toast_text[ap_i]) * ap_sc;
++        ap_th = max(14, string_height(global.ap_toast_text[ap_i])) * ap_sc;
++        ap_box_w = min(ap_gui_w - (ap_margin * 2), ap_tw + (ap_pad_x * 2) + ap_accent_w + (ap_border * 2));
++        ap_box_h = ap_th + (ap_pad_y * 2) + (ap_border * 2);
++        ap_bx2 = (ap_gui_w - ap_margin) + ap_slide;
++        ap_bx1 = ap_bx2 - ap_box_w;
++        ap_by1 = ap_cur_y;
++        ap_by2 = ap_by1 + ap_box_h;
++        draw_set_alpha(ap_alpha * 0.95);
++        draw_set_color(c_white);
++        draw_rectangle(ap_bx1, ap_by1, ap_bx2, ap_by2, false);
++        draw_set_alpha(ap_alpha * 0.88);
++        draw_set_color(c_black);
++        draw_rectangle(ap_bx1 + ap_border, ap_by1 + ap_border, ap_bx2 - ap_border, ap_by2 - ap_border, false);
++        draw_set_alpha(ap_alpha);
++        draw_set_color(global.ap_toast_col[ap_i]);
++        draw_rectangle(ap_bx1 + ap_border, ap_by1 + ap_border, ap_bx1 + ap_border + ap_accent_w, ap_by2 - ap_border, false);
++        draw_text_transformed(ap_bx1 + ap_border + ap_accent_w + ap_pad_x, ap_by1 + ap_border + ap_pad_y, global.ap_toast_text[ap_i], ap_sc, ap_sc, 0);
++        ap_cur_y = ap_by2 + ap_gap;
++    }
++    draw_set_alpha(1);
++    draw_set_color(c_white);
++    draw_set_halign(fa_left);
++    draw_set_valign(fa_top);
++}

@@ -768,5 +768,116 @@ class ResyncDeathLinkGiftingTests(unittest.TestCase):
             self.assertEqual(status_updates[0]["status"], uc.ClientStatus.CLIENT_GOAL)
 
 
+class NotificationTests(unittest.TestCase):
+    def test_format_toast_line_sanitizes_truncates_and_escapes_hash(self):
+        self.assertEqual(
+            uc.format_toast_line("prog", "Got Key #1 | from\nAlice"),
+            r"prog|Got Key \#1 / from Alice" + "\n",
+        )
+        self.assertEqual(
+            uc.format_toast_line("unknown_tag", "  Plain   Message  "),
+            "normal|Plain Message\n",
+        )
+        self.assertEqual(uc.format_toast_line("normal", "   "), "")
+        long_line = uc.format_toast_line("send", "Sent " + ("A" * 80) + " to Bob", max_len=30)
+        self.assertTrue(long_line.startswith("send|"))
+        self.assertTrue(long_line.endswith("...\n"))
+        self.assertLessEqual(len(long_line.removeprefix("send|").rstrip("\n")), 30)
+        self.assertTrue(uc.is_exchange_file(uc.NOTIFY_FILE_NAME))
+
+    def test_received_items_skips_initial_sync_and_notifies_new_items(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            ctx.player_names = {1: "Frisk", 2: "Sans"}
+            ctx.item_names = _FakeItemNames({
+                77000: "Key Piece",
+                77010: "Butterscotch Pie",
+                77020: "Annoying Dog Trap",
+                77030: "Monster Candy",
+            })
+
+            # Initial sync after Connected establishes baseline without flooding HUD.
+            ctx.items_received = [NetworkItem(77030, 12001, 2, 0)]
+            asyncio.run(uc.process_undertale_cmd(ctx, "ReceivedItems", {}))
+            notify_path = root / uc.NOTIFY_FILE_NAME
+            self.assertFalse(notify_path.exists())
+
+            # Subsequent items trigger tagged toasts for progression, useful, trap, and server items.
+            ctx.items_received.extend([
+                NetworkItem(77000, 12002, 2, 0b001),  # progression from Sans
+                NetworkItem(77010, 12003, 1, 0b010),  # useful found locally
+                NetworkItem(77020, 12004, 2, 0b100),  # trap from Sans
+                NetworkItem(77030, -1, 0, 0),         # normal from server
+            ])
+            asyncio.run(uc.process_undertale_cmd(ctx, "ReceivedItems", {}))
+            self.assertTrue(notify_path.is_file())
+            self.assertEqual(
+                notify_path.read_text(encoding="utf-8").splitlines(),
+                [
+                    "prog|Got Key Piece from Sans",
+                    "useful|Found Butterscotch Pie",
+                    "trap|Got Annoying Dog Trap from Sans",
+                    "normal|Received Monster Candy",
+                ],
+            )
+
+    def test_print_json_item_send_notifies_checks_sent_to_others_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            ctx.player_names = {1: "Frisk", 2: "Papyrus", 3: "Undyne"}
+            ctx.item_names = _FakeItemNames({5001: "Spaghetti", 5002: "Spear"})
+
+            # Check we sent to Papyrus -> queued.
+            asyncio.run(uc.process_undertale_cmd(ctx, "PrintJSON", {
+                "type": "ItemSend",
+                "receiving": 2,
+                "item": NetworkItem(5001, 12010, 1, 0b001),
+            }))
+            # Self-send (handled by ReceivedItems) -> ignored here.
+            asyncio.run(uc.process_undertale_cmd(ctx, "PrintJSON", {
+                "type": "ItemSend",
+                "receiving": 1,
+                "item": NetworkItem(5002, 12011, 1, 0),
+            }))
+            # Unrelated player send -> ignored.
+            asyncio.run(uc.process_undertale_cmd(ctx, "PrintJSON", {
+                "type": "ItemSend",
+                "receiving": 3,
+                "item": NetworkItem(5002, 12012, 2, 0),
+            }))
+
+            notify_path = root / uc.NOTIFY_FILE_NAME
+            self.assertEqual(
+                notify_path.read_text(encoding="utf-8").splitlines(),
+                ["send|Sent Spaghetti to Papyrus"],
+            )
+
+    def test_notifications_command_toggles_queue_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            proc = uc.UndertaleCommandProcessor(ctx)
+            out: list[str] = []
+            proc.output = out.append  # type: ignore[method-assign]
+
+            self.assertTrue(ctx.notifications_enabled)
+            proc._cmd_notifications()
+            self.assertFalse(ctx.notifications_enabled)
+            self.assertIn("In-game notifications disabled.", out[-1])
+            self.assertFalse(uc.queue_game_notification(ctx, "prog", "Should not write"))
+            self.assertFalse((root / uc.NOTIFY_FILE_NAME).exists())
+
+            proc._cmd_notifications()
+            self.assertTrue(ctx.notifications_enabled)
+            self.assertIn("In-game notifications enabled.", out[-1])
+            self.assertTrue(uc.queue_game_notification(ctx, "prog", "Back online"))
+            self.assertEqual(
+                (root / uc.NOTIFY_FILE_NAME).read_text(encoding="utf-8").splitlines(),
+                ["prog|Back online"],
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

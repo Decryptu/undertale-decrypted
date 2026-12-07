@@ -68,6 +68,7 @@ The randomizer patches the **Windows** Steam build of UNDERTALE.
 - `/online` — Toggle seeing other Undertale Beta players in the same room.
 - `/deathlink` — Toggle DeathLink at runtime (initial state comes from the `death_link` YAML option).
 - `/gift` — Toggle Archipelago Gifting during a session.
+- `/notifications` — Toggle in-game HUD toast notifications when receiving items or sending checks.
 
 ## Troubleshooting
 

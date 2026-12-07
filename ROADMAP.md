@@ -15,9 +15,8 @@ Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.b
 In priority order.
 
 1. **Play the baseline.** A full Neutral run and the first areas of Pacifist and Genocide on a fresh `UNDERTALEAP` save, with a live room: items received in the Infinite Box, checks sent, hub keys, the save-point warp menu, reconnecting after a restart. Write down every bug before changing code.
-2. **In-game item and check notifications.** Display a non-intrusive HUD toast in the patched game when receiving items or sending checks so players do not need to alt-tab to the client.
-3. **Cutscene and pacing speed-ups.** Add QoL toggles to skip or speed up repetitive multiworld friction (Alphys phone updates, Mettaton segments, long cutscenes, puzzle and laser waits).
-4. **In-game tracker and hint viewer.** Show remaining checks per area, unlocked door keys, and Entrance Rando connections in-game (e.g. from the Cell menu or hub).
-5. **Finish loose ends in `Options.py`.** Decide on and wire up (or remove) unused `AllBosses`, stabilize `ProceduralSpells`, and evaluate enabling `BalanceProceduralSpells`.
-6. **TrapLink and expanded progression options.** Wire Archipelago's `TrapLink` tag to existing traps, and add further battle and progression toggles (other battle buttons beyond `ITEM`, shop tweaks, starting gold, FUN-value options).
-7. **Non-Steam `data.win` support.** Support GOG/itch.io builds or provide clear version-mismatch guidance alongside the Steam build hash check.
+2. **Cutscene and pacing speed-ups.** Add QoL toggles to skip or speed up repetitive multiworld friction (Alphys phone updates, Mettaton segments, long cutscenes, puzzle and laser waits).
+3. **In-game tracker and hint viewer.** Show remaining checks per area, unlocked door keys, and Entrance Rando connections in-game (e.g. from the Cell menu or hub).
+4. **Finish loose ends in `Options.py`.** Decide on and wire up (or remove) unused `AllBosses`, stabilize `ProceduralSpells`, and evaluate enabling `BalanceProceduralSpells`.
+5. **TrapLink and expanded progression options.** Wire Archipelago's `TrapLink` tag to existing traps, and add further battle and progression toggles (other battle buttons beyond `ITEM`, shop tweaks, starting gold, FUN-value options).
+6. **Non-Steam `data.win` support.** Support GOG/itch.io builds or provide clear version-mismatch guidance alongside the Steam build hash check.
