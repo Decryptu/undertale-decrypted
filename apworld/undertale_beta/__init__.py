@@ -130,6 +130,7 @@ class UndertaleWorld(World):
             "ice_traps": self.options.ice_traps.value,
             "spare_sanity": self.options.spare_sanity.current_key,
             "gifting": bool(self.options.gifting.value),
+            "death_link": bool(self.options.death_link.value),
             "entrance_rando": bool(self.options.entrance_rando.value),
             "spare_sanity_max": self.options.spare_sanity_max.value,
             "spare_sanity_pack_size": self.options.spare_sanity_pack_size.value,

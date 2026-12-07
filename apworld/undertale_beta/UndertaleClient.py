@@ -1573,6 +1573,103 @@ class UndertaleContext(CommonContext):
         super().on_deathlink(data)
 
 
+BOSS_DEATH_MESSAGES: Dict[int, str] = {
+    20: "{player} was defeated by Napstablook.",
+    22: "{player} somehow died to Toriel.",
+    23: "{player} moved in front of Doggo.",
+    24: "{player} was defeated by Lesser Dog.",
+    25: "{player} was defeated by Dogamy and Dogaressa.",
+    26: "{player} was tackled by Greater Dog.",
+    27: "{player} was captured by the Great Papyrus.",
+    45: "{player} was defeated by Mad Dummy.",
+    47: "{player} was skewered by Undyne.",
+    48: "{player} was defeated by Mettaton.",
+    49: "{player} was defeated by RG 01 and RG 02.",
+    56: "{player} got tangled in Muffet's web.",
+    57: "{player} was defeated by Mettaton.",
+    58: "{player} was skewered by Undyne.",
+    76: "{player} was defeated by RG 01 and RG 02.",
+    80: "{player} was defeated by Mettaton.",
+    81: "{player} couldn't handle Mettaton EX's ratings.",
+    82: "{player} was defeated by Lemon Bread.",
+    83: "{player} was defeated by Reaper Bird.",
+    84: "{player} was defeated by Snowdrake's Mother.",
+    85: "{player} was defeated by Memoryhead.",
+    86: "{player} was defeated by Endogeny.",
+    87: "{player} was defeated by the Lost Souls.",
+    88: "{player} was defeated by the Lost Souls.",
+    89: "{player} was defeated by the Lost Souls.",
+    90: "{player} was defeated by the Lost Souls.",
+    92: "{player} was struck down by Undyne the Undying.",
+    94: "{player} somehow died to Mettaton NEO.",
+    95: "{player} had a bad time against Sans.",
+    100: "{player} was struck down by ASGORE.",
+    101: "{player} was struck down by ASGORE.",
+    135: "{player} was defeated by Glyde.",
+    140: "{player} was defeated by So Sorry.",
+    255: "{player} was defeated by Asriel Dreemurr.",
+    256: "{player} was defeated by Asriel Dreemurr.",
+}
+
+
+def _join_enemy_names(names: List[str]) -> str:
+    unique: List[str] = []
+    for raw in names:
+        cleaned = raw.strip()
+        if not cleaned or cleaned.lower() == "error":
+            continue
+        if cleaned not in unique:
+            unique.append(cleaned)
+    if not unique:
+        return ""
+    if len(unique) == 1:
+        return unique[0]
+    if len(unique) == 2:
+        return f"{unique[0]} and {unique[1]}"
+    return ", ".join(unique[:-1]) + f", and {unique[-1]}"
+
+
+def format_death_cause(player_name: str, raw_payload: str = "") -> str:
+    """Format a DeathLink cause message from the contents of dontbemad.mad."""
+    player = (player_name or "Player").strip() or "Player"
+    lines = [line.strip() for line in raw_payload.splitlines()]
+    if not lines or not any(lines):
+        return f"{player} lost their determination."
+
+    try:
+        in_battle = int(float(lines[0])) != 0
+    except ValueError:
+        return f"{player} lost their determination."
+
+    battlegroup: Optional[int] = None
+    if len(lines) >= 2 and lines[1]:
+        try:
+            battlegroup = int(float(lines[1]))
+        except ValueError:
+            battlegroup = None
+
+    room_name = lines[2].lower() if len(lines) >= 3 else ""
+    monster_names = lines[3:] if len(lines) >= 4 else []
+
+    if in_battle:
+        if battlegroup is not None and battlegroup in BOSS_DEATH_MESSAGES:
+            return BOSS_DEATH_MESSAGES[battlegroup].format(player=player)
+        enemies = _join_enemy_names(monster_names)
+        if enemies:
+            return f"{player} was defeated by {enemies}."
+        return f"{player} fell in battle."
+
+    if "undyne" in room_name or "spear" in room_name:
+        return f"{player} was impaled by Undyne's spears."
+    if "laser" in room_name:
+        return f"{player} walked into a laser."
+    if "fire" in room_name or "hotland" in room_name or "core" in room_name:
+        return f"{player} perished in Hotland."
+    if "ruins" in room_name:
+        return f"{player} perished in the Ruins."
+    return f"{player} died in the Underground."
+
+
 def _resolve_progressive_weapon(index: int, route: Optional[str]) -> int:
     table = (77013, 77014, 77025, 77045, 77047, 77049)
     if index < len(table):
@@ -1717,6 +1814,8 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
                 "".join(f"{item[0]}\n{item[1]}\n" for item in ctx.entrances),
             )
         ctx.enable_gifting = bool(slot_data.get("gifting", False))
+        ctx.deathlink_status = bool(slot_data.get("death_link", False))
+        await ctx.update_death_link(ctx.deathlink_status)
 
         if not slot_data["key_hunt"]:
             ctx.pieces_needed = 0
@@ -1950,12 +2049,20 @@ async def game_watcher(ctx: UndertaleContext):
             full_path = entry.path
 
             if "dontbemad.mad" in file:
+                death_payload = ""
                 try:
+                    with open(full_path, "r", encoding="utf-8", errors="replace") as f:
+                        death_payload = f.read()
                     os.remove(full_path)
                 except OSError:
                     continue
                 if "DeathLink" in ctx.tags:
-                    await ctx.send_death()
+                    player_name = (
+                        ctx.player_names.get(ctx.slot, "Player")
+                        if isinstance(ctx.player_names, dict) and ctx.slot is not None
+                        else "Player"
+                    )
+                    await ctx.send_death(format_death_cause(player_name, death_payload))
             if "remove.gift" in file:
                 if getattr(ctx, "gifting", False) and ctx.initialize_gifting:
                     try:

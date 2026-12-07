@@ -1,6 +1,6 @@
 # Ported from jonloveslegos/Archipelago, worlds/undertale_beta/Options.py
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
-from Options import Choice, Toggle, Range, PerGameCommonOptions, OptionSet, NamedRange, StartInventoryPool
+from Options import Choice, Toggle, Range, PerGameCommonOptions, OptionSet, NamedRange, StartInventoryPool, DeathLink
 from dataclasses import dataclass
 from .er_data import door_name_list
 
@@ -519,4 +519,5 @@ class UndertaleOptions(PerGameCommonOptions):
     atk_reduction_traps:                      ATKReductionTraps
     def_reduction_traps:                      DEFReductionTraps
     gifting:                                  Gifting
+    death_link:                               DeathLink
     entrance_rando:                           EntranceRando

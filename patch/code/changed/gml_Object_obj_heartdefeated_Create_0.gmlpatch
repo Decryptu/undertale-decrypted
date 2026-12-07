@@ -6,4 +6,18 @@
 +    if (global.linkeddeath == 0 && global.flag[463] == 0)
 +    {
 +        f = file_text_open_write("dontbemad.mad");
++        file_text_write_string(f, string(global.inbattle));
++        file_text_writeln(f);
++        file_text_write_string(f, string(global.battlegroup));
++        file_text_writeln(f);
++        file_text_write_string(f, room_get_name(global.currentroom));
++        file_text_writeln(f);
++        for (i = 0; i < 3; i += 1)
++        {
++            if (global.monster[i] == 1)
++            {
++                file_text_write_string(f, string(global.monstername[i]));
++                file_text_writeln(f);
++            }
++        }
 +        file_text_close(f);

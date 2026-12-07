@@ -66,7 +66,7 @@ The randomizer patches the **Windows** Steam build of UNDERTALE.
 - `/savepath [folder]` — Show or override the `UNDERTALEAP` save directory.
 - `/resync` — Re-sync received items and checked locations with the server.
 - `/online` — Toggle seeing other Undertale Beta players in the same room.
-- `/deathlink` — Toggle DeathLink.
+- `/deathlink` — Toggle DeathLink at runtime (initial state comes from the `death_link` YAML option).
 - `/gift` — Toggle Archipelago Gifting during a session.
 
 ## Troubleshooting

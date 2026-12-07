@@ -58,7 +58,7 @@ GROUPS: list[tuple[str, str, bool, list[str]]] = [
                                   "no_equips", "only_flakes"]),
     ("traps", "Traps", True, ["ice_traps", "love_reduction_traps", "max_hp_reduction_traps",
                               "atk_reduction_traps", "def_reduction_traps"]),
-    ("archipelago", "Archipelago", True, ["gifting", "progression_balancing", "accessibility"]),
+    ("archipelago", "Archipelago", True, ["death_link", "gifting", "progression_balancing", "accessibility"]),
 ]
 
 # When an option has an effect, from its own description. Each entry is a list of

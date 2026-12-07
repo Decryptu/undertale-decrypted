@@ -77,6 +77,7 @@ class _DummyContext(uc.UndertaleContext):
         self.notified_keys: list[tuple[str, ...]] = []
         self.checked_calls: list[set[int]] = []
         self.deaths_sent: int = 0
+        self.death_messages: list[str] = []
         self.server = _FakeServer()
         self.slot = 1
         self.team = 0
@@ -104,6 +105,7 @@ class _DummyContext(uc.UndertaleContext):
 
     async def send_death(self, death_text: str = ""):
         self.deaths_sent += 1
+        self.death_messages.append(death_text)
 
     async def check_locations(self, locations):
         new_locs = set(locations) & self.missing_locations
@@ -594,9 +596,110 @@ class ResyncDeathLinkGiftingTests(unittest.TestCase):
             self.assertFalse((root / "dontbemad.mad").exists())
             self.assertFalse((root / "scout").exists())
             self.assertEqual(ctx.deaths_sent, 1)
+            self.assertEqual(ctx.death_messages, ["Player1 lost their determination."])
             cmds = [m["cmd"] for batch in ctx.sent_msgs for m in batch]
             self.assertIn("Sync", cmds)
             self.assertIn("LocationScouts", cmds)
+
+    def test_connected_applies_death_link_slot_data_option(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            slot_data = _minimal_slot_data()
+            slot_data["death_link"] = True
+            asyncio.run(uc.process_undertale_cmd(ctx, "Connected", {
+                "slot_data": slot_data,
+                "checked_locations": [],
+            }))
+            self.assertTrue(ctx.deathlink_status)
+            self.assertIn("DeathLink", ctx.tags)
+
+            # Reconnecting to a slot with death_link disabled turns it back off.
+            slot_data_off = _minimal_slot_data()
+            slot_data_off["death_link"] = False
+            asyncio.run(uc.process_undertale_cmd(ctx, "Connected", {
+                "slot_data": slot_data_off,
+                "checked_locations": [],
+            }))
+            self.assertFalse(ctx.deathlink_status)
+            self.assertNotIn("DeathLink", ctx.tags)
+
+    def test_format_death_cause_bosses_enemies_overworld_and_fallback(self):
+        # Boss battlegroups
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n95\nroom_corridor\nSans\n"),
+            "Frisk had a bad time against Sans.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n22\nroom_ruins20\nToriel\n"),
+            "Frisk somehow died to Toriel.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n92\nroom_water_bridge\nUndyne the Undying\n"),
+            "Frisk was struck down by Undyne the Undying.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n101\nroom_asgore\nASGORE\n"),
+            "Frisk was struck down by ASGORE.",
+        )
+
+        # Regular enemy battles (single, pair, triple, duplicates, Error ignored)
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n4\nroom_ruins4\nFroggit\n"),
+            "Frisk was defeated by Froggit.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n6\nroom_ruins4\nFroggit\nWhimsun\n"),
+            "Frisk was defeated by Froggit and Whimsun.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n15\nroom_ruins8\nLoox\nVegetoid\nMigosp\n"),
+            "Frisk was defeated by Loox, Vegetoid, and Migosp.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n10\nroom_ruins5\nMoldsmal\nMoldsmal\nError\n"),
+            "Frisk was defeated by Moldsmal.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "1\n999\nroom_ruins5\nError\n"),
+            "Frisk fell in battle.",
+        )
+
+        # Overworld deaths
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "0\n0\nroom_water_undynebridge\n"),
+            "Frisk was impaled by Undyne's spears.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "0\n0\nroom_fire_lasers1\n"),
+            "Frisk walked into a laser.",
+        )
+        self.assertEqual(
+            uc.format_death_cause("Frisk", "0\n0\nroom_tundra3\n"),
+            "Frisk died in the Underground.",
+        )
+
+        # Empty / malformed fallback
+        self.assertEqual(uc.format_death_cause("Frisk", ""), "Frisk lost their determination.")
+        self.assertEqual(uc.format_death_cause("Frisk", "not-a-number"), "Frisk lost their determination.")
+
+    def test_game_watcher_sends_formatted_death_cause(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            ctx.deathlink_status = True
+            ctx.tags.add("DeathLink")
+            ctx.player_names = {1: "Chara"}
+            (root / "dontbemad.mad").write_text("1\n95\nroom_corridor\nSans\n", encoding="utf-8")
+
+            async def run_once():
+                task = asyncio.create_task(uc.game_watcher(ctx))
+                await asyncio.sleep(0.15)
+                ctx.exit_event.set()
+                await task
+
+            asyncio.run(run_once())
+            self.assertEqual(ctx.death_messages, ["Chara had a bad time against Sans."])
+            self.assertFalse((root / "dontbemad.mad").exists())
 
     def test_location_info_writes_truncated_hint_atomically(self):
         with tempfile.TemporaryDirectory() as tmp:

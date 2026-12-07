@@ -120,6 +120,7 @@
       "name": "Archipelago",
       "startCollapsed": true,
       "options": [
+        "death_link",
         "gifting",
         "progression_balancing",
         "accessibility"
@@ -1364,6 +1365,13 @@
           ]
         }
       ]
+    },
+    "death_link": {
+      "key": "death_link",
+      "displayName": "Death Link",
+      "description": "When you die, everyone who enabled death link dies. Of course, the reverse is true too.",
+      "kind": "toggle",
+      "default": false
     },
     "gifting": {
       "key": "gifting",
