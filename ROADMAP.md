@@ -15,10 +15,3 @@ Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.b
 In priority order.
 
 1. **Play the baseline.** A full Neutral run and the first areas of Pacifist and Genocide on a fresh `UNDERTALEAP` save, with a live room: items received in the Infinite Box, checks sent, hub keys, the save-point warp menu, reconnecting after a restart. Write down every bug before changing code.
-
-## Decisions
-
-- Undertale Decrypted is an independent fork with its own vision, starting from Undertale Beta (Mewlif, `jonloveslegos/Archipelago`, `2.0.0-3.2-fix`), which replaced the core Undertale world removed after Archipelago 0.6.8. We do not wait on upstream releases or contribute back; we selectively import useful upstream code file by file with provenance headers and never merge raw upstream history.
-- Keep the game name `Undertale Beta`, its item and location IDs, the `UNDERTALEAP` save folder and the client protocol while compatible; diverge and rename cleanly when our own patch or features require it.
-- Target Archipelago 0.6.8 or newer and the Windows Steam build of UNDERTALE. Never commit game files, decompiled game code or saves.
-- Player-facing tools are self-hosted on GitHub Pages and deployed by GitHub Actions. The YAML generator reads `site/yaml-schema.json`, exported from the world's own option classes.

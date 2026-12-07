@@ -1,6 +1,6 @@
 # Development
 
-Local setup, tools and conventions. [ROADMAP.md](ROADMAP.md) has what is planned and the key decisions.
+Local setup, tools and conventions. [ROADMAP.md](ROADMAP.md) has what is planned.
 
 ## Layout
 
