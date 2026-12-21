@@ -58,6 +58,7 @@
       "name": "Monster Candy Bowl 1",
       "area": "ruins",
       "room": "room_ruins7A",
+      "scene": "room_ruins7A",
       "category": "standard",
       "routes": [
         "neutral",
@@ -73,6 +74,7 @@
       "name": "Monster Candy Bowl 2",
       "area": "ruins",
       "room": "room_ruins7A",
+      "scene": "room_ruins7A",
       "category": "standard",
       "routes": [
         "neutral",
@@ -88,6 +90,7 @@
       "name": "Monster Candy Bowl 3",
       "area": "ruins",
       "room": "room_ruins7A",
+      "scene": "room_ruins7A",
       "category": "standard",
       "routes": [
         "neutral",
@@ -103,6 +106,7 @@
       "name": "Monster Candy Bowl 4",
       "area": "ruins",
       "room": "room_ruins7A",
+      "scene": "room_ruins7A",
       "category": "standard",
       "routes": [
         "neutral",
@@ -118,6 +122,7 @@
       "name": "Left Spider Bake Sale",
       "area": "ruins",
       "room": "room_ruins12B",
+      "scene": "room_ruins12B",
       "category": "shop",
       "routes": [
         "neutral",
@@ -133,6 +138,7 @@
       "name": "Right Spider Bake Sale",
       "area": "ruins",
       "room": "room_ruins12B",
+      "scene": "room_ruins12B",
       "category": "shop",
       "routes": [
         "neutral",
@@ -148,6 +154,7 @@
       "name": "Faded Ribbon",
       "area": "ruins",
       "room": "room_ruins14",
+      "scene": "room_ruins14",
       "category": "standard",
       "routes": [
         "neutral",
@@ -163,6 +170,7 @@
       "name": "Toy Knife",
       "area": "ruins",
       "room": "room_ruins18OLD",
+      "scene": "room_ruins18OLD",
       "category": "standard",
       "routes": [
         "neutral",
@@ -178,6 +186,7 @@
       "name": "B.Scotch Pie",
       "area": "ruins",
       "room": "room_asrielroom",
+      "scene": "room_asrielroom",
       "category": "standard",
       "routes": [
         "neutral",
@@ -193,6 +202,7 @@
       "name": "Toriel Fight",
       "area": "ruins",
       "room": "room_basement4",
+      "scene": "room_basement4",
       "category": "boss",
       "routes": [
         "neutral",
@@ -208,6 +218,7 @@
       "name": "Ruins Colored Lever Fall Room",
       "area": "ruins",
       "room": "room_ruins15E",
+      "scene": "room_ruins15E",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -223,6 +234,7 @@
       "name": "Ruins Toriel's Room",
       "area": "ruins",
       "room": "room_torielroom",
+      "scene": "room_torielroom",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -238,6 +250,7 @@
       "name": "Ruins Toriel's Kitchen",
       "area": "ruins",
       "room": "room_kitchen",
+      "scene": "room_kitchen",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -253,6 +266,7 @@
       "name": "Ruins Invisible Crack Maze",
       "area": "ruins",
       "room": "room_ruins10",
+      "scene": "room_ruins10",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -268,6 +282,7 @@
       "name": "Nicecream Snowdin",
       "area": "snowdin",
       "room": "room_tundra8",
+      "scene": "room_tundra8",
       "category": "shop",
       "routes": [
         "neutral",
@@ -282,6 +297,7 @@
       "name": "Undyne Letter",
       "area": "snowdin",
       "room": "room_tundra_town",
+      "scene": "room_tundra_town",
       "category": "boss",
       "routes": [
         "pacifist",
@@ -295,6 +311,7 @@
       "name": "Snowdin Shop 1",
       "area": "snowdin",
       "room": "room_shop1",
+      "scene": "room_shop1",
       "category": "shop",
       "routes": [
         "neutral",
@@ -310,6 +327,7 @@
       "name": "Snowdin Shop 2",
       "area": "snowdin",
       "room": "room_shop1",
+      "scene": "room_shop1",
       "category": "shop",
       "routes": [
         "neutral",
@@ -325,6 +343,7 @@
       "name": "Snowdin Shop 3",
       "area": "snowdin",
       "room": "room_shop1",
+      "scene": "room_shop1",
       "category": "shop",
       "routes": [
         "neutral",
@@ -340,6 +359,7 @@
       "name": "Snowdin Shop 4",
       "area": "snowdin",
       "room": "room_shop1",
+      "scene": "room_shop1",
       "category": "shop",
       "routes": [
         "neutral",
@@ -355,6 +375,7 @@
       "name": "Papyrus Hangout",
       "area": "snowdin",
       "room": "room_tundra_town",
+      "scene": "room_tundra_town",
       "category": "boss",
       "routes": [
         "pacifist",
@@ -368,6 +389,7 @@
       "name": "Papyrus Fight",
       "area": "snowdin",
       "room": "room_fogroom",
+      "scene": "room_fogroom",
       "category": "boss",
       "routes": [
         "neutral",
@@ -383,6 +405,7 @@
       "name": "Snowdin Forest Fishing Rod",
       "area": "snowdin",
       "room": "room_tundra3A",
+      "scene": "room_tundra3A",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -398,6 +421,7 @@
       "name": "Snowdin Forest Dog Smell Rating Station",
       "area": "snowdin",
       "room": "room_tundra8A",
+      "scene": "room_tundra8A",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -413,6 +437,7 @@
       "name": "Snowdin Forest Sliding Puzzle Fall Room",
       "area": "snowdin",
       "room": "room_tundra_icehole",
+      "scene": "room_tundra_icehole",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -428,6 +453,7 @@
       "name": "Snowdin Town Inn",
       "area": "snowdin",
       "room": "room_tundra_inn",
+      "scene": "room_tundra_inn",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -443,6 +469,7 @@
       "name": "Snowdin Town Grillby's",
       "area": "snowdin",
       "room": "room_tundra_grillby",
+      "scene": "room_tundra_grillby",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -458,6 +485,7 @@
       "name": "Snowdin Town Librarby",
       "area": "snowdin",
       "room": "room_tundra_library",
+      "scene": "room_tundra_library",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -473,6 +501,7 @@
       "name": "Snowdin Forest Mysterious Door",
       "area": "snowdin",
       "room": "room_icecave1",
+      "scene": "room_icecave1",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -488,6 +517,7 @@
       "name": "Snowdin Town Near Icewolf",
       "area": "snowdin",
       "room": "room_tundra_town2",
+      "scene": "room_tundra_town2",
       "category": "standard",
       "routes": [
         "neutral",
@@ -503,6 +533,7 @@
       "name": "Snowman Piece",
       "area": "snowdin",
       "room": "room_tundra6A",
+      "scene": "room_tundra6A",
       "category": "standard",
       "routes": [
         "neutral",
@@ -518,6 +549,7 @@
       "name": "Snowman Piece 2",
       "area": "snowdin",
       "room": "room_tundra6A",
+      "scene": "room_tundra6A",
       "category": "standard",
       "routes": [
         "genocide",
@@ -531,6 +563,7 @@
       "name": "Snowman Piece 3",
       "area": "snowdin",
       "room": "room_tundra6A",
+      "scene": "room_tundra6A",
       "category": "standard",
       "routes": [
         "genocide",
@@ -544,6 +577,7 @@
       "name": "Deploy Dog at Artifact",
       "area": "waterfall",
       "room": "room_water_dogroom",
+      "scene": "room_water_dogroom",
       "category": "artifact",
       "routes": [
         "neutral",
@@ -559,6 +593,7 @@
       "name": "Nicecream Waterfall",
       "area": "waterfall",
       "room": "room_water_nicecream",
+      "scene": "room_water_nicecream",
       "category": "shop",
       "routes": [
         "neutral",
@@ -573,6 +608,7 @@
       "name": "Free Nicecream",
       "area": "waterfall",
       "room": "room_water_nicecream",
+      "scene": "room_water_nicecream",
       "category": "shop",
       "routes": [
         "neutral",
@@ -587,6 +623,7 @@
       "name": "Quiche Bench",
       "area": "waterfall",
       "room": "room_water5A",
+      "scene": "room_water5A",
       "category": "standard",
       "routes": [
         "neutral",
@@ -602,6 +639,7 @@
       "name": "Hidden Tutu",
       "area": "waterfall",
       "room": "room_water3A",
+      "scene": "room_water3A",
       "category": "standard",
       "routes": [
         "neutral",
@@ -617,6 +655,7 @@
       "name": "Punch Card",
       "area": "waterfall",
       "room": "room_water_nicecream",
+      "scene": "room_water_nicecream",
       "category": "standard",
       "routes": [
         "neutral",
@@ -631,6 +670,7 @@
       "name": "Ballet Shoes",
       "area": "waterfall",
       "room": "room_water_shoe",
+      "scene": "room_water_shoe",
       "category": "standard",
       "routes": [
         "neutral",
@@ -646,6 +686,7 @@
       "name": "Astronaut Food 1",
       "area": "waterfall",
       "room": "room_water_trashzone2",
+      "scene": "room_water_trashzone2",
       "category": "standard",
       "routes": [
         "neutral",
@@ -661,6 +702,7 @@
       "name": "Astronaut Food 2",
       "area": "waterfall",
       "room": "room_water_trashzone2",
+      "scene": "room_water_trashzone2",
       "category": "standard",
       "routes": [
         "neutral",
@@ -676,6 +718,7 @@
       "name": "Gerson Shop 1",
       "area": "waterfall",
       "room": "room_shop2",
+      "scene": "room_shop2",
       "category": "shop",
       "routes": [
         "neutral",
@@ -691,6 +734,7 @@
       "name": "Gerson Shop 2",
       "area": "waterfall",
       "room": "room_shop2",
+      "scene": "room_shop2",
       "category": "shop",
       "routes": [
         "neutral",
@@ -706,6 +750,7 @@
       "name": "Gerson Shop 3",
       "area": "waterfall",
       "room": "room_shop2",
+      "scene": "room_shop2",
       "category": "shop",
       "routes": [
         "neutral",
@@ -721,6 +766,7 @@
       "name": "Gerson Shop 4",
       "area": "waterfall",
       "room": "room_shop2",
+      "scene": "room_shop2",
       "category": "shop",
       "routes": [
         "neutral",
@@ -736,6 +782,7 @@
       "name": "Temmie Shop 1",
       "area": "waterfall",
       "room": "room_shop5",
+      "scene": "room_shop5",
       "category": "shop",
       "routes": [
         "neutral",
@@ -751,6 +798,7 @@
       "name": "Temmie Shop 2",
       "area": "waterfall",
       "room": "room_shop5",
+      "scene": "room_shop5",
       "category": "shop",
       "routes": [
         "neutral",
@@ -766,6 +814,7 @@
       "name": "Temmie Shop 3",
       "area": "waterfall",
       "room": "room_shop5",
+      "scene": "room_shop5",
       "category": "shop",
       "routes": [
         "neutral",
@@ -781,6 +830,7 @@
       "name": "Temmie Shop 4",
       "area": "waterfall",
       "room": "room_shop5",
+      "scene": "room_shop5",
       "category": "shop",
       "routes": [
         "neutral",
@@ -796,6 +846,7 @@
       "name": "Undyne Cook-off",
       "area": "waterfall",
       "room": "room_water_undyneyard",
+      "scene": "room_water_undyneyard",
       "category": "boss",
       "routes": [
         "pacifist",
@@ -809,6 +860,7 @@
       "name": "Undyne Fight",
       "area": "waterfall",
       "room": "room_water20",
+      "scene": "room_water20",
       "category": "boss",
       "routes": [
         "neutral",
@@ -824,6 +876,7 @@
       "name": "Hapstablook Diary 1",
       "area": "waterfall",
       "room": "room_water_hapstablook",
+      "scene": "room_water_hapstablook",
       "category": "standard",
       "routes": [
         "neutral",
@@ -839,6 +892,7 @@
       "name": "Hapstablook Diary 2",
       "area": "waterfall",
       "room": "room_water_hapstablook",
+      "scene": "room_water_hapstablook",
       "category": "standard",
       "routes": [
         "neutral",
@@ -854,6 +908,7 @@
       "name": "Hapstablook Diary 3",
       "area": "waterfall",
       "room": "room_water_hapstablook",
+      "scene": "room_water_hapstablook",
       "category": "standard",
       "routes": [
         "neutral",
@@ -869,6 +924,7 @@
       "name": "Hapstablook Diary 4",
       "area": "waterfall",
       "room": "room_water_hapstablook",
+      "scene": "room_water_hapstablook",
       "category": "standard",
       "routes": [
         "neutral",
@@ -884,6 +940,7 @@
       "name": "Hapstablook Diary 5",
       "area": "waterfall",
       "room": "room_water_hapstablook",
+      "scene": "room_water_hapstablook",
       "category": "standard",
       "routes": [
         "neutral",
@@ -899,6 +956,7 @@
       "name": "Hapstablook Diary 6",
       "area": "waterfall",
       "room": "room_water_hapstablook",
+      "scene": "room_water_hapstablook",
       "category": "standard",
       "routes": [
         "neutral",
@@ -914,6 +972,7 @@
       "name": "Waterfall Piano Puzzle",
       "area": "waterfall",
       "room": "room_water_dogroom",
+      "scene": "room_water_dogroom",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -929,6 +988,7 @@
       "name": "Waterfall Napstablook's House",
       "area": "waterfall",
       "room": "room_water_blookhouse",
+      "scene": "room_water_blookhouse",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -944,6 +1004,7 @@
       "name": "Waterfall On Rock Waterfall Bridge",
       "area": "waterfall",
       "room": "room_water3",
+      "scene": "room_water3",
       "category": "standard",
       "routes": [
         "neutral",
@@ -959,6 +1020,7 @@
       "name": "Waterfall At Snail Farm",
       "area": "waterfall",
       "room": "room_water_farm",
+      "scene": "room_water_farm",
       "category": "standard",
       "routes": [
         "neutral",
@@ -974,6 +1036,7 @@
       "name": "Instant Noodles",
       "area": "hotland",
       "room": "room_fire_lab1",
+      "scene": "room_fire_lab1",
       "category": "standard",
       "routes": [
         "neutral",
@@ -989,6 +1052,7 @@
       "name": "Burnt Pan",
       "area": "hotland",
       "room": "room_fire6A",
+      "scene": "room_fire6A",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1004,6 +1068,7 @@
       "name": "Stained Apron",
       "area": "hotland",
       "room": "room_fire_apron",
+      "scene": "room_fire_apron",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1018,6 +1083,7 @@
       "name": "Sans Hot Dog Sale 1",
       "area": "hotland",
       "room": "room_fire_hotdog",
+      "scene": "room_fire_hotdog",
       "category": "shop",
       "routes": [
         "pacifist",
@@ -1031,6 +1097,7 @@
       "name": "Sans Hot Cat Sale",
       "area": "hotland",
       "room": "room_fire_hotdog",
+      "scene": "room_fire_hotdog",
       "category": "shop",
       "routes": [
         "pacifist",
@@ -1044,6 +1111,7 @@
       "name": "Sans Hot Dog Sale 2",
       "area": "hotland",
       "room": "room_fire_hotdog",
+      "scene": "room_fire_hotdog",
       "category": "shop",
       "routes": [
         "pacifist",
@@ -1057,6 +1125,7 @@
       "name": "Sans Hot Dog Sale 3",
       "area": "hotland",
       "room": "room_fire_hotdog",
+      "scene": "room_fire_hotdog",
       "category": "shop",
       "routes": [
         "pacifist",
@@ -1070,6 +1139,7 @@
       "name": "Sans Hot Dog Sale 4",
       "area": "hotland",
       "room": "room_fire_hotdog",
+      "scene": "room_fire_hotdog",
       "category": "shop",
       "routes": [
         "pacifist",
@@ -1083,6 +1153,7 @@
       "name": "Popato Chisps Machine",
       "area": "hotland",
       "room": "room_fire_lab1",
+      "scene": "room_fire_lab1",
       "category": "boss",
       "routes": [
         "pacifist",
@@ -1096,6 +1167,7 @@
       "name": "Hotel Door Hush Puppy",
       "area": "hotland",
       "room": "room_fire_hoteldoors",
+      "scene": "room_fire_hoteldoors",
       "category": "standard",
       "routes": [
         "pacifist",
@@ -1109,6 +1181,7 @@
       "name": "Bratty Catty Shop 1",
       "area": "hotland",
       "room": "room_shop3",
+      "scene": "room_shop3",
       "category": "shop",
       "routes": [
         "neutral",
@@ -1124,6 +1197,7 @@
       "name": "Bratty Catty Shop 2",
       "area": "hotland",
       "room": "room_shop3",
+      "scene": "room_shop3",
       "category": "shop",
       "routes": [
         "neutral",
@@ -1139,6 +1213,7 @@
       "name": "Bratty Catty Shop 3",
       "area": "hotland",
       "room": "room_shop3",
+      "scene": "room_shop3",
       "category": "shop",
       "routes": [
         "neutral",
@@ -1154,6 +1229,7 @@
       "name": "Bratty Catty Shop 4",
       "area": "hotland",
       "room": "room_shop3",
+      "scene": "room_shop3",
       "category": "shop",
       "routes": [
         "neutral",
@@ -1169,6 +1245,7 @@
       "name": "Burgerpants Shop 1",
       "area": "hotland",
       "room": "room_shop4",
+      "scene": "room_shop4",
       "category": "shop",
       "routes": [
         "neutral",
@@ -1184,6 +1261,7 @@
       "name": "Burgerpants Shop 2",
       "area": "hotland",
       "room": "room_shop4",
+      "scene": "room_shop4",
       "category": "shop",
       "routes": [
         "neutral",
@@ -1199,6 +1277,7 @@
       "name": "Burgerpants Shop 3",
       "area": "hotland",
       "room": "room_shop4",
+      "scene": "room_shop4",
       "category": "shop",
       "routes": [
         "neutral",
@@ -1214,6 +1293,7 @@
       "name": "Burgerpants Shop 4",
       "area": "hotland",
       "room": "room_shop4",
+      "scene": "room_shop4",
       "category": "shop",
       "routes": [
         "neutral",
@@ -1229,6 +1309,7 @@
       "name": "Alphys Date",
       "area": "hotland",
       "room": "room_fire_prelab",
+      "scene": "room_fire_prelab",
       "category": "boss",
       "routes": [
         "pacifist",
@@ -1242,6 +1323,7 @@
       "name": "Hotland Upper Lab Room",
       "area": "hotland",
       "room": "room_fire_lab2",
+      "scene": "room_fire_lab2",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -1257,6 +1339,7 @@
       "name": "Hotland Resort Restaurant",
       "area": "hotland",
       "room": "room_fire_restaurant",
+      "scene": "room_fire_restaurant",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -1272,6 +1355,7 @@
       "name": "Hotland At Resort Doors",
       "area": "hotland",
       "room": "room_fire_hoteldoors",
+      "scene": "room_fire_hoteldoors",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1287,6 +1371,7 @@
       "name": "Core Top-Left Trash Can",
       "area": "core",
       "room": "room_fire_core_treasureleft",
+      "scene": "room_fire_core_treasureleft",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1302,6 +1387,7 @@
       "name": "Mettaton Fight",
       "area": "core",
       "room": "room_fire_core_metttest",
+      "scene": "room_fire_core_metttest",
       "category": "boss",
       "routes": [
         "neutral",
@@ -1317,6 +1403,7 @@
       "name": "Core Alphys 'Other Way' Encounter Room",
       "area": "core",
       "room": "room_fire_core_freebattle",
+      "scene": "room_fire_core_freebattle",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -1332,6 +1419,7 @@
       "name": "Core Room Right Of Elevator",
       "area": "core",
       "room": "room_fire_core2",
+      "scene": "room_fire_core2",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -1347,6 +1435,7 @@
       "name": "New Home Present 1",
       "area": "new_home",
       "room": "room_asrielroom_final",
+      "scene": "room_asrielroom_final",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1362,6 +1451,7 @@
       "name": "New Home Present 2",
       "area": "new_home",
       "room": "room_asrielroom_final",
+      "scene": "room_asrielroom_final",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1377,6 +1467,7 @@
       "name": "Left New Home Key",
       "area": "new_home",
       "room": "room_kitchen_final",
+      "scene": "room_kitchen_final",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1392,6 +1483,7 @@
       "name": "Right New Home Key",
       "area": "new_home",
       "room": "room_asghouse3",
+      "scene": "room_asghouse3",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1407,6 +1499,7 @@
       "name": "New Home Asgore's Room",
       "area": "new_home",
       "room": "room_asgoreroom",
+      "scene": "room_asgoreroom",
       "category": "bonus",
       "routes": [
         "neutral",
@@ -1422,6 +1515,7 @@
       "name": "New Home At Coffins",
       "area": "new_home",
       "room": "room_castle_coffins2",
+      "scene": "room_castle_coffins2",
       "category": "standard",
       "routes": [
         "neutral",
@@ -1600,11 +1694,6 @@
   "doors_by_area": {
     "hub": [],
     "ruins": [
-      {
-        "id": 1079,
-        "name": "Approach Door room_asghouse1 <-> room_asghouse2",
-        "door": "room_asghouse1 <-> room_asghouse2"
-      },
       {
         "id": 1134,
         "name": "Approach Door room_area1_2 <-> room_ruins1",
@@ -1789,36 +1878,6 @@
         "id": 1170,
         "name": "Approach Door room_basement5 <-> room_ruinsexit",
         "door": "room_basement5 <-> room_ruinsexit"
-      },
-      {
-        "id": 1208,
-        "name": "Approach Door room_asghouse1 <-> room_basement1_final",
-        "door": "room_asghouse1 <-> room_basement1_final"
-      },
-      {
-        "id": 1209,
-        "name": "Approach Door room_basement1_final <-> room_basement2_final",
-        "door": "room_basement1_final <-> room_basement2_final"
-      },
-      {
-        "id": 1210,
-        "name": "Approach Door room_basement2_final <-> room_basement3_final",
-        "door": "room_basement2_final <-> room_basement3_final"
-      },
-      {
-        "id": 1211,
-        "name": "Approach Door room_basement3_final <-> room_basement4_final",
-        "door": "room_basement3_final <-> room_basement4_final"
-      },
-      {
-        "id": 1212,
-        "name": "Approach Door room_basement4_final <-> room_lastruins_corridor",
-        "door": "room_basement4_final <-> room_lastruins_corridor"
-      },
-      {
-        "id": 1213,
-        "name": "Approach Door room_lastruins_corridor <-> room_sanscorridor",
-        "door": "room_lastruins_corridor <-> room_sanscorridor"
       }
     ],
     "snowdin": [
@@ -2382,6 +2441,11 @@
         "door": "room_fire_newsreport <-> room_fire_coreview2"
       },
       {
+        "id": 1027,
+        "name": "Approach Door room_fire_coreview2 <-> room_fire_elevator_l2",
+        "door": "room_fire_coreview2 <-> room_fire_elevator_l2"
+      },
+      {
         "id": 1028,
         "name": "Approach Door room_fire_elevator_l3 <-> room_fire_spidershop",
         "door": "room_fire_elevator_l3 <-> room_fire_spidershop"
@@ -2503,11 +2567,6 @@
       }
     ],
     "core": [
-      {
-        "id": 1027,
-        "name": "Approach Door room_fire_coreview2 <-> room_fire_elevator_l2",
-        "door": "room_fire_coreview2 <-> room_fire_elevator_l2"
-      },
       {
         "id": 1050,
         "name": "Approach Door room_fire_core1 <-> room_fire_core2",
@@ -2656,6 +2715,11 @@
         "door": "room_castle_front <-> room_asghouse1"
       },
       {
+        "id": 1079,
+        "name": "Approach Door room_asghouse1 <-> room_asghouse2",
+        "door": "room_asghouse1 <-> room_asghouse2"
+      },
+      {
         "id": 1080,
         "name": "Approach Door room_asghouse1 <-> room_asghouse3",
         "door": "room_asghouse1 <-> room_asghouse3"
@@ -2674,6 +2738,36 @@
         "id": 1083,
         "name": "Approach Door room_asghouse3 <-> room_asgoreroom",
         "door": "room_asghouse3 <-> room_asgoreroom"
+      },
+      {
+        "id": 1208,
+        "name": "Approach Door room_asghouse1 <-> room_basement1_final",
+        "door": "room_asghouse1 <-> room_basement1_final"
+      },
+      {
+        "id": 1209,
+        "name": "Approach Door room_basement1_final <-> room_basement2_final",
+        "door": "room_basement1_final <-> room_basement2_final"
+      },
+      {
+        "id": 1210,
+        "name": "Approach Door room_basement2_final <-> room_basement3_final",
+        "door": "room_basement2_final <-> room_basement3_final"
+      },
+      {
+        "id": 1211,
+        "name": "Approach Door room_basement3_final <-> room_basement4_final",
+        "door": "room_basement3_final <-> room_basement4_final"
+      },
+      {
+        "id": 1212,
+        "name": "Approach Door room_basement4_final <-> room_lastruins_corridor",
+        "door": "room_basement4_final <-> room_lastruins_corridor"
+      },
+      {
+        "id": 1213,
+        "name": "Approach Door room_lastruins_corridor <-> room_sanscorridor",
+        "door": "room_lastruins_corridor <-> room_sanscorridor"
       },
       {
         "id": 1214,

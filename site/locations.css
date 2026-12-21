@@ -348,3 +348,311 @@
     justify-content: flex-start;
   }
 }
+
+
+/* Wide layout & Live Archipelago Tracker */
+main.wide {
+  max-width: 1240px;
+}
+
+.track-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin-top: 14px;
+}
+
+.spoiler-row {
+  padding-top: 12px;
+  border-top: 2px dashed #222;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.field span {
+  font: 10px/1.4 var(--pixel);
+  color: var(--dim);
+}
+
+.field input,
+.field select {
+  background: #000;
+  color: var(--fg);
+  border: 2px solid var(--fg);
+  padding: 6px 10px;
+  font: 21px/1.2 var(--text);
+  width: 100%;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--yellow);
+  outline: none;
+}
+
+.field input:disabled,
+.field select:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.file-field input[type="file"] {
+  font-size: 18px;
+  padding: 5px 8px;
+}
+
+.status-field {
+  flex: 0 1 180px;
+}
+
+.track-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.track-status {
+  margin: 14px 0 0;
+  color: var(--cyan);
+  font-size: 21px;
+}
+
+.track-status:empty {
+  display: none;
+}
+
+.track-status.is-live {
+  color: var(--yellow);
+}
+
+.seed-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px dashed #222;
+  font-size: 19px;
+  color: var(--dim);
+}
+
+/* Interactive Underground Room Atlas */
+.atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.room-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--yellow);
+  background: #101006;
+  font-size: 19px;
+}
+
+.atlas-stage {
+  position: relative;
+  margin-top: 14px;
+  border: 3px solid var(--line);
+  background: #05050a;
+  overflow: hidden;
+}
+
+.atlas-loading {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.atlas-viewport {
+  width: 100%;
+  aspect-ratio: 2048 / 1160;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.atlas-viewport.dragging {
+  cursor: grabbing;
+}
+
+.atlas-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.atlas-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 3;
+}
+
+.atlas-toolbar button {
+  background: #000;
+  color: var(--orange);
+  border: 2px solid var(--orange);
+  padding: 4px 10px;
+  font: 11px/1.3 var(--pixel);
+  cursor: pointer;
+}
+
+.atlas-toolbar button:hover,
+.atlas-toolbar button:focus-visible {
+  color: var(--yellow);
+  border-color: var(--yellow);
+  outline: none;
+}
+
+.atlas-tooltip {
+  position: absolute;
+  z-index: 4;
+  max-width: 280px;
+  padding: 8px 10px;
+  border: 2px solid var(--fg);
+  background: rgba(0, 0, 0, .94);
+  pointer-events: none;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.atlas-tooltip strong {
+  display: block;
+  color: var(--yellow);
+  margin-bottom: 2px;
+}
+
+.atlas-tooltip small {
+  display: block;
+  color: var(--dim);
+}
+
+.atlas-tooltip .tip-preview {
+  color: var(--fg);
+  margin-top: 3px;
+}
+
+.atlas-pin {
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+
+.atlas-pin .pin-body {
+  stroke-width: 3;
+}
+
+.atlas-pin.cleared {
+  opacity: .72;
+}
+
+.atlas-pin.dimmed {
+  opacity: .22;
+}
+
+.atlas-pin.selected .pin-ring {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+}
+
+.atlas-pin.lit .pin-body {
+  stroke-width: 5;
+}
+
+.atlas-pin text {
+  fill: #ffffff;
+  font-family: var(--pixel);
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+/* Area quick-filter chips */
+.area-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.area-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 2px solid var(--faint);
+  background: #080808;
+  color: var(--fg);
+  font: 20px/1.2 var(--text);
+  cursor: pointer;
+  background-image: linear-gradient(to right, rgba(255, 255, 0, .24) var(--found), transparent var(--found));
+  background-repeat: no-repeat;
+  background-size: 100% 4px;
+  background-position: bottom;
+}
+
+.area-chip:hover {
+  border-color: var(--fg);
+}
+
+.area-chip[aria-pressed="true"] {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  background-color: #161606;
+}
+
+.area-chip.cleared {
+  border-color: var(--green);
+}
+
+.area-chip.cleared small {
+  color: var(--green);
+}
+
+.area-chip small {
+  color: var(--dim);
+  font-size: 18px;
+}
+
+/* Live check item & highlight animation */
+.loc-label.is-live {
+  cursor: default;
+}
+
+.loc-item-found {
+  display: block;
+  margin-top: 3px;
+  font-size: 19px;
+  color: var(--cyan);
+}
+
+.door-found {
+  color: var(--green);
+  text-decoration: line-through;
+}
+
+@keyframes ut-lit {
+  0% { background: rgba(255, 255, 0, .28); }
+  100% { background: transparent; }
+}
+
+.loc-item.lit,
+.area-chip.lit {
+  animation: ut-lit 2.8s ease-out;
+}

@@ -76,7 +76,7 @@ Open <http://localhost:8767/>. Pushing to `main` deploys `site/` through `.githu
 
 - `index.html` and `setup.js`: the setup decision tree (solo, host or join; archipelago.gg, this PC or own server; Windows or Linux; first time or returning) and the checklist it builds. Answers and ticks are stored in `localStorage`.
 - `yaml.html` and `yaml.js`: the YAML generator. It reads `yaml-schema.json`, offers presets, dims options that have no effect with the current route, checks conflicts, imports YAMLs (weighted values, old core `Undertale` YAMLs) and exports changes only or every option.
-- `locations.html` and `locations.js`: per-area location list and local checklist, reading `locations-data.json` exported by `python tools/export_locations.py`.
+- `locations.html`, `locations.js` and `tracker.js`: interactive Underground room atlas and live Archipelago tracker (read-only WebSocket connection + spoiler log parser), reading `locations-data.json` (from `python tools/export_locations.py`) and `assets/maps/maps_meta.json` + `underground.png` (from `python tools/extract_map_geometry.py` and `python tools/render_maps.py`).
 - `world.json`: the release the site links to, its Archipelago version and checksum.
 
 The YAML generator uses `world.json` to show options supported by the published release. Open `yaml.html?preview=1` to configure a development build with options slated for a later release.

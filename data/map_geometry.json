@@ -1,0 +1,4031 @@
+{
+  "source": "UNDERTALE Steam data.win + apworld/undertale_beta/er_data.py",
+  "bounds": {
+    "width": 91.66,
+    "height": 50.982
+  },
+  "areas": {
+    "hub": {
+      "name": "Hub",
+      "x": 0.0,
+      "y": 21.041,
+      "w": 1.604,
+      "h": 0.885,
+      "cx": 0.802,
+      "cy": 21.483,
+      "room_count": 1
+    },
+    "ruins": {
+      "name": "Ruins",
+      "x": 6.004,
+      "y": 7.689,
+      "w": 24.261,
+      "h": 11.658,
+      "cx": 18.134,
+      "cy": 13.518,
+      "room_count": 39
+    },
+    "snowdin": {
+      "name": "Snowdin",
+      "x": 33.465,
+      "y": 7.54,
+      "w": 25.094,
+      "h": 11.957,
+      "cx": 46.012,
+      "cy": 13.518,
+      "room_count": 37
+    },
+    "waterfall": {
+      "name": "Waterfall",
+      "x": 61.759,
+      "y": 0.0,
+      "w": 29.901,
+      "h": 27.037,
+      "cx": 76.71,
+      "cy": 13.518,
+      "room_count": 53
+    },
+    "hotland": {
+      "name": "Hotland",
+      "x": 6.004,
+      "y": 31.237,
+      "w": 21.536,
+      "h": 19.745,
+      "cx": 16.772,
+      "cy": 41.109,
+      "room_count": 55
+    },
+    "core": {
+      "name": "CORE",
+      "x": 30.74,
+      "y": 34.119,
+      "w": 18.154,
+      "h": 13.981,
+      "cx": 39.817,
+      "cy": 41.109,
+      "room_count": 24
+    },
+    "new_home": {
+      "name": "New Home",
+      "x": 52.094,
+      "y": 36.408,
+      "w": 21.502,
+      "h": 9.403,
+      "cx": 62.845,
+      "cy": 41.11,
+      "room_count": 20
+    }
+  },
+  "rooms": {
+    "room_area1": {
+      "area": "hub",
+      "x": 0.802,
+      "y": 21.484,
+      "w": 1.604,
+      "h": 0.885,
+      "pixel_w": 680,
+      "pixel_h": 260,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 0
+    },
+    "room_area1_2": {
+      "area": "ruins",
+      "x": 6.554,
+      "y": 9.79,
+      "w": 1.1,
+      "h": 1.124,
+      "pixel_w": 320,
+      "pixel_h": 420,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_asghouse1": {
+      "area": "new_home",
+      "x": 60.263,
+      "y": 36.939,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_asghouse2": {
+      "area": "new_home",
+      "x": 60.263,
+      "y": 38.069,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_asghouse3": {
+      "area": "new_home",
+      "x": 60.263,
+      "y": 39.199,
+      "w": 1.739,
+      "h": 0.85,
+      "pixel_w": 800,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 1
+    },
+    "room_asgoreroom": {
+      "area": "new_home",
+      "x": 58.898,
+      "y": 40.329,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 1
+    },
+    "room_asrielroom": {
+      "area": "ruins",
+      "x": 12.562,
+      "y": 17.468,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 1
+    },
+    "room_asrielroom_final": {
+      "area": "new_home",
+      "x": 61.658,
+      "y": 40.329,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 2
+    },
+    "room_basement1": {
+      "area": "ruins",
+      "x": 12.24,
+      "y": 14.39,
+      "w": 1.375,
+      "h": 0.85,
+      "pixel_w": 500,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_basement1_final": {
+      "area": "new_home",
+      "x": 61.95,
+      "y": 37.249,
+      "w": 1.375,
+      "h": 0.85,
+      "pixel_w": 500,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_basement2": {
+      "area": "ruins",
+      "x": 10.415,
+      "y": 14.39,
+      "w": 1.375,
+      "h": 0.85,
+      "pixel_w": 500,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_basement2_final": {
+      "area": "new_home",
+      "x": 63.775,
+      "y": 37.249,
+      "w": 1.375,
+      "h": 0.85,
+      "pixel_w": 500,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_basement3": {
+      "area": "ruins",
+      "x": 8.727,
+      "y": 14.39,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_basement3_final": {
+      "area": "new_home",
+      "x": 65.463,
+      "y": 37.249,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_basement4": {
+      "area": "ruins",
+      "x": 7.177,
+      "y": 14.39,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 1
+    },
+    "room_basement4_final": {
+      "area": "new_home",
+      "x": 67.013,
+      "y": 37.249,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_basement5": {
+      "area": "ruins",
+      "x": 7.177,
+      "y": 16.57,
+      "w": 1.1,
+      "h": 2.208,
+      "pixel_w": 320,
+      "pixel_h": 1620,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_castle_coffins1": {
+      "area": "new_home",
+      "x": 72.445,
+      "y": 43.774,
+      "w": 1.1,
+      "h": 1.275,
+      "pixel_w": 320,
+      "pixel_h": 540,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_castle_coffins2": {
+      "area": "new_home",
+      "x": 72.445,
+      "y": 45.386,
+      "w": 1.402,
+      "h": 0.85,
+      "pixel_w": 520,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_castle_elevatorout": {
+      "area": "new_home",
+      "x": 52.795,
+      "y": 37.249,
+      "w": 1.402,
+      "h": 0.85,
+      "pixel_w": 520,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_castle_finalshoehorn": {
+      "area": "new_home",
+      "x": 72.445,
+      "y": 41.849,
+      "w": 1.761,
+      "h": 1.275,
+      "pixel_w": 820,
+      "pixel_h": 540,
+      "savepoint": true,
+      "door_count": 11,
+      "checks": 0
+    },
+    "room_castle_front": {
+      "area": "new_home",
+      "x": 58.713,
+      "y": 37.249,
+      "w": 1.1,
+      "h": 1.275,
+      "pixel_w": 320,
+      "pixel_h": 540,
+      "savepoint": true,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_castle_hook": {
+      "area": "new_home",
+      "x": 57.163,
+      "y": 37.249,
+      "w": 1.1,
+      "h": 1.682,
+      "pixel_w": 320,
+      "pixel_h": 940,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_castle_precastle": {
+      "area": "new_home",
+      "x": 55.055,
+      "y": 37.249,
+      "w": 2.217,
+      "h": 0.85,
+      "pixel_w": 1300,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 11,
+      "checks": 0
+    },
+    "room_castle_throneroom": {
+      "area": "new_home",
+      "x": 70.564,
+      "y": 41.849,
+      "w": 1.1,
+      "h": 1.344,
+      "pixel_w": 320,
+      "pixel_h": 600,
+      "savepoint": true,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_dogshrine": {
+      "area": "snowdin",
+      "x": 48.051,
+      "y": 13.944,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 0
+    },
+    "room_fire10": {
+      "area": "hotland",
+      "x": 18.757,
+      "y": 41.356,
+      "w": 1.782,
+      "h": 0.85,
+      "pixel_w": 840,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire2": {
+      "area": "hotland",
+      "x": 6.757,
+      "y": 48.494,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_fire3": {
+      "area": "hotland",
+      "x": 11.063,
+      "y": 47.541,
+      "w": 1.347,
+      "h": 1.012,
+      "pixel_w": 480,
+      "pixel_h": 340,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 0
+    },
+    "room_fire5": {
+      "area": "hotland",
+      "x": 12.706,
+      "y": 47.541,
+      "w": 1.1,
+      "h": 2.222,
+      "pixel_w": 320,
+      "pixel_h": 1640,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire6": {
+      "area": "hotland",
+      "x": 14.578,
+      "y": 47.541,
+      "w": 1.803,
+      "h": 1.151,
+      "pixel_w": 860,
+      "pixel_h": 440,
+      "savepoint": true,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_fire6A": {
+      "area": "hotland",
+      "x": 14.578,
+      "y": 49.121,
+      "w": 1.531,
+      "h": 0.85,
+      "pixel_w": 620,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 1
+    },
+    "room_fire7": {
+      "area": "hotland",
+      "x": 19.114,
+      "y": 45.893,
+      "w": 1.402,
+      "h": 1.298,
+      "pixel_w": 520,
+      "pixel_h": 560,
+      "savepoint": false,
+      "door_count": 11,
+      "checks": 0
+    },
+    "room_fire8": {
+      "area": "hotland",
+      "x": 19.114,
+      "y": 49.447,
+      "w": 1.167,
+      "h": 0.85,
+      "pixel_w": 360,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire9": {
+      "area": "hotland",
+      "x": 19.114,
+      "y": 50.557,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_fire_apron": {
+      "area": "hotland",
+      "x": 20.948,
+      "y": 42.309,
+      "w": 1.402,
+      "h": 0.85,
+      "pixel_w": 520,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 1
+    },
+    "room_fire_boysnightout": {
+      "area": "hotland",
+      "x": 12.907,
+      "y": 41.356,
+      "w": 1.531,
+      "h": 1.151,
+      "pixel_w": 620,
+      "pixel_h": 440,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_conveyorlaser": {
+      "area": "hotland",
+      "x": 10.416,
+      "y": 33.008,
+      "w": 1.945,
+      "h": 1.151,
+      "pixel_w": 1000,
+      "pixel_h": 440,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_fire_cookingshow": {
+      "area": "hotland",
+      "x": 23.172,
+      "y": 47.541,
+      "w": 1.556,
+      "h": 1.202,
+      "pixel_w": 640,
+      "pixel_h": 480,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_fire_core1": {
+      "area": "core",
+      "x": 34.19,
+      "y": 47.594,
+      "w": 1.1,
+      "h": 0.95,
+      "pixel_w": 320,
+      "pixel_h": 300,
+      "savepoint": false,
+      "door_count": 11,
+      "checks": 0
+    },
+    "room_fire_core2": {
+      "area": "core",
+      "x": 36.51,
+      "y": 47.594,
+      "w": 1.1,
+      "h": 1.012,
+      "pixel_w": 320,
+      "pixel_h": 340,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_fire_core3": {
+      "area": "core",
+      "x": 34.19,
+      "y": 45.854,
+      "w": 1.1,
+      "h": 1.124,
+      "pixel_w": 320,
+      "pixel_h": 420,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_fire_core4": {
+      "area": "core",
+      "x": 34.19,
+      "y": 44.114,
+      "w": 1.604,
+      "h": 0.85,
+      "pixel_w": 680,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_fire_core5": {
+      "area": "core",
+      "x": 34.19,
+      "y": 42.374,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_fire_core_bottomleft": {
+      "area": "core",
+      "x": 37.96,
+      "y": 40.489,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_core_bottomright": {
+      "area": "core",
+      "x": 42.02,
+      "y": 40.489,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_fire_core_branch": {
+      "area": "core",
+      "x": 39.99,
+      "y": 42.374,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_fire_core_bridge": {
+      "area": "core",
+      "x": 45.21,
+      "y": 38.604,
+      "w": 1.531,
+      "h": 0.85,
+      "pixel_w": 620,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_fire_core_center": {
+      "area": "core",
+      "x": 39.99,
+      "y": 40.489,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_fire_core_final": {
+      "area": "core",
+      "x": 47.82,
+      "y": 34.544,
+      "w": 2.148,
+      "h": 0.85,
+      "pixel_w": 1220,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_fire_core_freebattle": {
+      "area": "core",
+      "x": 31.29,
+      "y": 42.374,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_fire_core_laserfun": {
+      "area": "core",
+      "x": 37.09,
+      "y": 42.374,
+      "w": 2.13,
+      "h": 0.85,
+      "pixel_w": 1200,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_fire_core_left": {
+      "area": "core",
+      "x": 37.38,
+      "y": 38.604,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 10,
+      "checks": 0
+    },
+    "room_fire_core_metttest": {
+      "area": "core",
+      "x": 47.82,
+      "y": 36.574,
+      "w": 1.1,
+      "h": 1.735,
+      "pixel_w": 320,
+      "pixel_h": 1000,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 1
+    },
+    "room_fire_core_premett": {
+      "area": "core",
+      "x": 47.82,
+      "y": 38.604,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_core_right": {
+      "area": "core",
+      "x": 42.6,
+      "y": 38.604,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 13,
+      "checks": 0
+    },
+    "room_fire_core_top": {
+      "area": "core",
+      "x": 39.99,
+      "y": 36.719,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_fire_core_topleft": {
+      "area": "core",
+      "x": 37.67,
+      "y": 36.719,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 10,
+      "checks": 0
+    },
+    "room_fire_core_topright": {
+      "area": "core",
+      "x": 42.31,
+      "y": 36.719,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 10,
+      "checks": 0
+    },
+    "room_fire_core_treasureleft": {
+      "area": "core",
+      "x": 35.06,
+      "y": 36.719,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_fire_core_treasureright": {
+      "area": "core",
+      "x": 44.92,
+      "y": 36.719,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 0
+    },
+    "room_fire_core_warrior": {
+      "area": "core",
+      "x": 39.99,
+      "y": 34.834,
+      "w": 1.717,
+      "h": 0.85,
+      "pixel_w": 780,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 0
+    },
+    "room_fire_coreview2": {
+      "area": "hotland",
+      "x": 8.552,
+      "y": 41.356,
+      "w": 1.65,
+      "h": 0.85,
+      "pixel_w": 720,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_fire_dock": {
+      "area": "hotland",
+      "x": 6.757,
+      "y": 49.604,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 0
+    },
+    "room_fire_elevator": {
+      "area": "hotland",
+      "x": 24.812,
+      "y": 35.103,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 0
+    },
+    "room_fire_elevator_l1": {
+      "area": "hotland",
+      "x": 7.583,
+      "y": 46.111,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_fire_elevator_l2": {
+      "area": "hotland",
+      "x": 6.757,
+      "y": 41.356,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_elevator_l3": {
+      "area": "hotland",
+      "x": 6.757,
+      "y": 35.103,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_elevator_r1": {
+      "area": "hotland",
+      "x": 26.99,
+      "y": 47.541,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_elevator_r2": {
+      "area": "hotland",
+      "x": 24.319,
+      "y": 41.356,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_elevator_r3": {
+      "area": "hotland",
+      "x": 19.679,
+      "y": 36.056,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_fire_hotdog": {
+      "area": "hotland",
+      "x": 22.799,
+      "y": 41.356,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 5
+    },
+    "room_fire_hotelbed": {
+      "area": "hotland",
+      "x": 23.268,
+      "y": 38.826,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 0
+    },
+    "room_fire_hoteldoors": {
+      "area": "hotland",
+      "x": 23.121,
+      "y": 36.158,
+      "w": 1.761,
+      "h": 0.85,
+      "pixel_w": 820,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 2
+    },
+    "room_fire_hotelfront_1": {
+      "area": "hotland",
+      "x": 19.679,
+      "y": 34.946,
+      "w": 1.402,
+      "h": 0.85,
+      "pixel_w": 520,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 15,
+      "checks": 0
+    },
+    "room_fire_hotelfront_2": {
+      "area": "hotland",
+      "x": 21.473,
+      "y": 34.924,
+      "w": 1.347,
+      "h": 1.097,
+      "pixel_w": 480,
+      "pixel_h": 400,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_fire_hotellobby": {
+      "area": "hotland",
+      "x": 23.262,
+      "y": 34.801,
+      "w": 1.402,
+      "h": 1.344,
+      "pixel_w": 520,
+      "pixel_h": 600,
+      "savepoint": true,
+      "door_count": 16,
+      "checks": 0
+    },
+    "room_fire_lab1": {
+      "area": "hotland",
+      "x": 8.949,
+      "y": 47.541,
+      "w": 2.039,
+      "h": 0.85,
+      "pixel_w": 1100,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 2
+    },
+    "room_fire_lab2": {
+      "area": "hotland",
+      "x": 9.323,
+      "y": 46.111,
+      "w": 1.803,
+      "h": 0.85,
+      "pixel_w": 860,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 1
+    },
+    "room_fire_lasers1": {
+      "area": "hotland",
+      "x": 16.946,
+      "y": 47.541,
+      "w": 2.094,
+      "h": 0.85,
+      "pixel_w": 1160,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_mewmew2": {
+      "area": "hotland",
+      "x": 14.794,
+      "y": 41.356,
+      "w": 1.402,
+      "h": 0.85,
+      "pixel_w": 520,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_fire_multitile": {
+      "area": "hotland",
+      "x": 19.487,
+      "y": 37.166,
+      "w": 2.268,
+      "h": 0.85,
+      "pixel_w": 1360,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_fire_newsreport": {
+      "area": "hotland",
+      "x": 10.759,
+      "y": 41.356,
+      "w": 1.925,
+      "h": 1.41,
+      "pixel_w": 980,
+      "pixel_h": 660,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_operatest": {
+      "area": "hotland",
+      "x": 18.008,
+      "y": 35.103,
+      "w": 1.1,
+      "h": 1.07,
+      "pixel_w": 320,
+      "pixel_h": 380,
+      "savepoint": false,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_fire_pacing": {
+      "area": "hotland",
+      "x": 16.488,
+      "y": 35.103,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_fire_precore": {
+      "area": "hotland",
+      "x": 23.268,
+      "y": 37.492,
+      "w": 1.1,
+      "h": 1.298,
+      "pixel_w": 320,
+      "pixel_h": 560,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_fire_prelab": {
+      "area": "hotland",
+      "x": 6.757,
+      "y": 47.384,
+      "w": 1.506,
+      "h": 0.85,
+      "pixel_w": 600,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 10,
+      "checks": 1
+    },
+    "room_fire_preshootguy4": {
+      "area": "hotland",
+      "x": 10.416,
+      "y": 37.114,
+      "w": 1.1,
+      "h": 0.981,
+      "pixel_w": 320,
+      "pixel_h": 320,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_fire_restaurant": {
+      "area": "hotland",
+      "x": 24.468,
+      "y": 33.36,
+      "w": 1.964,
+      "h": 0.981,
+      "pixel_w": 1020,
+      "pixel_h": 320,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 1
+    },
+    "room_fire_rpuzzle": {
+      "area": "hotland",
+      "x": 16.68,
+      "y": 41.356,
+      "w": 1.531,
+      "h": 1.275,
+      "pixel_w": 620,
+      "pixel_h": 540,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_fire_savepoint1": {
+      "area": "hotland",
+      "x": 25.195,
+      "y": 47.541,
+      "w": 1.65,
+      "h": 0.85,
+      "pixel_w": 720,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_fire_savepoint2": {
+      "area": "hotland",
+      "x": 12.446,
+      "y": 35.103,
+      "w": 1.375,
+      "h": 0.85,
+      "pixel_w": 500,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_fire_shootguy_1": {
+      "area": "hotland",
+      "x": 19.114,
+      "y": 47.227,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_fire_shootguy_2": {
+      "area": "hotland",
+      "x": 19.114,
+      "y": 48.337,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_fire_shootguy_3": {
+      "area": "hotland",
+      "x": 10.416,
+      "y": 31.662,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_fire_shootguy_4": {
+      "area": "hotland",
+      "x": 10.416,
+      "y": 35.938,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_fire_shootguy_5": {
+      "area": "core",
+      "x": 34.77,
+      "y": 38.604,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 0
+    },
+    "room_fire_sorry": {
+      "area": "hotland",
+      "x": 20.948,
+      "y": 43.419,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_fire_spider": {
+      "area": "hotland",
+      "x": 14.536,
+      "y": 35.103,
+      "w": 1.964,
+      "h": 0.85,
+      "pixel_w": 1020,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_fire_spidershop": {
+      "area": "hotland",
+      "x": 8.4,
+      "y": 35.103,
+      "w": 1.347,
+      "h": 0.85,
+      "pixel_w": 480,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_fire_turn": {
+      "area": "hotland",
+      "x": 21.105,
+      "y": 47.541,
+      "w": 1.739,
+      "h": 0.85,
+      "pixel_w": 800,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_fire_walkandbranch": {
+      "area": "hotland",
+      "x": 20.948,
+      "y": 41.199,
+      "w": 1.761,
+      "h": 0.85,
+      "pixel_w": 820,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 13,
+      "checks": 0
+    },
+    "room_fire_walkandbranch2": {
+      "area": "hotland",
+      "x": 10.416,
+      "y": 34.548,
+      "w": 1.845,
+      "h": 1.41,
+      "pixel_w": 900,
+      "pixel_h": 660,
+      "savepoint": false,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_fogroom": {
+      "area": "snowdin",
+      "x": 42.812,
+      "y": 14.301,
+      "w": 1.845,
+      "h": 0.85,
+      "pixel_w": 900,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 1
+    },
+    "room_icecave1": {
+      "area": "snowdin",
+      "x": 53.831,
+      "y": 18.837,
+      "w": 1.1,
+      "h": 1.321,
+      "pixel_w": 320,
+      "pixel_h": 580,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_kitchen": {
+      "area": "ruins",
+      "x": 13.942,
+      "y": 17.468,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 1,
+      "checks": 1
+    },
+    "room_kitchen_final": {
+      "area": "new_home",
+      "x": 60.278,
+      "y": 40.329,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 1,
+      "checks": 1
+    },
+    "room_lastruins_corridor": {
+      "area": "new_home",
+      "x": 69.429,
+      "y": 37.249,
+      "w": 2.831,
+      "h": 0.85,
+      "pixel_w": 2120,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 10,
+      "checks": 0
+    },
+    "room_ruins1": {
+      "area": "ruins",
+      "x": 8.104,
+      "y": 9.79,
+      "w": 1.1,
+      "h": 1.202,
+      "pixel_w": 320,
+      "pixel_h": 480,
+      "savepoint": true,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins10": {
+      "area": "ruins",
+      "x": 26.07,
+      "y": 9.79,
+      "w": 1.481,
+      "h": 1.513,
+      "pixel_w": 580,
+      "pixel_h": 760,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 1
+    },
+    "room_ruins11": {
+      "area": "ruins",
+      "x": 27.988,
+      "y": 9.79,
+      "w": 1.455,
+      "h": 0.85,
+      "pixel_w": 560,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins12": {
+      "area": "ruins",
+      "x": 29.715,
+      "y": 14.39,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_ruins12A": {
+      "area": "ruins",
+      "x": 29.715,
+      "y": 9.79,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins12B": {
+      "area": "ruins",
+      "x": 29.715,
+      "y": 12.89,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 2
+    },
+    "room_ruins13": {
+      "area": "ruins",
+      "x": 27.937,
+      "y": 14.39,
+      "w": 1.556,
+      "h": 0.95,
+      "pixel_w": 640,
+      "pixel_h": 300,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_ruins14": {
+      "area": "ruins",
+      "x": 25.931,
+      "y": 14.39,
+      "w": 1.556,
+      "h": 1.472,
+      "pixel_w": 640,
+      "pixel_h": 720,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 1
+    },
+    "room_ruins15A": {
+      "area": "ruins",
+      "x": 24.088,
+      "y": 14.39,
+      "w": 1.23,
+      "h": 1.151,
+      "pixel_w": 400,
+      "pixel_h": 440,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins15B": {
+      "area": "ruins",
+      "x": 22.408,
+      "y": 14.39,
+      "w": 1.23,
+      "h": 1.151,
+      "pixel_w": 400,
+      "pixel_h": 440,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins15C": {
+      "area": "ruins",
+      "x": 20.728,
+      "y": 14.39,
+      "w": 1.23,
+      "h": 1.151,
+      "pixel_w": 400,
+      "pixel_h": 440,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins15D": {
+      "area": "ruins",
+      "x": 19.048,
+      "y": 14.39,
+      "w": 1.23,
+      "h": 1.151,
+      "pixel_w": 400,
+      "pixel_h": 440,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins15E": {
+      "area": "ruins",
+      "x": 22.408,
+      "y": 12.739,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 1
+    },
+    "room_ruins16": {
+      "area": "ruins",
+      "x": 17.23,
+      "y": 14.39,
+      "w": 1.506,
+      "h": 1.097,
+      "pixel_w": 600,
+      "pixel_h": 400,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_ruins17": {
+      "area": "ruins",
+      "x": 17.23,
+      "y": 16.282,
+      "w": 1.1,
+      "h": 1.388,
+      "pixel_w": 320,
+      "pixel_h": 640,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_ruins18OLD": {
+      "area": "ruins",
+      "x": 17.23,
+      "y": 17.953,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_ruins19": {
+      "area": "ruins",
+      "x": 15.477,
+      "y": 14.39,
+      "w": 1.1,
+      "h": 1.275,
+      "pixel_w": 320,
+      "pixel_h": 540,
+      "savepoint": true,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_ruins2": {
+      "area": "ruins",
+      "x": 9.654,
+      "y": 9.79,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins3": {
+      "area": "ruins",
+      "x": 11.491,
+      "y": 9.79,
+      "w": 1.673,
+      "h": 0.85,
+      "pixel_w": 740,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins4": {
+      "area": "ruins",
+      "x": 13.327,
+      "y": 9.79,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_ruins5": {
+      "area": "ruins",
+      "x": 15.392,
+      "y": 9.79,
+      "w": 2.13,
+      "h": 0.85,
+      "pixel_w": 1200,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins6": {
+      "area": "ruins",
+      "x": 18.445,
+      "y": 9.79,
+      "w": 3.075,
+      "h": 0.85,
+      "pixel_w": 2500,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins7": {
+      "area": "ruins",
+      "x": 20.982,
+      "y": 9.79,
+      "w": 1.1,
+      "h": 1.202,
+      "pixel_w": 320,
+      "pixel_h": 480,
+      "savepoint": true,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_ruins7A": {
+      "area": "ruins",
+      "x": 20.982,
+      "y": 8.114,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 4
+    },
+    "room_ruins8": {
+      "area": "ruins",
+      "x": 22.532,
+      "y": 9.79,
+      "w": 1.1,
+      "h": 1.388,
+      "pixel_w": 320,
+      "pixel_h": 640,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruins9": {
+      "area": "ruins",
+      "x": 24.206,
+      "y": 9.79,
+      "w": 1.347,
+      "h": 0.85,
+      "pixel_w": 480,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_ruinsexit": {
+      "area": "ruins",
+      "x": 7.177,
+      "y": 18.785,
+      "w": 1.1,
+      "h": 1.124,
+      "pixel_w": 320,
+      "pixel_h": 420,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_sanscorridor": {
+      "area": "new_home",
+      "x": 72.445,
+      "y": 37.249,
+      "w": 2.301,
+      "h": 0.85,
+      "pixel_w": 1400,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_shop1": {
+      "area": "snowdin",
+      "x": 46.497,
+      "y": 12.801,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 0,
+      "checks": 4
+    },
+    "room_shop2": {
+      "area": "waterfall",
+      "x": 88.856,
+      "y": 18.842,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 0,
+      "checks": 4
+    },
+    "room_shop3": {
+      "area": "hotland",
+      "x": 21.431,
+      "y": 36.657,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 0,
+      "checks": 4
+    },
+    "room_shop4": {
+      "area": "hotland",
+      "x": 24.812,
+      "y": 36.78,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 0,
+      "checks": 4
+    },
+    "room_shop5": {
+      "area": "waterfall",
+      "x": 84.611,
+      "y": 17.289,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 0,
+      "checks": 4
+    },
+    "room_torhouse1": {
+      "area": "ruins",
+      "x": 13.927,
+      "y": 14.078,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_torhouse2": {
+      "area": "ruins",
+      "x": 13.927,
+      "y": 15.207,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_torhouse3": {
+      "area": "ruins",
+      "x": 13.927,
+      "y": 16.337,
+      "w": 1.739,
+      "h": 0.85,
+      "pixel_w": 800,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_torielroom": {
+      "area": "ruins",
+      "x": 15.322,
+      "y": 17.482,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 1
+    },
+    "room_tundra1": {
+      "area": "snowdin",
+      "x": 34.11,
+      "y": 9.701,
+      "w": 1.29,
+      "h": 0.85,
+      "pixel_w": 440,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_tundra2": {
+      "area": "snowdin",
+      "x": 36.809,
+      "y": 9.701,
+      "w": 3.207,
+      "h": 0.85,
+      "pixel_w": 2720,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_tundra3": {
+      "area": "snowdin",
+      "x": 39.477,
+      "y": 9.701,
+      "w": 1.23,
+      "h": 0.85,
+      "pixel_w": 400,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 12,
+      "checks": 0
+    },
+    "room_tundra3A": {
+      "area": "snowdin",
+      "x": 39.477,
+      "y": 11.201,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 1
+    },
+    "room_tundra4": {
+      "area": "snowdin",
+      "x": 41.269,
+      "y": 9.701,
+      "w": 1.455,
+      "h": 0.85,
+      "pixel_w": 560,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 13,
+      "checks": 0
+    },
+    "room_tundra5": {
+      "area": "snowdin",
+      "x": 43.106,
+      "y": 9.701,
+      "w": 1.319,
+      "h": 0.85,
+      "pixel_w": 460,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_tundra6": {
+      "area": "snowdin",
+      "x": 44.981,
+      "y": 9.701,
+      "w": 1.531,
+      "h": 0.85,
+      "pixel_w": 620,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 11,
+      "checks": 0
+    },
+    "room_tundra6A": {
+      "area": "snowdin",
+      "x": 44.981,
+      "y": 11.201,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 3
+    },
+    "room_tundra7": {
+      "area": "snowdin",
+      "x": 46.747,
+      "y": 9.701,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_tundra8": {
+      "area": "snowdin",
+      "x": 48.594,
+      "y": 9.701,
+      "w": 1.695,
+      "h": 1.321,
+      "pixel_w": 760,
+      "pixel_h": 580,
+      "savepoint": false,
+      "door_count": 12,
+      "checks": 1
+    },
+    "room_tundra8A": {
+      "area": "snowdin",
+      "x": 48.594,
+      "y": 7.965,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 1
+    },
+    "room_tundra9": {
+      "area": "snowdin",
+      "x": 50.442,
+      "y": 9.701,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_tundra_dangerbridge": {
+      "area": "snowdin",
+      "x": 49.252,
+      "y": 15.217,
+      "w": 1.983,
+      "h": 0.85,
+      "pixel_w": 1040,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_tundra_dock": {
+      "area": "snowdin",
+      "x": 43.597,
+      "y": 17.201,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_tundra_grillby": {
+      "area": "snowdin",
+      "x": 46.533,
+      "y": 15.801,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_tundra_iceentrance": {
+      "area": "snowdin",
+      "x": 54.319,
+      "y": 14.081,
+      "w": 1.885,
+      "h": 0.85,
+      "pixel_w": 940,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 16,
+      "checks": 0
+    },
+    "room_tundra_iceexit": {
+      "area": "snowdin",
+      "x": 53.831,
+      "y": 17.471,
+      "w": 1.506,
+      "h": 0.85,
+      "pixel_w": 600,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_tundra_iceexit_new": {
+      "area": "snowdin",
+      "x": 54.129,
+      "y": 15.211,
+      "w": 1.506,
+      "h": 0.85,
+      "pixel_w": 600,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_tundra_icehole": {
+      "area": "snowdin",
+      "x": 53.831,
+      "y": 16.341,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_tundra_inn": {
+      "area": "snowdin",
+      "x": 47.947,
+      "y": 12.801,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 1
+    },
+    "room_tundra_lesserdog": {
+      "area": "snowdin",
+      "x": 56.269,
+      "y": 14.301,
+      "w": 1.455,
+      "h": 0.85,
+      "pixel_w": 560,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_tundra_library": {
+      "area": "snowdin",
+      "x": 45.153,
+      "y": 15.801,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 1
+    },
+    "room_tundra_paproom": {
+      "area": "snowdin",
+      "x": 49.431,
+      "y": 13.804,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 0
+    },
+    "room_tundra_poffzone": {
+      "area": "snowdin",
+      "x": 52.369,
+      "y": 14.301,
+      "w": 1.455,
+      "h": 0.85,
+      "pixel_w": 560,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_tundra_randoblock": {
+      "area": "snowdin",
+      "x": 57.826,
+      "y": 14.301,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_tundra_sanshouse": {
+      "area": "snowdin",
+      "x": 49.397,
+      "y": 12.663,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 0
+    },
+    "room_tundra_sansroom": {
+      "area": "snowdin",
+      "x": 50.811,
+      "y": 14.078,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 0
+    },
+    "room_tundra_snowpuzz": {
+      "area": "snowdin",
+      "x": 53.757,
+      "y": 9.701,
+      "w": 1.531,
+      "h": 1.321,
+      "pixel_w": 620,
+      "pixel_h": 580,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_tundra_spaghetti": {
+      "area": "snowdin",
+      "x": 51.992,
+      "y": 9.701,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_tundra_town": {
+      "area": "snowdin",
+      "x": 45.618,
+      "y": 14.301,
+      "w": 3.207,
+      "h": 0.85,
+      "pixel_w": 2720,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 18,
+      "checks": 2
+    },
+    "room_tundra_town2": {
+      "area": "snowdin",
+      "x": 43.454,
+      "y": 15.801,
+      "w": 1.739,
+      "h": 0.85,
+      "pixel_w": 800,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 1
+    },
+    "room_tundra_xoxopuzz": {
+      "area": "snowdin",
+      "x": 57.678,
+      "y": 9.701,
+      "w": 1.761,
+      "h": 0.85,
+      "pixel_w": 820,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_tundra_xoxosmall": {
+      "area": "snowdin",
+      "x": 55.66,
+      "y": 9.701,
+      "w": 1.375,
+      "h": 0.85,
+      "pixel_w": 500,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_water1": {
+      "area": "waterfall",
+      "x": 62.537,
+      "y": 13.242,
+      "w": 1.556,
+      "h": 0.85,
+      "pixel_w": 640,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water11": {
+      "area": "waterfall",
+      "x": 85.301,
+      "y": 10.476,
+      "w": 1.58,
+      "h": 1.012,
+      "pixel_w": 660,
+      "pixel_h": 340,
+      "savepoint": false,
+      "door_count": 15,
+      "checks": 0
+    },
+    "room_water12": {
+      "area": "waterfall",
+      "x": 85.301,
+      "y": 13.467,
+      "w": 2.2,
+      "h": 1.571,
+      "pixel_w": 1280,
+      "pixel_h": 820,
+      "savepoint": false,
+      "door_count": 17,
+      "checks": 0
+    },
+    "room_water14": {
+      "area": "waterfall",
+      "x": 84.716,
+      "y": 20.06,
+      "w": 1.673,
+      "h": 0.85,
+      "pixel_w": 740,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_water15": {
+      "area": "waterfall",
+      "x": 86.874,
+      "y": 18.014,
+      "w": 1.964,
+      "h": 0.85,
+      "pixel_w": 1020,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_water16": {
+      "area": "waterfall",
+      "x": 84.533,
+      "y": 18.669,
+      "w": 1.531,
+      "h": 1.388,
+      "pixel_w": 620,
+      "pixel_h": 640,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_water17": {
+      "area": "waterfall",
+      "x": 82.683,
+      "y": 17.98,
+      "w": 1.556,
+      "h": 1.275,
+      "pixel_w": 640,
+      "pixel_h": 540,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_water18": {
+      "area": "waterfall",
+      "x": 80.473,
+      "y": 17.842,
+      "w": 1.964,
+      "h": 0.85,
+      "pixel_w": 1020,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_water19": {
+      "area": "waterfall",
+      "x": 78.491,
+      "y": 17.842,
+      "w": 1.1,
+      "h": 1.388,
+      "pixel_w": 320,
+      "pixel_h": 640,
+      "savepoint": true,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water2": {
+      "area": "waterfall",
+      "x": 64.315,
+      "y": 13.242,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water20": {
+      "area": "waterfall",
+      "x": 76.726,
+      "y": 17.309,
+      "w": 1.531,
+      "h": 0.85,
+      "pixel_w": 620,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 1
+    },
+    "room_water21": {
+      "area": "waterfall",
+      "x": 76.726,
+      "y": 16.179,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water3": {
+      "area": "waterfall",
+      "x": 66.056,
+      "y": 13.242,
+      "w": 1.481,
+      "h": 1.275,
+      "pixel_w": 580,
+      "pixel_h": 540,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 1
+    },
+    "room_water3A": {
+      "area": "waterfall",
+      "x": 66.056,
+      "y": 11.53,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_water4": {
+      "area": "waterfall",
+      "x": 67.974,
+      "y": 13.242,
+      "w": 1.455,
+      "h": 1.097,
+      "pixel_w": 560,
+      "pixel_h": 400,
+      "savepoint": true,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_water5": {
+      "area": "waterfall",
+      "x": 71.691,
+      "y": 13.242,
+      "w": 1.375,
+      "h": 1.227,
+      "pixel_w": 500,
+      "pixel_h": 500,
+      "savepoint": false,
+      "door_count": 11,
+      "checks": 0
+    },
+    "room_water5A": {
+      "area": "waterfall",
+      "x": 71.691,
+      "y": 14.93,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 2,
+      "checks": 1
+    },
+    "room_water6": {
+      "area": "waterfall",
+      "x": 73.665,
+      "y": 13.242,
+      "w": 1.673,
+      "h": 1.07,
+      "pixel_w": 740,
+      "pixel_h": 380,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_water7": {
+      "area": "waterfall",
+      "x": 75.971,
+      "y": 13.242,
+      "w": 2.039,
+      "h": 1.012,
+      "pixel_w": 1100,
+      "pixel_h": 340,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_water8": {
+      "area": "waterfall",
+      "x": 78.849,
+      "y": 13.242,
+      "w": 2.818,
+      "h": 0.95,
+      "pixel_w": 2100,
+      "pixel_h": 300,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_water9": {
+      "area": "waterfall",
+      "x": 81.61,
+      "y": 13.242,
+      "w": 1.803,
+      "h": 0.85,
+      "pixel_w": 860,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_water_bird": {
+      "area": "waterfall",
+      "x": 87.231,
+      "y": 13.118,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_water_blookhouse": {
+      "area": "waterfall",
+      "x": 88.186,
+      "y": 10.342,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 1
+    },
+    "room_water_blookyard": {
+      "area": "waterfall",
+      "x": 88.856,
+      "y": 11.742,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water_bridgepuzz1": {
+      "area": "waterfall",
+      "x": 69.852,
+      "y": 13.242,
+      "w": 1.402,
+      "h": 0.85,
+      "pixel_w": 520,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_water_dock": {
+      "area": "waterfall",
+      "x": 88.856,
+      "y": 19.972,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 0
+    },
+    "room_water_dogroom": {
+      "area": "waterfall",
+      "x": 84.036,
+      "y": 22.309,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 2
+    },
+    "room_water_farm": {
+      "area": "waterfall",
+      "x": 88.975,
+      "y": 14.742,
+      "w": 1.695,
+      "h": 0.85,
+      "pixel_w": 760,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 1
+    },
+    "room_water_friendlyhub": {
+      "area": "waterfall",
+      "x": 88.856,
+      "y": 13.348,
+      "w": 1.531,
+      "h": 0.85,
+      "pixel_w": 620,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 18,
+      "checks": 0
+    },
+    "room_water_hapstablook": {
+      "area": "waterfall",
+      "x": 89.572,
+      "y": 10.256,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 6
+    },
+    "room_water_nicecream": {
+      "area": "waterfall",
+      "x": 85.301,
+      "y": 11.832,
+      "w": 1.1,
+      "h": 1.151,
+      "pixel_w": 320,
+      "pixel_h": 440,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 3
+    },
+    "room_water_onionsan": {
+      "area": "waterfall",
+      "x": 84.466,
+      "y": 16.176,
+      "w": 2.148,
+      "h": 0.85,
+      "pixel_w": 1220,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_water_piano": {
+      "area": "waterfall",
+      "x": 84.044,
+      "y": 21.181,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_water_preundyne": {
+      "area": "waterfall",
+      "x": 90.306,
+      "y": 1.825,
+      "w": 1.65,
+      "h": 0.85,
+      "pixel_w": 720,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water_prewaterfall": {
+      "area": "waterfall",
+      "x": 85.441,
+      "y": 22.31,
+      "w": 1.134,
+      "h": 0.85,
+      "pixel_w": 340,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 0
+    },
+    "room_water_savepoint1": {
+      "area": "waterfall",
+      "x": 83.371,
+      "y": 13.118,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_water_shoe": {
+      "area": "waterfall",
+      "x": 86.39,
+      "y": 16.88,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 1
+    },
+    "room_water_shop": {
+      "area": "waterfall",
+      "x": 88.856,
+      "y": 17.712,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 10,
+      "checks": 0
+    },
+    "room_water_statue": {
+      "area": "waterfall",
+      "x": 85.432,
+      "y": 21.182,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_water_temvillage": {
+      "area": "waterfall",
+      "x": 84.677,
+      "y": 14.995,
+      "w": 1.58,
+      "h": 0.95,
+      "pixel_w": 660,
+      "pixel_h": 300,
+      "savepoint": true,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_water_trashsavepoint": {
+      "area": "waterfall",
+      "x": 90.306,
+      "y": 9.126,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": true,
+      "door_count": 6,
+      "checks": 0
+    },
+    "room_water_trashzone1": {
+      "area": "waterfall",
+      "x": 90.306,
+      "y": 7.996,
+      "w": 1.761,
+      "h": 0.85,
+      "pixel_w": 820,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 3,
+      "checks": 0
+    },
+    "room_water_trashzone2": {
+      "area": "waterfall",
+      "x": 90.306,
+      "y": 11.802,
+      "w": 1.1,
+      "h": 1.682,
+      "pixel_w": 320,
+      "pixel_h": 940,
+      "savepoint": false,
+      "door_count": 7,
+      "checks": 2
+    },
+    "room_water_undynebridge": {
+      "area": "waterfall",
+      "x": 90.306,
+      "y": 3.766,
+      "w": 2.708,
+      "h": 1.932,
+      "pixel_w": 1940,
+      "pixel_h": 1240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water_undynebridgeend": {
+      "area": "waterfall",
+      "x": 90.306,
+      "y": 6.208,
+      "w": 1.761,
+      "h": 1.853,
+      "pixel_w": 820,
+      "pixel_h": 1140,
+      "savepoint": false,
+      "door_count": 1,
+      "checks": 0
+    },
+    "room_water_undynefinal": {
+      "area": "waterfall",
+      "x": 76.726,
+      "y": 18.76,
+      "w": 1.1,
+      "h": 1.493,
+      "pixel_w": 320,
+      "pixel_h": 740,
+      "savepoint": false,
+      "door_count": 9,
+      "checks": 0
+    },
+    "room_water_undyneyard": {
+      "area": "waterfall",
+      "x": 87.288,
+      "y": 14.742,
+      "w": 1.1,
+      "h": 0.85,
+      "pixel_w": 320,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 4,
+      "checks": 1
+    },
+    "room_water_waterfall": {
+      "area": "waterfall",
+      "x": 85.346,
+      "y": 23.434,
+      "w": 2.49,
+      "h": 0.85,
+      "pixel_w": 1640,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water_waterfall2": {
+      "area": "waterfall",
+      "x": 85.346,
+      "y": 25.022,
+      "w": 1.1,
+      "h": 1.769,
+      "pixel_w": 320,
+      "pixel_h": 1040,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    },
+    "room_water_waterfall3": {
+      "area": "waterfall",
+      "x": 85.346,
+      "y": 26.612,
+      "w": 2.301,
+      "h": 0.85,
+      "pixel_w": 1400,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 5,
+      "checks": 0
+    },
+    "room_water_waterfall4": {
+      "area": "waterfall",
+      "x": 90.306,
+      "y": 0.425,
+      "w": 1.402,
+      "h": 0.85,
+      "pixel_w": 520,
+      "pixel_h": 240,
+      "savepoint": false,
+      "door_count": 8,
+      "checks": 0
+    }
+  },
+  "edges": [
+    {
+      "a": "room_area1",
+      "b": "room_area1_2",
+      "kind": "hub"
+    },
+    {
+      "a": "room_area1",
+      "b": "room_tundra1",
+      "kind": "hub"
+    },
+    {
+      "a": "room_area1",
+      "b": "room_water1",
+      "kind": "hub"
+    },
+    {
+      "a": "room_area1",
+      "b": "room_fire_prelab",
+      "kind": "hub"
+    },
+    {
+      "a": "room_area1",
+      "b": "room_castle_elevatorout",
+      "kind": "hub"
+    },
+    {
+      "a": "room_fire_prelab",
+      "b": "room_fire_lab1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_prelab",
+      "b": "room_fire_dock",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_prelab",
+      "b": "room_fire_elevator_l1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_lab1",
+      "b": "room_fire_lab2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_lab1",
+      "b": "room_fire3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire3",
+      "b": "room_fire5",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire5",
+      "b": "room_fire6",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire6",
+      "b": "room_fire6A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire6",
+      "b": "room_fire_lasers1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_lasers1",
+      "b": "room_fire7",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire7",
+      "b": "room_fire8",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire7",
+      "b": "room_fire9",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire7",
+      "b": "room_fire_turn",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_turn",
+      "b": "room_fire_cookingshow",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_cookingshow",
+      "b": "room_fire_savepoint1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_savepoint1",
+      "b": "room_fire_elevator_r1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_elevator_r2",
+      "b": "room_fire_hotdog",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotdog",
+      "b": "room_fire_walkandbranch",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_walkandbranch",
+      "b": "room_fire10",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_walkandbranch",
+      "b": "room_fire_sorry",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_walkandbranch",
+      "b": "room_fire_apron",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire10",
+      "b": "room_fire_rpuzzle",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_rpuzzle",
+      "b": "room_fire_mewmew2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_mewmew2",
+      "b": "room_fire_boysnightout",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_boysnightout",
+      "b": "room_fire_newsreport",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_newsreport",
+      "b": "room_fire_coreview2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_coreview2",
+      "b": "room_fire_elevator_l2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_elevator_l3",
+      "b": "room_fire_spidershop",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_spidershop",
+      "b": "room_fire_walkandbranch2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_walkandbranch2",
+      "b": "room_fire_preshootguy4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_walkandbranch2",
+      "b": "room_fire_conveyorlaser",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_conveyorlaser",
+      "b": "room_fire_shootguy_3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_preshootguy4",
+      "b": "room_fire_shootguy_4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_walkandbranch2",
+      "b": "room_fire_savepoint2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_savepoint2",
+      "b": "room_fire_spider",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_spider",
+      "b": "room_fire_pacing",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_pacing",
+      "b": "room_fire_operatest",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_operatest",
+      "b": "room_fire_hotelfront_1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotelfront_1",
+      "b": "room_fire_multitile",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotelfront_1",
+      "b": "room_fire_hotelfront_2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotelfront_1",
+      "b": "room_fire_elevator_r3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotelfront_2",
+      "b": "room_fire_hotellobby",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotelfront_2",
+      "b": "room_shop3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotellobby",
+      "b": "room_fire_restaurant",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotellobby",
+      "b": "room_fire_hoteldoors",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotellobby",
+      "b": "room_fire_precore",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hotellobby",
+      "b": "room_shop4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_hoteldoors",
+      "b": "room_fire_hotelbed",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_precore",
+      "b": "room_fire_core1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core1",
+      "b": "room_fire_core2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core1",
+      "b": "room_fire_core3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core1",
+      "b": "room_fire_core_premett",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core3",
+      "b": "room_fire_core4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core4",
+      "b": "room_fire_core5",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core5",
+      "b": "room_fire_core_freebattle",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core5",
+      "b": "room_fire_core_laserfun",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_laserfun",
+      "b": "room_fire_core_branch",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_branch",
+      "b": "room_fire_core_bottomleft",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_branch",
+      "b": "room_fire_core_center",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_branch",
+      "b": "room_fire_core_bottomright",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_bottomleft",
+      "b": "room_fire_core_left",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_center",
+      "b": "room_fire_core_right",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_center",
+      "b": "room_fire_core_top",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_left",
+      "b": "room_fire_core_topleft",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_left",
+      "b": "room_fire_shootguy_5",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_topleft",
+      "b": "room_fire_core_top",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_topleft",
+      "b": "room_fire_core_treasureleft",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_top",
+      "b": "room_fire_core_warrior",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_top",
+      "b": "room_fire_core_topright",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_right",
+      "b": "room_fire_core_bottomright",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_right",
+      "b": "room_fire_core_topright",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_right",
+      "b": "room_fire_core_bridge",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_topright",
+      "b": "room_fire_core_treasureright",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire_core_bridge",
+      "b": "room_fire_core_premett",
+      "kind": "portal"
+    },
+    {
+      "a": "room_castle_elevatorout",
+      "b": "room_castle_precastle",
+      "kind": "portal"
+    },
+    {
+      "a": "room_castle_precastle",
+      "b": "room_castle_hook",
+      "kind": "portal"
+    },
+    {
+      "a": "room_castle_hook",
+      "b": "room_castle_front",
+      "kind": "portal"
+    },
+    {
+      "a": "room_castle_front",
+      "b": "room_asghouse1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_asghouse1",
+      "b": "room_asghouse2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_asghouse1",
+      "b": "room_asghouse3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_asghouse2",
+      "b": "room_kitchen_final",
+      "kind": "portal"
+    },
+    {
+      "a": "room_asghouse3",
+      "b": "room_asrielroom_final",
+      "kind": "portal"
+    },
+    {
+      "a": "room_asghouse3",
+      "b": "room_asgoreroom",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire8",
+      "b": "room_fire_shootguy_2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_fire9",
+      "b": "room_fire_shootguy_1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water1",
+      "b": "room_water2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water2",
+      "b": "room_water3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water3",
+      "b": "room_water3A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water3",
+      "b": "room_water4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water4",
+      "b": "room_water_bridgepuzz1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_bridgepuzz1",
+      "b": "room_water5",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water5",
+      "b": "room_water5A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water5",
+      "b": "room_water6",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water6",
+      "b": "room_water7",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water7",
+      "b": "room_water8",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water9",
+      "b": "room_water_savepoint1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_savepoint1",
+      "b": "room_water11",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water11",
+      "b": "room_water_nicecream",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water11",
+      "b": "room_water_bird",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water11",
+      "b": "room_water12",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water12",
+      "b": "room_water_shoe",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water12",
+      "b": "room_water_onionsan",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_bird",
+      "b": "room_water_friendlyhub",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_onionsan",
+      "b": "room_water14",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water14",
+      "b": "room_water_piano",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water14",
+      "b": "room_water_statue",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_statue",
+      "b": "room_water_prewaterfall",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_prewaterfall",
+      "b": "room_water_waterfall",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_waterfall",
+      "b": "room_water_waterfall2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_waterfall2",
+      "b": "room_water_waterfall3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_waterfall3",
+      "b": "room_water_waterfall4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_waterfall4",
+      "b": "room_water_preundyne",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_preundyne",
+      "b": "room_water_undynebridge",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_trashzone1",
+      "b": "room_water_trashsavepoint",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_trashsavepoint",
+      "b": "room_water_trashzone2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_trashzone2",
+      "b": "room_water_friendlyhub",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_friendlyhub",
+      "b": "room_water_blookyard",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_friendlyhub",
+      "b": "room_water_farm",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_friendlyhub",
+      "b": "room_water_shop",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_friendlyhub",
+      "b": "room_water_undyneyard",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_blookyard",
+      "b": "room_water_farm",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_blookyard",
+      "b": "room_water_blookhouse",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_blookyard",
+      "b": "room_water_hapstablook",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_shop",
+      "b": "room_shop2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_shop",
+      "b": "room_water_dock",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_shop",
+      "b": "room_water15",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water15",
+      "b": "room_water16",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water16",
+      "b": "room_water_temvillage",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water16",
+      "b": "room_water17",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_temvillage",
+      "b": "room_shop5",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water17",
+      "b": "room_water18",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water18",
+      "b": "room_water19",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water19",
+      "b": "room_water20",
+      "kind": "portal"
+    },
+    {
+      "a": "room_area1_2",
+      "b": "room_ruins1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins1",
+      "b": "room_ruins2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins2",
+      "b": "room_ruins3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins3",
+      "b": "room_ruins4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins4",
+      "b": "room_ruins5",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins5",
+      "b": "room_ruins6",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins6",
+      "b": "room_ruins7",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins7",
+      "b": "room_ruins7A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins7",
+      "b": "room_ruins8",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins8",
+      "b": "room_ruins9",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins9",
+      "b": "room_ruins10",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins10",
+      "b": "room_ruins11",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins11",
+      "b": "room_ruins12A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins12A",
+      "b": "room_ruins12",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins12",
+      "b": "room_ruins12B",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins12",
+      "b": "room_ruins13",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins13",
+      "b": "room_ruins14",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins14",
+      "b": "room_ruins15A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins15A",
+      "b": "room_ruins15B",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins15B",
+      "b": "room_ruins15C",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins15B",
+      "b": "room_ruins15E",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins15C",
+      "b": "room_ruins15D",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins15C",
+      "b": "room_ruins15E",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins15D",
+      "b": "room_ruins16",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins15D",
+      "b": "room_ruins15E",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins16",
+      "b": "room_ruins17",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins16",
+      "b": "room_ruins19",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins17",
+      "b": "room_ruins18OLD",
+      "kind": "portal"
+    },
+    {
+      "a": "room_ruins19",
+      "b": "room_torhouse1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_torhouse1",
+      "b": "room_torhouse2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_torhouse1",
+      "b": "room_torhouse3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_torhouse1",
+      "b": "room_basement1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_torhouse2",
+      "b": "room_kitchen",
+      "kind": "portal"
+    },
+    {
+      "a": "room_torhouse3",
+      "b": "room_asrielroom",
+      "kind": "portal"
+    },
+    {
+      "a": "room_torhouse3",
+      "b": "room_torielroom",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement1",
+      "b": "room_basement2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement2",
+      "b": "room_basement3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement3",
+      "b": "room_basement4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement4",
+      "b": "room_basement5",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement5",
+      "b": "room_ruinsexit",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra1",
+      "b": "room_tundra2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra2",
+      "b": "room_tundra3",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra3",
+      "b": "room_tundra3A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra3",
+      "b": "room_tundra4",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra4",
+      "b": "room_tundra5",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra5",
+      "b": "room_tundra6",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra6",
+      "b": "room_tundra6A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra6",
+      "b": "room_tundra7",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra7",
+      "b": "room_tundra8",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra8",
+      "b": "room_tundra8A",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra8",
+      "b": "room_tundra9",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra9",
+      "b": "room_tundra_spaghetti",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_spaghetti",
+      "b": "room_tundra_snowpuzz",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_snowpuzz",
+      "b": "room_tundra_xoxosmall",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_xoxosmall",
+      "b": "room_tundra_xoxopuzz",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_xoxopuzz",
+      "b": "room_tundra_randoblock",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_randoblock",
+      "b": "room_tundra_lesserdog",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_lesserdog",
+      "b": "room_tundra_iceentrance",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_iceentrance",
+      "b": "room_tundra_icehole",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_iceentrance",
+      "b": "room_tundra_iceexit_new",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_iceentrance",
+      "b": "room_tundra_poffzone",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_iceexit_new",
+      "b": "room_tundra_iceexit",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_iceexit",
+      "b": "room_icecave1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_poffzone",
+      "b": "room_tundra_dangerbridge",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_dangerbridge",
+      "b": "room_tundra_town",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_town",
+      "b": "room_tundra_town2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_town",
+      "b": "room_shop1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_town",
+      "b": "room_tundra_inn",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_town",
+      "b": "room_tundra_grillby",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_town",
+      "b": "room_tundra_library",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_town",
+      "b": "room_tundra_sanshouse",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_town",
+      "b": "room_fogroom",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_town2",
+      "b": "room_tundra_dock",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_sanshouse",
+      "b": "room_tundra_paproom",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_sanshouse",
+      "b": "room_tundra_sansroom",
+      "kind": "portal"
+    },
+    {
+      "a": "room_tundra_sanshouse",
+      "b": "room_dogshrine",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water_piano",
+      "b": "room_water_dogroom",
+      "kind": "portal"
+    },
+    {
+      "a": "room_asghouse1",
+      "b": "room_basement1_final",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement1_final",
+      "b": "room_basement2_final",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement2_final",
+      "b": "room_basement3_final",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement3_final",
+      "b": "room_basement4_final",
+      "kind": "portal"
+    },
+    {
+      "a": "room_basement4_final",
+      "b": "room_lastruins_corridor",
+      "kind": "portal"
+    },
+    {
+      "a": "room_lastruins_corridor",
+      "b": "room_sanscorridor",
+      "kind": "portal"
+    },
+    {
+      "a": "room_sanscorridor",
+      "b": "room_castle_finalshoehorn",
+      "kind": "portal"
+    },
+    {
+      "a": "room_castle_finalshoehorn",
+      "b": "room_castle_coffins1",
+      "kind": "portal"
+    },
+    {
+      "a": "room_castle_finalshoehorn",
+      "b": "room_castle_throneroom",
+      "kind": "portal"
+    },
+    {
+      "a": "room_castle_coffins1",
+      "b": "room_castle_coffins2",
+      "kind": "portal"
+    },
+    {
+      "a": "room_water8",
+      "b": "room_water9",
+      "kind": "story"
+    },
+    {
+      "a": "room_water_undynebridge",
+      "b": "room_water_undynebridgeend",
+      "kind": "bridge"
+    },
+    {
+      "a": "room_water_undynebridgeend",
+      "b": "room_water_trashzone1",
+      "kind": "fall"
+    },
+    {
+      "a": "room_water20",
+      "b": "room_water21",
+      "kind": "story"
+    },
+    {
+      "a": "room_water21",
+      "b": "room_water_undynefinal",
+      "kind": "story"
+    },
+    {
+      "a": "room_water_undynefinal",
+      "b": "room_fire2",
+      "kind": "story"
+    },
+    {
+      "a": "room_fire2",
+      "b": "room_fire_prelab",
+      "kind": "story"
+    },
+    {
+      "a": "room_fire_elevator_l1",
+      "b": "room_fire_elevator_r1",
+      "kind": "elevator"
+    },
+    {
+      "a": "room_fire_elevator_r1",
+      "b": "room_fire_elevator_r2",
+      "kind": "elevator"
+    },
+    {
+      "a": "room_fire_elevator_r2",
+      "b": "room_fire_elevator_l2",
+      "kind": "elevator"
+    },
+    {
+      "a": "room_fire_elevator_l2",
+      "b": "room_fire_elevator_l3",
+      "kind": "elevator"
+    },
+    {
+      "a": "room_fire_elevator_l3",
+      "b": "room_fire_elevator_r3",
+      "kind": "elevator"
+    },
+    {
+      "a": "room_fire_elevator_r3",
+      "b": "room_fire_elevator",
+      "kind": "elevator"
+    },
+    {
+      "a": "room_fire_core_premett",
+      "b": "room_fire_core_metttest",
+      "kind": "boss"
+    },
+    {
+      "a": "room_fire_core_metttest",
+      "b": "room_fire_core_final",
+      "kind": "story"
+    }
+  ]
+}

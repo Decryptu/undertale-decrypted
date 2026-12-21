@@ -159,14 +159,17 @@ def build_payload() -> dict[str, Any]:
             continue
 
         is_bonus = name in chests
-        area_id = classify_room_area(data.er_region, name)
+        region = data.er_region
+        scene = er_data.undertale_er_regions[region].game_scene if region in er_data.undertale_er_regions else region
+        area_id = classify_room_area(scene, name)
         option = "bonus_locations" if is_bonus else ("rando_dog_residue" if name == "Deploy Dog at Artifact" else None)
         static_locations.append(
             {
                 "id": data.id,
                 "name": name,
                 "area": area_id,
-                "room": data.er_region,
+                "room": region,
+                "scene": scene,
                 "category": location_category(name, is_bonus),
                 "routes": routes_for(name, excl),
                 "option": option,
