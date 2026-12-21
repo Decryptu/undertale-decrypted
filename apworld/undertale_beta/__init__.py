@@ -14,9 +14,20 @@ from .Spells import _undertale_procedural_spell, spell_effects, targeting_spell_
 from worlds.AutoWorld import World, WebWorld
 from worlds.LauncherComponents import Component, components
 from multiprocessing import Process
+from random import Random
 from typing import Dict, List, Any
 import math
 import typing
+
+
+# Within-area encounter pools with equal party sizes. Scripted and route-critical
+# fights are excluded by the call sites in the game patch.
+_ENCOUNTER_POOLS = (
+    (4, 5, 7), (9, 10, 16, 17), (11, 12, 14), (28, 32),
+    (40, 43), (42, 54, 55),
+    (50, 51, 52), (77, 78, 79),
+    (59, 60, 62), (64, 65, 66, 68),
+)
 
 
 
@@ -120,6 +131,7 @@ class UndertaleWorld(World):
             "prog_armor": bool(self.options.prog_armor.value),
             "prog_weapons": bool(self.options.prog_weapons.value),
             "rando_item_button": bool(self.options.rando_item_button.value),
+            "rando_fight_button": bool(self.options.rando_fight_button.value),
             "kill_sanity": self.options.kill_sanity.current_key,
             "rando_jump": bool(self.options.rando_jump.value),
             "rando_shoot": bool(self.options.rando_shoot.value),
@@ -137,6 +149,7 @@ class UndertaleWorld(World):
             "bonus_locations": bool(self.options.bonus_locations.value),
             "guaranteed_filler": self.options.guaranteed_filler.value,
             "hub_shop_cost": self.options.hub_shop_cost.value,
+            "hub_shop_minimum": self.options.hub_shop_minimum.value,
             "enabled_spells": set(self.options.enabled_spells.value),
             "door_locks": self.options.door_locks.value,
             "mandatory_door_locks": set(self.options.mandatory_door_locks.value),
@@ -155,6 +168,12 @@ class UndertaleWorld(World):
             "start_inventory_from_pool": self.options.start_inventory_from_pool.value,
             "advanced_logic": bool(self.options.advanced_logic.value),
             "procedural_spell_amount": self.options.procedural_spell_amount.value,
+            "balance_procedural_spells": bool(self.options.balance_procedural_spells.value),
+            "monster_randomization": bool(self.options.monster_randomization.value),
+            "faster_story": bool(self.options.faster_story.value),
+            "starting_gold": self.options.starting_gold.value,
+            "starting_fun": self.options.starting_fun.value,
+            "trap_link": bool(self.options.trap_link.value),
             "ruins_kill_count": self.options.ruins_kill_count.value,
             "snowdin_kill_count": self.options.snowdin_kill_count.value,
             "waterfall_kill_count": self.options.waterfall_kill_count.value,
@@ -199,6 +218,8 @@ class UndertaleWorld(World):
         if self.options.route_required.current_key == "genocide":
             self.options.spare_sanity.value = 0
             self.options.rando_shoot.value = 0
+        if self.options.route_required.current_key in ("genocide", "all_routes"):
+            self.options.rando_fight_button.value = 0
         if self.options.kill_sanity.value != 2:
             self.options.kill_sanity_pack_size.value = 100
         if self.options.spare_sanity.value == 1:
@@ -209,15 +230,19 @@ class UndertaleWorld(World):
 
         self.procedural_spells_list = []
         if ut_slot_data is None and self.options.procedural_spell_amount.value > 0:
-            for x in range(self.options.procedural_spell_amount.value):
-                failed_to_create = True
-                while failed_to_create:
+            for _ in range(self.options.procedural_spell_amount.value):
+                for _ in range(500):
                     stats_lv1_total = 0
                     stats_lv19_total = 0
                     enemy_def_stats = 0
                     temp_proc_spell = _undertale_procedural_spell()
                     temp_proc_spell.effect_one = self.random.choice(list(spell_effects.keys()))
                     temp_proc_spell.effect_two = self.random.choice(list(spell_effects.keys())+(["none"]*10))
+                    if self.options.balance_procedural_spells:
+                        if temp_proc_spell.effect_one == "self_defense_reduction":
+                            continue
+                        if temp_proc_spell.effect_two in (temp_proc_spell.effect_one, "self_defense_reduction"):
+                            temp_proc_spell.effect_two = "none"
                     temp_proc_spell.tp_cost = 0
                     if ((temp_proc_spell.effect_one in numerical_spell_effects) or (temp_proc_spell.effect_two in numerical_spell_effects)) and ((temp_proc_spell.effect_one in targeting_spell_effects) or (temp_proc_spell.effect_two in targeting_spell_effects)):
                         temp_returned = self.gen_random_spell_stats([-5, 5],[-5, 5],[-1, 3],[-3, 3])
@@ -304,12 +329,13 @@ class UndertaleWorld(World):
                         elif temp_proc_spell.effect_one in unaffected_by_secondary:
                             temp_proc_spell.tp_cost += spell_effects[temp_proc_spell.effect_one].tension_mod
                     temp_proc_spell.tp_cost = math.floor(temp_proc_spell.tp_cost)
-                    if temp_proc_spell.tp_cost <= 250 and temp_proc_spell.tp_cost >= -250:
-                        if temp_proc_spell not in self.procedural_spells_list:
-                            self.procedural_spells_list.append(temp_proc_spell)
-                            failed_to_create = False
-                        else:
-                            print(temp_proc_spell)
+                    if self.options.balance_procedural_spells:
+                        temp_proc_spell.tp_cost = max(25, temp_proc_spell.tp_cost)
+                    if -250 <= temp_proc_spell.tp_cost <= 250 and temp_proc_spell not in self.procedural_spells_list:
+                        self.procedural_spells_list.append(temp_proc_spell)
+                        break
+                else:
+                    raise ValueError(f"{self.player_name}: could not generate a unique procedural spell")
             
         if ut_slot_data is not None:
             self.all_door_locks = list(ut_slot_data.get("Locked Doors", []))
@@ -367,6 +393,8 @@ class UndertaleWorld(World):
             itempool += ["ITEM"]
         else:
             self.multiworld.push_precollected(self.create_item("ITEM"))
+        if self.options.rando_fight_button:
+            itempool.append("FIGHT")
         if not self.options.rando_jump:
             itempool.remove("Jump")
             self.multiworld.push_precollected(self.create_item("Jump"))
@@ -504,21 +532,16 @@ class UndertaleWorld(World):
             if re_gen_passthrough and self.game in re_gen_passthrough
             else None
         )
-        if ut_slot_data is not None and "hub_shop_count" in ut_slot_data:
-            region = self.get_region("room_area1")
-            for counter in range(1, self.hub_shop_count + 1):
-                location = UndertaleERLocation(self.player, "Hub Shop " + str(counter), counter, region)
-                region.locations.append(location)
-        else:
-            counter = 1
-            while len(completed_itempool)+self.options.guaranteed_filler.value > len(self.multiworld.get_unfilled_locations(self.player)):
-                region = self.get_region("room_area1")
-                location = UndertaleERLocation(self.player, "Hub Shop "+str(counter), counter, region)
-                region.locations.append(location)
-                counter += 1
-            self.hub_shop_count = counter - 1
-        while len(completed_itempool) < len(self.multiworld.get_unfilled_locations(self.player)):
-            completed_itempool.append(self.create_filler())
+        unfilled_count = len(self.multiworld.get_unfilled_locations(self.player))
+        if ut_slot_data is None or "hub_shop_count" not in ut_slot_data:
+            overflow = len(completed_itempool) + self.options.guaranteed_filler.value - unfilled_count
+            self.hub_shop_count = max(self.options.hub_shop_minimum.value, overflow)
+        region = self.get_region("room_area1")
+        for counter in range(1, self.hub_shop_count + 1):
+            region.locations.append(UndertaleERLocation(self.player, f"Hub Shop {counter}", counter, region))
+        completed_itempool.extend(
+            self.create_filler() for _ in range(unfilled_count + self.hub_shop_count - len(completed_itempool))
+        )
 
         self.multiworld.itempool += completed_itempool
     
@@ -542,6 +565,16 @@ class UndertaleWorld(World):
 
     def fill_slot_data(self):
         slot_data = self._get_undertale_data()
+        if self.options.monster_randomization:
+            encounter_random = Random(f"{self.multiworld.seed_name}/{self.player}/encounters")
+            encounters = []
+            for pool in _ENCOUNTER_POOLS:
+                shuffled = list(pool)
+                encounter_random.shuffle(shuffled)
+                if tuple(shuffled) == pool:
+                    shuffled = shuffled[1:] + shuffled[:1]
+                encounters.extend([base, replacement] for base, replacement in zip(pool, shuffled))
+            slot_data["Monster Encounters"] = encounters
         temp_list: List = []
         for spl in self.procedural_spells_list:
             temp_list.append([spl.effect_one, spl.effect_two, spl.soul_mode_length, spl.tp_cost, spl.lv_add, spl.lv_sub, spl.lv_mult, spl.lv_div, 
@@ -650,4 +683,3 @@ class UndertaleWorld(World):
                     list_as_string += self.format_spoiler_spell_math(item.total_add, item.total_sub, item.total_div, item.total_mult, "Total Modifier", "Total")
                 i += 1
             spoiler_handle.write(list_as_string)
-        

@@ -39,15 +39,21 @@ GENOCIDE = ["genocide", "all_routes"]
 SPARING = ["neutral", "pacifist", "all_routes"]
 NEUTRAL = ["neutral", "all_routes"]
 
+INTRODUCED_IN_030 = {
+    "balance_procedural_spells", "monster_randomization", "faster_story",
+    "starting_gold", "starting_fun", "trap_link", "hub_shop_minimum", "rando_fight_button",
+}
+
 GROUPS: list[tuple[str, str, bool, list[str]]] = [
     ("goal", "Goal", False, ["route_required", "starting_area", "advanced_logic",
                              "key_hunt", "key_pieces", "extra_key_pieces"]),
-    ("world", "Locations and doors", False, ["bonus_locations", "rando_dog_residue", "hub_shop_cost",
+    ("world", "Locations and doors", False, ["bonus_locations", "rando_dog_residue", "hub_shop_cost", "hub_shop_minimum",
                                              "guaranteed_filler", "entrance_rando", "door_locks",
                                              "mandatory_door_locks", "excluded_door_locks"]),
     ("soul", "SOUL abilities", False, ["rando_jump", "rando_shoot", "rando_strings", "rando_shield",
-                                       "rando_item_button"]),
-    ("spells", "Spells", True, ["enabled_spells", "procedural_spell_amount"]),
+                                       "rando_item_button", "rando_fight_button"]),
+    ("spells", "Spells", True, ["enabled_spells", "procedural_spell_amount", "balance_procedural_spells"]),
+    ("gameplay", "Gameplay", False, ["monster_randomization", "faster_story", "starting_gold", "starting_fun"]),
     ("spare", "Spare Sanity", True, ["spare_sanity", "spare_sanity_max", "spare_sanity_pack_size"]),
     ("genocide", "Genocide: kills and stats", True, ["kill_sanity", "kill_sanity_pack_size", "ruins_kill_count",
                                                      "snowdin_kill_count", "waterfall_kill_count", "hotland_kill_count",
@@ -56,7 +62,7 @@ GROUPS: list[tuple[str, str, bool, list[str]]] = [
     ("neutral", "Neutral: Asgore", True, ["asgore_req_atk", "asgore_req_def"]),
     ("items", "Item pool", True, ["prog_weapons", "prog_armor", "temy_include", "cut_items",
                                   "no_equips", "only_flakes"]),
-    ("traps", "Traps", True, ["ice_traps", "love_reduction_traps", "max_hp_reduction_traps",
+    ("traps", "Traps", True, ["trap_link", "ice_traps", "love_reduction_traps", "max_hp_reduction_traps",
                               "atk_reduction_traps", "def_reduction_traps"]),
     ("archipelago", "Archipelago", True, ["death_link", "gifting", "progression_balancing", "accessibility"]),
 ]
@@ -70,6 +76,7 @@ CONDITIONS: dict[str, list[tuple[str, list[Any]]]] = {
     "mandatory_door_locks": [("entrance_rando", [False])],
     "excluded_door_locks": [("entrance_rando", [False])],
     "rando_shoot": [("route_required", ["neutral", "pacifist", "all_routes"])],
+    "rando_fight_button": [("route_required", ["neutral", "pacifist"])],
     "spare_sanity": [("route_required", SPARING)],
     "spare_sanity_max": [("route_required", SPARING), ("spare_sanity", ["unlocked", "locked"])],
     "spare_sanity_pack_size": [("route_required", SPARING), ("spare_sanity", ["locked"])],
@@ -179,6 +186,8 @@ def serialize(key: str, cls: type, lib) -> dict[str, Any]:
         raise ValueError(f"Unsupported option type for {key}: {cls!r}")
     if key in CONDITIONS:
         entry["when"] = [{"option": o, "values": v} for o, v in CONDITIONS[key]]
+    if key in INTRODUCED_IN_030:
+        entry["sinceRelease"] = "0.3.0"
     return entry
 
 

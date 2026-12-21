@@ -93,6 +93,7 @@ item_table = {
     "DEF Up": ItemData(77066, ItemClassification.progression_skip_balancing),
     "HP Up": ItemData(77067, ItemClassification.progression_skip_balancing),
     "ITEM": ItemData(77079, ItemClassification.progression),
+    "FIGHT": ItemData(77080, ItemClassification.useful),
     "Ruins Key": ItemData(77081, ItemClassification.progression),
     "Snowdin Key": ItemData(77082, ItemClassification.progression),
     "Waterfall Key": ItemData(77083, ItemClassification.progression),

@@ -90,56 +90,9 @@ AREAS = [
     ("global", "Global", (480, 475)),
 ]
 
-ROOM_AREA_OVERRIDES: dict[str, str] = {
-    "room_area1": "hub",
-    "room_torielroom": "ruins",
-    "room_asrielroom": "ruins",
-    "room_kitchen": "ruins",
-    "room_basement4": "ruins",
-    "Ruins Grind Rooms": "ruins",
-    "room_icecave1": "snowdin",
-    "room_fogroom": "snowdin",
-    "room_shop1": "snowdin",
-    "Snowdin Grind Rooms": "snowdin",
-    "room_shop2": "waterfall",
-    "room_shop5": "waterfall",
-    "Waterfall Grind Rooms": "waterfall",
-    "room_shop3": "hotland",
-    "room_shop4": "hotland",
-    "Hotland Grind Rooms": "hotland",
-    "room_asrielroom_final": "new_home",
-    "room_kitchen_final": "new_home",
-    "room_asghouse3": "new_home",
-    "room_asgoreroom": "new_home",
-}
-
-
 def classify_room_area(room: str, loc_name: str = "") -> str:
-    if loc_name.startswith("Hotland Spare ") or loc_name.startswith("Hotland Kill "):
-        return "hotland"
-    if loc_name.startswith("Ruins Spare ") or loc_name.startswith("Ruins Kill "):
-        return "ruins"
-    if loc_name.startswith("Snowdin Spare ") or loc_name.startswith("Snowdin Kill "):
-        return "snowdin"
-    if loc_name.startswith("Waterfall Spare ") or loc_name.startswith("Waterfall Kill "):
-        return "waterfall"
-    if loc_name.startswith("Hub Shop "):
-        return "hub"
-    if room in ROOM_AREA_OVERRIDES:
-        return ROOM_AREA_OVERRIDES[room]
-    if room.startswith("room_ruins") or room.startswith("room_area1_"):
-        return "ruins"
-    if room.startswith("room_tundra"):
-        return "snowdin"
-    if room.startswith("room_water"):
-        return "waterfall"
-    if room.startswith("room_fire_core"):
-        return "core"
-    if room.startswith("room_fire"):
-        return "hotland"
-    if room.startswith("room_castle"):
-        return "new_home"
-    return "global"
+    _, _, er_data = load_world_tables()
+    return er_data.classify_room_area(room, loc_name)
 
 
 # ---------------------------------------------------------------------------

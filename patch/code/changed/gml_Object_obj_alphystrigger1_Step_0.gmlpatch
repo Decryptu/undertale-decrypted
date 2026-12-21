@@ -1,8 +1,30 @@
 # vanilla af0f177592a7955b94cbd5e330c0673e08cb14085d8178c53debcf40d0e72a25
+@ 13 1
++    alarm[4] = file_exists("faster_story.flag") ? 25 : 50;
+@ 53 1
++        alarm[4] = file_exists("faster_story.flag") ? 30 : 60;
+@ 66 1
++    alarm[4] = file_exists("faster_story.flag") ? 40 : 80;
+@ 82 1
++    alarm[4] = file_exists("faster_story.flag") ? 30 : 60;
+@ 137 1
++    alarm[4] = file_exists("faster_story.flag") ? 50 : 100;
+@ 149 1
++    alarm[4] = file_exists("faster_story.flag") ? 25 : 50;
 @ 165 1
 +    ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
+@ 202 1
++        alarm[4] = file_exists("faster_story.flag") ? 30 : 60;
+@ 349 1
++    alarm[4] = file_exists("faster_story.flag") ? 25 : 50;
+@ 414 1
++    alarm[4] = file_exists("faster_story.flag") ? 45 : 90;
+@ 436 1
++    alarm[4] = file_exists("faster_story.flag") ? 30 : 60;
 @ 464 0
 +    global.flag[200] = 0;
+@ 523 1
++    alarm[4] = file_exists("faster_story.flag") ? 25 : 50;
 @ 536 1
 +    if (global.plot < 126)
 +    {

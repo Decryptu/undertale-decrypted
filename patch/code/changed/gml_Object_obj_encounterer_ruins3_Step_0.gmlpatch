@@ -1,0 +1,7 @@
+# vanilla c360931085b80d83c092ae8bd418dfd1b5258b858236c3a4c313ad6583bc145d
+@ 18 1
++            global.battlegroup = scr_ap_encounter(7);
+@ 26 1
++            global.battlegroup = scr_ap_encounter(9);
+@ 30 1
++            global.battlegroup = scr_ap_encounter(10);

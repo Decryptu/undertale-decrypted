@@ -6,17 +6,6 @@ Planned work. Finished work is not listed: git history and the release notes hav
 
 The most complete Undertale randomizer for Archipelago that a group can install, configure and play from first-party resources: a maintained `undertale_beta.apworld`, a reliable client and game patch, and a self-hosted player hub with a YAML generator and setup checklist.
 
-## Baseline
-
-Imported Undertale Beta `2.0.0-3.2-fix` unchanged (world, client, docs, `patch.bsdiff`). Verified on Archipelago 0.6.8: solo seeds for the default, Pacifist with SOUL abilities and locked Spare Sanity, Genocide with locked Kill Sanity, LOVE and stats, and All Routes with Key Piece Hunt, 40 door locks and procedural spells, then all four in one multiworld (`tools/apworld-test.ps1`). The patch applies to the Steam `data.win` (build 4279148). `patch.bsdiff` is rebuilt from source in `patch/` by `tools/build_patch.py` and the game boots. Not yet played in game.
-
 ## Planned
 
-In priority order.
-
-1. **Play the baseline.** A full Neutral run and the first areas of Pacifist and Genocide on a fresh `UNDERTALEAP` save, with a live room: items received in the Infinite Box, checks sent, hub keys, the save-point warp menu, reconnecting after a restart. Write down every bug before changing code.
-2. **Cutscene and pacing speed-ups.** Add QoL toggles to skip or speed up repetitive multiworld friction (Alphys phone updates, Mettaton segments, long cutscenes, puzzle and laser waits).
-3. **In-game tracker and hint viewer.** Show remaining checks per area, unlocked door keys, and Entrance Rando connections in-game (e.g. from the Cell menu or hub).
-4. **Finish loose ends in `Options.py`.** Decide on and wire up (or remove) unused `AllBosses`, stabilize `ProceduralSpells`, and evaluate enabling `BalanceProceduralSpells`.
-5. **TrapLink and expanded progression options.** Wire Archipelago's `TrapLink` tag to existing traps, and add further battle and progression toggles (other battle buttons beyond `ITEM`, shop tweaks, starting gold, FUN-value options).
-6. **Non-Steam `data.win` support.** Support GOG/itch.io builds or provide clear version-mismatch guidance alongside the Steam build hash check.
+- **Full live playtest.** Finish Neutral and play the first areas of Pacifist and Genocide on fresh saves. Verify item delivery, checks, hub keys, save-point warps, reconnects, and save isolation in a live room. Exercise the encounter shuffle, shorter scenes, FIGHT unlock, tracker and hints, and TrapLink during those runs.

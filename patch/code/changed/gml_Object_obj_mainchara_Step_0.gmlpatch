@@ -1,6 +1,26 @@
 # vanilla f1acba1402db35f806153bf8d0ecf94908d209258a891291fed55daf648740e5
 @ 1 0
-+global.unlocked_buttons[0] = 1;
++if (global.interact == 0 && global.frozen_time <= 0 && current_time >= global.ap_trap_poll)
++{
++    global.ap_trap_poll = current_time + 500;
++    if (file_exists("trap_link.flag"))
++    {
++        var linked_trap = file_find_first("ap_*.traplink", 0);
++        file_find_close();
++        if (linked_trap != "")
++        {
++            file_delete(linked_trap);
++            if (!file_exists(linked_trap))
++            {
++                global.frozen_time = global.freeze_length;
++            }
++        }
++    }
++}
++if (!instance_exists(obj_battlecontroller))
++{
++    global.unlocked_buttons[0] = 1;
++}
 +global.unlocked_buttons[1] = 1;
 +global.unlocked_buttons[3] = 1;
 @ 26 0

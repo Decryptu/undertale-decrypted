@@ -58,12 +58,6 @@ class BonusLocations(Toggle):
     default = 1
 
 
-class AllBosses(Toggle):
-    """Requires beating all bosses to goal."""
-    display_name = "Require All Bosses"
-    default = 1
-
-
 class IncludeTemy(Toggle):
     """Adds Temmy Armor to the item pool."""
     display_name = "Include Temy Armor"
@@ -101,6 +95,14 @@ class HubShopCost(Range):
     default = 50
     range_start = 0
     range_end = 1000
+
+
+class HubShopMinimum(Range):
+    """Keep at least this many Hub Shop locations, even when the item pool fits elsewhere."""
+    display_name = "Minimum Hub Shop Checks"
+    range_start = 0
+    range_end = 20
+    default = 0
 
 
 class KeyHunt(Toggle):
@@ -454,9 +456,50 @@ class ProceduralSpells(Range):
 
 
 class BalanceProceduralSpells(Toggle):
-    """Attempts to balance the procedurally-generated spell when enabled."""
+    """Make procedural spells cost at least 10% TP and prevent duplicate or harmful effects."""
     display_name = "Balanced Procedural Spells"
-    default = 1
+    default = 0
+
+
+class MonsterRandomization(Toggle):
+    """Shuffle regular encounter groups within their area using the seed.
+    Keeps scripted fights, rare encounters and the number of monsters per encounter intact.
+    """
+    display_name = "Monster Randomization"
+
+
+class RandomizeFightButton(Toggle):
+    """Adds a FIGHT unlock for regular encounters in Neutral or Pacifist seeds.
+    Scripted fights and route-critical encounters always allow FIGHT.
+    """
+    display_name = "Randomize FIGHT Button"
+
+
+class FasterStory(Toggle):
+    """Shorten selected waits in Alphys scenes, Mettaton segments, the tile puzzle and the CORE laser sequence."""
+    display_name = "Faster Story Scenes"
+
+
+class StartingGold(Range):
+    """Gold granted when starting a new game. Does not apply when loading a save."""
+    display_name = "Starting Gold"
+    range_start = 0
+    range_end = 9999
+    default = 0
+
+
+class StartingFun(NamedRange):
+    """Choose the initial FUN value, or leave it at the game's random default."""
+    display_name = "Starting FUN"
+    range_start = 1
+    range_end = 100
+    special_range_names = {"vanilla": 0}
+    default = 0
+
+
+class TrapLink(Toggle):
+    """Share newly received traps with other TrapLink players and receive linked Ice Traps."""
+    display_name = "TrapLink"
 
 
 class RandomizeDogResidue(Toggle):
@@ -479,6 +522,7 @@ class UndertaleOptions(PerGameCommonOptions):
     extra_key_pieces:                         ExtraKeyPieces
     rando_dog_residue:                        RandomizeDogResidue
     rando_item_button:                        RandoBattleOptions
+    rando_fight_button:                       RandomizeFightButton
     rando_jump:                               RandomizeJump
     rando_shoot:                              RandomizeShoot
     rando_strings:                            RandomizeStrings
@@ -487,7 +531,13 @@ class UndertaleOptions(PerGameCommonOptions):
     rando_stats:                              RandomizeStats
     enabled_spells:                           SpellsEnabled
     procedural_spell_amount:                  ProceduralSpells
-    # balance_procedural_spells:                BalanceProceduralSpells
+    balance_procedural_spells:                 BalanceProceduralSpells
+    monster_randomization:                    MonsterRandomization
+    faster_story:                              FasterStory
+    starting_gold:                             StartingGold
+    starting_fun:                              StartingFun
+    trap_link:                                 TrapLink
+    hub_shop_minimum:                          HubShopMinimum
     spare_sanity:                             SpareSanity
     spare_sanity_max:                         SpareSanityMaxSpares
     spare_sanity_pack_size:                   SpareSanityPackSize

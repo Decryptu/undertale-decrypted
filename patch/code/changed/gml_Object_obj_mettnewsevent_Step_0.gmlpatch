@@ -1,6 +1,12 @@
 # vanilla 49964961b55b9018683f73a27bf9ecee33b230df8496389b844e97afad44fec0
 @ 9 0
 +    scr_checkspot(67060);
+@ 69 1
++        alarm[4] = file_exists("faster_story.flag") ? 30 : 60;
+@ 413 1
++    alarm[4] = file_exists("faster_story.flag") ? 25 : 50;
+@ 858 1
++    alarm[4] = file_exists("faster_story.flag") ? 40 : 80;
 @ 956 1
 +    if (global.plot < 161)
 +    {

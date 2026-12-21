@@ -1,4 +1,8 @@
 # vanilla 3788e1216079c9e755c9946e75e12e3e3f995ba2ca9ba2d1f369ccce4e94dc05
+@ 176 1
++    alarm[4] = file_exists("faster_story.flag") ? 30 : 60;
+@ 350 1
++    alarm[4] = file_exists("faster_story.flag") ? 45 : 90;
 @ 396 0
 +    global.flag[200] = 0;
 @ 459 1

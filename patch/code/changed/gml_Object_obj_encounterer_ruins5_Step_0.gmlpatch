@@ -1,0 +1,3 @@
+# vanilla 67bd1f789ed50e0f6649d951d86d8fde916569918ae340296523d49583035eef
+@ 18 1
++            global.battlegroup = scr_ap_encounter(11);

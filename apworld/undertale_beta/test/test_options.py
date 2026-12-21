@@ -6,6 +6,7 @@ class TestGenocideOptionConflicts(UndertaleTestBase):
     options = {
         "route_required": "genocide",
         "rando_shoot": True,
+        "rando_fight_button": True,
         "spare_sanity": "locked",
         "spare_sanity_max": 10,
         "accessibility": "full",
@@ -17,6 +18,10 @@ class TestGenocideOptionConflicts(UndertaleTestBase):
         precollected_names = [item.name for item in self.multiworld.precollected_items[self.player]]
         self.assertNotIn("Yellow Bullets", pool_names)
         self.assertIn("Yellow Bullets", precollected_names)
+
+    def test_fight_available_for_genocide(self) -> None:
+        self.assertFalse(self.world.options.rando_fight_button)
+        self.assertNotIn("FIGHT", [item.name for item in self.multiworld.itempool])
 
     def test_spare_sanity_forced_off(self) -> None:
         self.assertEqual(self.world.options.spare_sanity.value, 0)
@@ -193,3 +198,29 @@ class TestCustomKillCountsAndPacks(UndertaleTestBase):
         self.assertEqual(pool_names.count("Snowdin Population Pack"), 2)
         self.assertEqual(pool_names.count("Waterfall Population Pack"), 3)
         self.assertEqual(pool_names.count("Hotland Population Pack"), 7)
+
+
+class TestGameplayOptions(UndertaleTestBase):
+    options = {
+        "rando_fight_button": True,
+        "monster_randomization": True,
+        "hub_shop_minimum": 6,
+        "starting_gold": 75,
+        "starting_fun": 65,
+        "procedural_spell_amount": 8,
+        "balance_procedural_spells": True,
+    }
+
+    def test_gameplay_slot_data(self) -> None:
+        slot = self.world.fill_slot_data()
+        self.assertEqual((slot["starting_gold"], slot["starting_fun"]), (75, 65))
+        self.assertEqual(sum(item.name == "FIGHT" for item in self.multiworld.itempool), 1)
+        self.assertGreaterEqual(slot["hub_shop_count"], 6)
+        mapping = slot["Monster Encounters"]
+        self.assertCountEqual([base for base, _ in mapping], [replacement for _, replacement in mapping])
+        self.assertEqual(mapping, self.world.fill_slot_data()["Monster Encounters"])
+        self.assertEqual(len(slot["Procedural_Spells"]), 8)
+        for primary, secondary, _, tp_cost, *_ in slot["Procedural_Spells"]:
+            self.assertNotEqual(primary, secondary)
+            self.assertNotIn("self_defense_reduction", (primary, secondary))
+            self.assertGreaterEqual(tp_cost, 25)

@@ -8,6 +8,21 @@
 @ 52 1
 +            ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
 @ 74 1
++        if (file_exists("starting_options.txt"))
++        {
++            var options_file = file_text_open_read("starting_options.txt");
++            if (options_file >= 0)
++            {
++                global.gold = clamp(file_text_read_real(options_file), 0, 9999);
++                file_text_readln(options_file);
++                var starting_fun = file_text_read_real(options_file);
++                file_text_close(options_file);
++                if (starting_fun >= 1 && starting_fun <= 100)
++                {
++                    global.flag[5] = starting_fun;
++                }
++            }
++        }
 +        ossafe_ini_open("undertale" + string(global.filechoice) + ".ini");
 @ 86 0
 +        global.introchara = 1;

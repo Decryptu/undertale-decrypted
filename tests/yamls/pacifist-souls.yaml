@@ -2,6 +2,7 @@ name: Frisk
 game: Undertale Beta
 Undertale Beta:
   route_required: pacifist
+  rando_fight_button: true
   starting_area: snowdin
   rando_jump: true
   rando_shoot: true

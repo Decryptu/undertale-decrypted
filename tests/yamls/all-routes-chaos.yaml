@@ -9,6 +9,13 @@ Undertale Beta:
   rando_dog_residue: true
   door_locks: 40
   procedural_spell_amount: 5
+  balance_procedural_spells: true
   enabled_spells: [attack, heal]
   ice_traps: 5
+  trap_link: true
+  monster_randomization: true
+  faster_story: true
+  starting_gold: 75
+  starting_fun: 65
+  hub_shop_minimum: 6
   cut_items: true

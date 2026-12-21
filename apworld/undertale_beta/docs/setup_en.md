@@ -38,6 +38,7 @@ Infinite Box, Hub Shop, Spells, Door Locks, Entrance Rando, Sanity Packs, Giftin
 ### Linux and Steam Deck Users
 
 The randomizer patches the **Windows** Steam build of UNDERTALE.
+Use a clean version 1.08 install (Steam build 4279148). GOG and itch.io copies are unsupported. If a Steam copy fails the version check, verify the game files in Steam and run `/auto_patch` again.
 
 1. In Steam, right-click **UNDERTALE** -> `Properties -> Compatibility` and enable **Force the use of a specific Steam
    Play compatibility tool** (for example, Proton Experimental). Steam will download the Windows build.

@@ -1,5 +1,27 @@
 # vanilla 4546f92ea8c3490282bef31e70315fde44163a99c03d806b49a9c75393ff65d0
 @ 13 1
 +            if (scr_murderlv())
+@ 21 1
++                global.battlegroup = scr_ap_encounter(66);
+@ 25 1
++                global.battlegroup = scr_ap_encounter(64);
+@ 29 1
++                global.battlegroup = scr_ap_encounter(65);
+@ 33 1
++                global.battlegroup = scr_ap_encounter(68);
+@ 41 1
++                global.battlegroup = scr_ap_encounter(60);
+@ 45 1
++                global.battlegroup = scr_ap_encounter(59);
 @ 47 1
 +            if (global.flag[7] == 1)
+@ 53 1
++                global.battlegroup = scr_ap_encounter(62);
+@ 57 1
++                global.battlegroup = scr_ap_encounter(64);
+@ 61 1
++                global.battlegroup = scr_ap_encounter(65);
+@ 65 1
++                global.battlegroup = scr_ap_encounter(66);
+@ 69 1
++                global.battlegroup = scr_ap_encounter(68);

@@ -144,3 +144,13 @@ The following local commands are available in **Undertale Beta Client**:
 - `/online` Toggles seeing other Undertale Beta players in the same room.
 - `/deathlink` Toggles DeathLink.
 - `/gift` Toggles Archipelago Gifting for the current session.
+
+## Playing with the 0.3.0 options
+
+- **Monster randomization** shuffles selected regular encounter groups within each area. Each group keeps its size, and scripted fights and the Snowdrake encounters stay available.
+- **Randomize FIGHT button** places a FIGHT unlock for regular battles in Neutral and Pacifist seeds. Scripted battles retain FIGHT. An unlock received mid-battle takes effect in the next battle.
+- **Faster story scenes** shortens selected waits around Alphys, Mettaton, the tile puzzle, and the CORE laser sequence.
+- **Starting gold and FUN** apply when you start a fresh game after connecting to your room. **Minimum Hub Shop Checks** adds shop checks when the item pool would otherwise need fewer.
+- **Balanced procedural spells** remove duplicate effects and self-defense penalties and set a 10% minimum TP cost.
+- **TrapLink** shares newly received traps with other players who opt in. Incoming linked traps trigger the existing Ice Trap effect.
+- Press **F6** to open or close the tracker and **Page Up** or **Page Down** to scroll. It shows remaining checks by area, received keys, opened door locks, and active hints. Race seeds hide the entrance map.

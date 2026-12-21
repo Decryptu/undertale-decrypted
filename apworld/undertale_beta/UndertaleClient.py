@@ -18,6 +18,7 @@ import shutil
 import platformdirs
 import platform
 import uuid
+from collections import Counter
 
 import Utils
 
@@ -25,6 +26,8 @@ from typing import Dict, List, Optional, Tuple
 from NetUtils import NetworkItem, ClientStatus
 from . import data_path
 from .Locations import advancement_table
+from .Items import item_table
+from .er_data import classify_room_area
 from .Spells import _undertale_procedural_spell
 from MultiServer import mark_raw
 from CommonClient import CommonContext, server_loop, \
@@ -42,19 +45,26 @@ ACTIVE_PROFILE_FILE = "active.json"
 PROFILE_META_FILE = "meta.json"
 
 NOTIFY_FILE_NAME = "ap_notify.msg"
+TRACKER_FILE_NAME = "ap_tracker.txt"
+TRAP_ITEMS = {
+    item_table[name].code: name for name in (
+        "Ice Trap", "LOVE Reduction Trap", "Max HP Reduction Trap",
+        "ATK Reduction Trap", "DEF Reduction Trap",
+    )
+}
 _VALID_NOTIFY_TAGS = frozenset({"prog", "useful", "trap", "send", "normal"})
 
 _EXCHANGE_EXACT_FILES = frozenset({
     "total_pieces", "proc_spell_data.spell", "add.gift", "remove.gift", "fail.gift",
     "doorlock.locked", "team_players", "doorcheck.doorspot", "check.spot", "scout",
     "entrance_rando.dest", "roomrando.enabled", "spots.mine", "kills.amount",
-    NOTIFY_FILE_NAME,
+    NOTIFY_FILE_NAME, TRACKER_FILE_NAME, "monster_encounters.map", "starting_options.txt",
 })
 _EXCHANGE_SUFFIXES = (
     "only_tem", "disconnected", "connected", ".item", "items.itsem", ".victory",
     ".route", ".playerspot", ".mad", ".youdied", ".lv", ".flag", ".hint", ".pack",
     "roomrando", "no_chest", "hub_shop_cost", "hub_shop_count", "allow_gifting",
-    ".tmp",
+    ".tmp", ".traplink",
 )
 
 
@@ -1456,6 +1466,10 @@ class UndertaleContext(CommonContext):
         self.active_profile_id: Optional[str] = None
         self.notifications_enabled: bool = True
         self.notified_item_count: Optional[int] = None
+        self.trap_link_enabled = False
+        self.tracker_race = False
+        self.randomize_fight_button = False
+        self.recent_trap_links: dict[tuple[str, float, str], float] = {}
 
     def patch_game(self, game_dir: Optional[str] = None) -> bool:
         target_dir = game_dir or patched_game_dir()
@@ -1472,7 +1486,8 @@ class UndertaleContext(CommonContext):
         elif digest != info["vanilla_sha256"]:
             logger.error("Cannot patch: this data.win is not the Steam release of UNDERTALE this patch is made "
                          "for (version 1.08, Steam build 4279148). If it is modded or already patched by another "
-                         "Undertale randomizer, let Steam verify the game files, then run /auto_patch again.")
+                         "Undertale randomizer, let Steam verify the game files, then run /auto_patch again. "
+                         "GOG and itch.io builds are unsupported. Use /auto_patch with a clean Windows Steam install.")
             return False
         else:
             patched = bsdiff4.patch(original, data_path("patch.bsdiff"))
@@ -1512,6 +1527,7 @@ class UndertaleContext(CommonContext):
         self.last_status_write = 0.0
         self.other_undertale_status = {}
         self.notified_item_count = None
+        self.recent_trap_links.clear()
         if not path or not os.path.isdir(path):
             return
         try:
@@ -1783,6 +1799,75 @@ def _lookup_player_name(ctx: UndertaleContext, slot: Optional[int]) -> str:
     return f"Player {slot}" if slot is not None else "Player"
 
 
+TRACKER_AREAS = {
+    "hub": "Hub", "ruins": "Ruins", "snowdin": "Snowdin", "waterfall": "Waterfall",
+    "hotland": "Hotland", "core": "CORE", "new_home": "New Home", "global": "Other",
+}
+CHECK_AREAS = {
+    data.id: classify_room_area(data.er_region, name)
+    for name, data in advancement_table.items() if not name.startswith("Approach Door ")
+}
+for name, data in advancement_table.items():
+    if name.startswith("Approach Door "):
+        source, destination = name.removeprefix("Approach Door ").split(" <-> ")
+        area = classify_room_area(source)
+        CHECK_AREAS[data.id] = area if area != "global" else classify_room_area(destination)
+
+
+def write_game_tracker(ctx: UndertaleContext) -> None:
+    remaining = Counter(CHECK_AREAS.get(code, "global") for code in ctx.server_locations - ctx.checked_locations)
+    area_keys = ("Ruins Key", "Snowdin Key", "Waterfall Key", "Hotland Key", "Left Home Key", "Right Home Key")
+    received_ids = {item.item for item in ctx.items_received}
+    if ctx.pieces_needed and sum(item.item == item_table["Key Piece"].code for item in ctx.items_received) >= ctx.pieces_needed:
+        received_ids.update(item_table[name].code for name in ("Left Home Key", "Right Home Key"))
+    lines = ["Checks remaining"]
+    lines.extend(f"{label}: {remaining[area]}" for area, label in TRACKER_AREAS.items())
+    lines.append("Area keys received")
+    lines.extend([name for name in area_keys if item_table[name].code in received_ids] or ["None"])
+    lines.append(f"Door locks opened: {len(ctx.initial_locked_doors) - len(ctx.locked_doors)} / {len(ctx.initial_locked_doors)}")
+    remaining_doors = set(ctx.locked_doors)
+    lines.extend(door.replace("room_", "") for door in ctx.initial_locked_doors if door not in remaining_doors)
+    if ctx.entrances and not ctx.tracker_race:
+        lines.append("Entrance connections")
+        for origin, destination in ctx.entrances:
+            lines.append(f"{origin.removeprefix('room_')} > {destination.removeprefix('room_')}")
+    lines.append("Unfound hints")
+    hints = []
+    for hint in ctx.stored_data.get(f"_read_hints_{ctx.team}_{ctx.slot}") or ():
+        if isinstance(hint, dict):
+            values = [hint.get(key) for key in ("receiving_player", "finding_player", "location", "item", "found")]
+        elif isinstance(hint, (list, tuple)) and len(hint) >= 5:
+            values = hint[:5]
+        else:
+            continue
+        receiver, finder, location, item, found = values
+        if found or not all(type(value) is int for value in (receiver, finder, location, item)):
+            continue
+        location_name = ctx.location_names.lookup_in_slot(location, finder)
+        hints.append(f"{_lookup_item_name(ctx, item, receiver)} @ {location_name} ({_lookup_player_name(ctx, finder)})")
+    lines.extend(sorted(hints) or ["None"])
+    clean_lines = (re.sub(r"\s+", " ", line).replace("#", " ") for line in lines)
+    atomic_write_text(os.path.join(ctx.save_game_folder, TRACKER_FILE_NAME), "\n".join(clean_lines) + "\n")
+
+
+def receive_trap_link(ctx: UndertaleContext, data: dict) -> None:
+    source, timestamp, trap = data.get("source"), data.get("time"), data.get("trap_name")
+    if not isinstance(source, str) or not source or len(source) > 160 or source == ctx.auth:
+        return
+    if type(timestamp) not in (int, float) or not 0 < timestamp < 1e15:
+        return
+    if not isinstance(trap, str) or not trap or len(trap) > 160:
+        return
+    now = time.monotonic()
+    ctx.recent_trap_links = {key: when for key, when in ctx.recent_trap_links.items() if now - when < 60}
+    event = (source, timestamp, trap)
+    if event in ctx.recent_trap_links or len(ctx.recent_trap_links) >= 32:
+        return
+    atomic_write_text(os.path.join(ctx.save_game_folder, f"ap_{uuid.uuid4().hex}.traplink"), "")
+    ctx.recent_trap_links[event] = now
+    queue_game_notification(ctx, "trap", f"Linked Ice Trap from {source}")
+
+
 def write_received_items(ctx: UndertaleContext) -> None:
     """Rebuild items.itsem and doorlock.locked deterministically from ctx.items_received."""
     os.makedirs(ctx.save_game_folder, exist_ok=True)
@@ -1794,6 +1879,8 @@ def write_received_items(ctx: UndertaleContext) -> None:
     lines: List[str] = []
 
     for net_item in ctx.items_received:
+        if net_item.item == item_table["FIGHT"].code:
+            continue
         itm_id = net_item.location
         while net_item.location < 0 and counter <= itm_id:
             itm_id -= 1
@@ -1824,6 +1911,8 @@ def write_received_items(ctx: UndertaleContext) -> None:
         lines.append("-99998plr0.item\n77789\n")
 
     atomic_write_text(os.path.join(ctx.save_game_folder, "items.itsem"), "".join(lines))
+    if ctx.randomize_fight_button and any(item.item == item_table["FIGHT"].code for item in ctx.items_received):
+        atomic_write_text(os.path.join(ctx.save_game_folder, "fight_unlocked.flag"), "")
     ctx.locked_doors = remaining_doors
     atomic_write_text(
         os.path.join(ctx.save_game_folder, "doorlock.locked"),
@@ -1853,6 +1942,11 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
                 logger.info(f"Started new save profile {profile_id}.")
 
         slot_data = args["slot_data"]
+        ctx.tracker_race = bool(slot_data.get("race"))
+        ctx.randomize_fight_button = bool(slot_data.get("rando_fight_button"))
+        if ctx.randomize_fight_button:
+            atomic_write_text(os.path.join(ctx.save_game_folder, "fight_randomized.flag"), "")
+        ctx.entrances = []
         ctx.route = slot_data["route_required"]
         ctx.pieces_needed = slot_data["key_pieces"]
         atomic_write_text(os.path.join(ctx.save_game_folder, "total_pieces"), str(ctx.pieces_needed))
@@ -1895,6 +1989,26 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         ctx.enable_gifting = bool(slot_data.get("gifting", False))
         ctx.deathlink_status = bool(slot_data.get("death_link", False))
         await ctx.update_death_link(ctx.deathlink_status)
+        ctx.trap_link_enabled = bool(slot_data.get("trap_link", False))
+        if ctx.trap_link_enabled:
+            atomic_write_text(os.path.join(ctx.save_game_folder, "trap_link.flag"), "")
+        if ctx.trap_link_enabled != ("TrapLink" in ctx.tags):
+            if ctx.trap_link_enabled:
+                ctx.tags.add("TrapLink")
+            else:
+                ctx.tags.discard("TrapLink")
+            await ctx.send_msgs([{"cmd": "ConnectUpdate", "tags": sorted(ctx.tags)}])
+        enc = slot_data.get("Monster Encounters", ())
+        atomic_write_text(
+            os.path.join(ctx.save_game_folder, "monster_encounters.map"),
+            "".join(f"{base}\n{replacement}\n" for base, replacement in enc),
+        )
+        atomic_write_text(
+            os.path.join(ctx.save_game_folder, "starting_options.txt"),
+            f"{slot_data.get('starting_gold', 0)}\n{slot_data.get('starting_fun', 0)}\n",
+        )
+        if slot_data.get("faster_story"):
+            atomic_write_text(os.path.join(ctx.save_game_folder, "faster_story.flag"), "")
 
         if not slot_data["key_hunt"]:
             ctx.pieces_needed = 0
@@ -1991,7 +2105,10 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             # First sync after connect (or a resync shrink): establish baseline without flooding.
             ctx.notified_item_count = total_items
         elif total_items > ctx.notified_item_count:
-            for net_item in ctx.items_received[ctx.notified_item_count:]:
+            start_index = ctx.notified_item_count
+            ctx.notified_item_count = total_items
+            trap_messages = []
+            for net_item in ctx.items_received[start_index:total_items]:
                 item_name = _lookup_item_name(ctx, net_item.item, ctx.slot)
                 tag = item_notification_tag(getattr(net_item, "flags", 0))
                 if net_item.player == ctx.slot:
@@ -2002,7 +2119,14 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
                     sender = _lookup_player_name(ctx, net_item.player)
                     msg = f"Got {item_name} from {sender}"
                 queue_game_notification(ctx, tag, msg)
-            ctx.notified_item_count = total_items
+                if ctx.trap_link_enabled and ctx.auth and net_item.item in TRAP_ITEMS:
+                    trap_messages.append({
+                        "cmd": "Bounce", "tags": ["TrapLink"], "data": {
+                            "time": time.time(), "source": ctx.auth, "trap_name": TRAP_ITEMS[net_item.item],
+                        },
+                    })
+            if trap_messages:
+                await ctx.send_msgs(trap_messages)
         ctx.watcher_event.set()
     elif cmd == "PrintJSON":
         if args.get("type") == "ItemSend" and ctx.slot is not None:
@@ -2037,6 +2161,8 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             )
     elif cmd == "Bounced":
         data = args.get("data", {})
+        if ctx.trap_link_enabled and "TrapLink" in args.get("tags", ()) and isinstance(data, dict):
+            receive_trap_link(ctx, data)
         if isinstance(data, dict) and "x" in data and "room" in data:
             player = data.get("player")
             if player != ctx.slot and player is not None and "Online" in ctx.tags:
@@ -2046,6 +2172,14 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
                     f"{data['spr']}{data['frm']}"
                 )
                 atomic_write_text(os.path.join(ctx.save_game_folder, filename), content)
+
+    hint_key = f"_read_hints_{ctx.team}_{ctx.slot}"
+    if ctx.slot is not None and (
+        cmd in ("Connected", "ReceivedItems", "RoomUpdate")
+        or (cmd == "Retrieved" and hint_key in args.get("keys", {}))
+        or (cmd == "SetReply" and args.get("key") == hint_key)
+    ):
+        write_game_tracker(ctx)
 
 
 async def multi_watcher(ctx: UndertaleContext):

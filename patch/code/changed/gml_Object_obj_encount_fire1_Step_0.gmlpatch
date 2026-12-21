@@ -1,3 +1,19 @@
 # vanilla 48c4abcf91b167e0cca1128e7d298b8b74001174ec4b3e2e9721a453d04b8289
+@ 16 1
++                global.battlegroup = scr_ap_encounter(50);
+@ 20 1
++                global.battlegroup = scr_ap_encounter(78);
+@ 24 1
++                global.battlegroup = scr_ap_encounter(77);
 @ 26 1
 +            if (global.flag[7] == 1)
+@ 32 1
++                global.battlegroup = scr_ap_encounter(51);
+@ 36 1
++                global.battlegroup = scr_ap_encounter(50);
+@ 40 1
++                global.battlegroup = scr_ap_encounter(52);
+@ 44 1
++                global.battlegroup = scr_ap_encounter(77);
+@ 48 1
++                global.battlegroup = scr_ap_encounter(78);

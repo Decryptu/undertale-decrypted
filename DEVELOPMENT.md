@@ -79,6 +79,8 @@ Open <http://localhost:8767/>. Pushing to `main` deploys `site/` through `.githu
 - `locations.html` and `locations.js`: per-area location list and local checklist, reading `locations-data.json` exported by `python tools/export_locations.py`.
 - `world.json`: the release the site links to, its Archipelago version and checksum.
 
+The YAML generator uses `world.json` to show options supported by the published release. Open `yaml.html?preview=1` to configure a development build with options slated for a later release.
+
 Re-export the schema whenever `Options.py` changes. It loads the option classes with Archipelago's own `Options` module, so run it with the test checkout's Python. Groups, route conditions and presets live in the exporter; a new option fails the export until it is placed in a group.
 
 ```powershell

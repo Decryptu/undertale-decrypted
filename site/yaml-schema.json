@@ -23,6 +23,7 @@
         "bonus_locations",
         "rando_dog_residue",
         "hub_shop_cost",
+        "hub_shop_minimum",
         "guaranteed_filler",
         "entrance_rando",
         "door_locks",
@@ -39,7 +40,8 @@
         "rando_shoot",
         "rando_strings",
         "rando_shield",
-        "rando_item_button"
+        "rando_item_button",
+        "rando_fight_button"
       ]
     },
     {
@@ -48,7 +50,19 @@
       "startCollapsed": true,
       "options": [
         "enabled_spells",
-        "procedural_spell_amount"
+        "procedural_spell_amount",
+        "balance_procedural_spells"
+      ]
+    },
+    {
+      "id": "gameplay",
+      "name": "Gameplay",
+      "startCollapsed": false,
+      "options": [
+        "monster_randomization",
+        "faster_story",
+        "starting_gold",
+        "starting_fun"
       ]
     },
     {
@@ -108,6 +122,7 @@
       "name": "Traps",
       "startCollapsed": true,
       "options": [
+        "trap_link",
         "ice_traps",
         "love_reduction_traps",
         "max_hp_reduction_traps",
@@ -256,6 +271,16 @@
       "default": 50,
       "min": 0,
       "max": 1000
+    },
+    "hub_shop_minimum": {
+      "key": "hub_shop_minimum",
+      "displayName": "Minimum Hub Shop Checks",
+      "description": "Keep at least this many Hub Shop locations, even when the item pool fits elsewhere.",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 20,
+      "sinceRelease": "0.3.0"
     },
     "guaranteed_filler": {
       "key": "guaranteed_filler",
@@ -806,6 +831,23 @@
       "kind": "toggle",
       "default": false
     },
+    "rando_fight_button": {
+      "key": "rando_fight_button",
+      "displayName": "Randomize FIGHT Button",
+      "description": "Adds a FIGHT unlock for regular encounters in Neutral or Pacifist seeds. Scripted fights and route-critical encounters always allow FIGHT.",
+      "kind": "toggle",
+      "default": false,
+      "when": [
+        {
+          "option": "route_required",
+          "values": [
+            "neutral",
+            "pacifist"
+          ]
+        }
+      ],
+      "sinceRelease": "0.3.0"
+    },
     "enabled_spells": {
       "key": "enabled_spells",
       "displayName": "Spell List",
@@ -834,6 +876,53 @@
       "default": 0,
       "min": 0,
       "max": 20
+    },
+    "balance_procedural_spells": {
+      "key": "balance_procedural_spells",
+      "displayName": "Balanced Procedural Spells",
+      "description": "Make procedural spells cost at least 10% TP and prevent duplicate or harmful effects.",
+      "kind": "toggle",
+      "default": false,
+      "sinceRelease": "0.3.0"
+    },
+    "monster_randomization": {
+      "key": "monster_randomization",
+      "displayName": "Monster Randomization",
+      "description": "Shuffle regular encounter groups within their area using the seed. Keeps scripted fights, rare encounters and the number of monsters per encounter intact.",
+      "kind": "toggle",
+      "default": false,
+      "sinceRelease": "0.3.0"
+    },
+    "faster_story": {
+      "key": "faster_story",
+      "displayName": "Faster Story Scenes",
+      "description": "Shorten selected waits in Alphys scenes, Mettaton segments, the tile puzzle and the CORE laser sequence.",
+      "kind": "toggle",
+      "default": false,
+      "sinceRelease": "0.3.0"
+    },
+    "starting_gold": {
+      "key": "starting_gold",
+      "displayName": "Starting Gold",
+      "description": "Gold granted when starting a new game. Does not apply when loading a save.",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 9999,
+      "sinceRelease": "0.3.0"
+    },
+    "starting_fun": {
+      "key": "starting_fun",
+      "displayName": "Starting FUN",
+      "description": "Choose the initial FUN value, or leave it at the game's random default.",
+      "kind": "range",
+      "default": 0,
+      "min": 1,
+      "max": 100,
+      "specialValues": {
+        "vanilla": 0
+      },
+      "sinceRelease": "0.3.0"
     },
     "spare_sanity": {
       "key": "spare_sanity",
@@ -1260,6 +1349,14 @@
       "description": "Replaces all non-required items, except equipment, with Temmie Flakes.",
       "kind": "toggle",
       "default": false
+    },
+    "trap_link": {
+      "key": "trap_link",
+      "displayName": "TrapLink",
+      "description": "Share newly received traps with other TrapLink players and receive linked Ice Traps.",
+      "kind": "toggle",
+      "default": false,
+      "sinceRelease": "0.3.0"
     },
     "ice_traps": {
       "key": "ice_traps",

@@ -342,14 +342,32 @@
   }
 
   async function init() {
+    const preview = new URLSearchParams(location.search).get("preview") === "1";
     try {
-      const res = await fetch("./yaml-schema.json", { cache: "no-cache" });
-      schema = await res.json();
+      const readJson = async path => {
+        const res = await fetch(path, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`Could not load ${path}`);
+        return res.json();
+      };
+      const [options, world] = await Promise.all([
+        readJson("./yaml-schema.json"),
+        readJson("./world.json").catch(() => ({})),
+      ]);
+      schema = options;
+      if (!preview) {
+        const version = world.release || "0.0.0";
+        const versionOrder = new Intl.Collator("en", { numeric: true });
+        for (const [key, option] of Object.entries(schema.options)) {
+          if (option.sinceRelease && versionOrder.compare(option.sinceRelease, version) > 0) delete schema.options[key];
+        }
+        for (const group of schema.groups) group.options = group.options.filter(key => key in schema.options);
+        schema.groups = schema.groups.filter(group => group.options.length > 0);
+      }
     } catch {
       $("world-line").textContent = "Could not load the option list. Reload the page.";
       return;
     }
-    $("world-line").textContent = `World: ${schema.game} ${schema.worldVersion} · ${Object.keys(schema.options).length} options · needs Archipelago 0.6.8 or newer.`;
+    $("world-line").textContent = `${preview ? "Development preview" : "World"}: ${schema.game} ${schema.worldVersion} · ${Object.keys(schema.options).length} options · needs Archipelago 0.6.8 or newer.`;
     const saved = load();
     if (saved) {
       state = Object.assign(state, saved);

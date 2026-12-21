@@ -424,7 +424,9 @@
     "scr_get_freeze_items": "gml_Script_scr_get_freeze_items",
     "scr_draw_text_outlined": "gml_Script_scr_draw_text_outlined",
     "scr_cast_custom_spell": "gml_Script_scr_cast_custom_spell",
-    "scr_can_pacify": "gml_Script_scr_can_pacify"
+    "scr_can_pacify": "gml_Script_scr_can_pacify",
+    "scr_ap_encounter": "gml_Script_scr_ap_encounter",
+    "scr_ap_tracker": "gml_Script_scr_ap_tracker"
   },
   "objects": {
     "obj_battlecontroller": {

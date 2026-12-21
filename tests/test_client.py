@@ -116,6 +116,48 @@ class _DummyContext(uc.UndertaleContext):
         return new_locs
 
 
+class TrackerAndTrapLinkTests(unittest.TestCase):
+    def test_tracker_hides_entrance_spoilers_in_races(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.entrances = [("room_ruins1", "room_water1")]
+            ctx.tracker_race = True
+            ctx.checked_locations = {12002}
+            ctx.items_received = [NetworkItem(77081, 12001, 1, 1)]
+            ctx.location_names = _FakeItemNames({12001: "Hinted Check"})
+            ctx.stored_data["_read_hints_0_1"] = [(1, 1, 12001, 77081, False)]
+            uc.write_game_tracker(ctx)
+            text = (Path(tmp) / uc.TRACKER_FILE_NAME).read_text(encoding="utf-8")
+            self.assertIn("Other: 2", text)
+            self.assertIn("Ruins Key", text)
+            self.assertIn("Hinted Check", text)
+            self.assertNotIn("ruins1 > water1", text)
+            ctx.tracker_race = False
+            uc.write_game_tracker(ctx)
+            self.assertIn("ruins1 > water1", (Path(tmp) / uc.TRACKER_FILE_NAME).read_text(encoding="utf-8"))
+
+    def test_traplink_sends_new_items_and_only_queues_each_received_trap_once(self):
+        async def run(tmp):
+            ctx = _DummyContext(tmp)
+            ctx.auth = "Player1"
+            ctx.trap_link_enabled = True
+            ctx.items_received = [NetworkItem(77091, 12001, 2, 4)]
+            await uc.process_undertale_cmd(ctx, "ReceivedItems", {})
+            self.assertEqual(ctx.sent_msgs, [])
+            ctx.items_received.append(NetworkItem(10001, 12002, 2, 4))
+            await uc.process_undertale_cmd(ctx, "ReceivedItems", {})
+            self.assertEqual(ctx.sent_msgs[0][0]["data"]["trap_name"], "LOVE Reduction Trap")
+            payload = {"time": 123.0, "source": "Player2", "trap_name": "A trap"}
+            args = {"tags": ["TrapLink"], "data": payload}
+            await uc.process_undertale_cmd(ctx, "Bounced", args)
+            await uc.process_undertale_cmd(ctx, "Bounced", args)
+            await uc.process_undertale_cmd(ctx, "Bounced", {"tags": ["TrapLink"], "data": {**payload, "source": ctx.auth}})
+            self.assertEqual(len(list(Path(tmp).glob("ap_*.traplink"))), 1)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            asyncio.run(run(tmp))
+
+
 class PathAndSteamDiscoveryTests(unittest.TestCase):
     def test_patched_game_dir_uses_user_path(self):
         with mock.patch.object(uc.Utils, "user_path", return_value="/ap-user/Undertale") as up:
