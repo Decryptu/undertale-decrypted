@@ -903,7 +903,29 @@ class ResyncDeathLinkGiftingTests(unittest.TestCase):
             }))
             hint_file = Path(tmp) / "42.hint"
             self.assertTrue(hint_file.is_file())
-            self.assertEqual(hint_file.read_text(encoding="utf-8"), "A Very Long Progress")
+            self.assertEqual(hint_file.read_text(encoding="utf-8"), "A Very Long Progre")
+
+    def test_shop_labels_name_the_other_player(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.player_names = {1: "Player1", 2: "Bob", 3: "LongPlayerName", 4: "A#1"}
+            ctx.item_names = _FakeItemNames({1: "Hookshot", 2: "A Very Long Progressive Item Name", 3: "Bow"})
+            for item, owner, expected in (
+                (1, 1, "Hookshot"),
+                (1, 2, "Hookshot (Bob)"),
+                (2, 2, "A Very Long (Bob)"),
+                (2, 3, "A Very Lo (LongPl)"),
+                (3, 3, "Bow (LongPlayerNa)"),
+                (3, 4, r"Bow (A\#1)"),
+                (3, 9, "Bow (Player 9)"),
+            ):
+                with self.subTest(item=item, owner=owner):
+                    asyncio.run(uc.process_undertale_cmd(ctx, "LocationInfo", {
+                        "locations": [(item, 12042, owner, 0)],
+                    }))
+                    label = (Path(tmp) / "42.hint").read_text(encoding="utf-8")
+                    self.assertEqual(label, expected)
+                    self.assertLessEqual(len(label.replace(r"\#", "#")), uc.SHOP_LABEL_LENGTH)
 
     def test_gifting_send_fail_and_pop_gift(self):
         with tempfile.TemporaryDirectory() as tmp:

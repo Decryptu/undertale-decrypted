@@ -54,6 +54,11 @@ The first flower room (`room_area1`) serves as the **Hub** with five doors leadi
 - **Key Piece Hunt (`key_hunt`):** Replaces `Left Home Key` and `Right Home Key` with a configurable number of
   `Key Piece` items needed to unlock the basement padlock in New Home.
 
+### Shops
+
+Each shop slot shows the item it holds and its price. If the item belongs to another player, their name follows in
+brackets, for example `Hookshot (Bob)`. Long names are shortened to fit the shop window.
+
 ### Hub Shop
 
 When the item pool requires extra locations, the **Hub Shop** in the Hub stocks overflow checks (`Hub Shop 1..N`). The

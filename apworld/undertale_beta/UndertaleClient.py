@@ -1938,6 +1938,22 @@ def _lookup_player_name(ctx: UndertaleContext, slot: Optional[int]) -> str:
     return f"Player {slot}" if slot is not None else "Player"
 
 
+# A shop row is 22 characters wide, and the game appends ": " and the price.
+SHOP_LABEL_LENGTH = 18
+SHOP_OWNER_MIN_LENGTH = 6
+
+
+def format_shop_label(ctx: UndertaleContext, item_id: int, owner: int) -> str:
+    """Name a shop slot's item, followed by its owner when it belongs to another player."""
+    label = _lookup_item_name(ctx, item_id, owner)
+    if owner != ctx.slot:
+        room = SHOP_LABEL_LENGTH - len(" ()")
+        player = _lookup_player_name(ctx, owner)[:max(SHOP_OWNER_MIN_LENGTH, room - len(label))].strip()
+        label = f"{label[:room - len(player)].strip()} ({player})"
+    # draw_text treats a bare # as a line break.
+    return label[:SHOP_LABEL_LENGTH].strip().replace("#", r"\#")
+
+
 TRACKER_AREAS = {
     "hub": "Hub", "ruins": "Ruins", "snowdin": "Snowdin", "waterfall": "Waterfall",
     "hotland": "Hotland", "core": "CORE", "new_home": "New Home", "global": "Other",
@@ -2251,8 +2267,8 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         for loc in args["locations"]:
             net_item = NetworkItem(*loc)
             filename = f"{net_item.location - 12000}.hint"
-            item_name = str(ctx.item_names.lookup_in_slot(net_item.item, net_item.player))[:20]
-            atomic_write_text(os.path.join(ctx.save_game_folder, filename), item_name)
+            label = format_shop_label(ctx, net_item.item, net_item.player)
+            atomic_write_text(os.path.join(ctx.save_game_folder, filename), label)
     elif cmd == "Retrieved":
         for route_name in ("neutral", "genocide", "pacifist"):
             key = f"{ctx.slot} RoutesDone {route_name}"
