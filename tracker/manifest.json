@@ -2,7 +2,7 @@
   "name": "Undertale Decrypted",
   "game_name": "Undertale Beta",
   "package_uid": "undertale_beta_decrypted",
-  "package_version": "0.3.1",
+  "package_version": "0.4.0",
   "author": "Decrypt",
   "min_poptracker_version": "0.25.9",
   "variants": {
