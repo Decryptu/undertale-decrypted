@@ -62,7 +62,7 @@
     } else {
       add("update", "Check for updates",
         `<p>${world.release ? `The current world is <b>${world.release}</b> for` : "The world needs"} Archipelago ${world.archipelago} or newer. If a newer ${apworldLink()} is out, install it and restart the Launcher.</p>
-         <p>After updating the world <em>or</em> Archipelago, patch again: ${linux ? "copy the game in again and run <code>/patch</code>" : `type <code>/auto_patch</code> with your game folder in the Undertale Beta Client`}. Everyone in a room should use the same world release.</p>`);
+         <p>After updating the world <em>or</em> Archipelago, patch again: type <code>/auto_patch</code> in the Undertale Beta Client. Everyone in a room should use the same world release.</p>`);
     }
 
     add("yaml", "Make your YAML",
@@ -109,6 +109,10 @@
     const list = steps();
     $("hint").hidden = list.length > 0;
     $("steps").innerHTML = list.map(s => `<li><label><input type="checkbox" data-id="${s.id}" ${state.done[s.id] ? "checked" : ""}><span class="tick"><svg class="soul"><use href="#soul"/></svg></span><span class="body"><b class="title">${s.title}${s.tag ? `<span class="tag">${s.tag}</span>` : ""}</b><span>${s.body}</span></span></label></li>`).join("");
+    progress(list);
+  }
+
+  function progress(list = steps()) {
     const n = list.filter(s => state.done[s.id]).length;
     $("count").textContent = `${n} / ${list.length}`;
     $("fill").style.width = list.length ? `${(n / list.length) * 100}%` : "0";
@@ -123,8 +127,12 @@
         if (t.value === "join") state.room = null;
         else if (state.room === "self" && t.value !== "host") state.room = null;
       }
-    } else if (t.dataset.id) state.done[t.dataset.id] = t.checked;
-    else return;
+    } else if (t.dataset.id) {
+      // Only the bar changes: rebuilding the list would drop keyboard focus.
+      state.done[t.dataset.id] = t.checked;
+      save(); progress();
+      return;
+    } else return;
     save(); render();
   });
   document.addEventListener("click", async e => {
@@ -140,7 +148,7 @@
   fetch("./world.json", { cache: "no-cache" }).then(r => r.json()).then(w => {
     world = Object.assign(world, w);
     const dl = $("dl-world");
-    if (dl && world.apworld) { dl.href = world.apworld; dl.removeAttribute("aria-disabled"); dl.lastChild.textContent = "Get the world"; }
+    if (dl && world.apworld) { dl.href = world.apworld; }
     render();
   }).catch(() => {});
   render();

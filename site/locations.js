@@ -72,13 +72,11 @@ let ticks = new Set(storage.get(TICKS_KEY) ?? []);
 let viewState = null;
 let recent = new Set();
 let litTimer = null;
+let atlas = null;
 
 const tracking = {
   room: null,
   spoiler: null,
-  get active() {
-    return Boolean(this.room || this.spoiler);
-  },
   get live() {
     return Boolean(this.room);
   },
@@ -214,6 +212,8 @@ function attachPanZoom(viewport, svg, baseW, baseH) {
       "viewBox",
       `${viewState.x.toFixed(1)} ${viewState.y.toFixed(1)} ${viewState.w.toFixed(1)} ${viewState.h.toFixed(1)}`
     );
+    // The whole map is visible: leave vertical swipes to the page.
+    viewport.style.touchAction = viewState.w >= baseW ? "pan-y" : "none";
     const scale = Math.sqrt(viewState.w / baseW).toFixed(3);
     for (const pin of svg.querySelectorAll(".atlas-pin")) {
       pin.setAttribute("transform", `translate(${pin.dataset.x}, ${pin.dataset.y}) scale(${scale})`);
@@ -239,6 +239,7 @@ function attachPanZoom(viewport, svg, baseW, baseH) {
   viewport.addEventListener(
     "wheel",
     (event) => {
+      if (event.deltaY > 0 && viewState.w >= baseW) return; // Fully zoomed out: scroll the page.
       event.preventDefault();
       zoomBy(event.deltaY > 0 ? 1.2 : 1 / 1.2, event.clientX, event.clientY);
     },
@@ -246,13 +247,35 @@ function attachPanZoom(viewport, svg, baseW, baseH) {
   );
 
   let drag = null;
+  const touches = new Map();
+  const spread = () => {
+    const [a, b] = [...touches.values()];
+    return { size: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  };
   viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch") {
+      touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (touches.size === 2) {
+        drag = null; // Two fingers zoom instead.
+        viewport.classList.remove("dragging");
+        return;
+      }
+    }
     if (event.button !== 0 || event.target.closest(".atlas-pin")) return;
     drag = { id: event.pointerId, sx: event.clientX, sy: event.clientY, ox: viewState.x, oy: viewState.y };
     viewport.setPointerCapture(event.pointerId);
     viewport.classList.add("dragging");
   });
   viewport.addEventListener("pointermove", (event) => {
+    if (touches.has(event.pointerId)) {
+      const before = touches.size === 2 ? spread() : null;
+      touches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (before) {
+        const now = spread();
+        zoomBy(before.size / now.size, now.x, now.y);
+        return;
+      }
+    }
     if (!drag || event.pointerId !== drag.id) return;
     const rect = svg.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -261,14 +284,17 @@ function attachPanZoom(viewport, svg, baseW, baseH) {
     apply();
   });
   const endDrag = (event) => {
+    touches.delete(event.pointerId);
     if (!drag || event.pointerId !== drag.id) return;
     drag = null;
     viewport.classList.remove("dragging");
   };
   viewport.addEventListener("pointerup", endDrag);
   viewport.addEventListener("pointercancel", endDrag);
+  viewport.addEventListener("pointerleave", endDrag);
 
   return {
+    apply,
     zoomIn() {
       const rect = svg.getBoundingClientRect();
       zoomBy(1 / 1.35, rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -313,12 +339,51 @@ function filterStaticLocations({ ignoreArea = false, ignoreRoom = false } = {}) 
   });
 }
 
+// The map, its zoom handlers and toolbar are built once; only the pins follow the filters.
+function buildAtlas(stage) {
+  const { width, height } = MAPS_META.projection;
+  const viewport = document.createElement("div");
+  viewport.className = "atlas-viewport";
+  viewport.setAttribute("role", "region");
+  viewport.setAttribute("aria-label", "Interactive Underground room map");
+
+  const svg = svgEl("svg", {
+    class: "atlas-svg",
+    viewBox: `0 0 ${width} ${height}`,
+    preserveAspectRatio: "xMidYMid meet",
+  });
+  const pinLayer = svgEl("g", { class: "atlas-pins" });
+  svg.append(svgEl("image", { href: MAP_IMAGE, x: 0, y: 0, width, height }), pinLayer);
+  viewport.append(svg);
+
+  const tooltip = document.createElement("div");
+  tooltip.className = "atlas-tooltip";
+  tooltip.hidden = true;
+
+  const controls = attachPanZoom(viewport, svg, width, height);
+  const toolbar = document.createElement("div");
+  toolbar.className = "atlas-toolbar";
+  toolbar.innerHTML = `
+    <button type="button" data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
+    <button type="button" data-zoom="reset" title="Reset view">Reset</button>
+  `;
+  toolbar.querySelector('[data-zoom="in"]').addEventListener("click", controls.zoomIn);
+  toolbar.querySelector('[data-zoom="out"]').addEventListener("click", controls.zoomOut);
+  toolbar.querySelector('[data-zoom="reset"]').addEventListener("click", controls.reset);
+
+  stage.replaceChildren(viewport, toolbar, tooltip);
+  return { pinLayer, tooltip, controls };
+}
+
 function renderAtlas(mapLocations) {
   const stage = document.getElementById("atlas-stage");
   const banner = document.getElementById("room-banner");
   if (!MAPS_META) return;
-
-  const { width, height } = MAPS_META.projection;
+  atlas ??= buildAtlas(stage);
+  const { tooltip } = atlas;
+  tooltip.hidden = true;
+  const pins = [];
 
   // Group matching checks by game scene
   const byRoom = new Map();
@@ -331,23 +396,6 @@ function renderAtlas(mapLocations) {
     }
     byRoom.get(scene).locs.push(loc);
   }
-
-  const viewport = document.createElement("div");
-  viewport.className = "atlas-viewport";
-  viewport.setAttribute("role", "region");
-  viewport.setAttribute("aria-label", "Interactive Underground room map");
-
-  const svg = svgEl("svg", {
-    class: "atlas-svg",
-    viewBox: `0 0 ${width} ${height}`,
-    preserveAspectRatio: "xMidYMid meet",
-  });
-  svg.append(svgEl("image", { href: MAP_IMAGE, x: 0, y: 0, width, height }));
-
-  const pinLayer = svgEl("g", { class: "atlas-pins" });
-  const tooltip = document.createElement("div");
-  tooltip.className = "atlas-tooltip";
-  tooltip.hidden = true;
 
   for (const group of byRoom.values()) {
     const { scene, info, locs } = group;
@@ -424,25 +472,11 @@ function renderAtlas(mapLocations) {
       }
     });
 
-    pinLayer.append(g);
+    pins.push(g);
   }
 
-  svg.append(pinLayer);
-  viewport.append(svg);
-
-  const controls = attachPanZoom(viewport, svg, width, height);
-  const toolbar = document.createElement("div");
-  toolbar.className = "atlas-toolbar";
-  toolbar.innerHTML = `
-    <button type="button" data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
-    <button type="button" data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
-    <button type="button" data-zoom="reset" title="Reset view">Reset</button>
-  `;
-  toolbar.querySelector('[data-zoom="in"]').addEventListener("click", controls.zoomIn);
-  toolbar.querySelector('[data-zoom="out"]').addEventListener("click", controls.zoomOut);
-  toolbar.querySelector('[data-zoom="reset"]').addEventListener("click", controls.reset);
-
-  stage.replaceChildren(viewport, toolbar, tooltip);
+  atlas.pinLayer.replaceChildren(...pins);
+  atlas.controls.apply();
 
   // Room banner when a room pin is selected
   if (state.room && MAPS_META.rooms[state.room]) {
@@ -511,8 +545,22 @@ function poolLiveStats(poolName) {
   return { total, found };
 }
 
+/** Selector that finds the focused control again after its part of the page is rebuilt. */
+function focusSelector() {
+  const el = document.activeElement;
+  if (el?.dataset.locId) return `[data-loc-id="${el.dataset.locId}"]`;
+  if (el?.matches(".atlas-pin")) return `.atlas-pin[data-room="${el.dataset.room}"]`;
+  if (el?.matches(".area-chip")) return `.area-chip[data-area="${el.dataset.area}"]`;
+  if (el?.matches(".door-details > summary")) return `.door-details[data-doors="${el.parentElement.dataset.doors}"] > summary`;
+  return "";
+}
+
 function render() {
   if (!DATA) return;
+  const focused = focusSelector();
+  const openDoors = new Set(
+    [...document.querySelectorAll(".door-details[open]")].map((el) => el.dataset.doors)
+  );
 
   const mapLocations = filterStaticLocations({ ignoreArea: true, ignoreRoom: true });
   renderAtlas(mapLocations);
@@ -522,8 +570,6 @@ function render() {
   const container = document.getElementById("areas-container");
   const reveal = getRevealState();
 
-  const statusWrap = document.getElementById("status-filter-wrap");
-  if (statusWrap) statusWrap.hidden = !tracking.active;
   const clearBtn = document.getElementById("clear-ticks");
   if (clearBtn) clearBtn.hidden = tracking.live;
 
@@ -617,7 +663,7 @@ function render() {
 
       const doorHtml =
         doors.length > 0
-          ? `<details class="door-details">
+          ? `<details class="door-details" data-doors="${esc(area.id)}"${openDoors.has(area.id) ? " open" : ""}>
               <summary>Approach Door locks in ${esc(area.name)} (${doors.length})</summary>
               <ul class="door-grid">${doors
                 .map((d) => {
@@ -660,6 +706,7 @@ function render() {
 
   updateHp(checkedCount, visibleCount);
   updateSeedSummary();
+  if (focused) document.querySelector(focused)?.focus({ preventScroll: true });
 }
 
 function updateHp(done, total) {
@@ -699,6 +746,18 @@ function saveSpoiler() {
       players: spoiler.players.map((entry) => ({ name: entry.name, items: [...entry.items] })),
     }
   );
+}
+
+// Buttons that throw work away ask once more before they do it.
+function confirmClick(button, action) {
+  const label = button.lastChild, text = label.textContent;
+  let timer = 0;
+  const calm = () => { clearTimeout(timer); timer = 0; label.textContent = text; };
+  button.addEventListener("click", () => {
+    if (timer) { calm(); action(); return; }
+    label.textContent = "Really?";
+    timer = setTimeout(calm, 3000);
+  });
 }
 
 function wireEvents(roomTracker) {
@@ -797,9 +856,11 @@ function wireEvents(roomTracker) {
     });
   });
 
+  let searchTimer = 0;
   document.getElementById("search").addEventListener("input", (ev) => {
     state.query = ev.target.value.trim().toLowerCase();
-    render();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(render, 120);
   });
 
   document.getElementById("status-filter").addEventListener("change", (ev) => {
@@ -834,7 +895,7 @@ function wireEvents(roomTracker) {
     render();
   });
 
-  document.getElementById("clear-ticks").addEventListener("click", () => {
+  confirmClick(document.getElementById("clear-ticks"), () => {
     ticks.clear();
     saveTicks();
     render();

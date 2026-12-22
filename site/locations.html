@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./locations.css?v=0.4.0">
+  <link rel="stylesheet" href="./locations.css?v=0.4.0-1">
   <script src="./stars.js" defer></script>
-  <script type="module" src="./locations.js?v=0.4.0"></script>
+  <script type="module" src="./locations.js?v=0.4.0-1"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -81,7 +81,7 @@
       <div class="atlas-head">
         <div>
           <h2 id="atlas-h">Underground Room Atlas</h2>
-          <p class="say">Generated from UNDERTALE's room data and portal graph. Drag to pan, scroll to zoom, and click any room pin to inspect its checks.</p>
+          <p class="say">Generated from UNDERTALE's room data and portal graph. Scroll or pinch to zoom, drag to pan, and click any room pin to inspect its checks.</p>
         </div>
         <div id="room-banner" class="room-banner" hidden></div>
       </div>
@@ -110,7 +110,7 @@
             <span>Search</span>
             <input id="search" type="search" placeholder="Name, room, ID, item, or requirement..." autocomplete="off">
           </label>
-          <label class="field status-field" id="status-filter-wrap" hidden>
+          <label class="field status-field">
             <span>Progress</span>
             <select id="status-filter">
               <option value="">All checks</option>

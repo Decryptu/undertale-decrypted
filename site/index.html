@@ -38,7 +38,7 @@
         <li><a class="btn" href="#setup"><svg class="soul"><use href="#soul"/></svg>Start setup</a></li>
         <li><a class="btn" href="./yaml.html"><svg class="soul"><use href="#soul"/></svg>Make a YAML</a></li>
         <li><a class="btn" href="./locations.html"><svg class="soul"><use href="#soul"/></svg>Map &amp; Tracker</a></li>
-        <li><a class="btn" id="dl-world" aria-disabled="true"><svg class="soul"><use href="#soul"/></svg>Not released yet</a></li>
+        <li><a class="btn" id="dl-world" href="https://github.com/Decryptu/undertale-decrypted/releases/latest"><svg class="soul"><use href="#soul"/></svg>Get the world</a></li>
       </ul>
     </section>
 
@@ -101,7 +101,7 @@
         <dt>Pacifist</dt><dd>Toriel is optional. Spare Papyrus, Undyne and Mettaton EX, then hang out with Papyrus, Undyne and Alphys in that order. You need <b>Complete Skeleton</b>, <b>Fish</b>, <b>Undyne Letter EX</b> and <b>DT Extractor</b> for those and the True Lab.</dd>
         <dt>Genocide</dt><dd>Beating Sans is the goal. Bosses you choose to fight still need their area cleared first, like in vanilla.</dd>
         <dt>Hub shop</dt><dd>When the world runs out of locations, extra checks are sold in the hub shop for the price set by <b>Hub Shop Cost</b>.</dd>
-        <dt>Tracking</dt><dd>Works with <b>Universal Tracker</b> (no YAML needed) and the included <b>PopTracker</b> auto-tracking pack. Browse every check by area on the <a href="./locations.html">Locations</a> page.</dd>
+        <dt>Tracking</dt><dd>Works with <b>Universal Tracker</b> (no YAML needed) and the included <b>PopTracker</b> auto-tracking pack. Browse every check by area on the <a href="./locations.html">Map &amp; Tracker</a> page.</dd>
       </dl>
     </section>
 
@@ -112,7 +112,7 @@
       <details><summary><code>/auto_patch</code> fails with "Permission denied"</summary><div>Something added folders inside the Steam Undertale folder. Delete every folder in there (the game itself is only files), verify the game files in Steam, and patch again.</div></details>
       <details><summary>I played the old "Undertale" world before</summary><div>The core world and Undertale Beta both patch a game copy in the <code>Undertale</code> folder inside the Archipelago folder. Run <code>/auto_patch</code> from the <b>Undertale Beta Client</b> so that copy has the Beta patch. Beta keeps its saves in <code>%LOCALAPPDATA%\UNDERTALEAP</code>, apart from your normal saves.</div></details>
       <details><summary>Items or checks stopped syncing</summary><div>Keep the Undertale Beta Client open while the game runs: the game and the client talk through files in the save folder. If the client says it disconnected, type the address again in its top box and press <b>Connect</b>.</div></details>
-      <details><summary>Client commands</summary><div><code>/deathlink</code> turns DeathLink on or off. <code>/online</code> shows or hides other Undertale players. <code>/savepath &lt;folder&gt;</code> points the client at another save folder (Linux). <code>/patch</code> re-applies the patch to the existing copy if <code>/auto_patch</code> cannot find your game.</div></details>
+      <details><summary>Client commands</summary><div><code>/launch</code> starts the patched game. <code>/resync</code> sends checks and asks for items again. <code>/deathlink</code> turns DeathLink on or off. <code>/online</code> shows or hides other Undertale players. <code>/notifications</code> turns the in-game messages on or off. <code>/backup_save</code> copies your current saves, and <code>/profiles</code> lists the saves kept for each seed. <code>/savepath &lt;folder&gt;</code> points the client at another save folder (Linux). <code>/patch</code> re-applies the patch to the existing copy if <code>/auto_patch</code> cannot find your game.</div></details>
       <details><summary>Play as someone else</summary><div>After patching, the game copy has a <code>Custom Sprites</code> folder. Put a sprite folder there and write its name in <code>which_character.txt</code>.</div></details>
       <div class="row">
         <a class="btn small" href="https://github.com/Decryptu/undertale-decrypted/issues"><svg class="soul"><use href="#soul"/></svg>Report a bug</a>

@@ -75,7 +75,8 @@
     $("presets").innerHTML = schema.presets.map(p => `<button type="button" class="btn" data-preset="${p.id}"><b>${soul} ${esc(p.name)}</b><small>${esc(p.description)}</small></button>`).join("");
   }
 
-  function syncForm() {
+  // `typing` is the number field being typed in: rewriting it would turn "50" into "200" when the minimum is 20.
+  function syncForm(typing = null) {
     for (const key of Object.keys(schema.options)) {
       const o = opt(key), v = value(key);
       const row = document.querySelector(`[data-opt="${key}"]`);
@@ -86,9 +87,10 @@
       } else if (o.kind === "choice") {
         $(`o-${key}`).value = v;
       } else if (o.kind === "range") {
-        row.querySelectorAll("input").forEach(i => { i.value = v; });
+        row.querySelectorAll("input").forEach(i => { if (i !== typing) i.value = v; });
       } else if (o.kind === "set") {
-        row.querySelectorAll("input[data-member]").forEach(i => { i.checked = v.includes(i.dataset.member); });
+        const picked = new Set(v);
+        row.querySelectorAll("input[data-member]").forEach(i => { i.checked = picked.has(i.dataset.member); });
         const counter = row.querySelector("[data-setcount]");
         if (counter) counter.textContent = `${v.length} picked`;
       }
@@ -125,8 +127,9 @@
     else if (/[{}]/.test(name.replace(/\{(player|PLAYER|number|NUMBER)\}/g, ""))) out.push({ level: "error", text: "Braces in a name only work as {player} or {number} placeholders." });
     const both = value("mandatory_door_locks").filter(d => value("excluded_door_locks").includes(d));
     if (both.length) out.push({ level: "error", text: `${both.length} door(s) are both mandatory and excluded.`, fix: "Keep them mandatory", apply: () => setValue("excluded_door_locks", value("excluded_door_locks").filter(d => !both.includes(d))) });
-    const genocide = ["genocide", "all_routes"].includes(value("route_required"));
-    if (genocide && value("door_locks") > 190) out.push({ level: "warn", text: "With a Genocide goal the world caps door locks at 190.", fix: "Set 190", apply: () => setValue("door_locks", 190) });
+    // Doors in rooms a single-route goal never opens cannot be locked (er_data.py).
+    const doorCap = { neutral: 213, genocide: 201 }[value("route_required")];
+    if (doorCap && value("door_locks") > doorCap) out.push({ level: "warn", text: `Only ${doorCap} doors can be locked with this route.`, fix: `Set ${doorCap}`, apply: () => setValue("door_locks", doorCap) });
     if (value("spare_sanity") !== "off" && !active("spare_sanity_max").length && value("spare_sanity_max") > 25) out.push({ level: "warn", text: `Spare Sanity with ${value("spare_sanity_max")} spares per area adds up to ${value("spare_sanity_max") * 4} spare checks.` });
     if (value("no_equips") && (value("prog_weapons") || value("prog_armor"))) out.push({ level: "warn", text: "No Equippables removes weapons and armor, so the progressive settings do nothing." });
     if (value("route_required") === "genocide" && value("rando_shoot")) out.push({ level: "warn", text: "Yellow SOUL shooting is forced off when Genocide is the only goal." });
@@ -148,7 +151,7 @@
   const PLAIN = /^[A-Za-z0-9_][A-Za-z0-9_ .\-]*$/;
   const quote = s => {
     s = String(s);
-    if (PLAIN.test(s) && !/^(true|false|yes|no|on|off|null|~|\d[\d.]*)$/i.test(s) && !/[ .]$/.test(s)) return s;
+    if (PLAIN.test(s) && !/^(true|false|yes|no|on|off|null|\d.*)$/i.test(s) && !/[ .]$/.test(s)) return s;
     return `'${s.replace(/'/g, "''")}'`;
   };
   const scalar = (o, v) => (o && o.kind === "toggle" ? (v ? "true" : "false") : typeof v === "number" ? String(v) : quote(v));
@@ -215,6 +218,7 @@
     if (raw && typeof raw === "object" && !Array.isArray(raw)) {
       // Weighted option: keep the heaviest entry.
       const [best] = Object.entries(raw).sort((a, b) => b[1] - a[1]);
+      if (!best) return { value: undefined, note: `${o.key} was empty, kept the default` };
       return { value: coerce(o, best[0]).value, note: `${o.key} had weights; kept "${best[0]}"` };
     }
     if (o.kind === "toggle") {
@@ -243,7 +247,6 @@
   function importYaml(text) {
     if (typeof jsyaml === "undefined") throw new Error("The YAML reader did not load. Check your connection and reload.");
     const docs = jsyaml.loadAll(text).filter(Boolean);
-    if (docs.length > 1) status(`The file has ${docs.length} players; imported the first.`);
     const doc = docs[0];
     if (!doc || typeof doc !== "object") throw new Error("This file is not a player YAML.");
     let section = doc[schema.game];
@@ -255,7 +258,7 @@
     for (const [k, v] of Object.entries(doc)) {
       if (!["name", "description", "game", "requires", schema.game, "Undertale"].includes(k)) next.extraTop[k] = v;
     }
-    const notes = [];
+    const notes = docs.length > 1 ? [`The file has ${docs.length} players; only the first was read`] : [];
     for (const [k, raw] of Object.entries(section)) {
       const o = schema.options[k];
       if (!o) { next.extra[k] = raw; continue; }
@@ -285,10 +288,11 @@
     const key = t.dataset.key;
     if (!key) return;
     const o = opt(key);
+    const typing = e.type === "input" && t.type === "number" ? t : null;
     if (o.kind === "toggle") setValue(key, t.checked);
     else if (o.kind === "choice") setValue(key, t.value);
     else if (o.kind === "range") {
-      if (t.value === "") return;
+      if (t.value === "") { if (!typing) syncForm(); return; }
       const n = Math.min(o.max, Math.max(o.min, Math.round(Number(t.value))));
       if (!Number.isFinite(n)) return;
       setValue(key, n);
@@ -297,7 +301,19 @@
       t.checked ? cur.add(t.dataset.member) : cur.delete(t.dataset.member);
       setValue(key, [...cur].sort());
     }
-    save(); syncForm();
+    save(); syncForm(typing);
+  }
+
+  // Buttons that throw work away ask once more before they do it.
+  function confirmClick(button, action) {
+    const label = button.lastChild, text = label.textContent;
+    let timer = 0;
+    const calm = () => { clearTimeout(timer); timer = 0; label.textContent = text; };
+    button.addEventListener("click", () => {
+      if (timer) { calm(); action(); return; }
+      label.textContent = "Really?";
+      timer = setTimeout(calm, 3000);
+    });
   }
 
   function bind() {
@@ -329,7 +345,7 @@
       try { await navigator.clipboard.writeText(buildYaml()); status("Copied to the clipboard."); }
       catch { status("Copy failed: select the text and copy it by hand."); }
     });
-    $("reset").addEventListener("click", () => {
+    confirmClick($("reset"), () => {
       state = { name: "", description: "", mode: state.mode, values: {}, extra: {}, extraTop: {} };
       save(); syncForm(); status("Everything is back to the defaults.");
     });
@@ -372,7 +388,12 @@
     const saved = load();
     if (saved) {
       state = Object.assign(state, saved);
-      for (const k of Object.keys(state.values)) if (!schema.options[k]) delete state.values[k];
+      // Values saved by an older version of the page may no longer fit the options.
+      for (const [k, raw] of Object.entries(state.values)) {
+        const v = schema.options[k] ? coerce(schema.options[k], raw).value : undefined;
+        if (v === undefined) delete state.values[k];
+        else setValue(k, v);
+      }
     }
     renderForm();
     bind();

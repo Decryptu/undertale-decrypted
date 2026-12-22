@@ -112,7 +112,7 @@ button.btn { width: auto; }
   padding: 22px clamp(14px, 3vw, 30px);
   margin: 34px 0;
 }
-.box > h2, .box > header h2 {
+.box > h2, .box > header h2, .box .atlas-head h2 {
   font: 16px/1.5 var(--pixel); margin: 0 0 6px; color: var(--fg); letter-spacing: .04em;
 }
 .box > p:first-of-type, .box .say { margin-top: 6px; }
