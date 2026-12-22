@@ -7,8 +7,8 @@ instance_create(0, 0, obj_fader);
 vol = 0.8;
 if (global.flag[7] == 0)
 {
-    shopmus = caster_load("music/shop.ogg");
-    caster_loop(shopmus, vol, 0.93);
+    shopmus = caster_load("music/dogsong.ogg");
+    caster_loop(shopmus, vol, 1);
     if (murder == 1)
     {
         caster_set_pitch(shopmus, 0.2);
@@ -73,4 +73,6 @@ shx = 130;
 soldo = 0;
 global.faceemotion = 0;
 an = 0;
-facespr[1] = spr_apshopkeeper;
+barkpage = -1;
+barkwriter = -4;
+surprised = 0;

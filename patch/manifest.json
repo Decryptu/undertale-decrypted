@@ -66,21 +66,21 @@
       "frames": 1,
       "masks": 1
     },
-    "spr_apshopkeeper": {
-      "width": 64,
+    "spr_apshop_bg": {
+      "width": 320,
       "height": 120,
       "origin": [
         0,
         0
       ],
       "margins": [
-        1,
-        61,
+        0,
+        319,
         119,
-        9
+        0
       ],
       "bbox_mode": 0,
-      "sep_masks": "Precise",
+      "sep_masks": "AxisAlignedRect",
       "transparent": false,
       "smooth": false,
       "preload": false,
@@ -432,6 +432,12 @@
       "replaces_vanilla": true
     },
     "background249": {
+      "transparent": false,
+      "smooth": false,
+      "preload": false,
+      "replaces_vanilla": false
+    },
+    "bg_apshop_door": {
       "transparent": false,
       "smooth": false,
       "preload": false,
@@ -2468,13 +2474,13 @@
         },
         {
           "id": 10068818,
-          "background": "bg_hoteldoor",
-          "x": 130,
-          "y": 12,
+          "background": "bg_apshop_door",
+          "x": 112,
+          "y": 0,
           "source_x": 0,
           "source_y": 0,
-          "width": 36,
-          "height": 48,
+          "width": 72,
+          "height": 60,
           "depth": 1000000,
           "scale_x": 1,
           "scale_y": 1,

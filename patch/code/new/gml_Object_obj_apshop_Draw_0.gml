@@ -1,4 +1,29 @@
-draw_sprite(spr_apshopkeeper, 0, shx, 0);
+draw_sprite(spr_apshop_bg, 0, 0, 0);
+if (murder == 1)
+{
+    draw_sprite(spr_tobydogsurprise, 0, 128, 72);
+}
+else if (surprised > 0)
+{
+    surprised -= 1;
+    draw_sprite(spr_tobydogsurprise, surprised div 4, 128, 72);
+}
+else
+{
+    draw_sprite(spr_tobydogeat, current_time div 180, 128, 72);
+}
+if (instance_exists(OBJ_WRITER))
+{
+    if (OBJ_WRITER.id != barkwriter || OBJ_WRITER.stringno != barkpage)
+    {
+        barkwriter = OBJ_WRITER.id;
+        barkpage = OBJ_WRITER.stringno;
+        if (string_pos("rf", OBJ_WRITER.originalstring) > 0)
+        {
+            snd_play(snd_pombark);
+        }
+    }
+}
 scr_shop_draw_window(menu < 4);
 draw_set_color(c_white);
 if (menu == 0)
@@ -12,7 +37,7 @@ if (menu == 0)
     menuc[4] = 0;
     if (instance_exists(OBJ_WRITER) == 0)
     {
-        global.msg[0] = "* Whatcha' need?/*";
+        global.msg[0] = "* Arf!&* (The dog is open for&  business.)/*";
         instance_create(0, 110, OBJ_WRITER);
     }
     else if (control_check_pressed(1))
@@ -140,23 +165,23 @@ if (menu == 1 || menu == 2)
         {
             if (sidemessage == 0)
             {
-                global.msg[0] = "* Anything look good?/*";
+                global.msg[0] = "* (Tail&  wagging&  is&  extra.)/*";
             }
             if (sidemessage == 1)
             {
-                global.msg[0] = "* Use it &wisely./*";
+                global.msg[0] = "* Arf!&* (Sold.)/*";
             }
             if (sidemessage == 2)
             {
-                global.msg[0] = "* I guess &not?/*";
+                global.msg[0] = "* (Sad&  dog&  noise.)/*";
             }
             if (sidemessage == 3)
             {
-                global.msg[0] = "* You need more money./*";
+                global.msg[0] = "* Arf?&* (Not&  enough&  gold.)/*";
             }
             if (sidemessage == 4)
             {
-                global.msg[0] = "* Lighten &your load &first./*";
+                global.msg[0] = "* (Your&  pockets&  are&  full.)/*";
             }
             instance_create(210, 110, OBJ_WRITER);
         }
@@ -265,6 +290,7 @@ if (menu == 1 || menu == 2)
                         global.gold -= itemcost[menuc[1]];
                         sidemessage = 1;
                         snd_play(snd_buyitem);
+                        surprised = 40;
                     }
                     if (noroom == 1)
                     {
@@ -313,21 +339,21 @@ if (menu == 3)
     if (global.flag[7] == 0)
     {
         scr_shop_draw_talktitle(0, 0, "Who are you");
-        scr_shop_draw_talktitle(1, 0, "What are you");
+        scr_shop_draw_talktitle(1, 0, "Stolen?");
         scr_shop_draw_talktitle(2, 0, "Where are we");
-        scr_shop_draw_talktitle(3, 0, "Human");
+        scr_shop_draw_talktitle(3, 0, "Pet the dog");
     }
     else
     {
         scr_shop_draw_talktitle(0, 0, "Asriel");
         scr_shop_draw_talktitle(1, 0, "Souls");
         scr_shop_draw_talktitle(2, 0, "Escape");
-        scr_shop_draw_talktitle(3, 0, "Human");
+        scr_shop_draw_talktitle(3, 0, "Pet the dog");
     }
     scr_shop_draw_talkmenu();
     if (instance_exists(OBJ_WRITER) == 0)
     {
-        global.msg[0] = "* Wanna& talk?/*";
+        global.msg[0] = "* Arf?/*";
         var writerx = 210;
         if (global.language == "ja")
         {
@@ -370,61 +396,68 @@ if (menu == 4)
     {
         if (sell == 2)
         {
-            global.msg[0] = "* Good luck!/%%";
+            global.msg[0] = "* Arf arf!&* (Come back with gold.)/%%";
             if (murder == 1)
             {
-                global.msg[0] = "* Have fun./%%";
+                global.msg[0] = "* (The dog watches you leave.)/%%";
             }
         }
         if (sell == 3)
         {
-            global.msg[0] = "* Oh, me?/";
-            global.msg[1] = "* I'm Wir./";
-            global.msg[2] = "* And I'm here to help.&  For a price./%%";
+            global.msg[0] = "* Arf!/";
+            global.msg[1] = "* (It is a small white dog.)/";
+            global.msg[2] = "* (You ask if it owns this shop.)/";
+            global.msg[3] = "* Arf./";
+            global.msg[4] = "* (That was not a yes.)/%%";
             if (global.flag[7] == 1)
             {
-                global.msg[0] = "* The Prince?&* Isn't he just outside?/";
-                global.msg[1] = "* Looks like he has gone through a&  rough time./%%";
+                global.msg[0] = "* (You ask about Asriel.)/";
+                global.msg[1] = "* Arf.../";
+                global.msg[2] = "* (The dog points its nose at&  the golden flowers outside.)/";
+                global.msg[3] = "* (Then it sneezes.)/%%";
             }
         }
         if (sell == 4)
         {
-            global.msg[0] = "* Oh my species?/";
-            global.msg[1] = "* I'm just an Avali./";
-            global.msg[2] = "* What is that, you ask?/";
-            global.msg[3] = "* It's a lot to explain./";
-            global.msg[4] = "* So just don't worry about it./%%";
+            global.msg[0] = "* (You ask where all these&  things come from.)/";
+            global.msg[1] = "* .../";
+            global.msg[2] = "* (The dog chews louder.)/";
+            global.msg[3] = "* (The bone has PAPYRUS written&  on it.)/";
+            global.msg[4] = "* Arf!/%%";
             if (global.flag[7] == 1)
             {
-                global.msg[0] = "* The Human Souls?/";
-                global.msg[1] = "* I haven't heard anything about&  where they might have gone./";
-                global.msg[2] = "* Have you?/%%";
+                global.msg[0] = "* (You ask about the souls.)/";
+                global.msg[1] = "* (The dog looks away.)/";
+                global.msg[2] = "* (It did not eat them.)/";
+                global.msg[3] = "* Arf arf./";
+                global.msg[4] = "* (It says it checked.)/%%";
             }
         }
         if (sell == 5)
         {
-            global.msg[0] = "* Huh?/";
-            global.msg[1] = "* Oh./";
-            global.msg[2] = "* Some massive cave that was&  behind the wall,&  it's pretty dark in here./";
-            global.msg[3] = "* But I had some Monsters help&  install a door and place a table./%%";
+            global.msg[0] = "* (You ask about this place.)/";
+            global.msg[1] = "* Arf arf arf!/";
+            global.msg[2] = "* (The dog dug it by itself.)/";
+            global.msg[3] = "* (It was looking for a bone.)/";
+            global.msg[4] = "* (It found a shop.)/%%";
             if (global.flag[7] == 1)
             {
-                global.msg[0] = "* What? Escape?/";
-                global.msg[1] = "* I wasn't trapped./";
-                global.msg[2] = "* It is nice that the&  others can leave though./";
-                global.msg[3] = "* Good job./%%";
+                global.msg[0] = "* (You tell the dog that the&  barrier is gone.)/";
+                global.msg[1] = "* Arf!/";
+                global.msg[2] = "* (More customers.)/%%";
             }
         }
         if (sell == 6)
         {
-            global.msg[0] = "* My opinion on humans?/";
-            global.msg[1] = "* They aren't all bad, but not &  all good./";
-            global.msg[2] = "* Just be careful with them, and &  you'll be fine./";
-            global.msg[3] = "* Nothing much to it./%%";
+            global.msg[0] = "* (You pet the dog.)/";
+            global.msg[1] = "* Arf! Arf! Arf!/";
+            global.msg[2] = "* (The dog likes you now.)/";
+            global.msg[3] = "* (The prices stay the same.)/%%";
             if (global.flag[7] == 1)
             {
-                global.msg[0] = "* My opinion on humans?/";
-                global.msg[1] = "* Are you really asking that after&  what you accomplished?/%%";
+                global.msg[0] = "* (You pet the dog, one last&  time.)/";
+                global.msg[1] = "* Arf!/";
+                global.msg[2] = "* (It is not the last time.)/%%";
             }
         }
         if (sell == 1)
