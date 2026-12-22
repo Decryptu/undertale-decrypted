@@ -1,38 +1,16 @@
-import json
 import unittest
-from argparse import Namespace
 
 from BaseClasses import CollectionState, MultiWorld
-from worlds.AutoWorld import call_all
 
 from . import UndertaleTestBase
 from .. import UndertaleWorld
+from ..tracker_logic import locations_in_logic, rebuild_multiworld
 
 
 def _regenerate_for_ut(slot_data: dict) -> tuple[MultiWorld, UndertaleWorld]:
     """Simulate Universal Tracker yaml-less regeneration from network slot_data."""
-    # Round-trip through JSON to match what UT receives from the Archipelago server.
-    wire_slot_data = json.loads(json.dumps(slot_data, default=list))
-
-    multiworld = MultiWorld(1)
-    multiworld.game = {1: UndertaleWorld.game}
-    multiworld.player_name = {1: "Player1"}
-    multiworld.set_seed(99999)
-
-    args = Namespace()
-    for name, option in UndertaleWorld.options_dataclass.type_hints.items():
-        setattr(args, name, {1: option.from_any(option.default)})
-    multiworld.set_options(args)
-    multiworld.state = CollectionState(multiworld)
-
-    world: UndertaleWorld = multiworld.worlds[1]
-    passthrough = world.interpret_slot_data(wire_slot_data)
-    multiworld.re_gen_passthrough = {UndertaleWorld.game: passthrough}
-
-    for step in ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances"):
-        call_all(multiworld, step)
-
-    return multiworld, world
+    multiworld = rebuild_multiworld(slot_data)
+    return multiworld, multiworld.worlds[1]
 
 
 class TestUniversalTrackerContract(unittest.TestCase):
@@ -177,3 +155,72 @@ class TestUTEntranceRandoAndGiftingPassthrough(UndertaleTestBase):
             orig_target = self.multiworld.get_entrance(src, self.player).connected_region.name
             ut_target = ut_mw.get_entrance(src, 1).connected_region.name
             self.assertEqual(ut_target, orig_target)
+
+
+class TrackerLogicMixin:
+    """The client's in-logic checks must match what generation considers reachable."""
+
+    def test_in_logic_matches_generation(self) -> None:
+        tracked = rebuild_multiworld(self.world.fill_slot_data())
+        items = list(self.multiworld.precollected_items[self.player])
+        pool = [item for item in self.multiworld.itempool if item.player == self.player and item.code]
+        self.multiworld.random.shuffle(pool)
+        state = CollectionState(self.multiworld)
+        previous = set()
+        for start in range(0, len(pool) + 1, max(1, len(pool) // 6)):
+            expected = {
+                location.address for location in self.multiworld.get_locations(self.player)
+                if location.address is not None and location.can_reach(state)
+            }
+            found = locations_in_logic(tracked, [item.code for item in items])
+            self.assertEqual(found, expected)
+            self.assertGreaterEqual(found, previous)
+            previous = found
+            for item in pool[start:start + max(1, len(pool) // 6)]:
+                items.append(item)
+                state.collect(item, prevent_sweep=True)
+        self.assertTrue(previous)
+
+
+class TestTrackerLogicDefault(TrackerLogicMixin, UndertaleTestBase):
+    options = {}
+
+
+class TestTrackerLogicEntranceRando(TrackerLogicMixin, UndertaleTestBase):
+    options = {"entrance_rando": True, "advanced_logic": True, "exploration_checks": "all_rooms"}
+
+    def test_hints_name_a_shuffled_door(self) -> None:
+        hint_data: dict = {}
+        self.world.extend_hint_information(hint_data)
+        hints = hint_data[self.player]
+        doors = {
+            ", door to ".join(room.removeprefix("room_") for room in source.split(" -> "))
+            for source, _ in self.world.entrance_pairings
+        }
+        self.assertTrue(hints)
+        self.assertLessEqual(set(hints.values()), doors)
+        for location in self.multiworld.get_locations(self.player):
+            if location.address not in hints:
+                continue
+            source, destination = hints[location.address].split(", door to ")
+            entrance = self.multiworld.get_entrance(f"room_{source} -> room_{destination}", self.player)
+            if location.parent_region.entrances == [entrance]:
+                self.assertEqual(entrance.connected_region, location.parent_region)
+
+
+class TestTrackerLogicPacifist(TrackerLogicMixin, UndertaleTestBase):
+    options = {"route_required": "pacifist", "rando_jump": True, "rando_shoot": True, "rando_strings": True,
+               "rando_shield": True, "rando_item_button": True, "rando_dog_residue": True, "prog_armor": True,
+               "spare_sanity": "locked", "door_locks": 40}
+
+
+class TestTrackerLogicGenocide(TrackerLogicMixin, UndertaleTestBase):
+    options = {"route_required": "genocide", "kill_sanity": "locked", "rando_love": True, "rando_stats": True,
+               "prog_weapons": True, "prog_armor": True, "monster_randomization": True}
+
+
+class TestHintsWithoutEntranceRando(UndertaleTestBase):
+    def test_no_entrance_text(self) -> None:
+        hint_data: dict = {}
+        self.world.extend_hint_information(hint_data)
+        self.assertEqual(hint_data, {})

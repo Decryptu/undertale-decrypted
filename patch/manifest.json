@@ -511,7 +511,9 @@
     "scr_ap_battle_gold": "gml_Script_scr_ap_battle_gold",
     "scr_ap_enemy_health": "gml_Script_scr_ap_enemy_health",
     "scr_ap_monster_check": "gml_Script_scr_ap_monster_check",
-    "scr_ap_lock_layout": "gml_Script_scr_ap_lock_layout"
+    "scr_ap_lock_layout": "gml_Script_scr_ap_lock_layout",
+    "scr_ap_chat": "gml_Script_scr_ap_chat",
+    "scr_ap_chat_draw": "gml_Script_scr_ap_chat_draw"
   },
   "objects": {
     "obj_battlecontroller": {

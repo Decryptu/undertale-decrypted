@@ -116,7 +116,101 @@ class _DummyContext(uc.UndertaleContext):
         return new_locs
 
 
+class LaunchTests(unittest.TestCase):
+    def test_room_link_sets_address_slot_and_password(self):
+        seen = {}
+
+        class StopLaunch(Exception):
+            pass
+
+        def record(address, password):
+            seen.update(address=address, password=password)
+            raise StopLaunch
+
+        with mock.patch.object(uc, "UndertaleContext", side_effect=record), \
+                mock.patch.object(uc.Utils, "init_logging"):
+            with self.assertRaises(StopLaunch):
+                uc.main("archipelago://Some%20Slot:pw@localhost:38281?game=Undertale%20Beta&room=1")
+            self.assertEqual(seen["password"], "pw")
+            self.assertTrue(seen["address"].endswith("@localhost:38281"))
+            with self.assertRaises(StopLaunch):
+                uc.main()
+            self.assertIsNone(seen["address"])
+
+    def test_component_handles_room_links(self):
+        import Launcher
+        clients, _ = Launcher.handle_uri("archipelago://P1:None@localhost:38281?game=Undertale%20Beta&room=1")
+        self.assertEqual([client.display_name for client in clients], ["Undertale Beta Client"])
+
+
+class InGameChatTests(unittest.TestCase):
+    def test_typed_messages_are_taken_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / uc.SAY_FILE_NAME).write_text("!hint Jump\n\n  hello  \n", encoding="utf-8")
+            self.assertEqual(uc.read_game_messages(tmp), ["!hint Jump", "hello"])
+            self.assertEqual(uc.read_game_messages(tmp), [])
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_typed_text_is_said_and_commands_answer_in_game(self):
+        async def run(tmp):
+            ctx = _DummyContext(tmp)
+            uc.InGameCommandProcessor(ctx)("!hint Jump")
+            await asyncio.sleep(0)
+            self.assertEqual(ctx.sent_msgs, [[{"cmd": "Say", "text": "!hint Jump"}]])
+            uc.InGameCommandProcessor(ctx)("/nonsense #1")
+            uc.write_game_chat(ctx)
+            text = (Path(tmp) / uc.CHAT_FILE_NAME).read_text(encoding="utf-8")
+            self.assertIn("Could not find command nonsense", text)
+            self.assertTrue(all(len(line) <= uc.CHAT_LINE_LENGTH for line in text.splitlines()))
+            self.assertFalse(ctx.chat_changed)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            asyncio.run(run(tmp))
+
+    def test_chat_shows_messages_and_own_items_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.player_names = {1: "Player1", 2: "Bob"}
+            ctx.on_print_json({"type": "Chat", "slot": 2, "message": "hi #1", "data": [{"text": "Bob: hi #1"}]})
+            ctx.on_print_json({"type": "Chat", "slot": 1, "message": "yo", "data": [{"text": "Player1: yo"}]})
+            for finder, receiver, text in ((2, 3, "not mine"), (2, 1, "for me"), (1, 2, "from me")):
+                ctx.on_print_json({"type": "ItemSend", "receiving": receiver,
+                                   "item": NetworkItem(1, 1, finder, 0), "data": [{"text": text}]})
+            uc.write_game_chat(ctx)
+            self.assertEqual((Path(tmp) / uc.CHAT_FILE_NAME).read_text(encoding="utf-8").splitlines(),
+                             [r"Bob: hi \#1", "Player1: yo", "for me", "from me"])
+            self.assertEqual((Path(tmp) / uc.NOTIFY_FILE_NAME).read_text(encoding="utf-8"),
+                             "normal|Bob: hi \\#1\n")
+
+
 class TrackerAndTrapLinkTests(unittest.TestCase):
+    def test_tracker_lists_checks_in_logic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.server_locations = {79034, 79035, 79038, 81001}
+            ctx.checked_locations = {79034}
+            ctx.logic_locations = {79034, 79035, 79046}
+            ctx.location_names = _FakeItemNames({79035: "Snowdin Shop 2", 79038: "Gerson Shop 1"})
+            ctx.stored_data["_read_hints_0_1"] = [
+                {"receiving_player": 1, "finding_player": 1, "location": 79038, "item": 77081, "found": False,
+                 "entrance": "ruins5, door to ruins6"}]
+            uc.write_game_tracker(ctx)
+            text = (Path(tmp) / uc.TRACKER_FILE_NAME).read_text(encoding="utf-8")
+            self.assertIn("Checks open now: 1\n", text)
+            self.assertIn("Snowdin: 1 / 1\n", text)
+            self.assertIn("Waterfall: 0 / 1\n", text)
+            self.assertTrue(text.endswith("Checks open now\nSnowdin: Snowdin Shop 2\n"))
+            self.assertIn("Gerson Shop 1 via ruins5, door to ruins6 (Player1)", text)
+
+    def test_races_skip_the_logic(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.reset_logic({})
+            ctx.tracker_race = True
+            asyncio.run(uc.refresh_logic(ctx))
+            self.assertIsNone(ctx.logic_locations)
+            self.assertIsNone(ctx.logic_world)
+
     def test_tracker_hides_entrance_spoilers_in_races(self):
         with tempfile.TemporaryDirectory() as tmp:
             ctx = _DummyContext(tmp)

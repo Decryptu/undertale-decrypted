@@ -9,7 +9,10 @@ from __future__ import annotations
 import os
 import re
 import asyncio
+import copy
 import subprocess
+import sys
+import textwrap
 import time
 import typing
 import bsdiff4
@@ -19,7 +22,7 @@ import shutil
 import platformdirs
 import platform
 import uuid
-from collections import Counter
+from collections import Counter, deque
 
 import Utils
 
@@ -32,7 +35,7 @@ from .er_data import classify_room_area
 from .Spells import _undertale_procedural_spell
 from MultiServer import mark_raw
 from CommonClient import CommonContext, server_loop, \
-    gui_enabled, ClientCommandProcessor, logger, get_base_parser
+    gui_enabled, ClientCommandProcessor, logger, get_base_parser, handle_url_arg
 from Utils import async_start
 
 UNDERTALE_STEAM_APP_ID = "391540"
@@ -48,6 +51,8 @@ PROFILE_META_FILE = "meta.json"
 NOTIFY_FILE_NAME = "ap_notify.msg"
 TRACKER_FILE_NAME = "ap_tracker.txt"
 EVENTS_FILE_NAME = "ap_events.txt"
+CHAT_FILE_NAME = "ap_chat.txt"
+SAY_FILE_NAME = "ap_say.txt"
 MUSIC_FILE_NAME = "ap_music.map"
 MODIFIERS_FILE_NAME = "ap_modifiers.txt"
 TRAP_ITEMS = {
@@ -77,7 +82,7 @@ _EXCHANGE_EXACT_FILES = frozenset({
     "doorlock.locked", "team_players", "doorcheck.doorspot", "check.spot", "scout",
     "entrance_rando.dest", "roomrando.enabled", "spots.mine", "kills.amount",
     EVENTS_FILE_NAME, MUSIC_FILE_NAME, MODIFIERS_FILE_NAME,
-    NOTIFY_FILE_NAME, TRACKER_FILE_NAME, "monster_encounters.map", "starting_options.txt",
+    NOTIFY_FILE_NAME, TRACKER_FILE_NAME, CHAT_FILE_NAME, SAY_FILE_NAME, "monster_encounters.map", "starting_options.txt",
 })
 _EXCHANGE_SUFFIXES = (
     "only_tem", "disconnected", "connected", ".item", "items.itsem", ".victory",
@@ -1502,6 +1507,14 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
         self.output(f"In-game notifications {state}.")
 
 
+class InGameCommandProcessor(UndertaleCommandProcessor):
+    """Runs what the player types in the game and answers there too."""
+
+    def output(self, text: str):
+        super().output(text)
+        add_chat_text(self.ctx, text)
+
+
 class UndertaleContext(CommonContext):
     tags = {"AP", "Online"}
     game = "Undertale Beta"
@@ -1559,6 +1572,13 @@ class UndertaleContext(CommonContext):
         self.notified_item_count: Optional[int] = None
         self.trap_link_enabled = False
         self.tracker_race = False
+        self.logic_lock = asyncio.Lock()
+        self.logic_slot_data: Optional[dict] = None
+        self.logic_world: typing.Any = None
+        self.logic_locations: Optional[set[int]] = None
+        self.logic_item_count = -1
+        self.chat_lines: deque[str] = deque(maxlen=CHAT_HISTORY)
+        self.chat_changed = False
         self.randomize_fight_button = False
         self.chaos_trap_types: set[str] = set()
         self.recent_trap_links: dict[tuple[str, float, str], float] = {}
@@ -1647,6 +1667,8 @@ class UndertaleContext(CommonContext):
         self.other_undertale_status = {}
         self.notified_item_count = None
         self.recent_trap_links.clear()
+        self.reset_logic(None)
+        self.chat_changed = bool(self.chat_lines)
         if not path or not os.path.isdir(path):
             return
         self._keep_unsent_progress(path)
@@ -1664,7 +1686,13 @@ class UndertaleContext(CommonContext):
                 except OSError as error:
                     logger.debug(f"Could not remove {entry.path}: {error}")
 
-    async def connect(self, address: typing.Optional[str] = None):
+    def reset_logic(self, slot_data: Optional[dict]) -> None:
+        self.logic_slot_data = slot_data
+        self.logic_world = None
+        self.logic_locations = None
+        self.logic_item_count = -1
+
+    def prepare_connection(self) -> None:
         self.clear_undertale_files()
         check_patched_game()
         if platform.system() == "Linux" and not self.save_folder_detected:
@@ -1673,6 +1701,9 @@ class UndertaleContext(CommonContext):
                 f"using {self.save_game_folder}. If the game runs in Proton or Wine, point the "
                 "client at its UNDERTALEAP save folder with /savepath <path>."
             )
+
+    async def connect(self, address: typing.Optional[str] = None):
+        self.prepare_connection()
         await super().connect(address)
 
     async def disconnect(self, allow_autoreconnect: bool = False):
@@ -1714,6 +1745,15 @@ class UndertaleContext(CommonContext):
                 await process_undertale_cmd(self, cmd, args)
             except Exception:
                 logger.exception(f"Could not process {cmd} from the server. Type /resync, or reconnect if it persists.")
+        if cmd in ("Connected", "ReceivedItems"):
+            await refresh_logic(self)
+
+    def on_print_json(self, args: dict):
+        super().on_print_json(args)
+        if is_chat_worthy(self, args):
+            add_chat_text(self, self.rawjsontotextparser(copy.deepcopy(args["data"])))
+        if args.get("type") == "Chat" and args.get("slot") != self.slot:
+            queue_game_notification(self, "normal", f"{_lookup_player_name(self, args.get('slot'))}: {args.get('message', '')}")
 
     def run_gui(self):
         from kvui import GameManager
@@ -1975,34 +2015,124 @@ def write_game_tracker(ctx: UndertaleContext) -> None:
     received_ids = {item.item for item in ctx.items_received}
     if ctx.pieces_needed and sum(item.item == item_table["Key Piece"].code for item in ctx.items_received) >= ctx.pieces_needed:
         received_ids.update(item_table[name].code for name in ("Left Home Key", "Right Home Key"))
-    lines = ["Checks remaining"]
-    lines.extend(f"{label}: {remaining[area]}" for area, label in TRACKER_AREAS.items())
+    open_checks: List[Tuple[int, int]] = []
+    if ctx.logic_locations is None:
+        lines = ["Checks remaining"]
+        lines.extend(f"{label}: {remaining[area]}" for area, label in TRACKER_AREAS.items())
+    else:
+        areas = list(TRACKER_AREAS)
+        open_checks = sorted(
+            (areas.index(CHECK_AREAS.get(code, "global")), code)
+            for code in ctx.logic_locations & (ctx.server_locations - ctx.checked_locations)
+        )
+        open_counts = Counter(areas[index] for index, _ in open_checks)
+        lines = [f"Checks open now: {len(open_checks)}", "Open now / remaining by area"]
+        lines.extend(f"{label}: {open_counts[area]} / {remaining[area]}" for area, label in TRACKER_AREAS.items())
     lines.append("Area keys received")
     lines.extend([name for name in area_keys if item_table[name].code in received_ids] or ["None"])
     lines.append(f"Door locks opened: {len(ctx.initial_locked_doors) - len(ctx.locked_doors)} / {len(ctx.initial_locked_doors)}")
     remaining_doors = set(ctx.locked_doors)
     lines.extend(door.replace("room_", "") for door in ctx.initial_locked_doors if door not in remaining_doors)
-    if ctx.entrances and not ctx.tracker_race:
-        lines.append("Entrance connections")
-        for origin, destination in ctx.entrances:
-            lines.append(f"{origin.removeprefix('room_')} > {destination.removeprefix('room_')}")
     lines.append("Unfound hints")
     hints = []
     for hint in ctx.stored_data.get(f"_read_hints_{ctx.team}_{ctx.slot}") or ():
         if isinstance(hint, dict):
-            values = [hint.get(key) for key in ("receiving_player", "finding_player", "location", "item", "found")]
+            values = [hint.get(key) for key in (
+                "receiving_player", "finding_player", "location", "item", "found", "entrance")]
         elif isinstance(hint, (list, tuple)) and len(hint) >= 5:
-            values = hint[:5]
+            values = [*hint[:5], hint[5] if len(hint) > 5 else ""]
         else:
             continue
-        receiver, finder, location, item, found = values
+        receiver, finder, location, item, found, entrance = values
         if found or not all(type(value) is int for value in (receiver, finder, location, item)):
             continue
         location_name = ctx.location_names.lookup_in_slot(location, finder)
-        hints.append(f"{_lookup_item_name(ctx, item, receiver)} @ {location_name} ({_lookup_player_name(ctx, finder)})")
+        way = f" via {entrance}" if entrance and isinstance(entrance, str) else ""
+        hints.append(
+            f"{_lookup_item_name(ctx, item, receiver)} @ {location_name}{way} ({_lookup_player_name(ctx, finder)})")
     lines.extend(sorted(hints) or ["None"])
+    if ctx.logic_locations is not None:
+        lines.append("Checks open now")
+        labels = list(TRACKER_AREAS.values())
+        lines.extend([
+            f"{labels[index]}: {ctx.location_names.lookup_in_slot(code, ctx.slot).replace('room_', '')}"
+            for index, code in open_checks
+        ] or ["None"])
+    if ctx.entrances and not ctx.tracker_race:
+        lines.append("Entrance connections")
+        for origin, destination in ctx.entrances:
+            lines.append(f"{origin} > {destination}".replace("room_", ""))
     clean_lines = (re.sub(r"\s+", " ", line).replace("#", " ") for line in lines)
     atomic_write_text(os.path.join(ctx.save_game_folder, TRACKER_FILE_NAME), "\n".join(clean_lines) + "\n")
+
+
+async def refresh_logic(ctx: UndertaleContext) -> None:
+    """Work out which checks the received items open, in a thread, and rewrite the tracker with them."""
+    async with ctx.logic_lock:
+        slot_data = ctx.logic_slot_data
+        items = [item.item for item in ctx.items_received]
+        # In a race, counting the open checks would give the hidden entrances away.
+        if slot_data is None or ctx.tracker_race or len(items) == ctx.logic_item_count:
+            return
+        try:
+            from .tracker_logic import locations_in_logic, rebuild_multiworld
+            if ctx.logic_world is None:
+                ctx.logic_world = await asyncio.to_thread(rebuild_multiworld, slot_data)
+            found = await asyncio.to_thread(locations_in_logic, ctx.logic_world, items)
+        except Exception:
+            logger.warning("The in-game tracker cannot tell which checks are open for this room.", exc_info=True)
+            ctx.logic_slot_data = None
+            return
+        if ctx.slot is None or ctx.logic_slot_data is not slot_data:  # left the room in the meantime
+            return
+        ctx.logic_locations = found
+        ctx.logic_item_count = len(items)
+        write_game_tracker(ctx)
+
+
+CHAT_LINE_LENGTH = 80
+CHAT_HISTORY = 200
+CHAT_MESSAGE_LENGTH = 200
+
+
+def add_chat_text(ctx: UndertaleContext, text: str) -> None:
+    """Add a message to the in-game chat window, wrapped to its width."""
+    for paragraph in text.splitlines():
+        for line in textwrap.wrap(paragraph, CHAT_LINE_LENGTH):
+            ctx.chat_lines.append(line)
+            ctx.chat_changed = True
+
+
+def write_game_chat(ctx: UndertaleContext) -> None:
+    if ctx.chat_changed:
+        atomic_write_text(
+            os.path.join(ctx.save_game_folder, CHAT_FILE_NAME),
+            "".join(line.replace("#", r"\#") + "\n" for line in ctx.chat_lines),
+        )
+        ctx.chat_changed = False
+
+
+def is_chat_worthy(ctx: UndertaleContext, args: dict) -> bool:
+    """Skip the items other players find for each other, which would bury everything else."""
+    if args.get("type") not in ("ItemSend", "ItemCheat"):
+        return True
+    item = args.get("item")
+    finder = item.get("player") if isinstance(item, dict) else getattr(item, "player", None)
+    return ctx.slot in (args.get("receiving"), finder)
+
+
+def read_game_messages(folder: str) -> List[str]:
+    """Take the messages typed in the game. The file is moved first, so one typed meanwhile is not lost."""
+    path = os.path.join(folder, SAY_FILE_NAME)
+    taken = path + ".tmp"
+    try:
+        os.replace(path, taken)
+        with open(taken, "r", encoding="utf-8", errors="replace") as f:
+            messages = [line.strip()[:CHAT_MESSAGE_LENGTH] for line in f]
+        os.remove(taken)
+    except OSError:  # nothing typed, or the game is still writing
+        return []
+    return [message for message in messages if message]
 
 
 def receive_trap_link(ctx: UndertaleContext, data: dict) -> None:
@@ -2124,6 +2254,7 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
 
         slot_data = args["slot_data"]
         ctx.tracker_race = bool(slot_data.get("race"))
+        ctx.reset_logic(slot_data)
         ctx.randomize_fight_button = bool(slot_data.get("rando_fight_button"))
         if ctx.randomize_fight_button:
             atomic_write_text(os.path.join(ctx.save_game_folder, "fight_randomized.flag"), "")
@@ -2467,6 +2598,11 @@ async def game_watcher(ctx: UndertaleContext):
             await ctx.send_msgs([{"cmd": "Sync"}])
             ctx.syncing = False
 
+        if connected and path and os.path.isdir(path):
+            for message in read_game_messages(path):
+                InGameCommandProcessor(ctx)(message)
+            write_game_chat(ctx)
+
         if ctx.got_deathlink:
             ctx.got_deathlink = False
             if path:
@@ -2596,11 +2732,18 @@ async def keep_running(watcher: typing.Callable[[UndertaleContext], typing.Await
             await asyncio.sleep(1)
 
 
-def main():
+def main(*args: str):
     Utils.init_logging("UndertaleClient", exception_logger="Client")
+    parser = get_base_parser(description="Undertale Beta Client, for text interfacing.")
+    parser.add_argument("--name", default=None, help="Slot name to connect as.")
+    parser.add_argument("url", nargs="?", help="Archipelago connection url")
+    launch_args = handle_url_arg(parser.parse_args(args), parser=parser)
 
     async def _main():
-        ctx = UndertaleContext(None, None)
+        ctx = UndertaleContext(launch_args.connect, launch_args.password)
+        ctx.auth = launch_args.name
+        if launch_args.connect:  # opened from a room link
+            ctx.prepare_connection()
         ctx.server_task = asyncio.create_task(server_loop(ctx), name="server loop")
         asyncio.create_task(
             keep_running(game_watcher, ctx), name="UndertaleProgressionWatcher")
@@ -2624,6 +2767,4 @@ def main():
 
 
 if __name__ == "__main__":
-    parser = get_base_parser(description="Undertale Beta Client, for text interfacing.")
-    args = parser.parse_args()
-    main()
+    main(*sys.argv[1:])

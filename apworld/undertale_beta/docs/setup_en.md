@@ -51,6 +51,9 @@ Use a clean version 1.08 install (Steam build 4279148). GOG and itch.io copies a
 
 ## Launch and Connect to the MultiServer
 
+On a room page, click your slot name and choose **Undertale Beta Client** to open the client already connected. Or
+connect by hand:
+
 1. Start the patched game using `/launch` in **Undertale Beta Client** (or run `UNDERTALEAP.exe` directly from the
    Archipelago `Undertale` folder).
    - Undertale Beta stores its saves in `%LOCALAPPDATA%\UNDERTALEAP`, separate from vanilla `UNDERTALE` saves.

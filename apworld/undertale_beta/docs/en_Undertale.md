@@ -96,6 +96,8 @@ are never locked). Specific transitions can be pinned with `mandatory_door_locks
 
 - Hub doors stay connected to their vanilla areas, and Door Locks are forced off while Entrance Rando is active.
 - Press **`W`** in any room to warp back to the Hub at any time.
+- Hints for checks behind shuffled doors name the last door to take, for example `ruins5, door to ruins6`: the door in
+  that room that leads to `ruins6` in the normal game.
 
 ### Sanity Packs and Genocide Options
 
@@ -158,4 +160,5 @@ The following local commands are available in **Undertale Beta Client**:
 - **Starting gold and FUN** apply when you start a fresh game after connecting to your room. **Minimum Hub Shop Checks** adds shop checks when the item pool would otherwise need fewer.
 - **Balanced procedural spells** remove duplicate effects and self-defense penalties and set a 10% minimum TP cost.
 - **TrapLink** shares newly received traps with other players who opt in. Incoming linked traps trigger the existing Ice Trap effect.
-- Press **F6** to open or close the tracker and **Page Up** or **Page Down** to scroll. It shows remaining checks by area, received keys, opened door locks, and active hints. Race seeds hide the entrance map.
+- Press **F6** to open or close the tracker and **Page Up** or **Page Down** to scroll. For each area it shows how many checks you can do now with the items you have, and how many remain. Below are received keys, opened door locks, active hints, the list of checks open now and the entrance map. Race seeds hide the entrance map and the open checks.
+- Press **F7** while walking around to open the chat. Type a message, a server command such as `!hint Jump`, or a client command such as `/resync`, and press **Enter**. The answers appear in the same window. **Escape** closes it. Chat from other players also shows as a notification.

@@ -1,5 +1,6 @@
 # Ported from jonloveslegos/Archipelago, worlds/undertale_beta/er_scripts.py
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
+from collections import deque
 from typing import TYPE_CHECKING, Dict, List, Sequence, Tuple
 from BaseClasses import CollectionState, EntranceType, Item, Location, Region
 from entrance_rando import disconnect_entrance_for_randomization, randomize_entrances
@@ -186,6 +187,29 @@ def apply_er_pairings(
     for src_name, target_region in targets.items():
         exit_by_name[src_name].connect(target_region)
     return normalized
+
+
+def er_hint_text(world: "UndertaleWorld") -> Dict[int, str]:
+    """For each location behind shuffled doors, the last one to take on the shortest way from the Hub."""
+    shuffled = {source for source, _ in world.entrance_pairings}
+    last_door: Dict[Region, str] = {world.get_region("Menu"): ""}
+    queue = deque(last_door)
+    while queue:
+        region = queue.popleft()
+        for ex in region.exits:
+            if ex.connected_region is not None and ex.connected_region not in last_door:
+                last_door[ex.connected_region] = ex.name if ex.name in shuffled else last_door[region]
+                queue.append(ex.connected_region)
+    hints: Dict[int, str] = {}
+    for region, door in last_door.items():
+        # Random encounters happen in many rooms, so no single door leads to them.
+        if not door or region.name.endswith(" Grind Rooms"):
+            continue
+        source, vanilla_destination = (room.removeprefix("room_") for room in door.split(" -> "))
+        for location in region.locations:
+            if location.address is not None:
+                hints[location.address] = f"{source}, door to {vanilla_destination}"
+    return hints
 
 
 def undertale_er_add_extra_region_info(world: "UndertaleWorld", regions: Dict[str, Region]):

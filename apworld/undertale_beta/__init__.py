@@ -5,15 +5,16 @@ from .Items import UndertaleItem, item_table, required_armor, required_weapons, 
     junk_weights_cut_items, boons, chaos_traps, item_groups, spells_attack, spells_heal, spells_gimmicks, spells_pacifist, spells_violent
 from .Locations import advancement_table, exclusion_table, location_groups, ENCOUNTER_POOLS
 from .er_rules import set_er_location_rules
-from .er_scripts import create_er_regions_vanilla, UndertaleERLocation, assemble_er, apply_er_pairings
+from .er_scripts import create_er_regions_vanilla, UndertaleERLocation, assemble_er, apply_er_pairings, \
+    er_hint_text
 from .er_data import door_name_list, genocide_missing_rooms, neutral_missing_rooms
 from worlds.generic.Rules import exclusion_rules
 from BaseClasses import Tutorial, Item, MultiWorld
 from .Options import UndertaleOptions
+from .option_groups import option_groups, options_presets
 from .Spells import _undertale_procedural_spell, spell_effects, targeting_spell_effects, numerical_spell_effects, soul_spell_effects, unaffected_by_secondary
 from worlds.AutoWorld import World, WebWorld
-from worlds.LauncherComponents import Component, components
-from multiprocessing import Process
+from worlds.LauncherComponents import Component, Type, components, launch as launch_component
 from random import Random
 from typing import Dict, List, Any
 import math
@@ -30,14 +31,15 @@ _MUSIC_POOLS = (
 
 
 
-def run_client():
+def run_client(*args: str) -> None:
     from .UndertaleClient import main  # lazy import
-    p = Process(target=main)
-    p.start()
+    launch_component(main, name="UndertaleClient", args=args)
 
 
-# components.append(Component("Undertale Client", "UndertaleClient"))
-components.append(Component("Undertale Beta Client", func=run_client))
+components.append(Component(
+    "Undertale Beta Client", func=run_client, component_type=Type.CLIENT,
+    game_name="Undertale Beta", supports_uri=True,
+))
 
 
 def data_path(file_name: str):
@@ -55,9 +57,8 @@ class UndertaleWeb(WebWorld):
         "setup/en",
         ["Mewlif"]
     )]
-
-
-
+    option_groups = option_groups
+    options_presets = options_presets
 
 
 class UndertaleWorld(World):
@@ -608,6 +609,10 @@ class UndertaleWorld(World):
         # know which regions they depend on and has to re-check them until nothing changes. The entrance
         # randomizer above refuses to run in this mode.
         self.explicit_indirect_conditions = False
+
+    def extend_hint_information(self, hint_data: Dict[int, Dict[int, str]]) -> None:
+        if self.entrance_pairings:
+            hint_data[self.player] = er_hint_text(self)
 
     def fill_slot_data(self):
         slot_data = self._get_undertale_data()

@@ -9,6 +9,8 @@
 +        global.filechoice = "file666";
 @ 81 1
 @ 95 4
+@ 143 0
++scr_ap_chat();
 @ 144 0
 +scr_ap_input_restore();
 @ 428 0

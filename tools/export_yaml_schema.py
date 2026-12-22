@@ -50,30 +50,22 @@ INTRODUCED_IN_040 = {
     "walk_speed", "boon_percentage", "boon_types", "death_link_amnesty",
 }
 
-GROUPS: list[tuple[str, str, bool, list[str]]] = [
-    ("goal", "Goal", False, ["route_required", "starting_area", "advanced_logic",
-                             "key_hunt", "key_pieces", "extra_key_pieces"]),
-    ("world", "Locations and doors", False, ["bonus_locations", "save_point_checks", "mini_boss_checks",
-                                             "monster_checks", "exploration_checks", "rando_dog_residue", "hub_shop_cost", "hub_shop_minimum",
-                                             "guaranteed_filler", "entrance_rando", "door_locks",
-                                             "mandatory_door_locks", "excluded_door_locks"]),
-    ("soul", "SOUL abilities", False, ["rando_jump", "rando_shoot", "rando_strings", "rando_shield",
-                                       "rando_item_button", "rando_fight_button"]),
-    ("spells", "Spells", True, ["enabled_spells", "procedural_spell_amount", "balance_procedural_spells"]),
-    ("gameplay", "Gameplay", False, ["monster_randomization", "music_shuffle", "encounter_rate", "gold_rate",
-                                       "enemy_damage", "enemy_health", "walk_speed", "faster_story", "starting_gold", "starting_fun"]),
-    ("spare", "Spare Sanity", True, ["spare_sanity", "spare_sanity_max", "spare_sanity_pack_size"]),
-    ("genocide", "Genocide: kills and stats", True, ["kill_sanity", "kill_sanity_pack_size", "ruins_kill_count",
-                                                     "snowdin_kill_count", "waterfall_kill_count", "hotland_kill_count",
-                                                     "rando_love", "rando_stats", "sans_req_hp", "sans_req_inv_tier",
-                                                     "undying_req_hp", "undying_req_atk", "undying_req_def"]),
-    ("neutral", "Neutral: Asgore", True, ["asgore_req_atk", "asgore_req_def"]),
-    ("items", "Item pool", True, ["prog_weapons", "prog_armor", "temy_include", "cut_items",
-                                  "no_equips", "only_flakes", "boon_percentage", "boon_types"]),
-    ("traps", "Traps", True, ["trap_link", "ice_traps", "chaos_traps", "chaos_trap_types", "love_reduction_traps", "max_hp_reduction_traps",
-                              "atk_reduction_traps", "def_reduction_traps"]),
-    ("archipelago", "Archipelago", True, ["death_link", "death_link_amnesty", "gifting", "progression_balancing", "accessibility"]),
-]
+# The groups come from the world's option_groups.py. These are the ids the site uses for them.
+GROUP_IDS = {
+    "Goal": "goal",
+    "Locations and doors": "world",
+    "SOUL abilities": "soul",
+    "Spells": "spells",
+    "Gameplay": "gameplay",
+    "Spare Sanity": "spare",
+    "Genocide: kills and stats": "genocide",
+    "Neutral: Asgore": "neutral",
+    "Item pool": "items",
+    "Traps": "traps",
+    "Archipelago": "archipelago",
+}
+# Archipelago keeps these two in its own Game Options group.
+COMMON_OPTIONS = ["progression_balancing", "accessibility"]
 
 # When an option has an effect, from its own description. Each entry is a list of
 # (option, accepted values) pairs that must all hold.
@@ -114,28 +106,22 @@ CONDITIONS: dict[str, list[tuple[str, list[Any]]]] = {
     "def_reduction_traps": [("route_required", GENOCIDE), ("rando_stats", [True])],
 }
 
-PRESETS: list[dict[str, Any]] = [
-    {"id": "default", "name": "First run", "description": "Neutral route with the world's defaults. The best place to start.",
-     "values": {}},
-    {"id": "pacifist", "name": "True Pacifist", "description": "Spare everyone. Dates, the True Lab and the SOUL abilities are in the pool.",
-     "values": {"route_required": "pacifist", "rando_jump": True, "rando_strings": True, "rando_shield": True,
-                "rando_shoot": True}},
-    {"id": "genocide", "name": "Genocide", "description": "Kills, LOVE and stats are checks. Population Packs unlock each area's encounters.",
-     "values": {"route_required": "genocide", "kill_sanity": "locked", "rando_love": True, "rando_stats": True,
-                "prog_weapons": True, "prog_armor": True}},
-    {"id": "sparesanity", "name": "Spare Sanity", "description": "Neutral with every random-encounter spare as a check, unlocked in packs.",
-     "values": {"spare_sanity": "locked", "spare_sanity_max": 10, "spare_sanity_pack_size": 2,
-                "rando_item_button": True}},
-    {"id": "doors", "name": "Locked doors", "description": "Start with no area key, hunt Key Pieces and open 30 locked transitions.",
-     "values": {"starting_area": "none", "key_hunt": True, "key_pieces": 5, "extra_key_pieces": 2,
-                "door_locks": 30}},
-    {"id": "explorer", "name": "Explorer", "description": "SAVE points, mini-bosses, monsters and landmarks are checks, with shuffled music and a few surprises.",
-     "values": {"save_point_checks": True, "mini_boss_checks": True, "monster_checks": True,
-                "exploration_checks": "landmarks", "boon_percentage": 25,
-                "music_shuffle": True, "monster_randomization": True, "chaos_traps": 6}},
-    {"id": "all", "name": "All routes", "description": "Finish Neutral, Pacifist and Genocide in one slot. Long.",
-     "values": {"route_required": "all_routes", "rando_jump": True, "rando_strings": True,
-                "rando_shield": True, "prog_weapons": True, "prog_armor": True}},
+# The values come from the world's options_presets, by name.
+PRESETS: list[dict[str, str]] = [
+    {"id": "default", "name": "First run",
+     "description": "Neutral route with the world's defaults. The best place to start."},
+    {"id": "pacifist", "name": "True Pacifist",
+     "description": "Spare everyone. Dates, the True Lab and the SOUL abilities are in the pool."},
+    {"id": "genocide", "name": "Genocide",
+     "description": "Kills, LOVE and stats are checks. Population Packs unlock each area's encounters."},
+    {"id": "sparesanity", "name": "Spare Sanity",
+     "description": "Neutral with every random-encounter spare as a check, unlocked in packs."},
+    {"id": "doors", "name": "Locked doors",
+     "description": "Start with no area key, hunt Key Pieces and open 30 locked transitions."},
+    {"id": "explorer", "name": "Explorer",
+     "description": "SAVE points, mini-bosses, monsters and landmarks are checks, with shuffled music and a few surprises."},
+    {"id": "all", "name": "All routes",
+     "description": "Finish Neutral, Pacifist and Genocide in one slot. Long."},
 ]
 
 
@@ -146,14 +132,15 @@ def load_options(ap: Path):
     pkg = types.ModuleType("undertale_beta")
     pkg.__path__ = [str(WORLD)]
     sys.modules["undertale_beta"] = pkg
-    module = None
-    for name in ("er_data", "Options"):
+    modules = {}
+    for name in ("er_data", "Options", "option_groups"):
         spec = importlib.util.spec_from_file_location(f"undertale_beta.{name}", WORLD / f"{name}.py")
         module = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = module
         spec.loader.exec_module(module)
+        modules[name] = module
     world_version = json.loads((WORLD / "archipelago.json").read_text(encoding="utf-8"))["world_version"]
-    return options_lib, module, world_version
+    return options_lib, modules["Options"], modules["option_groups"], world_version
 
 
 def clean_doc(cls: type) -> str:
@@ -211,7 +198,7 @@ def serialize(key: str, cls: type, lib) -> dict[str, Any]:
 
 
 def build_schema(ap: Path) -> dict[str, Any]:
-    lib, options_mod, world_version = load_options(ap)
+    lib, options_mod, groups_mod, world_version = load_options(ap)
     def resolve(annotation):
         # Archipelago's own dataclass fields are string annotations (postponed evaluation).
         if isinstance(annotation, str):
@@ -219,23 +206,31 @@ def build_schema(ap: Path) -> dict[str, Any]:
         return annotation
 
     declared = {f.name: resolve(f.type) for f in fields(options_mod.UndertaleOptions) if f.name not in PASSTHROUGH}
-    grouped = [key for *_, keys in GROUPS for key in keys]
+    key_of = {cls: key for key, cls in declared.items()}
+    groups = [{"id": GROUP_IDS[group.name], "name": group.name, "startCollapsed": group.start_collapsed,
+               "options": [key_of[cls] for cls in group.options]} for group in groups_mod.option_groups]
+    groups[-1]["options"] += COMMON_OPTIONS
+    grouped = [key for group in groups for key in group["options"]]
     missing = sorted(set(declared) - set(grouped))
     unknown = sorted(set(grouped) - set(declared))
     if missing or unknown:
         raise SystemExit(f"Group table out of date. Unplaced: {missing}. Not in the world: {unknown}.")
     options = {key: serialize(key, declared[key], lib) for key in grouped}
-    for preset in PRESETS:
-        for key, value in preset["values"].items():
+    unlisted = set(groups_mod.options_presets) - {preset["name"] for preset in PRESETS}
+    if unlisted:
+        raise SystemExit(f"Presets without a description for the site: {sorted(unlisted)}")
+    presets = [{**preset, "values": groups_mod.options_presets.get(preset["name"], {})} for preset in PRESETS]
+    for preset in presets:
+        for key in preset["values"]:
             if key not in options:
                 raise SystemExit(f"Preset {preset['id']} sets unknown option {key}")
     game = json.loads((WORLD / "archipelago.json").read_text(encoding="utf-8"))["game"]
     return {
         "game": game,
         "worldVersion": world_version,
-        "groups": [{"id": i, "name": n, "startCollapsed": c, "options": k} for i, n, c, k in GROUPS],
+        "groups": groups,
         "options": options,
-        "presets": PRESETS,
+        "presets": presets,
     }
 
 

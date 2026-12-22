@@ -172,3 +172,4 @@
 +    draw_set_valign(fa_top);
 @ 8 0
 +scr_ap_tracker();
++scr_ap_chat_draw();

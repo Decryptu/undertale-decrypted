@@ -1,3 +1,5 @@
+global.ap_chat_open = 0;
+global.ap_chat_count = 0;
 if (!variable_global_exists("ap_events"))
 {
     global.ap_events = ds_map_create();
