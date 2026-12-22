@@ -26,6 +26,15 @@ The version shown on the title menu comes from `VERSION` at the repository root:
 - **Objects and rooms:** edit `manifest.json`. Add new assets at the end of their list so the indices of existing ones do not move.
 - **Sprites, backgrounds and sounds:** edit or add the files in `assets/` and their entries in `manifest.json`. A frame image is the whole sprite frame (sprite width by height); a mask is black and white at the same size.
 
+### Door locks
+
+Every door trigger creates an `obj_lockbox_wall`, which blocks the way while its lock is in `doorlock.locked`. `scr_ap_lock_layout` groups the walls of one exit, so only one lock is drawn per exit, and picks its look:
+
+- **Barrier** (`spr_ap_barrier`) with a chain and padlock. Frames 0 to 6 are Ruins, Snowdin, Waterfall, Hotland, CORE, New Home and wooden interiors; frame 7 is the second CORE frame. Each frame holds a wide wall (40x28 at 0,0, its middle 20 pixels repeat) and a tall wall (20x48 at 40,0, same).
+- **Padlock only** (`spr_ap_lock`) on doors drawn in the wall. The script lists these exits.
+
+`spr_lockbox` is only the collision mask now. New code entries cannot have comments: the build compares them with their decompiled form.
+
 ### `.gmlpatch` format
 
 ```

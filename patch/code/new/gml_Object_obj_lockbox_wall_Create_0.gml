@@ -6,3 +6,7 @@ talkedto = 0;
 specialcounter = 0;
 global.room_has_locked_door = 0;
 added_item_send = 0;
+group_leader = 0;
+laid_out_x = -99999;
+locked = 0;
+lock_check = 0;

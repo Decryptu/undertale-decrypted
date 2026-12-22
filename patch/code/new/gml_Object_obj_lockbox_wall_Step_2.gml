@@ -1,3 +1,12 @@
+if (x > -999)
+{
+    if (laid_out_x != lock_x)
+    {
+        laid_out_x = lock_x;
+        scr_ap_lock_layout();
+    }
+    depth = lock_depth;
+}
 if (instance_exists(obj_mainchara))
 {
     var my_name_1 = room_get_name(room) + " <-> " + room_get_name(second_room_id);

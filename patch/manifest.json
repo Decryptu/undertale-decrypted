@@ -359,6 +359,69 @@
       "preload": false,
       "frames": 1,
       "masks": 1
+    },
+    "spr_ap_barrier": {
+      "width": 60,
+      "height": 48,
+      "origin": [
+        0,
+        0
+      ],
+      "margins": [
+        0,
+        59,
+        47,
+        0
+      ],
+      "bbox_mode": 0,
+      "sep_masks": "AxisAlignedRect",
+      "transparent": false,
+      "smooth": false,
+      "preload": false,
+      "frames": 8,
+      "masks": 1
+    },
+    "spr_ap_lock": {
+      "width": 14,
+      "height": 18,
+      "origin": [
+        0,
+        0
+      ],
+      "margins": [
+        0,
+        13,
+        17,
+        0
+      ],
+      "bbox_mode": 0,
+      "sep_masks": "AxisAlignedRect",
+      "transparent": false,
+      "smooth": false,
+      "preload": false,
+      "frames": 1,
+      "masks": 1
+    },
+    "spr_ap_chain": {
+      "width": 10,
+      "height": 10,
+      "origin": [
+        0,
+        0
+      ],
+      "margins": [
+        0,
+        9,
+        7,
+        2
+      ],
+      "bbox_mode": 0,
+      "sep_masks": "AxisAlignedRect",
+      "transparent": false,
+      "smooth": false,
+      "preload": false,
+      "frames": 2,
+      "masks": 1
     }
   },
   "backgrounds": {
@@ -441,7 +504,8 @@
     "scr_ap_walk_boost": "gml_Script_scr_ap_walk_boost",
     "scr_ap_battle_gold": "gml_Script_scr_ap_battle_gold",
     "scr_ap_enemy_health": "gml_Script_scr_ap_enemy_health",
-    "scr_ap_monster_check": "gml_Script_scr_ap_monster_check"
+    "scr_ap_monster_check": "gml_Script_scr_ap_monster_check",
+    "scr_ap_lock_layout": "gml_Script_scr_ap_lock_layout"
   },
   "objects": {
     "obj_battlecontroller": {
@@ -2112,6 +2176,13 @@
           "subtype": 2,
           "code": [
             "gml_Object_obj_lockbox_wall_Step_2"
+          ]
+        },
+        {
+          "type": 8,
+          "subtype": 0,
+          "code": [
+            "gml_Object_obj_lockbox_wall_Draw_0"
           ]
         }
       ],
