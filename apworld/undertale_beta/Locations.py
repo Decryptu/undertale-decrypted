@@ -13,7 +13,7 @@ class AdvData(typing.NamedTuple):
 
 
 class UndertaleAdvancement(Location):
-    game: str = "Undertale"
+    game: str = "Undertale Beta"
 
 
 advancement_table = {

@@ -653,6 +653,108 @@ class SaveIsolationTests(unittest.TestCase):
             self.assertEqual((root / "file0").read_text(encoding="utf-8"), "chara-run-1")
 
 
+class OfflineProgressTests(unittest.TestCase):
+    def test_checks_and_goal_made_while_disconnected_survive_failed_reconnects(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ctx = _DummyContext(tmp)
+            ctx.route = "neutral"
+            ctx.connected_identity = ("SEED", 0, 1)
+            (root / "check.spot").write_text("2\n", encoding="utf-8")
+            (root / "neutral.victory").write_text("", encoding="utf-8")
+            ctx.server = None
+            asyncio.run(ctx.connection_closed())
+            asyncio.run(ctx.connection_closed())
+            self.assertFalse((root / "check.spot").exists())
+            self.assertEqual(ctx.locations_checked, {12002})
+            self.assertTrue(ctx.finished_game)
+
+    def test_leftover_files_without_a_connection_are_dropped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.route = "neutral"
+            (Path(tmp) / "check.spot").write_text("2\n", encoding="utf-8")
+            (Path(tmp) / "neutral.victory").write_text("", encoding="utf-8")
+            ctx.clear_undertale_files()
+            self.assertEqual(ctx.locations_checked, set())
+            self.assertFalse(ctx.finished_game)
+
+    def test_all_routes_progress_is_sent_after_reconnect_but_not_to_another_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.route = "all_routes"
+            ctx.connected_identity = ("SEED", 0, 1)
+            (Path(tmp) / "genocide.victory").write_text("", encoding="utf-8")
+            ctx.clear_undertale_files()
+            packet = {"slot_data": {**_minimal_slot_data(), "route_required": "all_routes"}, "checked_locations": []}
+            asyncio.run(uc.process_undertale_cmd(ctx, "Connected", packet))
+            sent = [msg.get("key") for msgs in ctx.sent_msgs for msg in msgs if msg["cmd"] == "Set"]
+            self.assertIn("1 RoutesDone genocide", sent)
+            ctx.reset_session_state()
+            self.assertEqual(set(ctx.completed_routes.values()), {0})
+
+    def test_watcher_restarts_after_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            calls = []
+
+            async def watcher(context):
+                calls.append(1)
+                if len(calls) == 1:
+                    raise ConnectionError("dropped")
+                context.exit_event.set()
+
+            with self.assertLogs("Client", "ERROR"):
+                asyncio.run(uc.keep_running(watcher, ctx))
+            self.assertEqual(len(calls), 2)
+
+    def test_untrusted_player_data_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            data = {"player": "/../../evil", "x": "1", "y": "1", "room": "1", "spr": "1", "frm": "1"}
+            asyncio.run(uc.process_undertale_cmd(ctx, "Bounced", {"data": data}))
+            self.assertEqual(os.listdir(tmp), [])
+        self.assertEqual(uc.parse_room_status({"1": {}, "x": {}, "2": 5, "3": {"room": "4"}}, 1), {3: {"room": "4"}})
+
+    def test_setup_does_not_hide_the_first_new_item(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+
+            async def run():
+                await asyncio.gather(
+                    ctx._process_package("Connected", {"slot_data": _minimal_slot_data(), "checked_locations": []}),
+                    ctx._process_package("ReceivedItems", {"index": 0, "items": []}),
+                )
+                ctx.items_received.append(NetworkItem(77001, 5, 1, 0))
+                await ctx._process_package("ReceivedItems", {"index": 0, "items": []})
+
+            asyncio.run(run())
+            self.assertIn("Found", (Path(tmp) / uc.NOTIFY_FILE_NAME).read_text(encoding="utf-8"))
+
+
+class SeedNameTests(unittest.TestCase):
+    def _connect(self, tmp, checked):
+        ctx = _DummyContext(tmp)
+        ctx.seed_name = None  # as in CommonClient, which only fills server_seed_name
+        ctx.server_seed_name = "ROOM-SEED"
+        (Path(tmp) / "file0").write_text("old run", encoding="utf-8")
+        asyncio.run(uc.process_undertale_cmd(ctx, "Connected", {
+            "slot_data": _minimal_slot_data(), "checked_locations": checked,
+        }))
+        self.assertIsNotNone(ctx.active_profile_id)
+        backups = list((Path(tmp) / uc.PROFILES_DIR_NAME / uc.BACKUPS_DIR_NAME).glob("*/file0"))
+        self.assertEqual(len(backups), 1)
+        return (Path(tmp) / "file0").exists()
+
+    def test_profile_uses_the_seed_the_server_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertFalse(self._connect(tmp, []))
+
+    def test_run_in_progress_keeps_its_save(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(self._connect(tmp, [12001]))
+
+
 class ResyncDeathLinkGiftingTests(unittest.TestCase):
     def test_resync_and_deathlink_and_scout_in_game_watcher(self):
         with tempfile.TemporaryDirectory() as tmp:

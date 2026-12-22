@@ -685,10 +685,7 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
             world.set_rule(world.get_location(f"Meet {monster}"),
                            lambda state, rooms=rooms: any(state.can_reach_region(room, player) for room in rooms))
     counter = 1
-    all_locs = world.get_locations()
-    loc_names: list[str] = []
-    for a_loc in all_locs:
-        loc_names.append(a_loc.name)
+    loc_names = {location.name for location in world.get_locations()}
     while "Hub Shop "+str(counter) in loc_names:
         world.set_rule(multiworld.get_location("Hub Shop "+str(counter), player),
                  _undertale_can_get_inf_gold() | OptionFilter(HubShopCost, 0, "eq"))

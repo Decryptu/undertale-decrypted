@@ -6,6 +6,7 @@ from .Options import KeyPieces, RouteRequired, KeyHunt, KillSanityPackSize
 from rule_builder.options import OptionFilter
 from rule_builder.field_resolvers import FromOption
 from rule_builder.rules import Has, Rule, CanReachRegion
+from bisect import bisect_right
 import dataclasses
 
 if TYPE_CHECKING:
@@ -26,12 +27,12 @@ def _undertale_is_route(world: "UndertaleWorld", route: int):
     return False
 
 @dataclasses.dataclass()
-class _undertale_can_get_inf_gold(Rule["UndertaleWorld"], game="Undertale"):
+class _undertale_can_get_inf_gold(Rule["UndertaleWorld"], game="Undertale Beta"):
     def _instantiate(self, world: "UndertaleWorld") -> Rule.Resolved:
         return (((Has("Dog Residue") & CanReachRegion("room_shop5")) | Has("Out of Logic Access"))).resolve(world)
 
 @dataclasses.dataclass()
-class _undertale_has_keys(Rule["UndertaleWorld"], game="Undertale"):
+class _undertale_has_keys(Rule["UndertaleWorld"], game="Undertale Beta"):
     def _instantiate(self, world: "UndertaleWorld") -> Rule.Resolved:
         return ((Has("Left Home Key", options=[OptionFilter(KeyHunt, KeyHunt.option_false)]) & Has("Right Home Key", options=[OptionFilter(KeyHunt, KeyHunt.option_false)])) |
             Has("Key Piece", FromOption(KeyPieces), options=[OptionFilter(KeyHunt, KeyHunt.option_true)])).resolve(world)
@@ -197,29 +198,7 @@ def _undertale_return_reachable_atk(state: CollectionState, world: "UndertaleWor
         met_atk += (love_current - 1) * 2
     if met_atk > 46:
         met_atk = 99
-        
-    if _undertale_has_armor(state, world, player, "temy armor"):
-        met_atk += 10
-    elif _undertale_has_armor(state, world, player, "Cowboy Hat"):
-        met_atk += 5
-
-    if _undertale_has_weapon(state, world, player, "Real Knife"):
-        met_atk += 99
-    elif _undertale_has_weapon(state, world, player, "Worn Dagger"):
-        met_atk += 15
-    elif _undertale_has_weapon(state, world, player, "Empty Gun"):
-        met_atk += 12
-    elif _undertale_has_weapon(state, world, player, "Burnt Pan"):
-        met_atk += 10
-    elif _undertale_has_weapon(state, world, player, "Ballet Shoes"):
-        met_atk += 7
-    elif _undertale_has_weapon(state, world, player, "Tough Glove"):
-        met_atk += 5
-    elif _undertale_has_weapon(state, world, player, "Toy Knife"):
-        met_atk += 3
-    elif _undertale_has_weapon(state, world, player, "Torn Notebook"):
-        met_atk += 2
-    return met_atk
+    return met_atk + _undertale_return_reachable_atk_equipment(state, world, player)
 
 
 def _undertale_return_reachable_def_equipment(state: CollectionState, world: "UndertaleWorld", player: int):
@@ -268,66 +247,12 @@ def _undertale_return_reachable_def(state: CollectionState, world: "UndertaleWor
             met_def += 1
         if met_lv >= 20:
             met_def = 99
+    return met_def + _undertale_return_reachable_def_equipment(state, world, player)
 
-    if _undertale_has_armor(state, world, player, "The Locket"):
-        met_def += 99
-    elif _undertale_has_armor(state, world, player, "temy armor"):
-        met_def += 20
-    elif _undertale_has_armor(state, world, player, "Heart Locket"):
-        met_def += 15
-    elif _undertale_has_armor(state, world, player, "Cowboy Hat"):
-        met_def += 12
-    elif _undertale_has_armor(state, world, player, "Stained Apron"):
-        met_def += 11
-    elif _undertale_has_armor(state, world, player, "Old Tutu"):
-        met_def += 10
-    elif _undertale_has_armor(state, world, player, "Manly Bandanna"):
-        met_def += 7
-    elif _undertale_has_armor(state, world, player, "Cloudy Glasses"):
-        met_def += 5
-    elif _undertale_has_armor(state, world, player, "Faded Ribbon"):
-        met_def += 3
-    return met_def
+
+# EXP that reaches LV 2 to 20.
+_LEVEL_EXP = (10, 30, 70, 120, 200, 300, 500, 800, 1200, 1700, 2500, 3500, 5000, 7000, 10000, 15000, 25000, 50000, 99999)
 
 
 def _undertale_return_reachable_level(exp: int):
-    lvl = 1
-    if exp >= 10 and lvl == 1:
-        lvl += 1
-    if exp >= 30 and lvl == 2:
-        lvl += 1
-    if exp >= 70 and lvl == 3:
-        lvl += 1
-    if exp >= 120 and lvl == 4:
-        lvl += 1
-    if exp >= 200 and lvl == 5:
-        lvl += 1
-    if exp >= 300 and lvl == 6:
-        lvl += 1
-    if exp >= 500 and lvl == 7:
-        lvl += 1
-    if exp >= 800 and lvl == 8:
-        lvl += 1
-    if exp >= 1200 and lvl == 9:
-        lvl += 1
-    if exp >= 1700 and lvl == 10:
-        lvl += 1
-    if exp >= 2500 and lvl == 11:
-        lvl += 1
-    if exp >= 3500 and lvl == 12:
-        lvl += 1
-    if exp >= 5000 and lvl == 13:
-        lvl += 1
-    if exp >= 7000 and lvl == 14:
-        lvl += 1
-    if exp >= 10000 and lvl == 15:
-        lvl += 1
-    if exp >= 15000 and lvl == 16:
-        lvl += 1
-    if exp >= 25000 and lvl == 17:
-        lvl += 1
-    if exp >= 50000 and lvl == 18:
-        lvl += 1
-    if exp >= 99999 and lvl == 19:
-        lvl += 1
-    return lvl
+    return 1 + bisect_right(_LEVEL_EXP, exp)

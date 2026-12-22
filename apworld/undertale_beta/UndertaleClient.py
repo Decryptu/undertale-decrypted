@@ -3,7 +3,8 @@
 # Changed: patch into Utils.user_path with hash checks; add /launch, /resync, /profiles, /backup_save,
 # /save_isolation, and /notifications; detect Steam libraries and Linux Proton installs/saves; throttle
 # multi_watcher bounces and use check_locations; fix ReceivedItems rebuild, spare_sanity flag, and atomic
-# client IPC; add per-seed save profile isolation and in-game HUD notifications.
+# client IPC; add per-seed save profile isolation and in-game HUD notifications; keep checks and goals made
+# while disconnected; restart watchers after an error.
 from __future__ import annotations
 import os
 import re
@@ -125,6 +126,17 @@ def _dedupe_existing_dirs(paths: List[str]) -> List[str]:
     return result
 
 
+def _registry_steam_root() -> Optional[str]:
+    """Steam's own folder from the Windows registry, for installs outside Program Files."""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Valve\Steam") as key:
+            path = winreg.QueryValueEx(key, "SteamPath")[0]
+    except (ImportError, OSError):
+        return None
+    return os.path.normpath(path) if isinstance(path, str) and path else None
+
+
 def _steam_roots(system: Optional[str] = None) -> List[str]:
     sys_name = system or platform.system()
     if sys_name == "Linux":
@@ -140,6 +152,9 @@ def _steam_roots(system: Optional[str] = None) -> List[str]:
             r"C:\Program Files (x86)\Steam",
             r"C:\Program Files\Steam",
         ]
+        registry_root = _registry_steam_root()
+        if registry_root:
+            candidates.insert(0, registry_root)
     else:
         candidates = []
     return _dedupe_existing_dirs(candidates)
@@ -479,11 +494,15 @@ def switch_save_profile(
     team: int,
     slot: int,
     slot_name: str = "",
+    adopt_untracked: bool = False,
 ) -> Tuple[str, str, Optional[str]]:
     """Switch active player saves in save_folder to the profile for (seed_name, team, slot).
 
+    With adopt_untracked, saves that belong to no profile become this new profile's saves instead of
+    being set aside (a run started before save profiles worked). They are backed up either way.
+
     Returns (profile_id, status, backup_path) where status is one of:
-    'unchanged', 'restored', 'created'.
+    'unchanged', 'restored', 'created', 'adopted'.
     """
     os.makedirs(save_folder, exist_ok=True)
     profiles_root = os.path.join(save_folder, PROFILES_DIR_NAME)
@@ -511,7 +530,10 @@ def switch_save_profile(
 
     backup_path: Optional[str] = None
     current_files = list_save_files(save_folder)
-    if current_files:
+    adopted = bool(adopt_untracked and current_files and not active_id and not os.path.isdir(target_dir))
+    if adopted:
+        backup_path = backup_save_files(save_folder, label="untracked")
+    elif current_files:
         if active_id:
             snapshot_active_profile(save_folder, active_id)
         else:
@@ -533,7 +555,8 @@ def switch_save_profile(
 
     atomic_write_text(os.path.join(target_dir, PROFILE_META_FILE), json.dumps(meta, indent=2) + "\n")
     atomic_write_text(active_path, json.dumps(meta, indent=2) + "\n")
-    return target_id, ("restored" if restored else "created"), backup_path
+    status = "adopted" if adopted else "restored" if restored else "created"
+    return target_id, status, backup_path
 
 
 def list_save_profiles(save_folder: str) -> List[dict]:
@@ -573,6 +596,36 @@ def list_save_profiles(save_folder: str) -> List[dict]:
             "file_count": file_count,
         })
     return profiles
+
+
+def read_game_checks(folder: str, server_locations: typing.Container[int]) -> set[int]:
+    """Location IDs the game reported in check.spot, ap_events.txt and doorcheck.doorspot."""
+    found: set[int] = set()
+
+    def read_lines(name: str) -> List[str]:
+        try:
+            with open(os.path.join(folder, name), "r", encoding="utf-8", errors="replace") as f:
+                return f.read().splitlines()
+        except FileNotFoundError:
+            return []
+        except OSError as error:
+            logger.debug(f"Error reading {name}: {error}")
+            return []
+
+    for line in read_lines("check.spot"):
+        try:
+            found.add(int(line) + 12000)
+        except ValueError:
+            continue
+    for line in read_lines(EVENTS_FILE_NAME):
+        name = EVENT_LOCATIONS.get(line.strip())
+        if name and advancement_table[name].id in server_locations:
+            found.add(advancement_table[name].id)
+    for line in read_lines("doorcheck.doorspot"):
+        door = advancement_table.get(f"Approach Door {line}")
+        if door:
+            found.add(door.id)
+    return found
 
 
 def check_patched_game(game_dir: Optional[str] = None) -> None:
@@ -1310,17 +1363,27 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
                 self.output("Patched. Run /launch to start the game.")
 
     @mark_raw
-    def _cmd_savepath(self, directory: str):
-        """Redirect to proper save data folder."""
+    def _cmd_savepath(self, directory: typing.Optional[str] = ""):
+        """Show the save data folder, or change it to the given one."""
         if isinstance(self.ctx, UndertaleContext):
             cleaned = _clean_user_path(directory)
             if not cleaned:
                 self.output(f"Current save folder: {self.ctx.save_game_folder}")
                 return
-            os.makedirs(cleaned, exist_ok=True)
+            try:
+                os.makedirs(cleaned, exist_ok=True)
+            except OSError as error:
+                self.output(f"ERROR: Cannot use {cleaned}: {error}")
+                return
+            # The old folder's profile and exchange files do not belong to the new one.
+            self.ctx._snapshot_save_profile()
+            self.ctx.clear_undertale_files()
+            self.ctx.active_profile_id = None
             self.ctx.save_game_folder = cleaned
             self.ctx.save_folder_detected = True
             self.output("Changed to the following directory: " + self.ctx.save_game_folder)
+            if self.ctx.slot is not None:
+                self.output("Reconnect to the room to set up this folder.")
 
     def _cmd_launch(self):
         """Launch the patched copy of UNDERTALE."""
@@ -1351,14 +1414,22 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
                     )
                 return
 
-            shutil.copytree(install_dir, target_dir, dirs_exist_ok=True)
-            steam_api = os.path.join(target_dir, "steam_api.dll")
-            if os.path.isfile(steam_api):
-                os.remove(steam_api)
-            vanilla_exe = os.path.join(target_dir, "UNDERTALE.exe")
-            patched_exe = os.path.join(target_dir, "UNDERTALEAP.exe")
-            if os.path.isfile(vanilla_exe):
-                os.replace(vanilla_exe, patched_exe)
+            try:
+                shutil.copytree(install_dir, target_dir, dirs_exist_ok=True)
+                steam_api = os.path.join(target_dir, "steam_api.dll")
+                if os.path.isfile(steam_api):
+                    os.remove(steam_api)
+                vanilla_exe = os.path.join(target_dir, "UNDERTALE.exe")
+                patched_exe = os.path.join(target_dir, "UNDERTALEAP.exe")
+                if os.path.isfile(vanilla_exe):
+                    os.replace(vanilla_exe, patched_exe)
+            except OSError as error:  # shutil.Error included
+                logger.debug("Could not copy the game", exc_info=True)
+                self.output(
+                    f"ERROR: Could not copy the game from {install_dir} to {target_dir}. Close UNDERTALE if it "
+                    f"is running, check that the two folders are different, then try again. ({str(error)[:300]})"
+                )
+                return
 
             if self.ctx.patch_game():
                 if platform.system() == "Linux" and not self.ctx.save_folder_detected:
@@ -1372,18 +1443,18 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
         if isinstance(self.ctx, UndertaleContext):
             self.ctx.update_online_mode(not ("Online" in self.ctx.tags))
             if "Online" in self.ctx.tags:
-                self.output(f"Now online.")
+                self.output("Now online.")
             else:
-                self.output(f"Now offline.")
+                self.output("Now offline.")
 
     def _cmd_deathlink(self):
         """Toggles deathlink"""
         if isinstance(self.ctx, UndertaleContext):
             self.ctx.deathlink_status = not self.ctx.deathlink_status
             if self.ctx.deathlink_status:
-                self.output(f"Deathlink enabled.")
+                self.output("Deathlink enabled.")
             else:
-                self.output(f"Deathlink disabled.")
+                self.output("Deathlink disabled.")
 
     def _cmd_profiles(self):
         """List stored per-seed save profiles in the save folder."""
@@ -1491,6 +1562,7 @@ class UndertaleContext(CommonContext):
         self.randomize_fight_button = False
         self.chaos_trap_types: set[str] = set()
         self.recent_trap_links: dict[tuple[str, float, str], float] = {}
+        self.package_lock = asyncio.Lock()
 
     def patch_game(self, game_dir: Optional[str] = None) -> bool:
         target_dir = game_dir or patched_game_dir()
@@ -1540,9 +1612,35 @@ class UndertaleContext(CommonContext):
             except OSError as error:
                 logger.warning(f"Could not snapshot save profile {self.active_profile_id}: {error}")
 
+    def reset_session_state(self):
+        super().reset_session_state()
+        self.completed_routes = {"pacifist": 0, "genocide": 0, "neutral": 0}
+        self.unsent_deaths = 0
+
+    def _keep_unsent_progress(self, path: str) -> None:
+        """Remember checks and goals the game wrote while disconnected, before their files are deleted.
+
+        CommonClient sends locations_checked and finished_game again after connecting, and clears both
+        when the next room or slot is another one. Without an earlier connection nobody knows whose
+        progress the files hold, so they are dropped.
+        """
+        if self.connected_identity is None:
+            return
+        self.locations_checked |= read_game_checks(path, self.server_locations)
+        try:
+            victories = [name for name in os.listdir(path) if name.endswith("victory")]
+        except OSError:
+            return
+        for name in victories:
+            if self.route == "all_routes":
+                for route_name in self.completed_routes:
+                    if route_name in name:
+                        self.completed_routes[route_name] = 1
+            elif self.route and self.route in name:
+                self.finished_game = True
+
     def clear_undertale_files(self):
         path = self.save_game_folder
-        self.finished_game = False
         self.last_sent_position = None
         self.last_room = None
         self.last_status_write = 0.0
@@ -1551,6 +1649,7 @@ class UndertaleContext(CommonContext):
         self.recent_trap_links.clear()
         if not path or not os.path.isdir(path):
             return
+        self._keep_unsent_progress(path)
         try:
             entries = list(os.scandir(path))
         except OSError as error:
@@ -1606,7 +1705,15 @@ class UndertaleContext(CommonContext):
     def on_package(self, cmd: str, args: dict):
         if cmd == "Connected":
             self.game = self.slot_info[self.slot].game
-        async_start(process_undertale_cmd(self, cmd, args))
+        async_start(self._process_package(cmd, args))
+
+    async def _process_package(self, cmd: str, args: dict):
+        # One at a time and in order: items must not be written halfway through the Connected setup.
+        async with self.package_lock:
+            try:
+                await process_undertale_cmd(self, cmd, args)
+            except Exception:
+                logger.exception(f"Could not process {cmd} from the server. Type /resync, or reconnect if it persists.")
 
     def run_gui(self):
         from kvui import GameManager
@@ -1955,10 +2062,30 @@ def write_received_items(ctx: UndertaleContext) -> None:
     )
 
 
+def route_done_message(ctx: UndertaleContext, route_name: str) -> dict:
+    return {
+        "cmd": "Set",
+        "key": f"{ctx.slot} RoutesDone {route_name}",
+        "default": 0,
+        "want_reply": True,
+        "operations": [{"operation": "max", "value": 1}],
+    }
+
+
+def parse_room_status(status: dict, own_slot: Optional[int]) -> Dict[int, dict]:
+    """Other players' rooms from data storage, which any client in the room can write to."""
+    return {
+        int(slot): entry for slot, entry in status.items()
+        if str(slot).isdecimal() and int(slot) != own_slot
+        and isinstance(entry, dict) and isinstance(entry.get("time", 0), (int, float))
+    }
+
+
 async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
     if cmd == "Connected":
         os.makedirs(ctx.save_game_folder, exist_ok=True)
-        seed_name = getattr(ctx, "seed_name", None)
+        # CommonClient keeps the room's seed in server_seed_name; seed_name is only an expected value.
+        seed_name = getattr(ctx, "server_seed_name", None) or getattr(ctx, "seed_name", None)
         if ctx.save_isolation and seed_name and ctx.slot is not None:
             slot_name = ctx.player_names.get(ctx.slot, "") if isinstance(ctx.player_names, dict) else ""
             profile_id, status, backup_path = switch_save_profile(
@@ -1967,10 +2094,13 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
                 ctx.team or 0,
                 ctx.slot,
                 slot_name,
+                adopt_untracked=bool(args.get("checked_locations")),
             )
             ctx.active_profile_id = profile_id
             if backup_path:
                 logger.info(f"Backed up previous untracked save to {backup_path}.")
+            if status == "adopted":
+                logger.info(f"This slot already has checks, so the current save became its profile {profile_id}.")
             if status == "restored":
                 logger.info(f"Restored save profile {profile_id}.")
             elif status == "created":
@@ -2004,6 +2134,9 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         ]
         await ctx.send_msgs([{"cmd": "Get", "keys": route_keys}])
         await ctx.send_msgs([{"cmd": "SetNotify", "keys": route_keys}])
+        for route_name, done in ctx.completed_routes.items():
+            if done:  # possibly finished while disconnected
+                await ctx.send_msgs([route_done_message(ctx, route_name)])
         if any(info.game == ctx.game and slot != ctx.slot for slot, info in ctx.slot_info.items()):
             ctx.set_notify(UNDERTALE_ROOM_STATUS_KEY)
         if slot_data["only_flakes"]:
@@ -2113,7 +2246,6 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
         ctx.motherbox_key = f"Giftboxes;{ctx.team}"
         await initialize_giftboxes(ctx, ctx.giftbox_key, ctx.motherbox_key, ctx.enable_gifting)
         ctx.initialize_gifting = True
-        ctx.notified_item_count = None
         atomic_write_text(os.path.join(ctx.save_game_folder, "connected"), "")
     elif cmd == "LocationInfo":
         for loc in args["locations"]:
@@ -2128,10 +2260,7 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
                 ctx.completed_routes[route_name] = args["keys"][key]
         status = args["keys"].get(UNDERTALE_ROOM_STATUS_KEY)
         if isinstance(status, dict):
-            ctx.other_undertale_status = {
-                int(key): val for key, val in status.items()
-                if int(key) != ctx.slot
-            }
+            ctx.other_undertale_status = parse_room_status(status, ctx.slot)
     elif cmd == "SetReply":
         if args.get("value") is not None:
             for route_name in ("pacifist", "genocide", "neutral"):
@@ -2139,10 +2268,7 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
                     ctx.completed_routes[route_name] = args["value"]
                     break
         if args.get("key") == UNDERTALE_ROOM_STATUS_KEY and isinstance(args.get("value"), dict):
-            ctx.other_undertale_status = {
-                int(key): val for key, val in args["value"].items()
-                if int(key) != ctx.slot
-            }
+            ctx.other_undertale_status = parse_room_status(args["value"], ctx.slot)
     elif cmd == "ReceivedItems":
         # CommonClient already updates ctx.items_received (and requests Sync on desync)
         # before calling on_package, so rebuild items.itsem and doorlock.locked from it.
@@ -2212,7 +2338,8 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             receive_trap_link(ctx, data)
         if isinstance(data, dict) and "x" in data and "room" in data:
             player = data.get("player")
-            if player != ctx.slot and player is not None and "Online" in ctx.tags:
+            # The slot becomes part of a file name, so only accept a number.
+            if type(player) is int and player != ctx.slot and "Online" in ctx.tags:
                 filename = f"frisk{player}.playerspot"
                 content = (
                     f"{data['x']}{data['y']}{data['room']}"
@@ -2247,7 +2374,7 @@ async def multi_watcher(ctx: UndertaleContext):
                         this_room = mine.readline()
                         this_sprite = mine.readline()
                         this_frame = mine.readline()
-                except OSError:
+                except (OSError, UnicodeDecodeError):
                     await asyncio.sleep(0.1)
                     continue
 
@@ -2334,7 +2461,7 @@ async def game_watcher(ctx: UndertaleContext):
             await asyncio.sleep(0.1)
             continue
 
-        found_locations: set[int] = set()
+        found_locations = read_game_checks(path, ctx.server_locations)
         victory = False
         if getattr(ctx, "gifting", False) and ctx.initialize_gifting:
             await pop_gift(ctx)
@@ -2371,9 +2498,10 @@ async def game_watcher(ctx: UndertaleContext):
                     try:
                         with open(full_path, "r", encoding="utf-8") as f:
                             lines = f.readlines()
+                        # Remove it first: a failed gift must not send the others again every tick.
+                        os.remove(full_path)
                         for lin in lines:
                             await pick_gift_recipient(ctx, lin.rstrip("\n").rstrip(" "))
-                        os.remove(full_path)
                     except Exception as error:
                         logger.warning(f"Error processing {file}: {error}")
             if file == "scout":
@@ -2398,37 +2526,6 @@ async def game_watcher(ctx: UndertaleContext):
                         os.remove(full_path)
                     except OSError:
                         pass
-            if "check.spot" in file:
-                try:
-                    with open(full_path, "r", encoding="utf-8") as f:
-                        for lin in f:
-                            text = lin.strip()
-                            if not text:
-                                continue
-                            try:
-                                found_locations.add(int(text) + 12000)
-                            except ValueError:
-                                continue
-                except OSError as error:
-                    logger.debug(f"Error reading {file}: {error}")
-            if file == EVENTS_FILE_NAME:
-                try:
-                    with open(full_path, "r", encoding="utf-8") as f:
-                        for lin in f:
-                            name = EVENT_LOCATIONS.get(lin.strip())
-                            if name and advancement_table[name].id in ctx.server_locations:
-                                found_locations.add(advancement_table[name].id)
-                except OSError as error:
-                    logger.debug(f"Error reading {file}: {error}")
-            if "doorcheck.doorspot" in file:
-                try:
-                    with open(full_path, "r", encoding="utf-8") as f:
-                        for lin in f:
-                            door_key = "Approach Door " + lin.rstrip("\r\n")
-                            if door_key in advancement_table:
-                                found_locations.add(advancement_table[door_key].id)
-                except OSError as error:
-                    logger.debug(f"Error reading {file}: {error}")
             if "victory" in file and str(ctx.route) in file:
                 victory = True
             if ".playerspot" in file and "Online" not in ctx.tags:
@@ -2450,13 +2547,7 @@ async def game_watcher(ctx: UndertaleContext):
                         else:
                             logger.info(f"Goal: Completed {route_label} route! {' and '.join(remaining)} are left.")
                         ctx.completed_routes[route_key] = 1
-                        await ctx.send_msgs([{
-                            "cmd": "Set",
-                            "key": f"{ctx.slot} RoutesDone {route_key}",
-                            "default": 0,
-                            "want_reply": True,
-                            "operations": [{"operation": "max", "value": 1}],
-                        }])
+                        await ctx.send_msgs([route_done_message(ctx, route_key)])
                         break
 
         if found_locations:
@@ -2478,6 +2569,17 @@ async def game_watcher(ctx: UndertaleContext):
         await asyncio.sleep(0.1)
 
 
+async def keep_running(watcher: typing.Callable[[UndertaleContext], typing.Awaitable[None]],
+                       ctx: UndertaleContext) -> None:
+    """Restart a watcher after an error, such as a dropped connection or a locked file."""
+    while not ctx.exit_event.is_set():
+        try:
+            await watcher(ctx)
+        except Exception:
+            logger.exception(f"{watcher.__name__} hit an error and restarts.")
+            await asyncio.sleep(1)
+
+
 def main():
     Utils.init_logging("UndertaleClient", exception_logger="Client")
 
@@ -2485,10 +2587,10 @@ def main():
         ctx = UndertaleContext(None, None)
         ctx.server_task = asyncio.create_task(server_loop(ctx), name="server loop")
         asyncio.create_task(
-            game_watcher(ctx), name="UndertaleProgressionWatcher")
+            keep_running(game_watcher, ctx), name="UndertaleProgressionWatcher")
 
         asyncio.create_task(
-            multi_watcher(ctx), name="UndertaleMultiplayerWatcher")
+            keep_running(multi_watcher, ctx), name="UndertaleMultiplayerWatcher")
 
         if gui_enabled:
             ctx.run_gui()

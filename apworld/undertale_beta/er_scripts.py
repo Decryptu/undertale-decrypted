@@ -21,11 +21,11 @@ if TYPE_CHECKING:
 
 
 class UndertaleERItem(Item):
-    game: str = "Undertale"
+    game: str = "Undertale Beta"
 
 
 class UndertaleERLocation(Location):
-    game: str = "Undertale"
+    game: str = "Undertale Beta"
 
 
 def create_er_regions_vanilla(world: "UndertaleWorld"):

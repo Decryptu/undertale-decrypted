@@ -11,7 +11,7 @@ class ItemData(typing.NamedTuple):
 
 
 class UndertaleItem(Item):
-    game: str = "Undertale"
+    game: str = "Undertale Beta"
 
 
 item_table = {

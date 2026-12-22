@@ -31,7 +31,6 @@ _MUSIC_POOLS = (
 
 
 def run_client():
-    print('running undertale beta client')
     from .UndertaleClient import main  # lazy import
     p = Process(target=main)
     p.start()
