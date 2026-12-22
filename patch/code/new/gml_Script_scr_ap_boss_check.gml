@@ -1,11 +1,19 @@
 if (instance_exists(obj_battlecontroller))
 {
     global.ap_last_battle = global.battlegroup;
+    for (var i = 0; i < 3; i++)
+    {
+        scr_ap_monster_check(global.monstertype[i]);
+    }
     exit;
 }
 if (!instance_exists(obj_mainchara) || global.interact != 0)
 {
     exit;
+}
+if (global.flag[70] >= 4)
+{
+    scr_ap_event("Monster Lesser Dog");
 }
 var boss_name = "";
 var boss_done = 0;

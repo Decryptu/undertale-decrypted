@@ -255,7 +255,7 @@ def _undertale_return_reachable_def(state: CollectionState, world: "UndertaleWor
     else:
         met_lv = 1
         if world.options.rando_love.value == 1:
-            met_lv = state.count("LOVE", player)
+            met_lv = 1 + state.count("LOVE", player)
         else:
             met_lv = love_current
         if met_lv >= 5:

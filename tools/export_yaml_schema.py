@@ -46,21 +46,22 @@ INTRODUCED_IN_030 = {
 
 INTRODUCED_IN_040 = {
     "save_point_checks", "mini_boss_checks", "exploration_checks", "music_shuffle", "encounter_rate",
-    "gold_rate", "enemy_damage", "chaos_traps", "chaos_trap_types",
+    "gold_rate", "enemy_damage", "chaos_traps", "chaos_trap_types", "monster_checks", "enemy_health",
+    "walk_speed", "boon_percentage", "boon_types", "death_link_amnesty",
 }
 
 GROUPS: list[tuple[str, str, bool, list[str]]] = [
     ("goal", "Goal", False, ["route_required", "starting_area", "advanced_logic",
                              "key_hunt", "key_pieces", "extra_key_pieces"]),
     ("world", "Locations and doors", False, ["bonus_locations", "save_point_checks", "mini_boss_checks",
-                                             "exploration_checks", "rando_dog_residue", "hub_shop_cost", "hub_shop_minimum",
+                                             "monster_checks", "exploration_checks", "rando_dog_residue", "hub_shop_cost", "hub_shop_minimum",
                                              "guaranteed_filler", "entrance_rando", "door_locks",
                                              "mandatory_door_locks", "excluded_door_locks"]),
     ("soul", "SOUL abilities", False, ["rando_jump", "rando_shoot", "rando_strings", "rando_shield",
                                        "rando_item_button", "rando_fight_button"]),
     ("spells", "Spells", True, ["enabled_spells", "procedural_spell_amount", "balance_procedural_spells"]),
     ("gameplay", "Gameplay", False, ["monster_randomization", "music_shuffle", "encounter_rate", "gold_rate",
-                                       "enemy_damage", "faster_story", "starting_gold", "starting_fun"]),
+                                       "enemy_damage", "enemy_health", "walk_speed", "faster_story", "starting_gold", "starting_fun"]),
     ("spare", "Spare Sanity", True, ["spare_sanity", "spare_sanity_max", "spare_sanity_pack_size"]),
     ("genocide", "Genocide: kills and stats", True, ["kill_sanity", "kill_sanity_pack_size", "ruins_kill_count",
                                                      "snowdin_kill_count", "waterfall_kill_count", "hotland_kill_count",
@@ -68,10 +69,10 @@ GROUPS: list[tuple[str, str, bool, list[str]]] = [
                                                      "undying_req_hp", "undying_req_atk", "undying_req_def"]),
     ("neutral", "Neutral: Asgore", True, ["asgore_req_atk", "asgore_req_def"]),
     ("items", "Item pool", True, ["prog_weapons", "prog_armor", "temy_include", "cut_items",
-                                  "no_equips", "only_flakes"]),
+                                  "no_equips", "only_flakes", "boon_percentage", "boon_types"]),
     ("traps", "Traps", True, ["trap_link", "ice_traps", "chaos_traps", "chaos_trap_types", "love_reduction_traps", "max_hp_reduction_traps",
                               "atk_reduction_traps", "def_reduction_traps"]),
-    ("archipelago", "Archipelago", True, ["death_link", "gifting", "progression_balancing", "accessibility"]),
+    ("archipelago", "Archipelago", True, ["death_link", "death_link_amnesty", "gifting", "progression_balancing", "accessibility"]),
 ]
 
 # When an option has an effect, from its own description. Each entry is a list of
@@ -102,6 +103,10 @@ CONDITIONS: dict[str, list[tuple[str, list[Any]]]] = {
     "undying_req_def": [("route_required", GENOCIDE)],
     "asgore_req_atk": [("route_required", NEUTRAL)],
     "asgore_req_def": [("route_required", NEUTRAL)],
+    "monster_checks": [("route_required", SPARING)],
+    "boon_percentage": [("only_flakes", [False])],
+    "boon_types": [("only_flakes", [False]), ("boon_percentage", list(range(1, 101)))],
+    "death_link_amnesty": [("death_link", [True])],
     "chaos_trap_types": [("chaos_traps", list(range(1, 31)))],
     "love_reduction_traps": [("route_required", GENOCIDE), ("rando_love", [True])],
     "max_hp_reduction_traps": [("route_required", GENOCIDE), ("rando_stats", [True])],
@@ -124,8 +129,9 @@ PRESETS: list[dict[str, Any]] = [
     {"id": "doors", "name": "Locked doors", "description": "Start with no area key, hunt Key Pieces and open 30 locked transitions.",
      "values": {"starting_area": "none", "key_hunt": True, "key_pieces": 5, "extra_key_pieces": 2,
                 "door_locks": 30}},
-    {"id": "explorer", "name": "Explorer", "description": "SAVE points, mini-bosses and landmarks are checks, with shuffled music and a few surprises.",
-     "values": {"save_point_checks": True, "mini_boss_checks": True, "exploration_checks": "landmarks",
+    {"id": "explorer", "name": "Explorer", "description": "SAVE points, mini-bosses, monsters and landmarks are checks, with shuffled music and a few surprises.",
+     "values": {"save_point_checks": True, "mini_boss_checks": True, "monster_checks": True,
+                "exploration_checks": "landmarks", "boon_percentage": 25,
                 "music_shuffle": True, "monster_randomization": True, "chaos_traps": 6}},
     {"id": "all", "name": "All routes", "description": "Finish Neutral, Pacifist and Genocide in one slot. Long.",
      "values": {"route_required": "all_routes", "rando_jump": True, "rando_strings": True,

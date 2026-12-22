@@ -24,3 +24,6 @@ Undertale Beta:
   exploration_checks: all_rooms
   chaos_traps: 8
   chaos_trap_types: [ambush, annoying_dog]
+  monster_checks: true
+  boon_percentage: 30
+  enemy_health: half

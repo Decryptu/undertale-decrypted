@@ -121,6 +121,10 @@ item_table = {
     "Reverse Trap": ItemData(10014, ItemClassification.trap),
     "Blackout Trap": ItemData(10015, ItemClassification.trap),
     "Annoying Dog Trap": ItemData(10016, ItemClassification.trap),
+    "Full Heal": ItemData(10021, ItemClassification.filler),
+    "Monster Repel": ItemData(10022, ItemClassification.filler),
+    "Swift Steps": ItemData(10023, ItemClassification.filler),
+    "Lucky Gold": ItemData(10024, ItemClassification.filler),
     "X-Slash": ItemData(5001, ItemClassification.useful),
     "RedBuster": ItemData(5002, ItemClassification.useful),
     "HopefulHeal": ItemData(5003, ItemClassification.useful),
@@ -148,6 +152,14 @@ chaos_traps = {
     "reverse": "Reverse Trap",
     "blackout": "Blackout Trap",
     "annoying_dog": "Annoying Dog Trap",
+}
+
+# Option key to item, for the Boon Types option.
+boons = {
+    "full_heal": "Full Heal",
+    "repel": "Monster Repel",
+    "swift": "Swift Steps",
+    "lucky_gold": "Lucky Gold",
 }
 
 spells_heal = {
@@ -337,5 +349,6 @@ item_groups: typing.Dict[str, typing.Set[str]] = {
     "Spare Packs": {"Ruins Spare", "Snowdin Spare", "Waterfall Spare", "Hotland Spare"},
     "Door Unlocks": {name for name in item_table if name.startswith("Door Unlock - ")},
     "Gold": {"100G", "500G", "1000G"},
+    "Boons": set(boons.values()),
     "Traps": {name for name, data in item_table.items() if data.classification == ItemClassification.trap},
 }

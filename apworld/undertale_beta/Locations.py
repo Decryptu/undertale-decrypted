@@ -235,6 +235,66 @@ MINI_BOSSES = {
     "Royal Guards": "room_fire_boysnightout",
     "Muffet": "room_fire_spider",
 }
+# Within-area encounter pools with equal party sizes, shuffled by Monster Randomization. Scripted and
+# route-critical fights are excluded by the call sites in the game patch.
+ENCOUNTER_POOLS = (
+    (4, 5, 7), (9, 10, 16, 17), (11, 12, 14), (28, 32),
+    (40, 43), (42, 54, 55),
+    (50, 51, 52), (77, 78, 79),
+    (59, 60, 62), (64, 65, 66, 68),
+)
+
+# Regular monsters in each battle group a room can start again and again, before any shuffling.
+MONSTER_GROUPS = {
+    4: ("Froggit",), 5: ("Whimsun",), 6: ("Froggit", "Whimsun"), 7: ("Moldsmal",), 8: ("Moldsmal",),
+    9: ("Froggit",), 10: ("Moldsmal",), 11: ("Moldsmal", "Migosp"), 12: ("Migosp", "Vegetoid"), 13: ("Loox",),
+    14: ("Loox", "Vegetoid"), 16: ("Vegetoid",), 17: ("Loox",), 18: ("Vegetoid",),
+    24: ("Lesser Dog",), 28: ("Gyftrot",), 30: ("Snowdrake",), 32: ("Icecap",), 35: ("Icecap", "Jerry"),
+    40: ("Aaron",), 41: ("Temmie",), 42: ("Moldsmal", "Moldbygg"), 43: ("Woshua",), 53: ("Moldsmal",),
+    54: ("Woshua", "Aaron"), 55: ("Woshua", "Moldbygg"),
+    50: ("Tsunderplane",), 51: ("Vulkin",), 52: ("Pyrope",), 77: ("Tsunderplane", "Vulkin"), 78: ("Pyrope",),
+    79: ("Vulkin",),
+    59: ("Madjick",), 60: ("Knight Knight",), 62: ("Astigmatism",), 64: ("Whimsalot", "Final Froggit"),
+    65: ("Whimsalot", "Astigmatism"), 66: ("Final Froggit", "Astigmatism"), 68: ("Knight Knight", "Madjick"),
+}
+_CORE_GROUPS = (59, 60, 64, 65, 66, 68)
+MONSTER_ROOMS = {
+    **dict.fromkeys(("room_ruins7", "room_ruins8", "room_ruins9"), (4, 5)),
+    "room_ruins10": (4, 5, 6, 7, 9),
+    "room_ruins11": (6, 7, 8, 9, 10),
+    **dict.fromkeys(("room_ruins13", "room_ruins14", "room_ruins15A"), (11, 13, 18)),
+    **dict.fromkeys(("room_ruins15B", "room_ruins15C", "room_ruins15D"), (11, 12, 13, 16, 17)),
+    # Lesser Dog replaces the third encounter of the area, wherever that happens.
+    **dict.fromkeys(("room_tundra3", "room_tundra4", "room_tundra6"), (30, 32)),
+    "room_tundra_snowpuzz": (24, 35),
+    **dict.fromkeys(("room_water5", "room_water6", "room_water12"), (40, 43, 53, 54)),
+    **dict.fromkeys(("room_water15", "room_water16", "room_water17"), (41, 54, 55)),
+    **dict.fromkeys(("room_fire5", "room_fire6", "room_fire_walkandbranch"), (50, 77, 78)),
+    **dict.fromkeys(("room_fire_core_topleft", "room_fire_core_topright", "room_fire_core_bottomright",
+                     "room_fire_core_center", "room_fire_core_bridge"), _CORE_GROUPS),
+}
+
+
+# Every monster above, with its area. Gyftrot only shows up reliably when Monster Randomization moves it.
+MONSTERS = {
+    "Froggit": "Ruins", "Whimsun": "Ruins", "Moldsmal": "Ruins", "Migosp": "Ruins", "Vegetoid": "Ruins", "Loox": "Ruins",
+    "Snowdrake": "Snowdin", "Icecap": "Snowdin", "Lesser Dog": "Snowdin", "Jerry": "Snowdin", "Gyftrot": "Snowdin",
+    "Aaron": "Waterfall", "Woshua": "Waterfall", "Temmie": "Waterfall", "Moldbygg": "Waterfall",
+    "Tsunderplane": "Hotland", "Vulkin": "Hotland", "Pyrope": "Hotland",
+    "Final Froggit": "Hotland", "Whimsalot": "Hotland", "Astigmatism": "Hotland", "Madjick": "Hotland",
+    "Knight Knight": "Hotland",
+}
+
+
+def monster_rooms(encounters: typing.Mapping[int, int]) -> typing.Dict[str, typing.List[str]]:
+    """Rooms where each regular monster keeps showing up, given the shuffled encounter groups."""
+    rooms: typing.Dict[str, typing.List[str]] = {}
+    for room, groups in MONSTER_ROOMS.items():
+        for monster in sorted({name for group in groups for name in MONSTER_GROUPS[encounters.get(group, group)]}):
+            rooms.setdefault(monster, []).append(room)
+    return rooms
+
+
 # The Royal Guards wait in another room on the Genocide route.
 GENOCIDE_ROYAL_GUARDS_ROOM = "room_fire_turn"
 
@@ -295,12 +355,16 @@ for i, (room, label) in enumerate(SAVE_POINTS.items(), start=1):
 for i, (boss, room) in enumerate(MINI_BOSSES.items(), start=1):
     advancement_table[f"{boss} Encounter"] = AdvData(81100 + i, room)
     EVENT_LOCATIONS[f"Boss {boss}"] = f"{boss} Encounter"
+for i, (monster, area) in enumerate(MONSTERS.items(), start=1):
+    advancement_table[f"Meet {monster}"] = AdvData(81200 + i, f"{area} Grind Rooms")
+    EVENT_LOCATIONS[f"Monster {monster}"] = f"Meet {monster}"
 for i, room in enumerate(VISIT_ROOMS, start=1):
     advancement_table[visit_name(room)] = AdvData(82000 + i, room)
     EVENT_LOCATIONS[f"Visit {room}"] = visit_name(room)
 
 SAVE_POINT_LOCATIONS = {f"Save Point - {label}" for label in SAVE_POINTS.values()}
 MINI_BOSS_LOCATIONS = {f"{boss} Encounter" for boss in MINI_BOSSES}
+MONSTER_LOCATIONS = {f"Meet {monster}" for monster in MONSTERS}
 VISIT_LOCATIONS = {visit_name(room) for room in VISIT_ROOMS}
 LANDMARK_LOCATIONS = {visit_name(room) for room in LANDMARKS}
 
@@ -311,6 +375,8 @@ def optional_check_enabled(name: str, options) -> bool:
         return bool(options.save_point_checks)
     if name in MINI_BOSS_LOCATIONS:
         return bool(options.mini_boss_checks)
+    if name in MONSTER_LOCATIONS:
+        return bool(options.monster_checks)
     if name in VISIT_LOCATIONS:
         level = options.exploration_checks.value
         return level == 2 or (level == 1 and name in LANDMARK_LOCATIONS)
@@ -592,6 +658,9 @@ for _route, _rooms in (("neutral", neutral_missing_rooms), ("genocide", genocide
         name for name in SAVE_POINT_LOCATIONS | VISIT_LOCATIONS if advancement_table[name].er_region in _rooms
     }
 
+# Monsters stop appearing once a Genocide run clears their area.
+exclusion_table["genocide"] |= MONSTER_LOCATIONS
+
 _AREA_NAMES = {
     "hub": "Hub", "ruins": "Ruins", "snowdin": "Snowdin", "waterfall": "Waterfall",
     "hotland": "Hotland", "core": "CORE", "new_home": "New Home",
@@ -599,6 +668,7 @@ _AREA_NAMES = {
 location_groups: typing.Dict[str, typing.Set[str]] = {
     "Save Points": SAVE_POINT_LOCATIONS,
     "Mini-Bosses": MINI_BOSS_LOCATIONS,
+    "Monsters": MONSTER_LOCATIONS,
     "Landmarks": LANDMARK_LOCATIONS,
     "Room Visits": VISIT_LOCATIONS,
     "Hub Shop": {name for name in advancement_table if name.startswith("Hub Shop ")},

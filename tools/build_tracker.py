@@ -392,7 +392,7 @@ EXTRA_CHECK_AREAS = [
     ("new_home", "New Home", []),
 ]
 PIN_GROUPS.extend(
-    {"area": name, "name": f"{name} SAVE Points, Mini-bosses & Visits", "access_rules": access,
+    {"area": name, "name": f"{name} SAVE Points, Encounters & Visits", "access_rules": access,
      "dynamic": "extra", "area_id": area_id}
     for area_id, name, access in EXTRA_CHECK_AREAS
 )
@@ -504,13 +504,14 @@ ROUTE_LABELS = {
 
 
 def extra_sections(group: dict[str, Any], locations_mod, er_data: Any, loc_mapping: dict[int, list[str]]) -> list[dict[str, Any]]:
-    """One section per SAVE point and mini-boss; visits are counted together, split by the routes that have them."""
+    """One section per SAVE point and mini-boss; monsters and visits are counted together, by route."""
     adv, excl = locations_mod.advancement_table, locations_mod.exclusion_table
     sections: dict[str, dict[str, Any]] = {}
     for name, data in adv.items():
         kind = (
             "$save_points_enabled" if name in locations_mod.SAVE_POINT_LOCATIONS
             else "$mini_bosses_enabled" if name in locations_mod.MINI_BOSS_LOCATIONS
+            else "$monsters_enabled" if name in locations_mod.MONSTER_LOCATIONS
             else "$landmarks_enabled" if name in locations_mod.LANDMARK_LOCATIONS
             else "$all_rooms_enabled" if name in locations_mod.VISIT_LOCATIONS
             else None
@@ -527,6 +528,8 @@ def extra_sections(group: dict[str, Any], locations_mod, er_data: Any, loc_mappi
             section_name = "Landmark Visits" if kind == "$landmarks_enabled" else "Other Room Visits"
             if vis:
                 section_name += f" ({ROUTE_LABELS[vis[0]]})"
+        elif name in locations_mod.MONSTER_LOCATIONS:
+            section_name = "Gyftrot (Monster Randomization)" if name == "Meet Gyftrot" else "Monsters"
         section = sections.setdefault(section_name, {"name": section_name, "item_count": 0})
         section["item_count"] += 1
         # Rules inside one string must all hold; separate strings are alternatives.
@@ -899,6 +902,7 @@ ICON_SPECS: dict[str, tuple[str, RGBA, str]] = {
     "opt_rando_stats": ("RST", CYAN, "badge"),
     "opt_save_points": ("SAV", YELLOW, "badge"),
     "opt_mini_bosses": ("MIN", RED, "badge"),
+    "opt_monsters": ("MON", ORANGE, "badge"),
     "opt_landmarks": ("LMK", CYAN, "badge"),
     "opt_all_rooms": ("RMS", BLUE, "badge"),
 }

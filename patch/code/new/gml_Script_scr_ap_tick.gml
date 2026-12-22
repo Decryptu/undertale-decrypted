@@ -23,6 +23,18 @@ if (global.ap_ambush)
 {
     global.encounter = 1000000;
 }
+if (global.ap_repel_time > 0)
+{
+    global.ap_repel_time -= 1;
+    if (!global.ap_ambush)
+    {
+        global.encounter = 0;
+    }
+}
+if (global.ap_swift_time > 0)
+{
+    global.ap_swift_time -= 1;
+}
 if (global.ap_dark_time > 0)
 {
     global.ap_dark_time -= 1;

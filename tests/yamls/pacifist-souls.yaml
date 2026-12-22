@@ -15,3 +15,6 @@ Undertale Beta:
   mini_boss_checks: true
   exploration_checks: landmarks
   music_shuffle: true
+  monster_checks: true
+  death_link: true
+  death_link_amnesty: 3

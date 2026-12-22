@@ -21,7 +21,7 @@
         ]
       },
       {
-        "name": "Hub SAVE Points, Mini-bosses & Visits",
+        "name": "Hub SAVE Points, Encounters & Visits",
         "access_rules": [],
         "map_locations": [
           {
@@ -174,7 +174,7 @@
         ]
       },
       {
-        "name": "Ruins SAVE Points, Mini-bosses & Visits",
+        "name": "Ruins SAVE Points, Encounters & Visits",
         "access_rules": [
           "ruins_key"
         ],
@@ -219,6 +219,13 @@
             "item_count": 1,
             "visibility_rules": [
               "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Monsters",
+            "item_count": 6,
+            "visibility_rules": [
+              "$monsters_enabled, $is_not_genocide"
             ]
           },
           {
@@ -431,7 +438,7 @@
         ]
       },
       {
-        "name": "Snowdin SAVE Points, Mini-bosses & Visits",
+        "name": "Snowdin SAVE Points, Encounters & Visits",
         "access_rules": [
           "snowdin_key"
         ],
@@ -490,6 +497,20 @@
             "item_count": 1,
             "visibility_rules": [
               "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Monsters",
+            "item_count": 4,
+            "visibility_rules": [
+              "$monsters_enabled, $is_not_genocide"
+            ]
+          },
+          {
+            "name": "Gyftrot (Monster Randomization)",
+            "item_count": 1,
+            "visibility_rules": [
+              "$monsters_enabled, $is_not_genocide"
             ]
           },
           {
@@ -751,7 +772,7 @@
         ]
       },
       {
-        "name": "Waterfall SAVE Points, Mini-bosses & Visits",
+        "name": "Waterfall SAVE Points, Encounters & Visits",
         "access_rules": [
           "waterfall_key"
         ],
@@ -824,6 +845,13 @@
             "item_count": 1,
             "visibility_rules": [
               "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Monsters",
+            "item_count": 4,
+            "visibility_rules": [
+              "$monsters_enabled, $is_not_genocide"
             ]
           },
           {
@@ -1051,7 +1079,7 @@
         ]
       },
       {
-        "name": "Hotland SAVE Points, Mini-bosses & Visits",
+        "name": "Hotland SAVE Points, Encounters & Visits",
         "access_rules": [
           "hotland_key"
         ],
@@ -1123,6 +1151,13 @@
             ]
           },
           {
+            "name": "Monsters",
+            "item_count": 8,
+            "visibility_rules": [
+              "$monsters_enabled, $is_not_genocide"
+            ]
+          },
+          {
             "name": "Other Room Visits",
             "item_count": 38,
             "visibility_rules": [
@@ -1187,7 +1222,7 @@
         ]
       },
       {
-        "name": "CORE SAVE Points, Mini-bosses & Visits",
+        "name": "CORE SAVE Points, Encounters & Visits",
         "access_rules": [
           "hotland_key"
         ],
@@ -1281,7 +1316,7 @@
         ]
       },
       {
-        "name": "New Home SAVE Points, Mini-bosses & Visits",
+        "name": "New Home SAVE Points, Encounters & Visits",
         "access_rules": [],
         "map_locations": [
           {

@@ -23,6 +23,7 @@
   { "name": "Randomize Stats", "type": "toggle", "img": "images/items/opt_rando_stats.png", "codes": "opt_rando_stats" },
   { "name": "SAVE Point Checks", "type": "toggle", "img": "images/items/opt_save_points.png", "codes": "opt_save_points" },
   { "name": "Mini-boss Checks", "type": "toggle", "img": "images/items/opt_mini_bosses.png", "codes": "opt_mini_bosses" },
+  { "name": "Monster Checks", "type": "toggle", "img": "images/items/opt_monsters.png", "codes": "opt_monsters" },
   { "name": "Exploration Checks: Landmarks", "type": "toggle", "img": "images/items/opt_landmarks.png", "codes": "opt_landmarks" },
   { "name": "Exploration Checks: All Rooms", "type": "toggle", "img": "images/items/opt_all_rooms.png", "codes": "opt_all_rooms" }
 ]

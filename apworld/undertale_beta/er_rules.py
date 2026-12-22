@@ -6,6 +6,7 @@ from rule_builder.options import OptionFilter
 from rule_builder.field_resolvers import FromOption
 from rule_builder.rules import Has, CanReachLocation, CanReachRegion
 import math
+from .Locations import monster_rooms
 from .Options import HubShopCost, RouteRequired, KillSanity, KillSanityPackSize, SpareSanity, SpareSanityPackSize, SpareSanityMaxSpares, AdvancedLogic
 
 if TYPE_CHECKING:
@@ -679,6 +680,10 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
              _undertale_can_get_inf_gold())
     world.set_rule(multiworld.get_location("Burgerpants Shop 4", player),
              _undertale_can_get_inf_gold())
+    if world.options.monster_checks and world.options.route_required != "genocide":
+        for monster, rooms in monster_rooms(world.encounters).items():
+            world.set_rule(world.get_location(f"Meet {monster}"),
+                           lambda state, rooms=rooms: any(state.can_reach_region(room, player) for room in rooms))
     counter = 1
     all_locs = world.get_locations()
     loc_names: list[str] = []

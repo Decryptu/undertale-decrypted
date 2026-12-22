@@ -183,6 +183,11 @@
 +                    scr_checkspot((i + 9000) - 12000);
 +                }
 +            }
+@ 49 0
++ap_walk_x = x;
++ap_walk_y = y;
+@ 201 0
++scr_ap_walk_boost();
 @ 211 1
 +    if (!place_meeting(x, y, obj_lockbox_wall))
 +    {
@@ -505,7 +510,7 @@
 +                                    global.hp = 1;
 +                                }
 +                            }
-+                            else if (trueitm >= 10011 && trueitm <= 10016)
++                            else if (trueitm >= 10011 && trueitm <= 10024)
 +                            {
 +                                scr_ap_trap(trueitm);
 +                            }
@@ -691,7 +696,7 @@
 +                                    {
 +                                        script_execute(scr_writetext, 0, "* (You lost Max HP)/%", 0, 0);
 +                                    }
-+                                    else if (trueitm >= 10011 && trueitm <= 10016)
++                                    else if (trueitm >= 10011 && trueitm <= 10024)
 +                                    {
 +                                        script_execute(scr_writetext, 0, ap_trap_text, 0, 0);
 +                                    }

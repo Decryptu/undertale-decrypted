@@ -1,6 +1,6 @@
 {
   "world": "Undertale Beta",
-  "total_static_locations": 354,
+  "total_static_locations": 377,
   "total_door_locks": 217,
   "areas": [
     {
@@ -372,6 +372,96 @@
       ],
       "option": "mini_boss_checks",
       "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 81201,
+      "name": "Meet Froggit",
+      "area": "ruins",
+      "room": "Ruins Grind Rooms",
+      "scene": "Ruins Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81202,
+      "name": "Meet Whimsun",
+      "area": "ruins",
+      "room": "Ruins Grind Rooms",
+      "scene": "Ruins Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81203,
+      "name": "Meet Moldsmal",
+      "area": "ruins",
+      "room": "Ruins Grind Rooms",
+      "scene": "Ruins Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81204,
+      "name": "Meet Migosp",
+      "area": "ruins",
+      "room": "Ruins Grind Rooms",
+      "scene": "Ruins Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81205,
+      "name": "Meet Vegetoid",
+      "area": "ruins",
+      "room": "Ruins Grind Rooms",
+      "scene": "Ruins Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81206,
+      "name": "Meet Loox",
+      "area": "ruins",
+      "room": "Ruins Grind Rooms",
+      "scene": "Ruins Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
     },
     {
       "id": 82001,
@@ -1403,6 +1493,81 @@
       ],
       "option": "mini_boss_checks",
       "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 81207,
+      "name": "Meet Snowdrake",
+      "area": "snowdin",
+      "room": "Snowdin Grind Rooms",
+      "scene": "Snowdin Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81208,
+      "name": "Meet Icecap",
+      "area": "snowdin",
+      "room": "Snowdin Grind Rooms",
+      "scene": "Snowdin Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81209,
+      "name": "Meet Lesser Dog",
+      "area": "snowdin",
+      "room": "Snowdin Grind Rooms",
+      "scene": "Snowdin Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81210,
+      "name": "Meet Jerry",
+      "area": "snowdin",
+      "room": "Snowdin Grind Rooms",
+      "scene": "Snowdin Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81211,
+      "name": "Meet Gyftrot",
+      "area": "snowdin",
+      "room": "Snowdin Grind Rooms",
+      "scene": "Snowdin Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled). Only with Monster Randomization."
     },
     {
       "id": 82017,
@@ -2576,6 +2741,66 @@
       ],
       "option": "mini_boss_checks",
       "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 81212,
+      "name": "Meet Aaron",
+      "area": "waterfall",
+      "room": "Waterfall Grind Rooms",
+      "scene": "Waterfall Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81213,
+      "name": "Meet Woshua",
+      "area": "waterfall",
+      "room": "Waterfall Grind Rooms",
+      "scene": "Waterfall Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81214,
+      "name": "Meet Temmie",
+      "area": "waterfall",
+      "room": "Waterfall Grind Rooms",
+      "scene": "Waterfall Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81215,
+      "name": "Meet Moldbygg",
+      "area": "waterfall",
+      "room": "Waterfall Grind Rooms",
+      "scene": "Waterfall Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
     },
     {
       "id": 82076,
@@ -3886,6 +4111,126 @@
       ],
       "option": "mini_boss_checks",
       "note": "Finish the encounter (requires Mini-boss Checks enabled). Requires Loose Strings (Purple SOUL) on Neutral/Pacifist if randomized."
+    },
+    {
+      "id": 81216,
+      "name": "Meet Tsunderplane",
+      "area": "hotland",
+      "room": "Hotland Grind Rooms",
+      "scene": "Hotland Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81217,
+      "name": "Meet Vulkin",
+      "area": "hotland",
+      "room": "Hotland Grind Rooms",
+      "scene": "Hotland Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81218,
+      "name": "Meet Pyrope",
+      "area": "hotland",
+      "room": "Hotland Grind Rooms",
+      "scene": "Hotland Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81219,
+      "name": "Meet Final Froggit",
+      "area": "hotland",
+      "room": "Hotland Grind Rooms",
+      "scene": "Hotland Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81220,
+      "name": "Meet Whimsalot",
+      "area": "hotland",
+      "room": "Hotland Grind Rooms",
+      "scene": "Hotland Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81221,
+      "name": "Meet Astigmatism",
+      "area": "hotland",
+      "room": "Hotland Grind Rooms",
+      "scene": "Hotland Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81222,
+      "name": "Meet Madjick",
+      "area": "hotland",
+      "room": "Hotland Grind Rooms",
+      "scene": "Hotland Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
+    },
+    {
+      "id": 81223,
+      "name": "Meet Knight Knight",
+      "area": "hotland",
+      "room": "Hotland Grind Rooms",
+      "scene": "Hotland Grind Rooms",
+      "category": "monster",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "monster_checks",
+      "note": "Meet the monster in a random encounter (requires Monster Checks enabled)."
     },
     {
       "id": 82129,

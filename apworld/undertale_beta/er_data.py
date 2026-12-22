@@ -1052,6 +1052,8 @@ def classify_room_area(room: str, loc_name: str = "") -> str:
         return "waterfall"
     if loc_name.startswith("Hub Shop "):
         return "hub"
+    if room.endswith(" Grind Rooms"):
+        return room.removesuffix(" Grind Rooms").lower()
     if room in ROOM_AREA_OVERRIDES:
         return ROOM_AREA_OVERRIDES[room]
     if room.startswith("room_ruins") or room.startswith("room_area1_"):

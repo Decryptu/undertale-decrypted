@@ -29,7 +29,7 @@ const ROUTE_MAP = {
 };
 
 // Optional checks that would crowd the list; always listed when the tracked seed has them.
-const EXTRA_CATEGORIES = new Set(["save", "miniboss", "visit"]);
+const EXTRA_CATEGORIES = new Set(["save", "miniboss", "monster", "visit"]);
 
 // Dynamic pool ID ranges for live room counting
 const POOL_ID_RANGES = {
@@ -151,6 +151,7 @@ function categoryBadge(cat) {
     artifact: "Artifact",
     save: "SAVE",
     miniboss: "Mini-boss",
+    monster: "Monster",
     visit: "Visit",
   };
   if (!labels[cat]) return "";
@@ -193,6 +194,7 @@ function updateSeedSummary() {
   if (on(sd.kill_sanity)) pills.push(`<span>Kill sanity <b>ON</b></span>`);
   if (on(sd.save_point_checks)) pills.push(`<span>SAVE points <b>ON</b></span>`);
   if (on(sd.mini_boss_checks)) pills.push(`<span>Mini-bosses <b>ON</b></span>`);
+  if (on(sd.monster_checks)) pills.push(`<span>Monsters <b>ON</b></span>`);
   if (on(sd.exploration_checks)) pills.push(`<span>Exploration <b>${esc(String(sd.exploration_checks).replace("_", " "))}</b></span>`);
   box.innerHTML = pills.join("");
   box.hidden = false;

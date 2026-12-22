@@ -54,6 +54,10 @@ function mini_bosses_enabled()
     return has("opt_mini_bosses")
 end
 
+function monsters_enabled()
+    return has("opt_monsters")
+end
+
 function landmarks_enabled()
     return has("opt_landmarks") or has("opt_all_rooms")
 end

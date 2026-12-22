@@ -186,6 +186,22 @@ class ExtraChecksClientTests(unittest.TestCase):
             codes = sorted(int(path.read_text()) for path in Path(tmp).glob("ap_*.traplink"))
             self.assertEqual(codes, [10014, 77091, 77091])
 
+    def test_modifiers_file_order_matches_the_game(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            slot_data = _minimal_slot_data() | {
+                "encounter_rate": 50, "gold_rate": 150, "enemy_damage": 200, "walk_speed": 125, "enemy_health": 75,
+            }
+            asyncio.run(uc.process_undertale_cmd(ctx, "Connected", {"slot_data": slot_data, "checked_locations": []}))
+            self.assertEqual(Path(tmp, uc.MODIFIERS_FILE_NAME).read_text().split(), ["50", "150", "200", "125", "75"])
+
+    def test_death_link_amnesty_shares_every_nth_death(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            self.assertEqual([uc.death_is_shared(ctx) for _ in range(2)], [True, True])
+            ctx.death_link_amnesty = 3
+            self.assertEqual([uc.death_is_shared(ctx) for _ in range(6)], [False, False, True] * 2)
+
     def test_new_exchange_files_are_not_saves(self):
         for name in (uc.EVENTS_FILE_NAME, uc.MUSIC_FILE_NAME, uc.MODIFIERS_FILE_NAME):
             self.assertTrue(uc.is_exchange_file(name))

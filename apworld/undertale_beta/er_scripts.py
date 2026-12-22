@@ -3,7 +3,7 @@
 from typing import TYPE_CHECKING, Dict, List, Sequence, Tuple
 from BaseClasses import CollectionState, EntranceType, Item, Location, Region
 from entrance_rando import disconnect_entrance_for_randomization, randomize_entrances
-from .Locations import exclusion_table, optional_check_enabled, GENOCIDE_ROYAL_GUARDS_ROOM
+from .Locations import exclusion_table, optional_check_enabled, monster_rooms, MONSTER_LOCATIONS, GENOCIDE_ROYAL_GUARDS_ROOM
 from .Locations import advancement_table as location_table
 from .er_data import (
     undertale_er_regions,
@@ -34,6 +34,8 @@ def create_er_regions_vanilla(world: "UndertaleWorld"):
     for region_name, region_data in undertale_er_regions.items():
             regions[region_name] = Region(region_name, world.player, world.multiworld)
 
+    # Which monsters keep showing up depends on the shuffled encounters.
+    missing_monsters = MONSTER_LOCATIONS - {f"Meet {monster}" for monster in monster_rooms(world.encounters)}
     for location_name, location_id in location_table.items():
         if regions.__contains__(location_table[location_name].er_region) and (
                 location_name not in exclusion_table["NoKills"]) and (
@@ -46,6 +48,7 @@ def create_er_regions_vanilla(world: "UndertaleWorld"):
                 world.options.route_required == "genocide" or world.options.route_required == "all_routes"))) and (
                 location_name not in exclusion_table["NoSpare"]) and \
                 optional_check_enabled(location_name, world.options) and \
+                location_name not in missing_monsters and \
                 location_name not in exclusion_table[world.options.route_required.current_key]:
             if "Approach Door " not in location_name or (location_name.removeprefix("Approach Door ") in world.all_door_locks):
                 region_name = location_table[location_name].er_region

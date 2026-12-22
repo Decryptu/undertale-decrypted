@@ -1,3 +1,5 @@
 # vanilla 21f35d41c6c1caf217f141353e3c539ea5b60461195989b8ffb50ce02e0bf15e
 @ 136 1
 +    if (scr_murderlv())
+@ 977 0
++scr_ap_enemy_health(myself);

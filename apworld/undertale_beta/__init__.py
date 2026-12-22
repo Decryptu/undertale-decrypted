@@ -2,8 +2,8 @@
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
 from .Items import UndertaleItem, item_table, required_armor, required_weapons, non_key_items, key_items, \
     junk_weights_all, junk_weights_neutral, junk_weights_pacifist, junk_weights_genocide, \
-    junk_weights_cut_items, chaos_traps, item_groups, spells_attack, spells_heal, spells_gimmicks, spells_pacifist, spells_violent
-from .Locations import advancement_table, exclusion_table, location_groups
+    junk_weights_cut_items, boons, chaos_traps, item_groups, spells_attack, spells_heal, spells_gimmicks, spells_pacifist, spells_violent
+from .Locations import advancement_table, exclusion_table, location_groups, ENCOUNTER_POOLS
 from .er_rules import set_er_location_rules
 from .er_scripts import create_er_regions_vanilla, UndertaleERLocation, assemble_er, apply_er_pairings
 from .er_data import door_name_list, genocide_missing_rooms, neutral_missing_rooms
@@ -19,15 +19,6 @@ from typing import Dict, List, Any
 import math
 import typing
 
-
-# Within-area encounter pools with equal party sizes. Scripted and route-critical
-# fights are excluded by the call sites in the game patch.
-_ENCOUNTER_POOLS = (
-    (4, 5, 7), (9, 10, 16, 17), (11, 12, 14), (28, 32),
-    (40, 43), (42, 54, 55),
-    (50, 51, 52), (77, 78, 79),
-    (59, 60, 62), (64, 65, 66, 68),
-)
 
 # Looping themes the game loads by name. Each pool is shuffled on its own.
 _MUSIC_POOLS = (
@@ -120,6 +111,7 @@ class UndertaleWorld(World):
         self.procedural_spells_list: List[_undertale_procedural_spell] = []
         self.hub_shop_count: int = 0
         self.entrance_pairings: List[tuple[str, str]] = []
+        self.encounters: Dict[int, int] = {}
 
     def _get_undertale_data(self):
         return {
@@ -185,10 +177,16 @@ class UndertaleWorld(World):
             "save_point_checks": bool(self.options.save_point_checks.value),
             "mini_boss_checks": bool(self.options.mini_boss_checks.value),
             "exploration_checks": self.options.exploration_checks.current_key,
+            "monster_checks": bool(self.options.monster_checks.value),
             "music_shuffle": bool(self.options.music_shuffle.value),
             "encounter_rate": self.options.encounter_rate.value,
             "gold_rate": self.options.gold_rate.value,
             "enemy_damage": self.options.enemy_damage.value,
+            "enemy_health": self.options.enemy_health.value,
+            "walk_speed": self.options.walk_speed.value,
+            "boon_percentage": self.options.boon_percentage.value,
+            "boon_types": sorted(self.options.boon_types.value),
+            "death_link_amnesty": self.options.death_link_amnesty.value,
             "chaos_traps": self.options.chaos_traps.value,
             "chaos_trap_types": sorted(self.options.chaos_trap_types.value),
             "starting_gold": self.options.starting_gold.value,
@@ -201,7 +199,21 @@ class UndertaleWorld(World):
             "rando_dog_residue": bool(self.options.rando_dog_residue.value)
         }
 
+    def _shuffle_encounters(self) -> Dict[int, int]:
+        encounter_random = Random(f"{self.multiworld.seed_name}/{self.player}/encounters")
+        encounters: Dict[int, int] = {}
+        for pool in ENCOUNTER_POOLS:
+            shuffled = list(pool)
+            encounter_random.shuffle(shuffled)
+            if tuple(shuffled) == pool:
+                shuffled = shuffled[1:] + shuffled[:1]
+            encounters.update(zip(pool, shuffled))
+        return encounters
+
     def get_filler_item_name(self):
+        if self.options.boon_percentage.value and self.options.boon_types.value and not self.options.only_flakes \
+                and self.random.randrange(100) < self.options.boon_percentage.value:
+            return boons[self.random.choice(sorted(self.options.boon_types.value))]
         if self.options.route_required == "all_routes":
             junk_pool = junk_weights_all.copy()
         elif self.options.route_required == "genocide":
@@ -247,6 +259,11 @@ class UndertaleWorld(World):
         if self.options.entrance_rando.value:
             self.options.door_locks.value = 0
             self.options.mandatory_door_locks.value = set()
+
+        self.encounters = {}
+        if self.options.monster_randomization:
+            self.encounters = dict(ut_slot_data.get("Monster Encounters", ())) if ut_slot_data is not None \
+                else self._shuffle_encounters()
 
         self.procedural_spells_list = []
         if ut_slot_data is None and self.options.procedural_spell_amount.value > 0:
@@ -367,7 +384,7 @@ class UndertaleWorld(World):
                     rand_door_list = [item for item in rand_door_list if (item.split(" <-> ")[0] not in neutral_missing_rooms and item.split(" <-> ")[1] not in neutral_missing_rooms)]
                 if self.options.route_required.current_key == "genocide":
                     rand_door_list = [item for item in rand_door_list if (item.split(" <-> ")[0] not in genocide_missing_rooms and item.split(" <-> ")[1] not in genocide_missing_rooms)]
-                rand_door_list = [item for item in rand_door_list if (item not in self.options.excluded_door_locks.value and item not in self.options.mandatory_door_locks.value and item.split(" <-> ")[1]+" <->"+item.split(" <-> ")[0] not in self.options.mandatory_door_locks.value and item.split(" <-> ")[1]+" <->"+item.split(" <-> ")[0] not in self.options.excluded_door_locks.value)]
+                rand_door_list = [item for item in rand_door_list if (item not in self.options.excluded_door_locks.value and item not in self.options.mandatory_door_locks.value and item.split(" <-> ")[1]+" <-> "+item.split(" <-> ")[0] not in self.options.mandatory_door_locks.value and item.split(" <-> ")[1]+" <-> "+item.split(" <-> ")[0] not in self.options.excluded_door_locks.value)]
                 amount_to_add = min(len(rand_door_list), self.options.door_locks.value)
                 self.random.shuffle(rand_door_list)
                 for i in range(amount_to_add):
@@ -596,15 +613,7 @@ class UndertaleWorld(World):
     def fill_slot_data(self):
         slot_data = self._get_undertale_data()
         if self.options.monster_randomization:
-            encounter_random = Random(f"{self.multiworld.seed_name}/{self.player}/encounters")
-            encounters = []
-            for pool in _ENCOUNTER_POOLS:
-                shuffled = list(pool)
-                encounter_random.shuffle(shuffled)
-                if tuple(shuffled) == pool:
-                    shuffled = shuffled[1:] + shuffled[:1]
-                encounters.extend([base, replacement] for base, replacement in zip(pool, shuffled))
-            slot_data["Monster Encounters"] = encounters
+            slot_data["Monster Encounters"] = [list(pair) for pair in self.encounters.items()]
         if self.options.music_shuffle:
             music_random = Random(f"{self.multiworld.seed_name}/{self.player}/music")
             slot_data["Music"] = [

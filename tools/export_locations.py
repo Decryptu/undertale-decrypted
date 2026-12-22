@@ -100,7 +100,7 @@ LOCATION_NOTES: dict[str, str] = {
 
 
 def extra_check(name: str, locations_mod: Any) -> tuple[str, str, str] | None:
-    """Return (category, option, note) for the optional SAVE, mini-boss and visit checks."""
+    """Return (category, option, note) for the optional SAVE, mini-boss, monster and visit checks."""
     if name in locations_mod.SAVE_POINT_LOCATIONS:
         return "save", "save_point_checks", "Use the SAVE point (requires SAVE Point Checks enabled)."
     if name in locations_mod.MINI_BOSS_LOCATIONS:
@@ -108,6 +108,11 @@ def extra_check(name: str, locations_mod: Any) -> tuple[str, str, str] | None:
         if name == "Muffet Encounter":
             note += " Requires Loose Strings (Purple SOUL) on Neutral/Pacifist if randomized."
         return "miniboss", "mini_boss_checks", note
+    if name in locations_mod.MONSTER_LOCATIONS:
+        note = "Meet the monster in a random encounter (requires Monster Checks enabled)."
+        if name == "Meet Gyftrot":
+            note += " Only with Monster Randomization."
+        return "monster", "monster_checks", note
     if name in locations_mod.VISIT_LOCATIONS:
         level = "Landmarks or All Rooms" if name in locations_mod.LANDMARK_LOCATIONS else "All Rooms"
         return "visit", "exploration_checks", f"Enter the room (requires Exploration Checks: {level})."

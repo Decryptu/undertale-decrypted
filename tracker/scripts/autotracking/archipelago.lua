@@ -83,6 +83,7 @@ local function apply_slot_data(slot_data)
     set_toggle("opt_rando_stats", slot_data["rando_stats"] == true or slot_data["rando_stats"] == 1)
     set_toggle("opt_save_points", slot_data["save_point_checks"] == true or slot_data["save_point_checks"] == 1)
     set_toggle("opt_mini_bosses", slot_data["mini_boss_checks"] == true or slot_data["mini_boss_checks"] == 1)
+    set_toggle("opt_monsters", slot_data["monster_checks"] == true or slot_data["monster_checks"] == 1)
     local exploration = slot_data["exploration_checks"]
     set_toggle("opt_landmarks", exploration == "landmarks" or exploration == "all_rooms")
     set_toggle("opt_all_rooms", exploration == "all_rooms")

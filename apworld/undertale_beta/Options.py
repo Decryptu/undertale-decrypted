@@ -526,6 +526,13 @@ class ExplorationChecks(Choice):
     default = 0
 
 
+class MonsterChecks(Toggle):
+    """Makes meeting each kind of regular monster for the first time a location, up to 23 in total.
+    Only monsters you can keep running into count: Gyftrot needs Monster Randomization, which can also leave out Tsunderplane or Pyrope.
+    Has no effect if your only goal is Genocide route, because clearing an area removes its monsters."""
+    display_name = "Monster Checks"
+
+
 class MusicShuffle(Toggle):
     """Shuffle area and shop themes among themselves, and battle themes among themselves, using the seed.
     Songs tied to cutscenes keep their place."""
@@ -572,6 +579,65 @@ class EnemyDamage(NamedRange):
     }
 
 
+class EnemyHealth(NamedRange):
+    """How much HP monsters in random encounters have, as a percentage of the normal amount.
+    Bosses and other scripted fights keep their HP. Not counted by logic."""
+    display_name = "Enemy HP"
+    range_start = 25
+    range_end = 400
+    default = 100
+    special_range_names = {
+        "half": 50,
+        "vanilla": 100,
+        "double": 200,
+    }
+
+
+class WalkingSpeed(NamedRange):
+    """How fast you walk, as a percentage of the normal speed.
+    Random encounters depend on time spent walking, so you also meet fewer of them on the way."""
+    display_name = "Walking Speed"
+    range_start = 100
+    range_end = 200
+    default = 100
+    special_range_names = {
+        "vanilla": 100,
+        "fast": 150,
+        "double": 200,
+    }
+
+
+class BoonPercentage(Range):
+    """Chance for each randomly chosen filler item to be a boon, a helpful effect that starts when you receive it.
+    Has no effect with Only Temmie Flakes."""
+    display_name = "Boon Percentage"
+    range_start = 0
+    range_end = 100
+    default = 0
+
+
+class BoonTypes(OptionSet):
+    """Which boons Boon Percentage can add. Timers only run while walking around.
+
+    Valid keys:
+    full_heal: Restores all of your HP.
+    repel: No random encounters for 60 seconds.
+    swift: Walk faster for 60 seconds.
+    lucky_gold: Your next 3 battles that pay gold pay double."""
+    display_name = "Boon Types"
+    default = ["full_heal", "repel", "swift", "lucky_gold"]
+    valid_keys = frozenset(["full_heal", "repel", "swift", "lucky_gold"])
+
+
+class DeathLinkAmnesty(Range):
+    """How many of your deaths it takes to send one DeathLink. Only matters with DeathLink enabled.
+    You still receive every death from other players."""
+    display_name = "DeathLink Amnesty"
+    range_start = 1
+    range_end = 20
+    default = 1
+
+
 class ChaosTraps(Range):
     """Adds this many traps to the pool, picked at random from Chaos Trap Types."""
     display_name = "Chaos Trap Count"
@@ -610,6 +676,7 @@ class UndertaleOptions(PerGameCommonOptions):
     save_point_checks:                        SavePointChecks
     mini_boss_checks:                         MiniBossChecks
     exploration_checks:                       ExplorationChecks
+    monster_checks:                           MonsterChecks
     guaranteed_filler:                        GuaranteedFiller
     hub_shop_cost:                            HubShopCost
     advanced_logic:                           AdvancedLogic
@@ -634,6 +701,8 @@ class UndertaleOptions(PerGameCommonOptions):
     encounter_rate:                            EncounterRate
     gold_rate:                                 GoldRate
     enemy_damage:                              EnemyDamage
+    enemy_health:                              EnemyHealth
+    walk_speed:                                WalkingSpeed
     starting_gold:                             StartingGold
     starting_fun:                              StartingFun
     trap_link:                                 TrapLink
@@ -666,10 +735,13 @@ class UndertaleOptions(PerGameCommonOptions):
     ice_traps:                                IceTraps
     chaos_traps:                              ChaosTraps
     chaos_trap_types:                         ChaosTrapTypes
+    boon_percentage:                          BoonPercentage
+    boon_types:                               BoonTypes
     love_reduction_traps:                     LoveReductionTraps
     max_hp_reduction_traps:                   MaxHPReductionTraps
     atk_reduction_traps:                      ATKReductionTraps
     def_reduction_traps:                      DEFReductionTraps
     gifting:                                  Gifting
     death_link:                               DeathLink
+    death_link_amnesty:                       DeathLinkAmnesty
     entrance_rando:                           EntranceRando

@@ -11,3 +11,7 @@ Undertale Beta:
   gold_rate: 150
   enemy_damage: 150
   chaos_traps: 12
+  monster_checks: true
+  walk_speed: fast
+  boon_percentage: 100
+  boon_types: [full_heal, swift]

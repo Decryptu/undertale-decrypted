@@ -1,3 +1,3 @@
 # vanilla 86ae4689b882138afacff25285d41a30723d640c1c8acf83663d7278208beb24
 @ 36 0
-+    global.goldreward[3] = round((global.goldreward[3] * global.ap_gold_rate) / 100);
++    scr_ap_battle_gold();

@@ -1468,6 +1468,8 @@ class UndertaleContext(CommonContext):
         self.gifting = False
         self.initialize_gifting = False
         self.deathlink_status = False
+        self.death_link_amnesty = 1
+        self.unsent_deaths = 0
         self.tem_armor = False
         self.entrances = []
         self.initial_locked_doors: List[str] = []
@@ -1621,6 +1623,17 @@ class UndertaleContext(CommonContext):
     def on_deathlink(self, data: typing.Dict[str, typing.Any]):
         self.got_deathlink = True
         super().on_deathlink(data)
+
+
+def death_is_shared(ctx: UndertaleContext) -> bool:
+    """Count one own death against DeathLink Amnesty. True when this one goes out to the others."""
+    ctx.unsent_deaths += 1
+    left = ctx.death_link_amnesty - ctx.unsent_deaths
+    if left > 0:
+        logger.info(f"DeathLink Amnesty: {left} more death{'s' if left != 1 else ''} until one is sent.")
+        return False
+    ctx.unsent_deaths = 0
+    return True
 
 
 BOSS_DEATH_MESSAGES: Dict[int, str] = {
@@ -2010,6 +2023,7 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             )
         ctx.enable_gifting = bool(slot_data.get("gifting", False))
         ctx.deathlink_status = bool(slot_data.get("death_link", False))
+        ctx.death_link_amnesty = max(1, int(slot_data.get("death_link_amnesty", 1)))
         await ctx.update_death_link(ctx.deathlink_status)
         ctx.trap_link_enabled = bool(slot_data.get("trap_link", False))
         if ctx.trap_link_enabled:
@@ -2028,7 +2042,8 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             )
         atomic_write_text(
             os.path.join(ctx.save_game_folder, MODIFIERS_FILE_NAME),
-            "".join(f"{slot_data.get(key, 100)}\n" for key in ("encounter_rate", "gold_rate", "enemy_damage")),
+            "".join(f"{slot_data.get(key, 100)}\n" for key in (
+                "encounter_rate", "gold_rate", "enemy_damage", "walk_speed", "enemy_health")),
         )
         enc = slot_data.get("Monster Encounters", ())
         atomic_write_text(
@@ -2344,7 +2359,7 @@ async def game_watcher(ctx: UndertaleContext):
                     os.remove(full_path)
                 except OSError:
                     continue
-                if "DeathLink" in ctx.tags:
+                if "DeathLink" in ctx.tags and death_is_shared(ctx):
                     player_name = (
                         ctx.player_names.get(ctx.slot, "Player")
                         if isinstance(ctx.player_names, dict) and ctx.slot is not None

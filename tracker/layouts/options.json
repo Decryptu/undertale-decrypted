@@ -12,7 +12,7 @@
         "rows": [
           ["opt_route", "opt_key_hunt", "opt_key_pieces", "opt_bonus", "opt_dog_residue"],
           ["opt_spare_sanity", "opt_kill_sanity", "opt_rando_love", "opt_rando_stats"],
-          ["opt_save_points", "opt_mini_bosses", "opt_landmarks", "opt_all_rooms"]
+          ["opt_save_points", "opt_mini_bosses", "opt_monsters", "opt_landmarks", "opt_all_rooms"]
         ]
       }
     ]
