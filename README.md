@@ -14,6 +14,8 @@ Follow the [setup checklist](https://decryptu.github.io/undertale-decrypted/#set
 - **Routes as goals**: Neutral, Pacifist, Genocide, or all three in one slot.
 - **Hub and keys**: the flower room has a door to each area, opened by keys from the pool, or by Key Pieces in Key Piece Hunt.
 - **Sanity options**: every random-encounter spare or kill, each LOVE level and stat gain can be a check, with Population Packs to unlock areas.
+- **More checks** (next release): SAVE points, mini-boss encounters, and visits to landmarks or to every room.
+- **Modifiers** (next release): shuffled music, encounter rate, gold rate, enemy damage up to one-hit, and six kinds of chaos trap.
 - **SOUL abilities and spells**: the blue jump, yellow shot, purple strings and green shield can be items, and spells add TP, grazing and defending.
 - **Door locks**: lock up to 206 room transitions behind items.
 

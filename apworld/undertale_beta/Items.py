@@ -115,6 +115,12 @@ item_table = {
     "Max HP Reduction Trap": ItemData(10002, ItemClassification.trap),
     "ATK Reduction Trap": ItemData(10003, ItemClassification.trap),
     "DEF Reduction Trap": ItemData(10004, ItemClassification.trap),
+    "Ambush Trap": ItemData(10011, ItemClassification.trap),
+    "Low HP Trap": ItemData(10012, ItemClassification.trap),
+    "Gold Thief Trap": ItemData(10013, ItemClassification.trap),
+    "Reverse Trap": ItemData(10014, ItemClassification.trap),
+    "Blackout Trap": ItemData(10015, ItemClassification.trap),
+    "Annoying Dog Trap": ItemData(10016, ItemClassification.trap),
     "X-Slash": ItemData(5001, ItemClassification.useful),
     "RedBuster": ItemData(5002, ItemClassification.useful),
     "HopefulHeal": ItemData(5003, ItemClassification.useful),
@@ -133,6 +139,16 @@ for door in door_name_list:
 
 for x in range(20):
     item_table.__setitem__("Procedural Spell "+str(x+1), ItemData(6000+x, ItemClassification.useful))
+
+# Option key to item, for the Chaos Trap Types option.
+chaos_traps = {
+    "ambush": "Ambush Trap",
+    "low_hp": "Low HP Trap",
+    "gold_thief": "Gold Thief Trap",
+    "reverse": "Reverse Trap",
+    "blackout": "Blackout Trap",
+    "annoying_dog": "Annoying Dog Trap",
+}
 
 spells_heal = {
     "HopefulHeal": 1,
@@ -304,4 +320,22 @@ junk_weights_genocide = {
     "Astronaut Food": 5,
     "100G": 6,
     "500G": 4,
+}
+
+item_groups: typing.Dict[str, typing.Set[str]] = {
+    "Area Keys": {"Ruins Key", "Snowdin Key", "Waterfall Key", "Hotland Key"},
+    "Home Keys": {"Left Home Key", "Right Home Key", "Key Piece"},
+    "SOUL Abilities": {"Jump", "Yellow Bullets", "Loose Strings", "Spear Shield"},
+    "Battle Buttons": {"ITEM", "FIGHT"},
+    "Date Items": {"Complete Skeleton", "Fish", "Undyne Letter", "DT Extractor"},
+    "Weapons": {"Progressive Weapons", "Stick", "Real Knife", *required_weapons},
+    "Armor": {"Progressive Armor", "Bandage", "The Locket", "temy armor", *required_armor},
+    "Spells": {*spells_heal, *spells_pacifist, *spells_violent, *spells_attack, *spells_gimmicks,
+               *(name for name in item_table if name.startswith("Procedural Spell "))},
+    "Stat Upgrades": {"LOVE", "ATK Up", "DEF Up", "HP Up"},
+    "Population Packs": {name for name in item_table if name.endswith(" Population Pack")},
+    "Spare Packs": {"Ruins Spare", "Snowdin Spare", "Waterfall Spare", "Hotland Spare"},
+    "Door Unlocks": {name for name in item_table if name.startswith("Door Unlock - ")},
+    "Gold": {"100G", "500G", "1000G"},
+    "Traps": {name for name, data in item_table.items() if data.classification == ItemClassification.trap},
 }

@@ -1,4 +1,6 @@
 # vanilla 9144eced741a86a091c7914b521e7da2e8369c422a5c4cb92afb32d99d0f066c
+@ 12 0
++scr_ap_event("Save " + room_get_name(room));
 @ 13 0
 +if (room == room_area1)
 +{

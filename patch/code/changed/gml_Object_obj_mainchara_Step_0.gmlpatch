@@ -9,10 +9,24 @@
 +        file_find_close();
 +        if (linked_trap != "")
 +        {
++            var linked_kind = 77091;
++            var linked_file = file_text_open_read(linked_trap);
++            if (linked_file >= 0)
++            {
++                linked_kind = file_text_read_real(linked_file);
++                file_text_close(linked_file);
++            }
 +            file_delete(linked_trap);
 +            if (!file_exists(linked_trap))
 +            {
-+                global.frozen_time = global.freeze_length;
++                if (linked_kind >= 10011 && linked_kind <= 10016)
++                {
++                    scr_ap_trap(linked_kind);
++                }
++                else
++                {
++                    global.frozen_time = global.freeze_length;
++                }
 +            }
 +        }
 +    }
@@ -23,39 +37,42 @@
 +}
 +global.unlocked_buttons[1] = 1;
 +global.unlocked_buttons[3] = 1;
-@ 26 0
-+global.temflake = file_exists("only_tem");
 @ 27 0
-+if (file_exists("team_players"))
++if (current_time >= global.ap_option_poll)
 +{
-+    global.team_players_length = 0;
-+    global.team_players = undefined;
-+    fl = file_text_open_read("team_players");
-+    len = file_text_read_real(fl);
-+    file_text_readln(fl);
-+    for (var i = 0; i < len; i++)
++    global.ap_option_poll = current_time + 500;
++    global.temflake = file_exists("only_tem");
++    if (file_exists("team_players"))
 +    {
-+        global.team_players_length += 1;
-+        global.team_players[i] = file_text_read_string(fl);
++        global.team_players_length = 0;
++        global.team_players = undefined;
++        fl = file_text_open_read("team_players");
++        len = file_text_read_real(fl);
 +        file_text_readln(fl);
++        for (var i = 0; i < len; i++)
++        {
++            global.team_players_length += 1;
++            global.team_players[i] = file_text_read_string(fl);
++            file_text_readln(fl);
++        }
++        file_text_close(fl);
 +    }
-+    file_text_close(fl);
-+}
-+if (file_exists("total_pieces"))
-+{
-+    fl = file_text_open_read("total_pieces");
-+    global.totalpieces = file_text_read_real(fl);
-+    file_text_close(fl);
-+}
-+if (file_exists("kills.amount"))
-+{
-+    fl = file_text_open_read("kills.amount");
-+    for (var k = 0; k < 4; k++)
++    if (file_exists("total_pieces"))
 +    {
-+        global.kill_amounts[k] = file_text_read_real(fl);
-+        file_text_readln(fl);
++        fl = file_text_open_read("total_pieces");
++        global.totalpieces = file_text_read_real(fl);
++        file_text_close(fl);
 +    }
-+    file_text_close(fl);
++    if (file_exists("kills.amount"))
++    {
++        fl = file_text_open_read("kills.amount");
++        for (var k = 0; k < 4; k++)
++        {
++            global.kill_amounts[k] = file_text_read_real(fl);
++            file_text_readln(fl);
++        }
++        file_text_close(fl);
++    }
 +}
 @ 41 0
 +    receiving = 1;
@@ -488,6 +505,10 @@
 +                                    global.hp = 1;
 +                                }
 +                            }
++                            else if (trueitm >= 10011 && trueitm <= 10016)
++                            {
++                                scr_ap_trap(trueitm);
++                            }
 +                            else if (trueitm == 77000)
 +                            {
 +                                global.pieces++;
@@ -669,6 +690,10 @@
 +                                    else if (trueitm == 10002)
 +                                    {
 +                                        script_execute(scr_writetext, 0, "* (You lost Max HP)/%", 0, 0);
++                                    }
++                                    else if (trueitm >= 10011 && trueitm <= 10016)
++                                    {
++                                        script_execute(scr_writetext, 0, ap_trap_text, 0, 0);
 +                                    }
 +                                    else if (trueitm == 77700)
 +                                    {

@@ -12,3 +12,6 @@ Undertale Beta:
   spare_sanity: locked
   spare_sanity_max: 5
   advanced_logic: true
+  mini_boss_checks: true
+  exploration_checks: landmarks
+  music_shuffle: true

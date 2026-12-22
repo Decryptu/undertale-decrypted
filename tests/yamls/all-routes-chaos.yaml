@@ -19,3 +19,8 @@ Undertale Beta:
   starting_fun: 65
   hub_shop_minimum: 6
   cut_items: true
+  mini_boss_checks: true
+  save_point_checks: true
+  exploration_checks: all_rooms
+  chaos_traps: 8
+  chaos_trap_types: [ambush, annoying_dog]

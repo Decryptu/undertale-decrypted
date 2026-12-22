@@ -10,6 +10,8 @@
 +    snd_play(snd_graze);
 +    grazenoise = 0;
 +}
+@ 13 0
++                global.goldreward[3] = round((global.goldreward[3] * global.ap_gold_rate) / 100);
 @ 15 0
 +                global.at = endtoat;
 +                global.df = endtodf;

@@ -25,8 +25,8 @@ import Utils
 from typing import Dict, List, Optional, Tuple
 from NetUtils import NetworkItem, ClientStatus
 from . import data_path
-from .Locations import advancement_table
-from .Items import item_table
+from .Locations import EVENT_LOCATIONS, advancement_table
+from .Items import chaos_traps, item_table
 from .er_data import classify_room_area
 from .Spells import _undertale_procedural_spell
 from MultiServer import mark_raw
@@ -46,11 +46,28 @@ PROFILE_META_FILE = "meta.json"
 
 NOTIFY_FILE_NAME = "ap_notify.msg"
 TRACKER_FILE_NAME = "ap_tracker.txt"
+EVENTS_FILE_NAME = "ap_events.txt"
+MUSIC_FILE_NAME = "ap_music.map"
+MODIFIERS_FILE_NAME = "ap_modifiers.txt"
 TRAP_ITEMS = {
     item_table[name].code: name for name in (
         "Ice Trap", "LOVE Reduction Trap", "Max HP Reduction Trap",
-        "ATK Reduction Trap", "DEF Reduction Trap",
+        "ATK Reduction Trap", "DEF Reduction Trap", *chaos_traps.values(),
     )
+}
+# Trap names other TrapLink games send, by the Chaos Trap Type they turn into.
+LINKED_TRAP_TYPES = {
+    **{name.lower(): key for key, name in chaos_traps.items()},
+    "army trap": "ambush", "enemy trap": "ambush", "monster trap": "ambush", "police trap": "ambush",
+    "damage trap": "low_hp", "half damage trap": "low_hp", "one hit ko trap": "low_hp",
+    "poison trap": "low_hp", "low health trap": "low_hp",
+    "gold trap": "gold_thief", "thief trap": "gold_thief", "money trap": "gold_thief",
+    "confuse trap": "reverse", "confusion trap": "reverse", "confound trap": "reverse",
+    "controls trap": "reverse", "reversal trap": "reverse", "reverse controls trap": "reverse",
+    "mirror trap": "reverse", "screen flip trap": "reverse",
+    "darkness trap": "blackout", "dark trap": "blackout", "blind trap": "blackout", "fog trap": "blackout",
+    "fear trap": "blackout", "spotlight trap": "blackout",
+    "animal trap": "annoying_dog",
 }
 _VALID_NOTIFY_TAGS = frozenset({"prog", "useful", "trap", "send", "normal"})
 
@@ -58,6 +75,7 @@ _EXCHANGE_EXACT_FILES = frozenset({
     "total_pieces", "proc_spell_data.spell", "add.gift", "remove.gift", "fail.gift",
     "doorlock.locked", "team_players", "doorcheck.doorspot", "check.spot", "scout",
     "entrance_rando.dest", "roomrando.enabled", "spots.mine", "kills.amount",
+    EVENTS_FILE_NAME, MUSIC_FILE_NAME, MODIFIERS_FILE_NAME,
     NOTIFY_FILE_NAME, TRACKER_FILE_NAME, "monster_encounters.map", "starting_options.txt",
 })
 _EXCHANGE_SUFFIXES = (
@@ -1469,6 +1487,7 @@ class UndertaleContext(CommonContext):
         self.trap_link_enabled = False
         self.tracker_race = False
         self.randomize_fight_button = False
+        self.chaos_trap_types: set[str] = set()
         self.recent_trap_links: dict[tuple[str, float, str], float] = {}
 
     def patch_game(self, game_dir: Optional[str] = None) -> bool:
@@ -1863,9 +1882,12 @@ def receive_trap_link(ctx: UndertaleContext, data: dict) -> None:
     event = (source, timestamp, trap)
     if event in ctx.recent_trap_links or len(ctx.recent_trap_links) >= 32:
         return
-    atomic_write_text(os.path.join(ctx.save_game_folder, f"ap_{uuid.uuid4().hex}.traplink"), "")
+    kind = LINKED_TRAP_TYPES.get(trap.strip().lower())
+    name = chaos_traps[kind] if kind in ctx.chaos_trap_types else "Ice Trap"
+    atomic_write_text(os.path.join(ctx.save_game_folder, f"ap_{uuid.uuid4().hex}.traplink"),
+                      f"{item_table[name].code}\n")
     ctx.recent_trap_links[event] = now
-    queue_game_notification(ctx, "trap", f"Linked Ice Trap from {source}")
+    queue_game_notification(ctx, "trap", f"Linked {name} from {source}")
 
 
 def write_received_items(ctx: UndertaleContext) -> None:
@@ -1998,6 +2020,16 @@ async def process_undertale_cmd(ctx: UndertaleContext, cmd: str, args: dict):
             else:
                 ctx.tags.discard("TrapLink")
             await ctx.send_msgs([{"cmd": "ConnectUpdate", "tags": sorted(ctx.tags)}])
+        ctx.chaos_trap_types = set(slot_data.get("chaos_trap_types", ())) if slot_data.get("chaos_traps") else set()
+        if slot_data.get("Music"):
+            atomic_write_text(
+                os.path.join(ctx.save_game_folder, MUSIC_FILE_NAME),
+                "".join(f"music/{song}.ogg\nmusic/{replacement}.ogg\n" for song, replacement in slot_data["Music"]),
+            )
+        atomic_write_text(
+            os.path.join(ctx.save_game_folder, MODIFIERS_FILE_NAME),
+            "".join(f"{slot_data.get(key, 100)}\n" for key in ("encounter_rate", "gold_rate", "enemy_damage")),
+        )
         enc = slot_data.get("Monster Encounters", ())
         atomic_write_text(
             os.path.join(ctx.save_game_folder, "monster_encounters.map"),
@@ -2362,6 +2394,15 @@ async def game_watcher(ctx: UndertaleContext):
                                 found_locations.add(int(text) + 12000)
                             except ValueError:
                                 continue
+                except OSError as error:
+                    logger.debug(f"Error reading {file}: {error}")
+            if file == EVENTS_FILE_NAME:
+                try:
+                    with open(full_path, "r", encoding="utf-8") as f:
+                        for lin in f:
+                            name = EVENT_LOCATIONS.get(lin.strip())
+                            if name and advancement_table[name].id in ctx.server_locations:
+                                found_locations.add(advancement_table[name].id)
                 except OSError as error:
                     logger.debug(f"Error reading {file}: {error}")
             if "doorcheck.doorspot" in file:

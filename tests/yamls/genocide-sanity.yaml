@@ -14,3 +14,6 @@ Undertale Beta:
   atk_reduction_traps: 2
   prog_weapons: true
   prog_armor: true
+  save_point_checks: true
+  mini_boss_checks: true
+  exploration_checks: all_rooms

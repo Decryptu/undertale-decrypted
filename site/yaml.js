@@ -362,6 +362,7 @@
         }
         for (const group of schema.groups) group.options = group.options.filter(key => key in schema.options);
         schema.groups = schema.groups.filter(group => group.options.length > 0);
+        schema.presets = schema.presets.filter(p => Object.keys(p.values).every(key => key in schema.options));
       }
     } catch {
       $("world-line").textContent = "Could not load the option list. Reload the page.";

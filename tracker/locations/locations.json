@@ -19,6 +19,26 @@
             "item_count": 20
           }
         ]
+      },
+      {
+        "name": "Hub SAVE Points, Mini-bosses & Visits",
+        "access_rules": [],
+        "map_locations": [
+          {
+            "map": "Underground",
+            "x": 147,
+            "y": 508
+          }
+        ],
+        "sections": [
+          {
+            "name": "Save Point - Hub",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -149,6 +169,70 @@
             "item_count": 20,
             "visibility_rules": [
               "$kill_sanity_enabled"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ruins SAVE Points, Mini-bosses & Visits",
+        "access_rules": [
+          "ruins_key"
+        ],
+        "map_locations": [
+          {
+            "map": "Underground",
+            "x": 265,
+            "y": 458
+          }
+        ],
+        "sections": [
+          {
+            "name": "Save Point - Ruins Entrance",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Ruins Leaf Pile",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Ruins Mouse Hole",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Ruins Home",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Napstablook Encounter",
+            "item_count": 1,
+            "visibility_rules": [
+              "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Other Room Visits",
+            "item_count": 34,
+            "visibility_rules": [
+              "$all_rooms_enabled"
+            ]
+          },
+          {
+            "name": "Landmark Visits",
+            "item_count": 5,
+            "visibility_rules": [
+              "$landmarks_enabled"
             ]
           }
         ]
@@ -342,6 +426,91 @@
             "item_count": 20,
             "visibility_rules": [
               "$kill_sanity_enabled"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Snowdin SAVE Points, Mini-bosses & Visits",
+        "access_rules": [
+          "snowdin_key"
+        ],
+        "map_locations": [
+          {
+            "map": "Underground",
+            "x": 804,
+            "y": 460
+          }
+        ],
+        "sections": [
+          {
+            "name": "Save Point - Snowdin Box Road",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Snowdin Spaghetti",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Snowdin Dog House",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Snowdin Town",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Doggo Encounter",
+            "item_count": 1,
+            "visibility_rules": [
+              "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Dogamy and Dogaressa Encounter",
+            "item_count": 1,
+            "visibility_rules": [
+              "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Greater Dog Encounter",
+            "item_count": 1,
+            "visibility_rules": [
+              "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Landmark Visits",
+            "item_count": 8,
+            "visibility_rules": [
+              "$landmarks_enabled"
+            ]
+          },
+          {
+            "name": "Other Room Visits",
+            "item_count": 25,
+            "visibility_rules": [
+              "$all_rooms_enabled"
+            ]
+          },
+          {
+            "name": "Other Room Visits (Pacifist only)",
+            "item_count": 3,
+            "visibility_rules": [
+              "$all_rooms_enabled, $is_pacifist_route"
             ]
           }
         ]
@@ -580,6 +749,98 @@
             ]
           }
         ]
+      },
+      {
+        "name": "Waterfall SAVE Points, Mini-bosses & Visits",
+        "access_rules": [
+          "waterfall_key"
+        ],
+        "map_locations": [
+          {
+            "map": "Underground",
+            "x": 1358,
+            "y": 608
+          }
+        ],
+        "sections": [
+          {
+            "name": "Save Point - Waterfall Checkpoint",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Waterfall Hallway",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Waterfall Crystal",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Waterfall Bridge",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Waterfall Trash Zone",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Waterfall Quiet Area",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Waterfall Temmie Village",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Shyren Encounter",
+            "item_count": 1,
+            "visibility_rules": [
+              "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Mad Dummy Encounter",
+            "item_count": 1,
+            "visibility_rules": [
+              "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Landmark Visits",
+            "item_count": 10,
+            "visibility_rules": [
+              "$landmarks_enabled"
+            ]
+          },
+          {
+            "name": "Other Room Visits",
+            "item_count": 43,
+            "visibility_rules": [
+              "$all_rooms_enabled"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -788,6 +1049,101 @@
             ]
           }
         ]
+      },
+      {
+        "name": "Hotland SAVE Points, Mini-bosses & Visits",
+        "access_rules": [
+          "hotland_key"
+        ],
+        "map_locations": [
+          {
+            "map": "Underground",
+            "x": 265,
+            "y": 1078
+          }
+        ],
+        "sections": [
+          {
+            "name": "Save Point - Hotland Laboratory Entrance",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Hotland Magma Chamber",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Hotland Core View",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Hotland Bad Opinion Zone",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled, $is_not_genocide"
+            ]
+          },
+          {
+            "name": "Save Point - Hotland Spider Entrance",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Hotland Hotel Lobby",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Royal Guards Encounter",
+            "item_count": 1,
+            "visibility_rules": [
+              "$mini_bosses_enabled"
+            ]
+          },
+          {
+            "name": "Muffet Encounter",
+            "item_count": 1,
+            "visibility_rules": [
+              "$mini_bosses_enabled"
+            ],
+            "access_rules": [
+              "$can_meet_muffet"
+            ]
+          },
+          {
+            "name": "Other Room Visits",
+            "item_count": 38,
+            "visibility_rules": [
+              "$all_rooms_enabled"
+            ]
+          },
+          {
+            "name": "Landmark Visits",
+            "item_count": 7,
+            "visibility_rules": [
+              "$landmarks_enabled"
+            ]
+          },
+          {
+            "name": "Other Room Visits (not Genocide)",
+            "item_count": 10,
+            "visibility_rules": [
+              "$all_rooms_enabled, $is_not_genocide"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -826,6 +1182,49 @@
             "name": "Mettaton Fight",
             "access_rules": [
               "$can_clear_mettaton"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "CORE SAVE Points, Mini-bosses & Visits",
+        "access_rules": [
+          "hotland_key"
+        ],
+        "map_locations": [
+          {
+            "map": "Underground",
+            "x": 750,
+            "y": 1021
+          }
+        ],
+        "sections": [
+          {
+            "name": "Save Point - Core Branch",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Core End",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Landmark Visits",
+            "item_count": 3,
+            "visibility_rules": [
+              "$landmarks_enabled"
+            ]
+          },
+          {
+            "name": "Other Room Visits",
+            "item_count": 21,
+            "visibility_rules": [
+              "$all_rooms_enabled"
             ]
           }
         ]
@@ -877,6 +1276,54 @@
             "name": "New Home At Coffins",
             "access_rules": [
               "$has_home_keys"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "New Home SAVE Points, Mini-bosses & Visits",
+        "access_rules": [],
+        "map_locations": [
+          {
+            "map": "Underground",
+            "x": 1169,
+            "y": 976
+          }
+        ],
+        "sections": [
+          {
+            "name": "Save Point - Castle Elevator",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - New Home",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Save Point - Last Corridor",
+            "item_count": 1,
+            "visibility_rules": [
+              "$save_points_enabled"
+            ]
+          },
+          {
+            "name": "Other Room Visits",
+            "item_count": 16,
+            "visibility_rules": [
+              "$all_rooms_enabled"
+            ]
+          },
+          {
+            "name": "Landmark Visits",
+            "item_count": 2,
+            "visibility_rules": [
+              "$landmarks_enabled"
             ]
           }
         ]

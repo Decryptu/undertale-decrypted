@@ -2,8 +2,8 @@
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
 from .Items import UndertaleItem, item_table, required_armor, required_weapons, non_key_items, key_items, \
     junk_weights_all, junk_weights_neutral, junk_weights_pacifist, junk_weights_genocide, \
-    junk_weights_cut_items, spells_attack, spells_heal, spells_gimmicks, spells_pacifist, spells_violent
-from .Locations import advancement_table, exclusion_table
+    junk_weights_cut_items, chaos_traps, item_groups, spells_attack, spells_heal, spells_gimmicks, spells_pacifist, spells_violent
+from .Locations import advancement_table, exclusion_table, location_groups
 from .er_rules import set_er_location_rules
 from .er_scripts import create_er_regions_vanilla, UndertaleERLocation, assemble_er, apply_er_pairings
 from .er_data import door_name_list, genocide_missing_rooms, neutral_missing_rooms
@@ -27,6 +27,14 @@ _ENCOUNTER_POOLS = (
     (40, 43), (42, 54, 55),
     (50, 51, 52), (77, 78, 79),
     (59, 60, 62), (64, 65, 66, 68),
+)
+
+# Looping themes the game loads by name. Each pool is shuffled on its own.
+_MUSIC_POOLS = (
+    ("ruins", "snowy", "town", "waterfall", "waterquiet", "temvillage", "lab", "anothermedium", "hotel",
+     "core", "house1", "napstahouse", "shop", "temshop", "dogroom", "mysteriousroom2"),
+    ("battle1", "battle2", "boss1", "ghostbattle", "papyrusboss", "dummybattle", "undyneboss", "spider",
+     "mettatonbattle", "mettaton_ex", "vsasgore", "x_undyne", "mettaton_neo", "zz_megalovania"),
 )
 
 
@@ -78,6 +86,9 @@ class UndertaleWorld(World):
 
     item_name_to_id = {name: data.code for name, data in item_table.items()}
     location_name_to_id = {name: data.id for name, data in advancement_table.items()}
+
+    item_name_groups = item_groups
+    location_name_groups = location_groups
 
     data_version = 7
     er_portal_hints: Dict[int, str]
@@ -171,6 +182,15 @@ class UndertaleWorld(World):
             "balance_procedural_spells": bool(self.options.balance_procedural_spells.value),
             "monster_randomization": bool(self.options.monster_randomization.value),
             "faster_story": bool(self.options.faster_story.value),
+            "save_point_checks": bool(self.options.save_point_checks.value),
+            "mini_boss_checks": bool(self.options.mini_boss_checks.value),
+            "exploration_checks": self.options.exploration_checks.current_key,
+            "music_shuffle": bool(self.options.music_shuffle.value),
+            "encounter_rate": self.options.encounter_rate.value,
+            "gold_rate": self.options.gold_rate.value,
+            "enemy_damage": self.options.enemy_damage.value,
+            "chaos_traps": self.options.chaos_traps.value,
+            "chaos_trap_types": sorted(self.options.chaos_trap_types.value),
             "starting_gold": self.options.starting_gold.value,
             "starting_fun": self.options.starting_fun.value,
             "trap_link": bool(self.options.trap_link.value),
@@ -349,13 +369,19 @@ class UndertaleWorld(World):
                     rand_door_list = [item for item in rand_door_list if (item.split(" <-> ")[0] not in genocide_missing_rooms and item.split(" <-> ")[1] not in genocide_missing_rooms)]
                 rand_door_list = [item for item in rand_door_list if (item not in self.options.excluded_door_locks.value and item not in self.options.mandatory_door_locks.value and item.split(" <-> ")[1]+" <->"+item.split(" <-> ")[0] not in self.options.mandatory_door_locks.value and item.split(" <-> ")[1]+" <->"+item.split(" <-> ")[0] not in self.options.excluded_door_locks.value)]
                 amount_to_add = min(len(rand_door_list), self.options.door_locks.value)
-                print("actually added = "+str(amount_to_add))
                 self.random.shuffle(rand_door_list)
                 for i in range(amount_to_add):
                     self.all_door_locks.append(rand_door_list.pop())
             if len(self.options.mandatory_door_locks.value) > 0:
-                rand_door_list = door_name_list.copy()
-                self.all_door_locks.extend([do for do in rand_door_list if do in self.options.mandatory_door_locks.value or do.split(" <-> ")[1]+" <->"+do.split(" <-> ")[0] in self.options.mandatory_door_locks.value])
+                # A lock in a room the route never opens could not be approached.
+                missing_rooms = {
+                    "neutral": neutral_missing_rooms, "genocide": genocide_missing_rooms,
+                }.get(self.options.route_required.current_key, ())
+                self.all_door_locks.extend(
+                    door for door in door_name_list
+                    if door in self.options.mandatory_door_locks.value
+                    and not any(room in missing_rooms for room in door.split(" <-> "))
+                )
 
     def create_items(self):
         exclusion_pool = set()
@@ -430,13 +456,10 @@ class UndertaleWorld(World):
                 (self.options.route_required != "genocide" and
                  self.options.route_required != "all_routes"):
             itempool = [item for item in itempool if not item == "LOVE"]
-        if self.options.rando_love or \
-                (self.options.route_required == "genocide" or
-                 self.options.route_required == "all_routes"):
+        # generate_early turns both off without a Genocide goal.
+        if self.options.rando_love:
             itempool += ["LOVE Reduction Trap"] * self.options.love_reduction_traps.value
-        if self.options.rando_stats or \
-                (self.options.route_required == "genocide" or
-                 self.options.route_required == "all_routes"):
+        if self.options.rando_stats:
             itempool += ["Max HP Reduction Trap"] * self.options.max_hp_reduction_traps.value
             itempool += ["ATK Reduction Trap"] * self.options.atk_reduction_traps.value
             itempool += ["DEF Reduction Trap"] * self.options.def_reduction_traps.value
@@ -469,6 +492,9 @@ class UndertaleWorld(World):
             itempool += ["Hotland Population Pack"] * math.ceil(self.options.hotland_kill_count.value/self.options.kill_sanity_pack_size.value)
         if self.options.ice_traps.value > 0:
             itempool += ["Ice Trap"] * self.options.ice_traps.value
+        if self.options.chaos_trap_types.value:
+            trap_names = [chaos_traps[key] for key in sorted(self.options.chaos_trap_types.value)]
+            itempool += self.random.choices(trap_names, k=self.options.chaos_traps.value)
         if self.options.procedural_spell_amount.value > 0:
             for x in range(self.options.procedural_spell_amount.value):
                 itempool += ["Procedural Spell "+str(x+1)]
@@ -562,6 +588,10 @@ class UndertaleWorld(World):
             self.entrance_pairings = apply_er_pairings(self, ut_slot_data["Entrance Rando"])
         elif self.options.entrance_rando.value:
             self.entrance_pairings = assemble_er(self)
+        # Several entrance rules check regions and locations inside plain functions, so Archipelago cannot
+        # know which regions they depend on and has to re-check them until nothing changes. The entrance
+        # randomizer above refuses to run in this mode.
+        self.explicit_indirect_conditions = False
 
     def fill_slot_data(self):
         slot_data = self._get_undertale_data()
@@ -575,6 +605,13 @@ class UndertaleWorld(World):
                     shuffled = shuffled[1:] + shuffled[:1]
                 encounters.extend([base, replacement] for base, replacement in zip(pool, shuffled))
             slot_data["Monster Encounters"] = encounters
+        if self.options.music_shuffle:
+            music_random = Random(f"{self.multiworld.seed_name}/{self.player}/music")
+            slot_data["Music"] = [
+                [song, replacement]
+                for pool in _MUSIC_POOLS
+                for song, replacement in zip(pool, music_random.sample(pool, len(pool)))
+            ]
         temp_list: List = []
         for spl in self.procedural_spells_list:
             temp_list.append([spl.effect_one, spl.effect_two, spl.soul_mode_length, spl.tp_cost, spl.lv_add, spl.lv_sub, spl.lv_mult, spl.lv_div, 

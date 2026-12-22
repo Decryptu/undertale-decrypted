@@ -1,6 +1,6 @@
 {
   "world": "Undertale Beta",
-  "total_static_locations": 94,
+  "total_static_locations": 354,
   "total_door_locks": 217,
   "areas": [
     {
@@ -53,6 +53,22 @@
     }
   ],
   "locations": [
+    {
+      "id": 81001,
+      "name": "Save Point - Hub",
+      "area": "hub",
+      "room": "room_area1",
+      "scene": "room_area1",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
     {
       "id": 79014,
       "name": "Monster Candy Bowl 1",
@@ -276,6 +292,710 @@
       ],
       "option": "bonus_locations",
       "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 81002,
+      "name": "Save Point - Ruins Entrance",
+      "area": "ruins",
+      "room": "room_ruins1",
+      "scene": "room_ruins1",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81003,
+      "name": "Save Point - Ruins Leaf Pile",
+      "area": "ruins",
+      "room": "room_ruins7",
+      "scene": "room_ruins7",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81004,
+      "name": "Save Point - Ruins Mouse Hole",
+      "area": "ruins",
+      "room": "room_ruins12A",
+      "scene": "room_ruins12A",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81005,
+      "name": "Save Point - Ruins Home",
+      "area": "ruins",
+      "room": "room_ruins19",
+      "scene": "room_ruins19",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81101,
+      "name": "Napstablook Encounter",
+      "area": "ruins",
+      "room": "room_ruins12",
+      "scene": "room_ruins12",
+      "category": "miniboss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "mini_boss_checks",
+      "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 82001,
+      "name": "Visit room_area1_2",
+      "area": "ruins",
+      "room": "room_area1_2",
+      "scene": "room_area1_2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82002,
+      "name": "Visit room_ruins1",
+      "area": "ruins",
+      "room": "room_ruins1",
+      "scene": "room_ruins1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82003,
+      "name": "Visit room_ruins2",
+      "area": "ruins",
+      "room": "room_ruins2",
+      "scene": "room_ruins2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82004,
+      "name": "Visit room_ruins3",
+      "area": "ruins",
+      "room": "room_ruins3",
+      "scene": "room_ruins3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82005,
+      "name": "Visit room_ruins4",
+      "area": "ruins",
+      "room": "room_ruins4",
+      "scene": "room_ruins4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82006,
+      "name": "Visit room_ruins5",
+      "area": "ruins",
+      "room": "room_ruins5",
+      "scene": "room_ruins5",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82007,
+      "name": "Visit room_ruins6",
+      "area": "ruins",
+      "room": "room_ruins6",
+      "scene": "room_ruins6",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82008,
+      "name": "Visit room_ruins7",
+      "area": "ruins",
+      "room": "room_ruins7",
+      "scene": "room_ruins7",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82009,
+      "name": "Visit Monster Candy Room",
+      "area": "ruins",
+      "room": "room_ruins7A",
+      "scene": "room_ruins7A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82010,
+      "name": "Visit room_ruins8",
+      "area": "ruins",
+      "room": "room_ruins8",
+      "scene": "room_ruins8",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82011,
+      "name": "Visit room_ruins9",
+      "area": "ruins",
+      "room": "room_ruins9",
+      "scene": "room_ruins9",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82012,
+      "name": "Visit room_ruins10",
+      "area": "ruins",
+      "room": "room_ruins10",
+      "scene": "room_ruins10",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82013,
+      "name": "Visit room_ruins11",
+      "area": "ruins",
+      "room": "room_ruins11",
+      "scene": "room_ruins11",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82014,
+      "name": "Visit room_ruins12A",
+      "area": "ruins",
+      "room": "room_ruins12A",
+      "scene": "room_ruins12A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82015,
+      "name": "Visit room_ruins12",
+      "area": "ruins",
+      "room": "room_ruins12",
+      "scene": "room_ruins12",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82016,
+      "name": "Visit Spider Bake Sale",
+      "area": "ruins",
+      "room": "room_ruins12B",
+      "scene": "room_ruins12B",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82018,
+      "name": "Visit room_ruins13",
+      "area": "ruins",
+      "room": "room_ruins13",
+      "scene": "room_ruins13",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82019,
+      "name": "Visit room_ruins14",
+      "area": "ruins",
+      "room": "room_ruins14",
+      "scene": "room_ruins14",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82020,
+      "name": "Visit room_ruins15A",
+      "area": "ruins",
+      "room": "room_ruins15A",
+      "scene": "room_ruins15A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82021,
+      "name": "Visit room_ruins15B",
+      "area": "ruins",
+      "room": "room_ruins15B",
+      "scene": "room_ruins15B",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82022,
+      "name": "Visit room_ruins15C",
+      "area": "ruins",
+      "room": "room_ruins15C",
+      "scene": "room_ruins15C",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82023,
+      "name": "Visit room_ruins15D",
+      "area": "ruins",
+      "room": "room_ruins15D",
+      "scene": "room_ruins15D",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82024,
+      "name": "Visit room_ruins15E",
+      "area": "ruins",
+      "room": "room_ruins15E",
+      "scene": "room_ruins15E",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82025,
+      "name": "Visit room_ruins16",
+      "area": "ruins",
+      "room": "room_ruins16",
+      "scene": "room_ruins16",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82026,
+      "name": "Visit room_ruins17",
+      "area": "ruins",
+      "room": "room_ruins17",
+      "scene": "room_ruins17",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82027,
+      "name": "Visit Ruins City Overlook",
+      "area": "ruins",
+      "room": "room_ruins18OLD",
+      "scene": "room_ruins18OLD",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82028,
+      "name": "Visit room_ruins19",
+      "area": "ruins",
+      "room": "room_ruins19",
+      "scene": "room_ruins19",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82029,
+      "name": "Visit Toriel's Home",
+      "area": "ruins",
+      "room": "room_torhouse1",
+      "scene": "room_torhouse1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82030,
+      "name": "Visit room_torhouse2",
+      "area": "ruins",
+      "room": "room_torhouse2",
+      "scene": "room_torhouse2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82031,
+      "name": "Visit room_torhouse3",
+      "area": "ruins",
+      "room": "room_torhouse3",
+      "scene": "room_torhouse3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82032,
+      "name": "Visit room_torielroom",
+      "area": "ruins",
+      "room": "room_torielroom",
+      "scene": "room_torielroom",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82033,
+      "name": "Visit room_asrielroom",
+      "area": "ruins",
+      "room": "room_asrielroom",
+      "scene": "room_asrielroom",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82034,
+      "name": "Visit room_kitchen",
+      "area": "ruins",
+      "room": "room_kitchen",
+      "scene": "room_kitchen",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82035,
+      "name": "Visit room_basement1",
+      "area": "ruins",
+      "room": "room_basement1",
+      "scene": "room_basement1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82036,
+      "name": "Visit room_basement2",
+      "area": "ruins",
+      "room": "room_basement2",
+      "scene": "room_basement2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82037,
+      "name": "Visit room_basement3",
+      "area": "ruins",
+      "room": "room_basement3",
+      "scene": "room_basement3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82038,
+      "name": "Visit room_basement4",
+      "area": "ruins",
+      "room": "room_basement4",
+      "scene": "room_basement4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82039,
+      "name": "Visit room_basement5",
+      "area": "ruins",
+      "room": "room_basement5",
+      "scene": "room_basement5",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82040,
+      "name": "Visit Ruins Exit",
+      "area": "ruins",
+      "room": "room_ruinsexit",
+      "scene": "room_ruinsexit",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
     },
     {
       "id": 79001,
@@ -571,6 +1291,688 @@
       ],
       "option": null,
       "note": ""
+    },
+    {
+      "id": 81006,
+      "name": "Save Point - Snowdin Box Road",
+      "area": "snowdin",
+      "room": "room_tundra3",
+      "scene": "room_tundra3",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81007,
+      "name": "Save Point - Snowdin Spaghetti",
+      "area": "snowdin",
+      "room": "room_tundra_spaghetti",
+      "scene": "room_tundra_spaghetti",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81008,
+      "name": "Save Point - Snowdin Dog House",
+      "area": "snowdin",
+      "room": "room_tundra_lesserdog",
+      "scene": "room_tundra_lesserdog",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81009,
+      "name": "Save Point - Snowdin Town",
+      "area": "snowdin",
+      "room": "room_tundra_town",
+      "scene": "room_tundra_town",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81102,
+      "name": "Doggo Encounter",
+      "area": "snowdin",
+      "room": "room_tundra5",
+      "scene": "room_tundra5",
+      "category": "miniboss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "mini_boss_checks",
+      "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 81103,
+      "name": "Dogamy and Dogaressa Encounter",
+      "area": "snowdin",
+      "room": "room_tundra_snowpuzz",
+      "scene": "room_tundra_snowpuzz",
+      "category": "miniboss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "mini_boss_checks",
+      "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 81104,
+      "name": "Greater Dog Encounter",
+      "area": "snowdin",
+      "room": "room_tundra_poffzone",
+      "scene": "room_tundra_poffzone",
+      "category": "miniboss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "mini_boss_checks",
+      "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 82017,
+      "name": "Visit Mysterious Door",
+      "area": "snowdin",
+      "room": "room_icecave1",
+      "scene": "room_icecave1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82041,
+      "name": "Visit room_tundra1",
+      "area": "snowdin",
+      "room": "room_tundra1",
+      "scene": "room_tundra1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82042,
+      "name": "Visit room_tundra2",
+      "area": "snowdin",
+      "room": "room_tundra2",
+      "scene": "room_tundra2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82043,
+      "name": "Visit room_tundra3",
+      "area": "snowdin",
+      "room": "room_tundra3",
+      "scene": "room_tundra3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82044,
+      "name": "Visit Fishing Spot",
+      "area": "snowdin",
+      "room": "room_tundra3A",
+      "scene": "room_tundra3A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82045,
+      "name": "Visit room_tundra4",
+      "area": "snowdin",
+      "room": "room_tundra4",
+      "scene": "room_tundra4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82046,
+      "name": "Visit room_tundra5",
+      "area": "snowdin",
+      "room": "room_tundra5",
+      "scene": "room_tundra5",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82047,
+      "name": "Visit room_tundra6",
+      "area": "snowdin",
+      "room": "room_tundra6",
+      "scene": "room_tundra6",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82048,
+      "name": "Visit Snowman",
+      "area": "snowdin",
+      "room": "room_tundra6A",
+      "scene": "room_tundra6A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82049,
+      "name": "Visit room_tundra7",
+      "area": "snowdin",
+      "room": "room_tundra7",
+      "scene": "room_tundra7",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82050,
+      "name": "Visit room_tundra8",
+      "area": "snowdin",
+      "room": "room_tundra8",
+      "scene": "room_tundra8",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82051,
+      "name": "Visit Dog Smell Rating Station",
+      "area": "snowdin",
+      "room": "room_tundra8A",
+      "scene": "room_tundra8A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82052,
+      "name": "Visit room_tundra9",
+      "area": "snowdin",
+      "room": "room_tundra9",
+      "scene": "room_tundra9",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82053,
+      "name": "Visit room_tundra_spaghetti",
+      "area": "snowdin",
+      "room": "room_tundra_spaghetti",
+      "scene": "room_tundra_spaghetti",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82054,
+      "name": "Visit room_tundra_snowpuzz",
+      "area": "snowdin",
+      "room": "room_tundra_snowpuzz",
+      "scene": "room_tundra_snowpuzz",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82055,
+      "name": "Visit room_tundra_xoxosmall",
+      "area": "snowdin",
+      "room": "room_tundra_xoxosmall",
+      "scene": "room_tundra_xoxosmall",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82056,
+      "name": "Visit room_tundra_xoxopuzz",
+      "area": "snowdin",
+      "room": "room_tundra_xoxopuzz",
+      "scene": "room_tundra_xoxopuzz",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82057,
+      "name": "Visit room_tundra_randoblock",
+      "area": "snowdin",
+      "room": "room_tundra_randoblock",
+      "scene": "room_tundra_randoblock",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82058,
+      "name": "Visit room_tundra_lesserdog",
+      "area": "snowdin",
+      "room": "room_tundra_lesserdog",
+      "scene": "room_tundra_lesserdog",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82059,
+      "name": "Visit room_tundra_icehole",
+      "area": "snowdin",
+      "room": "room_tundra_icehole",
+      "scene": "room_tundra_icehole",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82060,
+      "name": "Visit room_tundra_iceentrance",
+      "area": "snowdin",
+      "room": "room_tundra_iceentrance",
+      "scene": "room_tundra_iceentrance",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82061,
+      "name": "Visit room_tundra_iceexit_new",
+      "area": "snowdin",
+      "room": "room_tundra_iceexit_new",
+      "scene": "room_tundra_iceexit_new",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82062,
+      "name": "Visit room_tundra_iceexit",
+      "area": "snowdin",
+      "room": "room_tundra_iceexit",
+      "scene": "room_tundra_iceexit",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82063,
+      "name": "Visit room_tundra_poffzone",
+      "area": "snowdin",
+      "room": "room_tundra_poffzone",
+      "scene": "room_tundra_poffzone",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82064,
+      "name": "Visit Gauntlet Bridge",
+      "area": "snowdin",
+      "room": "room_tundra_dangerbridge",
+      "scene": "room_tundra_dangerbridge",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82065,
+      "name": "Visit room_tundra_town",
+      "area": "snowdin",
+      "room": "room_tundra_town",
+      "scene": "room_tundra_town",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82066,
+      "name": "Visit room_tundra_town2",
+      "area": "snowdin",
+      "room": "room_tundra_town2",
+      "scene": "room_tundra_town2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82067,
+      "name": "Visit room_tundra_dock",
+      "area": "snowdin",
+      "room": "room_tundra_dock",
+      "scene": "room_tundra_dock",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82068,
+      "name": "Visit room_tundra_inn",
+      "area": "snowdin",
+      "room": "room_tundra_inn",
+      "scene": "room_tundra_inn",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82069,
+      "name": "Visit Librarby",
+      "area": "snowdin",
+      "room": "room_tundra_library",
+      "scene": "room_tundra_library",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82070,
+      "name": "Visit Grillby's",
+      "area": "snowdin",
+      "room": "room_tundra_grillby",
+      "scene": "room_tundra_grillby",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82071,
+      "name": "Visit room_tundra_sanshouse",
+      "area": "snowdin",
+      "room": "room_tundra_sanshouse",
+      "scene": "room_tundra_sanshouse",
+      "category": "visit",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82072,
+      "name": "Visit room_tundra_paproom",
+      "area": "snowdin",
+      "room": "room_tundra_paproom",
+      "scene": "room_tundra_paproom",
+      "category": "visit",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82073,
+      "name": "Visit room_tundra_sansroom",
+      "area": "snowdin",
+      "room": "room_tundra_sansroom",
+      "scene": "room_tundra_sansroom",
+      "category": "visit",
+      "routes": [
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82074,
+      "name": "Visit Papyrus's Fog",
+      "area": "snowdin",
+      "room": "room_fogroom",
+      "scene": "room_fogroom",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82075,
+      "name": "Visit room_shop1",
+      "area": "snowdin",
+      "room": "room_shop1",
+      "scene": "room_shop1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
     },
     {
       "id": 60000,
@@ -1032,6 +2434,998 @@
       "note": ""
     },
     {
+      "id": 81010,
+      "name": "Save Point - Waterfall Checkpoint",
+      "area": "waterfall",
+      "room": "room_water2",
+      "scene": "room_water2",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81011,
+      "name": "Save Point - Waterfall Hallway",
+      "area": "waterfall",
+      "room": "room_water4",
+      "scene": "room_water4",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81012,
+      "name": "Save Point - Waterfall Crystal",
+      "area": "waterfall",
+      "room": "room_water_savepoint1",
+      "scene": "room_water_savepoint1",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81013,
+      "name": "Save Point - Waterfall Bridge",
+      "area": "waterfall",
+      "room": "room_water_preundyne",
+      "scene": "room_water_preundyne",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81014,
+      "name": "Save Point - Waterfall Trash Zone",
+      "area": "waterfall",
+      "room": "room_water_trashsavepoint",
+      "scene": "room_water_trashsavepoint",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81015,
+      "name": "Save Point - Waterfall Quiet Area",
+      "area": "waterfall",
+      "room": "room_water_friendlyhub",
+      "scene": "room_water_friendlyhub",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81016,
+      "name": "Save Point - Waterfall Temmie Village",
+      "area": "waterfall",
+      "room": "room_water_temvillage",
+      "scene": "room_water_temvillage",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81105,
+      "name": "Shyren Encounter",
+      "area": "waterfall",
+      "room": "room_water14",
+      "scene": "room_water14",
+      "category": "miniboss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "mini_boss_checks",
+      "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 81106,
+      "name": "Mad Dummy Encounter",
+      "area": "waterfall",
+      "room": "room_water_trashzone2",
+      "scene": "room_water_trashzone2",
+      "category": "miniboss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "mini_boss_checks",
+      "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 82076,
+      "name": "Visit Gerson's Shop",
+      "area": "waterfall",
+      "room": "room_shop2",
+      "scene": "room_shop2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82077,
+      "name": "Visit room_shop5",
+      "area": "waterfall",
+      "room": "room_shop5",
+      "scene": "room_shop5",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82078,
+      "name": "Visit room_water1",
+      "area": "waterfall",
+      "room": "room_water1",
+      "scene": "room_water1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82079,
+      "name": "Visit room_water2",
+      "area": "waterfall",
+      "room": "room_water2",
+      "scene": "room_water2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82080,
+      "name": "Visit room_water3",
+      "area": "waterfall",
+      "room": "room_water3",
+      "scene": "room_water3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82081,
+      "name": "Visit room_water3A",
+      "area": "waterfall",
+      "room": "room_water3A",
+      "scene": "room_water3A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82082,
+      "name": "Visit room_water4",
+      "area": "waterfall",
+      "room": "room_water4",
+      "scene": "room_water4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82083,
+      "name": "Visit room_water_bridgepuzz1",
+      "area": "waterfall",
+      "room": "room_water_bridgepuzz1",
+      "scene": "room_water_bridgepuzz1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82084,
+      "name": "Visit room_water5",
+      "area": "waterfall",
+      "room": "room_water5",
+      "scene": "room_water5",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82085,
+      "name": "Visit room_water5A",
+      "area": "waterfall",
+      "room": "room_water5A",
+      "scene": "room_water5A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82086,
+      "name": "Visit room_water6",
+      "area": "waterfall",
+      "room": "room_water6",
+      "scene": "room_water6",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82087,
+      "name": "Visit room_water7",
+      "area": "waterfall",
+      "room": "room_water7",
+      "scene": "room_water7",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82088,
+      "name": "Visit room_water8",
+      "area": "waterfall",
+      "room": "room_water8",
+      "scene": "room_water8",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82089,
+      "name": "Visit room_water9",
+      "area": "waterfall",
+      "room": "room_water9",
+      "scene": "room_water9",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82090,
+      "name": "Visit room_water_savepoint1",
+      "area": "waterfall",
+      "room": "room_water_savepoint1",
+      "scene": "room_water_savepoint1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82091,
+      "name": "Visit room_water11",
+      "area": "waterfall",
+      "room": "room_water11",
+      "scene": "room_water11",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82092,
+      "name": "Visit Nice Cream Stand",
+      "area": "waterfall",
+      "room": "room_water_nicecream",
+      "scene": "room_water_nicecream",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82093,
+      "name": "Visit room_water12",
+      "area": "waterfall",
+      "room": "room_water12",
+      "scene": "room_water12",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82094,
+      "name": "Visit room_water_shoe",
+      "area": "waterfall",
+      "room": "room_water_shoe",
+      "scene": "room_water_shoe",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82095,
+      "name": "Visit Bird That Carries You",
+      "area": "waterfall",
+      "room": "room_water_bird",
+      "scene": "room_water_bird",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82096,
+      "name": "Visit Onionsan",
+      "area": "waterfall",
+      "room": "room_water_onionsan",
+      "scene": "room_water_onionsan",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82097,
+      "name": "Visit room_water14",
+      "area": "waterfall",
+      "room": "room_water14",
+      "scene": "room_water14",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82098,
+      "name": "Visit room_water_piano",
+      "area": "waterfall",
+      "room": "room_water_piano",
+      "scene": "room_water_piano",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82099,
+      "name": "Visit Legendary Artifact",
+      "area": "waterfall",
+      "room": "room_water_dogroom",
+      "scene": "room_water_dogroom",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82100,
+      "name": "Visit Rainy Statue",
+      "area": "waterfall",
+      "room": "room_water_statue",
+      "scene": "room_water_statue",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82101,
+      "name": "Visit room_water_prewaterfall",
+      "area": "waterfall",
+      "room": "room_water_prewaterfall",
+      "scene": "room_water_prewaterfall",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82102,
+      "name": "Visit room_water_waterfall",
+      "area": "waterfall",
+      "room": "room_water_waterfall",
+      "scene": "room_water_waterfall",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82103,
+      "name": "Visit room_water_waterfall2",
+      "area": "waterfall",
+      "room": "room_water_waterfall2",
+      "scene": "room_water_waterfall2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82104,
+      "name": "Visit Castle View",
+      "area": "waterfall",
+      "room": "room_water_waterfall3",
+      "scene": "room_water_waterfall3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82105,
+      "name": "Visit room_water_waterfall4",
+      "area": "waterfall",
+      "room": "room_water_waterfall4",
+      "scene": "room_water_waterfall4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82106,
+      "name": "Visit room_water_preundyne",
+      "area": "waterfall",
+      "room": "room_water_preundyne",
+      "scene": "room_water_preundyne",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82107,
+      "name": "Visit room_water_undynebridge",
+      "area": "waterfall",
+      "room": "room_water_undynebridge",
+      "scene": "room_water_undynebridge",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82108,
+      "name": "Visit room_water_undynebridgeend",
+      "area": "waterfall",
+      "room": "room_water_undynebridgeend",
+      "scene": "room_water_undynebridgeend",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82109,
+      "name": "Visit room_water_trashzone1",
+      "area": "waterfall",
+      "room": "room_water_trashzone1",
+      "scene": "room_water_trashzone1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82110,
+      "name": "Visit room_water_trashsavepoint",
+      "area": "waterfall",
+      "room": "room_water_trashsavepoint",
+      "scene": "room_water_trashsavepoint",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82111,
+      "name": "Visit room_water_trashzone2",
+      "area": "waterfall",
+      "room": "room_water_trashzone2",
+      "scene": "room_water_trashzone2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82112,
+      "name": "Visit room_water_friendlyhub",
+      "area": "waterfall",
+      "room": "room_water_friendlyhub",
+      "scene": "room_water_friendlyhub",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82113,
+      "name": "Visit room_water_undyneyard",
+      "area": "waterfall",
+      "room": "room_water_undyneyard",
+      "scene": "room_water_undyneyard",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82114,
+      "name": "Visit Napstablook's House",
+      "area": "waterfall",
+      "room": "room_water_blookhouse",
+      "scene": "room_water_blookhouse",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82115,
+      "name": "Visit room_water_hapstablook",
+      "area": "waterfall",
+      "room": "room_water_hapstablook",
+      "scene": "room_water_hapstablook",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82116,
+      "name": "Visit room_water_blookyard",
+      "area": "waterfall",
+      "room": "room_water_blookyard",
+      "scene": "room_water_blookyard",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82117,
+      "name": "Visit Snail Farm",
+      "area": "waterfall",
+      "room": "room_water_farm",
+      "scene": "room_water_farm",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82118,
+      "name": "Visit room_water_shop",
+      "area": "waterfall",
+      "room": "room_water_shop",
+      "scene": "room_water_shop",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82119,
+      "name": "Visit room_water_dock",
+      "area": "waterfall",
+      "room": "room_water_dock",
+      "scene": "room_water_dock",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82120,
+      "name": "Visit room_water15",
+      "area": "waterfall",
+      "room": "room_water15",
+      "scene": "room_water15",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82121,
+      "name": "Visit room_water16",
+      "area": "waterfall",
+      "room": "room_water16",
+      "scene": "room_water16",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82122,
+      "name": "Visit Temmie Village",
+      "area": "waterfall",
+      "room": "room_water_temvillage",
+      "scene": "room_water_temvillage",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82123,
+      "name": "Visit room_water17",
+      "area": "waterfall",
+      "room": "room_water17",
+      "scene": "room_water17",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82124,
+      "name": "Visit room_water18",
+      "area": "waterfall",
+      "room": "room_water18",
+      "scene": "room_water18",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82125,
+      "name": "Visit room_water19",
+      "area": "waterfall",
+      "room": "room_water19",
+      "scene": "room_water19",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82126,
+      "name": "Visit room_water20",
+      "area": "waterfall",
+      "room": "room_water20",
+      "scene": "room_water20",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82127,
+      "name": "Visit room_water21",
+      "area": "waterfall",
+      "room": "room_water21",
+      "scene": "room_water21",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82128,
+      "name": "Visit room_water_undynefinal",
+      "area": "waterfall",
+      "room": "room_water_undynefinal",
+      "scene": "room_water_undynefinal",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
       "id": 79008,
       "name": "Instant Noodles",
       "area": "hotland",
@@ -1367,6 +3761,1003 @@
       "note": ""
     },
     {
+      "id": 81017,
+      "name": "Save Point - Hotland Laboratory Entrance",
+      "area": "hotland",
+      "room": "room_fire_prelab",
+      "scene": "room_fire_prelab",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81018,
+      "name": "Save Point - Hotland Magma Chamber",
+      "area": "hotland",
+      "room": "room_fire6",
+      "scene": "room_fire6",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81019,
+      "name": "Save Point - Hotland Core View",
+      "area": "hotland",
+      "room": "room_fire_savepoint1",
+      "scene": "room_fire_savepoint1",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81020,
+      "name": "Save Point - Hotland Bad Opinion Zone",
+      "area": "hotland",
+      "room": "room_fire_mewmew2",
+      "scene": "room_fire_mewmew2",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81021,
+      "name": "Save Point - Hotland Spider Entrance",
+      "area": "hotland",
+      "room": "room_fire_savepoint2",
+      "scene": "room_fire_savepoint2",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81022,
+      "name": "Save Point - Hotland Hotel Lobby",
+      "area": "hotland",
+      "room": "room_fire_hotellobby",
+      "scene": "room_fire_hotellobby",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81107,
+      "name": "Royal Guards Encounter",
+      "area": "hotland",
+      "room": "room_fire_boysnightout",
+      "scene": "room_fire_boysnightout",
+      "category": "miniboss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "mini_boss_checks",
+      "note": "Finish the encounter (requires Mini-boss Checks enabled)."
+    },
+    {
+      "id": 81108,
+      "name": "Muffet Encounter",
+      "area": "hotland",
+      "room": "room_fire_spider",
+      "scene": "room_fire_spider",
+      "category": "miniboss",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "mini_boss_checks",
+      "note": "Finish the encounter (requires Mini-boss Checks enabled). Requires Loose Strings (Purple SOUL) on Neutral/Pacifist if randomized."
+    },
+    {
+      "id": 82129,
+      "name": "Visit room_fire2",
+      "area": "hotland",
+      "room": "room_fire2",
+      "scene": "room_fire2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82130,
+      "name": "Visit Bratty and Catty's Alley",
+      "area": "hotland",
+      "room": "room_shop3",
+      "scene": "room_shop3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82131,
+      "name": "Visit MTT Burger Emporium",
+      "area": "hotland",
+      "room": "room_shop4",
+      "scene": "room_shop4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82132,
+      "name": "Visit room_fire_prelab",
+      "area": "hotland",
+      "room": "room_fire_prelab",
+      "scene": "room_fire_prelab",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82133,
+      "name": "Visit room_fire_dock",
+      "area": "hotland",
+      "room": "room_fire_dock",
+      "scene": "room_fire_dock",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82134,
+      "name": "Visit Alphys's Lab",
+      "area": "hotland",
+      "room": "room_fire_lab1",
+      "scene": "room_fire_lab1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82135,
+      "name": "Visit room_fire_lab2",
+      "area": "hotland",
+      "room": "room_fire_lab2",
+      "scene": "room_fire_lab2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82136,
+      "name": "Visit room_fire3",
+      "area": "hotland",
+      "room": "room_fire3",
+      "scene": "room_fire3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82137,
+      "name": "Visit room_fire5",
+      "area": "hotland",
+      "room": "room_fire5",
+      "scene": "room_fire5",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82138,
+      "name": "Visit room_fire6",
+      "area": "hotland",
+      "room": "room_fire6",
+      "scene": "room_fire6",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82139,
+      "name": "Visit room_fire6A",
+      "area": "hotland",
+      "room": "room_fire6A",
+      "scene": "room_fire6A",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82140,
+      "name": "Visit room_fire_lasers1",
+      "area": "hotland",
+      "room": "room_fire_lasers1",
+      "scene": "room_fire_lasers1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82141,
+      "name": "Visit room_fire7",
+      "area": "hotland",
+      "room": "room_fire7",
+      "scene": "room_fire7",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82142,
+      "name": "Visit room_fire8",
+      "area": "hotland",
+      "room": "room_fire8",
+      "scene": "room_fire8",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82143,
+      "name": "Visit room_fire_shootguy_2",
+      "area": "hotland",
+      "room": "room_fire_shootguy_2",
+      "scene": "room_fire_shootguy_2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82144,
+      "name": "Visit room_fire9",
+      "area": "hotland",
+      "room": "room_fire9",
+      "scene": "room_fire9",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82145,
+      "name": "Visit room_fire_shootguy_1",
+      "area": "hotland",
+      "room": "room_fire_shootguy_1",
+      "scene": "room_fire_shootguy_1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82146,
+      "name": "Visit room_fire_turn",
+      "area": "hotland",
+      "room": "room_fire_turn",
+      "scene": "room_fire_turn",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82147,
+      "name": "Visit Cooking with a Killer Robot",
+      "area": "hotland",
+      "room": "room_fire_cookingshow",
+      "scene": "room_fire_cookingshow",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82148,
+      "name": "Visit room_fire_savepoint1",
+      "area": "hotland",
+      "room": "room_fire_savepoint1",
+      "scene": "room_fire_savepoint1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82149,
+      "name": "Visit room_fire_elevator_r1",
+      "area": "hotland",
+      "room": "room_fire_elevator_r1",
+      "scene": "room_fire_elevator_r1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82150,
+      "name": "Visit room_fire_elevator_r2",
+      "area": "hotland",
+      "room": "room_fire_elevator_r2",
+      "scene": "room_fire_elevator_r2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82151,
+      "name": "Visit room_fire_hotdog",
+      "area": "hotland",
+      "room": "room_fire_hotdog",
+      "scene": "room_fire_hotdog",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82152,
+      "name": "Visit room_fire_walkandbranch",
+      "area": "hotland",
+      "room": "room_fire_walkandbranch",
+      "scene": "room_fire_walkandbranch",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82153,
+      "name": "Visit Art Club Room",
+      "area": "hotland",
+      "room": "room_fire_sorry",
+      "scene": "room_fire_sorry",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82154,
+      "name": "Visit room_fire_apron",
+      "area": "hotland",
+      "room": "room_fire_apron",
+      "scene": "room_fire_apron",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82155,
+      "name": "Visit room_fire10",
+      "area": "hotland",
+      "room": "room_fire10",
+      "scene": "room_fire10",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82156,
+      "name": "Visit room_fire_rpuzzle",
+      "area": "hotland",
+      "room": "room_fire_rpuzzle",
+      "scene": "room_fire_rpuzzle",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82157,
+      "name": "Visit room_fire_mewmew2",
+      "area": "hotland",
+      "room": "room_fire_mewmew2",
+      "scene": "room_fire_mewmew2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82158,
+      "name": "Visit room_fire_boysnightout",
+      "area": "hotland",
+      "room": "room_fire_boysnightout",
+      "scene": "room_fire_boysnightout",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82159,
+      "name": "Visit room_fire_newsreport",
+      "area": "hotland",
+      "room": "room_fire_newsreport",
+      "scene": "room_fire_newsreport",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82160,
+      "name": "Visit room_fire_coreview2",
+      "area": "hotland",
+      "room": "room_fire_coreview2",
+      "scene": "room_fire_coreview2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82161,
+      "name": "Visit room_fire_elevator_l2",
+      "area": "hotland",
+      "room": "room_fire_elevator_l2",
+      "scene": "room_fire_elevator_l2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82162,
+      "name": "Visit room_fire_elevator_l3",
+      "area": "hotland",
+      "room": "room_fire_elevator_l3",
+      "scene": "room_fire_elevator_l3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82163,
+      "name": "Visit room_fire_spidershop",
+      "area": "hotland",
+      "room": "room_fire_spidershop",
+      "scene": "room_fire_spidershop",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82164,
+      "name": "Visit room_fire_walkandbranch2",
+      "area": "hotland",
+      "room": "room_fire_walkandbranch2",
+      "scene": "room_fire_walkandbranch2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82165,
+      "name": "Visit room_fire_conveyorlaser",
+      "area": "hotland",
+      "room": "room_fire_conveyorlaser",
+      "scene": "room_fire_conveyorlaser",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82166,
+      "name": "Visit room_fire_shootguy_3",
+      "area": "hotland",
+      "room": "room_fire_shootguy_3",
+      "scene": "room_fire_shootguy_3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82167,
+      "name": "Visit room_fire_preshootguy4",
+      "area": "hotland",
+      "room": "room_fire_preshootguy4",
+      "scene": "room_fire_preshootguy4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82168,
+      "name": "Visit room_fire_shootguy_4",
+      "area": "hotland",
+      "room": "room_fire_shootguy_4",
+      "scene": "room_fire_shootguy_4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82169,
+      "name": "Visit room_fire_savepoint2",
+      "area": "hotland",
+      "room": "room_fire_savepoint2",
+      "scene": "room_fire_savepoint2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82170,
+      "name": "Visit room_fire_spider",
+      "area": "hotland",
+      "room": "room_fire_spider",
+      "scene": "room_fire_spider",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82171,
+      "name": "Visit room_fire_pacing",
+      "area": "hotland",
+      "room": "room_fire_pacing",
+      "scene": "room_fire_pacing",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82172,
+      "name": "Visit Opera Stage",
+      "area": "hotland",
+      "room": "room_fire_operatest",
+      "scene": "room_fire_operatest",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82173,
+      "name": "Visit room_fire_multitile",
+      "area": "hotland",
+      "room": "room_fire_multitile",
+      "scene": "room_fire_multitile",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82174,
+      "name": "Visit room_fire_hotelfront_1",
+      "area": "hotland",
+      "room": "room_fire_hotelfront_1",
+      "scene": "room_fire_hotelfront_1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82175,
+      "name": "Visit room_fire_hotelfront_2",
+      "area": "hotland",
+      "room": "room_fire_hotelfront_2",
+      "scene": "room_fire_hotelfront_2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82176,
+      "name": "Visit room_fire_hotellobby",
+      "area": "hotland",
+      "room": "room_fire_hotellobby",
+      "scene": "room_fire_hotellobby",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82177,
+      "name": "Visit MTT Resort Restaurant",
+      "area": "hotland",
+      "room": "room_fire_restaurant",
+      "scene": "room_fire_restaurant",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82178,
+      "name": "Visit room_fire_hoteldoors",
+      "area": "hotland",
+      "room": "room_fire_hoteldoors",
+      "scene": "room_fire_hoteldoors",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82179,
+      "name": "Visit room_fire_hotelbed",
+      "area": "hotland",
+      "room": "room_fire_hotelbed",
+      "scene": "room_fire_hotelbed",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82180,
+      "name": "Visit room_fire_elevator_r3",
+      "area": "hotland",
+      "room": "room_fire_elevator_r3",
+      "scene": "room_fire_elevator_r3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82181,
+      "name": "Visit room_fire_precore",
+      "area": "hotland",
+      "room": "room_fire_precore",
+      "scene": "room_fire_precore",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82206,
+      "name": "Visit room_fire_elevator",
+      "area": "hotland",
+      "room": "room_fire_elevator",
+      "scene": "room_fire_elevator",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82207,
+      "name": "Visit room_fire_elevator_l1",
+      "area": "hotland",
+      "room": "room_fire_elevator_l1",
+      "scene": "room_fire_elevator_l1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
       "id": 79011,
       "name": "Core Top-Left Trash Can",
       "area": "core",
@@ -1429,6 +4820,422 @@
       ],
       "option": "bonus_locations",
       "note": "Bonus chest (requires Bonus Locations enabled)."
+    },
+    {
+      "id": 81023,
+      "name": "Save Point - Core Branch",
+      "area": "core",
+      "room": "room_fire_core_branch",
+      "scene": "room_fire_core_branch",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81024,
+      "name": "Save Point - Core End",
+      "area": "core",
+      "room": "room_fire_core_premett",
+      "scene": "room_fire_core_premett",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 82182,
+      "name": "Visit CORE Lobby",
+      "area": "core",
+      "room": "room_fire_core1",
+      "scene": "room_fire_core1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82183,
+      "name": "Visit room_fire_core2",
+      "area": "core",
+      "room": "room_fire_core2",
+      "scene": "room_fire_core2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82184,
+      "name": "Visit room_fire_core3",
+      "area": "core",
+      "room": "room_fire_core3",
+      "scene": "room_fire_core3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82185,
+      "name": "Visit room_fire_core4",
+      "area": "core",
+      "room": "room_fire_core4",
+      "scene": "room_fire_core4",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82186,
+      "name": "Visit room_fire_core5",
+      "area": "core",
+      "room": "room_fire_core5",
+      "scene": "room_fire_core5",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82187,
+      "name": "Visit room_fire_core_freebattle",
+      "area": "core",
+      "room": "room_fire_core_freebattle",
+      "scene": "room_fire_core_freebattle",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82188,
+      "name": "Visit room_fire_core_laserfun",
+      "area": "core",
+      "room": "room_fire_core_laserfun",
+      "scene": "room_fire_core_laserfun",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82189,
+      "name": "Visit room_fire_core_branch",
+      "area": "core",
+      "room": "room_fire_core_branch",
+      "scene": "room_fire_core_branch",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82190,
+      "name": "Visit room_fire_core_bottomleft",
+      "area": "core",
+      "room": "room_fire_core_bottomleft",
+      "scene": "room_fire_core_bottomleft",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82191,
+      "name": "Visit room_fire_core_left",
+      "area": "core",
+      "room": "room_fire_core_left",
+      "scene": "room_fire_core_left",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82192,
+      "name": "Visit room_fire_core_topleft",
+      "area": "core",
+      "room": "room_fire_core_topleft",
+      "scene": "room_fire_core_topleft",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82193,
+      "name": "Visit room_fire_core_top",
+      "area": "core",
+      "room": "room_fire_core_top",
+      "scene": "room_fire_core_top",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82194,
+      "name": "Visit room_fire_core_topright",
+      "area": "core",
+      "room": "room_fire_core_topright",
+      "scene": "room_fire_core_topright",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82195,
+      "name": "Visit room_fire_core_right",
+      "area": "core",
+      "room": "room_fire_core_right",
+      "scene": "room_fire_core_right",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82196,
+      "name": "Visit room_fire_core_bottomright",
+      "area": "core",
+      "room": "room_fire_core_bottomright",
+      "scene": "room_fire_core_bottomright",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82197,
+      "name": "Visit room_fire_core_center",
+      "area": "core",
+      "room": "room_fire_core_center",
+      "scene": "room_fire_core_center",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82198,
+      "name": "Visit room_fire_shootguy_5",
+      "area": "core",
+      "room": "room_fire_shootguy_5",
+      "scene": "room_fire_shootguy_5",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82199,
+      "name": "Visit room_fire_core_treasureleft",
+      "area": "core",
+      "room": "room_fire_core_treasureleft",
+      "scene": "room_fire_core_treasureleft",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82200,
+      "name": "Visit CORE Right Dead End",
+      "area": "core",
+      "room": "room_fire_core_treasureright",
+      "scene": "room_fire_core_treasureright",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82201,
+      "name": "Visit Warrior's Path",
+      "area": "core",
+      "room": "room_fire_core_warrior",
+      "scene": "room_fire_core_warrior",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82202,
+      "name": "Visit room_fire_core_bridge",
+      "area": "core",
+      "room": "room_fire_core_bridge",
+      "scene": "room_fire_core_bridge",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82203,
+      "name": "Visit room_fire_core_premett",
+      "area": "core",
+      "room": "room_fire_core_premett",
+      "scene": "room_fire_core_premett",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82204,
+      "name": "Visit room_fire_core_metttest",
+      "area": "core",
+      "room": "room_fire_core_metttest",
+      "scene": "room_fire_core_metttest",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82205,
+      "name": "Visit room_fire_core_final",
+      "area": "core",
+      "room": "room_fire_core_final",
+      "scene": "room_fire_core_final",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
     },
     {
       "id": 79012,
@@ -1525,6 +5332,342 @@
       ],
       "option": null,
       "note": "Requires Home Keys or Key Pieces."
+    },
+    {
+      "id": 81025,
+      "name": "Save Point - Castle Elevator",
+      "area": "new_home",
+      "room": "room_castle_elevatorout",
+      "scene": "room_castle_elevatorout",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81026,
+      "name": "Save Point - New Home",
+      "area": "new_home",
+      "room": "room_castle_front",
+      "scene": "room_castle_front",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 81027,
+      "name": "Save Point - Last Corridor",
+      "area": "new_home",
+      "room": "room_sanscorridor",
+      "scene": "room_sanscorridor",
+      "category": "save",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "save_point_checks",
+      "note": "Use the SAVE point (requires SAVE Point Checks enabled)."
+    },
+    {
+      "id": 82208,
+      "name": "Visit room_castle_elevatorout",
+      "area": "new_home",
+      "room": "room_castle_elevatorout",
+      "scene": "room_castle_elevatorout",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82209,
+      "name": "Visit room_castle_precastle",
+      "area": "new_home",
+      "room": "room_castle_precastle",
+      "scene": "room_castle_precastle",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82210,
+      "name": "Visit room_castle_hook",
+      "area": "new_home",
+      "room": "room_castle_hook",
+      "scene": "room_castle_hook",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82211,
+      "name": "Visit room_castle_front",
+      "area": "new_home",
+      "room": "room_castle_front",
+      "scene": "room_castle_front",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82212,
+      "name": "Visit Asgore's Home",
+      "area": "new_home",
+      "room": "room_asghouse1",
+      "scene": "room_asghouse1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
+    },
+    {
+      "id": 82213,
+      "name": "Visit room_asghouse2",
+      "area": "new_home",
+      "room": "room_asghouse2",
+      "scene": "room_asghouse2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82214,
+      "name": "Visit room_asghouse3",
+      "area": "new_home",
+      "room": "room_asghouse3",
+      "scene": "room_asghouse3",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82215,
+      "name": "Visit room_asgoreroom",
+      "area": "new_home",
+      "room": "room_asgoreroom",
+      "scene": "room_asgoreroom",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82216,
+      "name": "Visit room_asrielroom_final",
+      "area": "new_home",
+      "room": "room_asrielroom_final",
+      "scene": "room_asrielroom_final",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82217,
+      "name": "Visit room_kitchen_final",
+      "area": "new_home",
+      "room": "room_kitchen_final",
+      "scene": "room_kitchen_final",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82218,
+      "name": "Visit room_basement1_final",
+      "area": "new_home",
+      "room": "room_basement1_final",
+      "scene": "room_basement1_final",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82219,
+      "name": "Visit room_basement2_final",
+      "area": "new_home",
+      "room": "room_basement2_final",
+      "scene": "room_basement2_final",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82220,
+      "name": "Visit room_basement3_final",
+      "area": "new_home",
+      "room": "room_basement3_final",
+      "scene": "room_basement3_final",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82221,
+      "name": "Visit room_basement4_final",
+      "area": "new_home",
+      "room": "room_basement4_final",
+      "scene": "room_basement4_final",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82222,
+      "name": "Visit room_lastruins_corridor",
+      "area": "new_home",
+      "room": "room_lastruins_corridor",
+      "scene": "room_lastruins_corridor",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82223,
+      "name": "Visit room_sanscorridor",
+      "area": "new_home",
+      "room": "room_sanscorridor",
+      "scene": "room_sanscorridor",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82224,
+      "name": "Visit room_castle_coffins1",
+      "area": "new_home",
+      "room": "room_castle_coffins1",
+      "scene": "room_castle_coffins1",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: All Rooms)."
+    },
+    {
+      "id": 82225,
+      "name": "Visit Coffins",
+      "area": "new_home",
+      "room": "room_castle_coffins2",
+      "scene": "room_castle_coffins2",
+      "category": "visit",
+      "routes": [
+        "neutral",
+        "pacifist",
+        "genocide",
+        "all_routes"
+      ],
+      "option": "exploration_checks",
+      "note": "Enter the room (requires Exploration Checks: Landmarks or All Rooms)."
     }
   ],
   "pools": [

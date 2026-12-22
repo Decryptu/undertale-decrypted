@@ -426,7 +426,18 @@
     "scr_cast_custom_spell": "gml_Script_scr_cast_custom_spell",
     "scr_can_pacify": "gml_Script_scr_can_pacify",
     "scr_ap_encounter": "gml_Script_scr_ap_encounter",
-    "scr_ap_tracker": "gml_Script_scr_ap_tracker"
+    "scr_ap_tracker": "gml_Script_scr_ap_tracker",
+    "scr_ap_extra_init": "gml_Script_scr_ap_extra_init",
+    "scr_ap_event": "gml_Script_scr_ap_event",
+    "scr_ap_events_flush": "gml_Script_scr_ap_events_flush",
+    "scr_ap_boss_check": "gml_Script_scr_ap_boss_check",
+    "scr_ap_modifiers": "gml_Script_scr_ap_modifiers",
+    "scr_ap_enemy_damage": "gml_Script_scr_ap_enemy_damage",
+    "scr_ap_input_restore": "gml_Script_scr_ap_input_restore",
+    "scr_ap_tick": "gml_Script_scr_ap_tick",
+    "scr_ap_trap": "gml_Script_scr_ap_trap",
+    "scr_ap_trap_draw": "gml_Script_scr_ap_trap_draw",
+    "scr_ap_music": "gml_Script_scr_ap_music"
   },
   "objects": {
     "obj_battlecontroller": {

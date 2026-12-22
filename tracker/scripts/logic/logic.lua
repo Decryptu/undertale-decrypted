@@ -46,6 +46,22 @@ function rando_stats_enabled()
     return has("opt_rando_stats") and is_genocide_route()
 end
 
+function save_points_enabled()
+    return has("opt_save_points")
+end
+
+function mini_bosses_enabled()
+    return has("opt_mini_bosses")
+end
+
+function landmarks_enabled()
+    return has("opt_landmarks") or has("opt_all_rooms")
+end
+
+function all_rooms_enabled()
+    return has("opt_all_rooms")
+end
+
 function has_home_keys()
     if has("opt_key_hunt") then
         local needed = Tracker:ProviderCountForCode("opt_key_pieces")
@@ -65,6 +81,10 @@ end
 
 function can_clear_muffet()
     return has("hotland_key") and has("loose_strings")
+end
+
+function can_meet_muffet()
+    return is_genocide_route() or can_clear_muffet()
 end
 
 function can_clear_mettaton()

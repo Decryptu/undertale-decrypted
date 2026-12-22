@@ -411,6 +411,11 @@ def set_er_location_rules(world: "UndertaleWorld") -> None:
                      )) | (OptionFilter(AdvancedLogic, AdvancedLogic.option_true) & CanReachRegion("room_fire_core_right")))
     world.set_rule(multiworld.get_entrance("room_torhouse1 -> room_basement1", player),
                      CanReachRegion("room_torhouse2") & CanReachRegion("room_torhouse3"))
+    if world.options.mini_boss_checks:
+        world.set_rule(multiworld.get_location("Muffet Encounter", player),
+                       Has("Loose Strings")
+                       | OptionFilter(RouteRequired, [RouteRequired.option_all_routes, RouteRequired.option_genocide], operator="in")
+                       | (OptionFilter(AdvancedLogic, AdvancedLogic.option_true) & _undertale_can_get_inf_gold()))
     for door in world.all_door_locks:
         if door == "room_fire_prelab <-> room_fire_elevator_l1":
             world.set_rule(multiworld.get_location("Approach Door "+door, player),

@@ -1,9 +1,9 @@
 # Ported from jonloveslegos/Archipelago, worlds/undertale_beta/er_scripts.py
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
 from typing import TYPE_CHECKING, Dict, List, Sequence, Tuple
-from BaseClasses import EntranceType, Item, Location, Region
+from BaseClasses import CollectionState, EntranceType, Item, Location, Region
 from entrance_rando import disconnect_entrance_for_randomization, randomize_entrances
-from .Locations import exclusion_table
+from .Locations import exclusion_table, optional_check_enabled, GENOCIDE_ROYAL_GUARDS_ROOM
 from .Locations import advancement_table as location_table
 from .er_data import (
     undertale_er_regions,
@@ -45,9 +45,13 @@ def create_er_regions_vanilla(world: "UndertaleWorld"):
                 location_name not in exclusion_table["NoLove"] or (world.options.rando_love and (
                 world.options.route_required == "genocide" or world.options.route_required == "all_routes"))) and (
                 location_name not in exclusion_table["NoSpare"]) and \
+                optional_check_enabled(location_name, world.options) and \
                 location_name not in exclusion_table[world.options.route_required.current_key]:
             if "Approach Door " not in location_name or (location_name.removeprefix("Approach Door ") in world.all_door_locks):
-                region = regions[location_table[location_name].er_region]
+                region_name = location_table[location_name].er_region
+                if location_name == "Royal Guards Encounter" and world.options.route_required == "genocide":
+                    region_name = GENOCIDE_ROYAL_GUARDS_ROOM
+                region = regions[region_name]
                 location = UndertaleERLocation(world.player, location_name, location_id.id, region)
                 region.locations.append(location)
 
@@ -115,6 +119,10 @@ def _excluded_er_rooms(world: "UndertaleWorld") -> set[str]:
     return excluded
 
 
+MAX_ER_ATTEMPTS = 20
+MIN_STARTING_CHECKS = 3
+
+
 def assemble_er(world: "UndertaleWorld") -> List[Tuple[str, str]]:
     excluded = _excluded_er_rooms(world)
     randomizable_names = {
@@ -122,19 +130,35 @@ def assemble_er(world: "UndertaleWorld") -> List[Tuple[str, str]]:
         for portal in portal_mapping
         if portal.scene() not in excluded and portal.destination_scene() not in excluded
     }
-    for region in world.multiworld.get_regions(world.player):
-        for ex in list(region.exits):
-            if ex.name in randomizable_names and ex.connected_region is not None:
-                ex.randomization_type = EntranceType.TWO_WAY
-                ex.randomization_group = 0
-                disconnect_entrance_for_randomization(ex)
-
-    er_state = randomize_entrances(
-        world,
-        coupled=True,
-        target_group_lookup={0: [0]},
-    )
+    randomized_exits = [
+        ex
+        for region in world.multiworld.get_regions(world.player)
+        for ex in region.exits
+        if ex.name in randomizable_names and ex.connected_region is not None
+    ]
+    for _attempt in range(MAX_ER_ATTEMPTS):
+        # Also undoes the previous attempt.
+        for ex in randomized_exits:
+            ex.randomization_type = EntranceType.TWO_WAY
+            ex.randomization_group = 0
+            disconnect_entrance_for_randomization(ex)
+        er_state = randomize_entrances(
+            world,
+            coupled=True,
+            target_group_lookup={0: [0]},
+        )
+        if _starting_check_count(world) >= MIN_STARTING_CHECKS:
+            break
     return list(er_state.pairings)
+
+
+def _starting_check_count(world: "UndertaleWorld") -> int:
+    """Count the checks open from the start. Without any, a solo seed cannot be filled."""
+    state = CollectionState(world.multiworld)
+    return sum(
+        location.address is not None and location.item is None and location.can_reach(state)
+        for location in world.multiworld.get_locations(world.player)
+    )
 
 
 def apply_er_pairings(

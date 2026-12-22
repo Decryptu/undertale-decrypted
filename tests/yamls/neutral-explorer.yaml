@@ -1,0 +1,13 @@
+name: Frisk
+game: Undertale Beta
+Undertale Beta:
+  route_required: neutral
+  save_point_checks: true
+  mini_boss_checks: true
+  exploration_checks: all_rooms
+  entrance_rando: true
+  music_shuffle: true
+  encounter_rate: double
+  gold_rate: 150
+  enemy_damage: 150
+  chaos_traps: 12

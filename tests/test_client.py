@@ -158,6 +158,39 @@ class TrackerAndTrapLinkTests(unittest.TestCase):
             asyncio.run(run(tmp))
 
 
+class ExtraChecksClientTests(unittest.TestCase):
+    def test_events_file_checks_only_this_seeds_locations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            table = uc.advancement_table
+            ctx.server_locations = {table["Save Point - Ruins Entrance"].id, table["Visit Grillby's"].id}
+            ctx.missing_locations = set(ctx.server_locations)
+            Path(tmp, uc.EVENTS_FILE_NAME).write_text(
+                "Save room_ruins1\nVisit room_tundra_grillby\nBoss Muffet\nVisit room_introimage\n", encoding="utf-8")
+
+            async def run_once():
+                async def stop(_delay):
+                    ctx.exit_event.set()
+                with mock.patch.object(uc.asyncio, "sleep", side_effect=stop):
+                    await uc.game_watcher(ctx)
+
+            asyncio.run(run_once())
+            self.assertEqual(ctx.checked_calls, [ctx.server_locations])
+
+    def test_linked_traps_become_enabled_chaos_traps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ctx = _DummyContext(tmp)
+            ctx.chaos_trap_types = {"reverse"}
+            for number, trap in enumerate(("Confusion Trap", "Blackout Trap", "Banana Trap")):
+                uc.receive_trap_link(ctx, {"source": "Other", "time": 100.0 + number, "trap_name": trap})
+            codes = sorted(int(path.read_text()) for path in Path(tmp).glob("ap_*.traplink"))
+            self.assertEqual(codes, [10014, 77091, 77091])
+
+    def test_new_exchange_files_are_not_saves(self):
+        for name in (uc.EVENTS_FILE_NAME, uc.MUSIC_FILE_NAME, uc.MODIFIERS_FILE_NAME):
+            self.assertTrue(uc.is_exchange_file(name))
+
+
 class PathAndSteamDiscoveryTests(unittest.TestCase):
     def test_patched_game_dir_uses_user_path(self):
         with mock.patch.object(uc.Utils, "user_path", return_value="/ap-user/Undertale") as up:

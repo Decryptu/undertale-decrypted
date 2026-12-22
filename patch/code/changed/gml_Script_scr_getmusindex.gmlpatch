@@ -1,0 +1,3 @@
+# vanilla 48177eb72b91b55884bfc6d1f9cac293a823b2d1e925465f966c8ec7fbfe6257
+@ 1 0
++argument0 = scr_ap_music(argument0);

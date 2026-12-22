@@ -119,6 +119,8 @@ while (order.Count > 0)
         x += (int)p.img.Width + Gap; shelf = Math.Max(shelf, (int)p.img.Height);
     }
     if (placed.Count == 0) throw new Exception("could not place an image");
+    // Dates in the PNG would make every build differ.
+    page.Settings.SetDefine(MagickFormat.Png, "exclude-chunks", "date,tIME,tEXt,zTXt,iTXt");
     tex.TextureData.Image = GMImage.FromPng(page.ToByteArray(MagickFormat.Png32));
     Data.EmbeddedTextures.Add(tex);
     foreach (var p in placed) { order.Remove(p); p.img.Dispose(); }

@@ -278,6 +278,9 @@
 .tag.cat-bonus { border-color: var(--green); color: var(--green); }
 .tag.cat-boss { border-color: var(--yellow); color: var(--yellow); }
 .tag.cat-shop { border-color: var(--cyan); color: var(--cyan); }
+.tag.cat-save { border-color: var(--yellow); color: var(--yellow); }
+.tag.cat-miniboss { border-color: var(--red); color: var(--red); }
+.tag.cat-visit { border-color: var(--cyan); color: var(--cyan); }
 .tag.cat-artifact { border-color: var(--purple); color: var(--purple); }
 .tag.route-pacifist { border-color: var(--yellow); color: var(--yellow); }
 .tag.route-genocide { border-color: var(--red); color: var(--red); }

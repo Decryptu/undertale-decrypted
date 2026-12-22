@@ -382,6 +382,22 @@ PIN_GROUPS: list[dict[str, Any]] = [
 ]
 
 
+EXTRA_CHECK_AREAS = [
+    ("hub", "Hub", []),
+    ("ruins", "Ruins", ["ruins_key"]),
+    ("snowdin", "Snowdin", ["snowdin_key"]),
+    ("waterfall", "Waterfall", ["waterfall_key"]),
+    ("hotland", "Hotland", ["hotland_key"]),
+    ("core", "CORE", ["hotland_key"]),
+    ("new_home", "New Home", []),
+]
+PIN_GROUPS.extend(
+    {"area": name, "name": f"{name} SAVE Points, Mini-bosses & Visits", "access_rules": access,
+     "dynamic": "extra", "area_id": area_id}
+    for area_id, name, access in EXTRA_CHECK_AREAS
+)
+
+
 def section_rules(loc_name: str, exclusion_table: dict[str, set[str]]) -> tuple[list[str], list[str]]:
     """Return (access_rules, visibility_rules) for a single location section."""
     access: list[str] = []
@@ -454,6 +470,9 @@ def _resolve_group_coords(group: dict[str, Any], adv: dict[str, Any], er_data: A
     if dyn == "hub_shop":
         r = rooms["room_area1"]
         return round(r["x"]), round(r["y"])
+    if dyn == "extra":
+        a = areas[group["area_id"]]
+        return round(a["x"] + 22), round(a["y"] + a["h"] - 14)
     if dyn == "love_stats":
         return round(meta["projection"]["width"] * 0.5), meta["projection"]["height"] - 42
     if dyn and dyn.endswith("_grind"):
@@ -477,6 +496,45 @@ def _resolve_group_coords(group: dict[str, Any], adv: dict[str, Any], er_data: A
         a = areas[area_key]
         return round(a["cx"]), round(a["cy"])
     return group["x"], group["y"]
+
+
+ROUTE_LABELS = {
+    "$is_pacifist_route": "Pacifist only", "$is_genocide_route": "Genocide only", "$is_not_genocide": "not Genocide",
+}
+
+
+def extra_sections(group: dict[str, Any], locations_mod, er_data: Any, loc_mapping: dict[int, list[str]]) -> list[dict[str, Any]]:
+    """One section per SAVE point and mini-boss; visits are counted together, split by the routes that have them."""
+    adv, excl = locations_mod.advancement_table, locations_mod.exclusion_table
+    sections: dict[str, dict[str, Any]] = {}
+    for name, data in adv.items():
+        kind = (
+            "$save_points_enabled" if name in locations_mod.SAVE_POINT_LOCATIONS
+            else "$mini_bosses_enabled" if name in locations_mod.MINI_BOSS_LOCATIONS
+            else "$landmarks_enabled" if name in locations_mod.LANDMARK_LOCATIONS
+            else "$all_rooms_enabled" if name in locations_mod.VISIT_LOCATIONS
+            else None
+        )
+        if kind is None:
+            continue
+        region = data.er_region
+        scene = er_data.undertale_er_regions[region].game_scene if region in er_data.undertale_er_regions else region
+        if classify_room_area(scene, name) != group["area_id"]:
+            continue
+        _, vis = section_rules(name, excl)
+        section_name = name
+        if name in locations_mod.VISIT_LOCATIONS:
+            section_name = "Landmark Visits" if kind == "$landmarks_enabled" else "Other Room Visits"
+            if vis:
+                section_name += f" ({ROUTE_LABELS[vis[0]]})"
+        section = sections.setdefault(section_name, {"name": section_name, "item_count": 0})
+        section["item_count"] += 1
+        # Rules inside one string must all hold; separate strings are alternatives.
+        section["visibility_rules"] = [", ".join([kind, *vis])]
+        if name == "Muffet Encounter":
+            section["access_rules"] = ["$can_meet_muffet"]
+        loc_mapping[data.id] = [f"@{group['area']}/{group['name']}/{section_name}"]
+    return list(sections.values())
 
 
 def build_locations_and_mapping(locations_mod) -> tuple[list[dict[str, Any]], dict[int, list[str]]]:
@@ -537,6 +595,8 @@ def build_locations_and_mapping(locations_mod) -> tuple[list[dict[str, Any]], di
                     loc_mapping[adv[sname].id] = [spare_path]
                 if kname in adv and adv[kname].id is not None:
                     loc_mapping[adv[kname].id] = [kill_path]
+        elif dyn == "extra":
+            node["sections"] = extra_sections(group, locations_mod, er_data, loc_mapping)
         elif dyn == "love_stats":
             love_sec = {"name": "LOVE Milestones", "item_count": 19, "visibility_rules": ["$rando_love_enabled"]}
             atk_sec = {"name": "ATK Milestones", "item_count": 19, "visibility_rules": ["$rando_stats_enabled"]}
@@ -837,6 +897,10 @@ ICON_SPECS: dict[str, tuple[str, RGBA, str]] = {
     "opt_kill_sanity": ("KIL", RED, "badge"),
     "opt_rando_love": ("RLV", RED, "badge"),
     "opt_rando_stats": ("RST", CYAN, "badge"),
+    "opt_save_points": ("SAV", YELLOW, "badge"),
+    "opt_mini_bosses": ("MIN", RED, "badge"),
+    "opt_landmarks": ("LMK", CYAN, "badge"),
+    "opt_all_rooms": ("RMS", BLUE, "badge"),
 }
 
 

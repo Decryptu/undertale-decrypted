@@ -99,6 +99,21 @@ LOCATION_NOTES: dict[str, str] = {
 }
 
 
+def extra_check(name: str, locations_mod: Any) -> tuple[str, str, str] | None:
+    """Return (category, option, note) for the optional SAVE, mini-boss and visit checks."""
+    if name in locations_mod.SAVE_POINT_LOCATIONS:
+        return "save", "save_point_checks", "Use the SAVE point (requires SAVE Point Checks enabled)."
+    if name in locations_mod.MINI_BOSS_LOCATIONS:
+        note = "Finish the encounter (requires Mini-boss Checks enabled)."
+        if name == "Muffet Encounter":
+            note += " Requires Loose Strings (Purple SOUL) on Neutral/Pacifist if randomized."
+        return "miniboss", "mini_boss_checks", note
+    if name in locations_mod.VISIT_LOCATIONS:
+        level = "Landmarks or All Rooms" if name in locations_mod.LANDMARK_LOCATIONS else "All Rooms"
+        return "visit", "exploration_checks", f"Enter the room (requires Exploration Checks: {level})."
+    return None
+
+
 def location_note(name: str, is_bonus: bool) -> str:
     if name in LOCATION_NOTES:
         return LOCATION_NOTES[name]
@@ -163,6 +178,9 @@ def build_payload() -> dict[str, Any]:
         scene = er_data.undertale_er_regions[region].game_scene if region in er_data.undertale_er_regions else region
         area_id = classify_room_area(scene, name)
         option = "bonus_locations" if is_bonus else ("rando_dog_residue" if name == "Deploy Dog at Artifact" else None)
+        category, note = location_category(name, is_bonus), location_note(name, is_bonus)
+        if extra := extra_check(name, locations_mod):
+            category, option, note = extra
         static_locations.append(
             {
                 "id": data.id,
@@ -170,10 +188,10 @@ def build_payload() -> dict[str, Any]:
                 "area": area_id,
                 "room": region,
                 "scene": scene,
-                "category": location_category(name, is_bonus),
+                "category": category,
                 "routes": routes_for(name, excl),
                 "option": option,
-                "note": location_note(name, is_bonus),
+                "note": note,
             }
         )
 

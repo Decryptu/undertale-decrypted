@@ -498,8 +498,101 @@ class StartingFun(NamedRange):
 
 
 class TrapLink(Toggle):
-    """Share newly received traps with other TrapLink players and receive linked Ice Traps."""
+    """Share newly received traps with other TrapLink players and receive theirs.
+    A linked trap becomes the matching Chaos Trap when that type is in your pool, and an Ice Trap otherwise."""
     display_name = "TrapLink"
+
+
+class SavePointChecks(Toggle):
+    """Makes the first use of each SAVE point a location, up to 27 in total."""
+    display_name = "SAVE Point Checks"
+
+
+class MiniBossChecks(Toggle):
+    """Makes finishing a mini-boss encounter a location, by fighting, sparing or fleeing.
+    Covers Napstablook, Doggo, Dogamy and Dogaressa, Greater Dog, Shyren, Mad Dummy, the Royal Guards and Muffet."""
+    display_name = "Mini-Boss Checks"
+
+
+class ExplorationChecks(Choice):
+    """Makes entering rooms for the first time a location.
+    Off: Fully disabled
+    Landmarks: About 35 notable places, such as Grillby's, the Snail Farm or the Art Club Room
+    All Rooms: Every room you can reach, over 200 locations. Most of the added items are filler."""
+    display_name = "Exploration Checks"
+    option_off = 0
+    option_landmarks = 1
+    option_all_rooms = 2
+    default = 0
+
+
+class MusicShuffle(Toggle):
+    """Shuffle area and shop themes among themselves, and battle themes among themselves, using the seed.
+    Songs tied to cutscenes keep their place."""
+    display_name = "Music Shuffle"
+
+
+class EncounterRate(NamedRange):
+    """How often random encounters happen, as a percentage of the normal rate. Higher values help with Spare Sanity and Kill Sanity."""
+    display_name = "Encounter Rate"
+    range_start = 25
+    range_end = 400
+    default = 100
+    special_range_names = {
+        "half": 50,
+        "vanilla": 100,
+        "double": 200,
+    }
+
+
+class GoldRate(NamedRange):
+    """How much gold regular battles give, as a percentage of the normal amount."""
+    display_name = "Battle Gold"
+    range_start = 0
+    range_end = 1000
+    default = 100
+    special_range_names = {
+        "none": 0,
+        "vanilla": 100,
+        "double": 200,
+    }
+
+
+class EnemyDamage(NamedRange):
+    """How much damage enemies deal, as a percentage of the normal amount. One Hit makes any damage lethal.
+    Not counted by logic. Story battles that cannot be lost are unaffected."""
+    display_name = "Enemy Damage"
+    range_start = 100
+    range_end = 1000
+    default = 100
+    special_range_names = {
+        "vanilla": 100,
+        "double": 200,
+        "one_hit": 1000,
+    }
+
+
+class ChaosTraps(Range):
+    """Adds this many traps to the pool, picked at random from Chaos Trap Types."""
+    display_name = "Chaos Trap Count"
+    range_start = 0
+    range_end = 30
+    default = 0
+
+
+class ChaosTrapTypes(OptionSet):
+    """Which traps Chaos Trap Count can add. They take effect while walking around.
+
+    Valid keys:
+    ambush: The next random encounter starts immediately, once you are in a room that has them.
+    low_hp: Drops you to 1 HP.
+    gold_thief: Steals a quarter of your gold.
+    reverse: Reverses your walking controls for 15 seconds.
+    blackout: Darkens everything except a small area around you for 20 seconds.
+    annoying_dog: A huge dog walks across the screen for 15 seconds."""
+    display_name = "Chaos Trap Types"
+    default = ["ambush", "low_hp", "gold_thief", "reverse", "blackout", "annoying_dog"]
+    valid_keys = frozenset(["ambush", "low_hp", "gold_thief", "reverse", "blackout", "annoying_dog"])
 
 
 class RandomizeDogResidue(Toggle):
@@ -514,6 +607,9 @@ class UndertaleOptions(PerGameCommonOptions):
     route_required:                           RouteRequired
     starting_area:                            StartingArea
     bonus_locations:                          BonusLocations
+    save_point_checks:                        SavePointChecks
+    mini_boss_checks:                         MiniBossChecks
+    exploration_checks:                       ExplorationChecks
     guaranteed_filler:                        GuaranteedFiller
     hub_shop_cost:                            HubShopCost
     advanced_logic:                           AdvancedLogic
@@ -534,6 +630,10 @@ class UndertaleOptions(PerGameCommonOptions):
     balance_procedural_spells:                 BalanceProceduralSpells
     monster_randomization:                    MonsterRandomization
     faster_story:                              FasterStory
+    music_shuffle:                             MusicShuffle
+    encounter_rate:                            EncounterRate
+    gold_rate:                                 GoldRate
+    enemy_damage:                              EnemyDamage
     starting_gold:                             StartingGold
     starting_fun:                              StartingFun
     trap_link:                                 TrapLink
@@ -564,6 +664,8 @@ class UndertaleOptions(PerGameCommonOptions):
     no_equips:                                NoEquips
     only_flakes:                              OnlyFlakes
     ice_traps:                                IceTraps
+    chaos_traps:                              ChaosTraps
+    chaos_trap_types:                         ChaosTrapTypes
     love_reduction_traps:                     LoveReductionTraps
     max_hp_reduction_traps:                   MaxHPReductionTraps
     atk_reduction_traps:                      ATKReductionTraps

@@ -19,6 +19,7 @@
 +global.cyan_spell_timer = 0;
 +global.frozen_time = -999;
 +global.ap_trap_poll = 0;
++scr_ap_extra_init();
 +global.ap_regular_encounter = 0;
 +global.item_small_info = undefined;
 +global.item_small_info[1] = '* "Monster Candy" - Heals 10 HP';

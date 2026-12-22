@@ -8,4 +8,4 @@ The most complete Undertale randomizer for Archipelago that a group can install,
 
 ## Planned
 
-- **Full live playtest.** Finish Neutral and play the first areas of Pacifist and Genocide on fresh saves. Verify item delivery, checks, hub keys, save-point warps, reconnects, and save isolation in a live room. Exercise the encounter shuffle, shorter scenes, FIGHT unlock, tracker and hints, and TrapLink during those runs.
+- **Full live playtest.** Finish Neutral and play the first areas of Pacifist and Genocide on fresh saves. Verify item delivery, checks, hub keys, save-point warps, reconnects, and save isolation in a live room. Exercise the encounter shuffle, shorter scenes, FIGHT unlock, tracker and hints, TrapLink, mini-boss checks, and chaos traps during those runs.

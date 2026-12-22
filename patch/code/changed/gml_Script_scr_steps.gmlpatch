@@ -8,3 +8,5 @@
 +if ((max_kills - global.flag[argument3]) > 0)
 +{
 +    populationfactor = max_kills / (max_kills - global.flag[argument3]);
+@ 26 0
++steps = (steps * 100) / global.ap_encounter_rate;

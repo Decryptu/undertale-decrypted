@@ -21,6 +21,9 @@
       "startCollapsed": false,
       "options": [
         "bonus_locations",
+        "save_point_checks",
+        "mini_boss_checks",
+        "exploration_checks",
         "rando_dog_residue",
         "hub_shop_cost",
         "hub_shop_minimum",
@@ -60,6 +63,10 @@
       "startCollapsed": false,
       "options": [
         "monster_randomization",
+        "music_shuffle",
+        "encounter_rate",
+        "gold_rate",
+        "enemy_damage",
         "faster_story",
         "starting_gold",
         "starting_fun"
@@ -124,6 +131,8 @@
       "options": [
         "trap_link",
         "ice_traps",
+        "chaos_traps",
+        "chaos_trap_types",
         "love_reduction_traps",
         "max_hp_reduction_traps",
         "atk_reduction_traps",
@@ -255,6 +264,47 @@
       "description": "Choose to have extra locations as chests at various dead ends across the game.",
       "kind": "toggle",
       "default": true
+    },
+    "save_point_checks": {
+      "key": "save_point_checks",
+      "displayName": "SAVE Point Checks",
+      "description": "Makes the first use of each SAVE point a location, up to 27 in total.",
+      "kind": "toggle",
+      "default": false,
+      "sinceRelease": "0.4.0"
+    },
+    "mini_boss_checks": {
+      "key": "mini_boss_checks",
+      "displayName": "Mini-Boss Checks",
+      "description": "Makes finishing a mini-boss encounter a location, by fighting, sparing or fleeing. Covers Napstablook, Doggo, Dogamy and Dogaressa, Greater Dog, Shyren, Mad Dummy, the Royal Guards and Muffet.",
+      "kind": "toggle",
+      "default": false,
+      "sinceRelease": "0.4.0"
+    },
+    "exploration_checks": {
+      "key": "exploration_checks",
+      "displayName": "Exploration Checks",
+      "description": "Makes entering rooms for the first time a location. Off: Fully disabled Landmarks: About 35 notable places, such as Grillby's, the Snail Farm or the Art Club Room All Rooms: Every room you can reach, over 200 locations. Most of the added items are filler.",
+      "kind": "choice",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "landmarks",
+          "label": "Landmarks"
+        },
+        {
+          "value": "all_rooms",
+          "label": "All Rooms"
+        }
+      ],
+      "aliases": {
+        "false": "off"
+      },
+      "sinceRelease": "0.4.0"
     },
     "rando_dog_residue": {
       "key": "rando_dog_residue",
@@ -893,6 +943,59 @@
       "default": false,
       "sinceRelease": "0.3.0"
     },
+    "music_shuffle": {
+      "key": "music_shuffle",
+      "displayName": "Music Shuffle",
+      "description": "Shuffle area and shop themes among themselves, and battle themes among themselves, using the seed. Songs tied to cutscenes keep their place.",
+      "kind": "toggle",
+      "default": false,
+      "sinceRelease": "0.4.0"
+    },
+    "encounter_rate": {
+      "key": "encounter_rate",
+      "displayName": "Encounter Rate",
+      "description": "How often random encounters happen, as a percentage of the normal rate. Higher values help with Spare Sanity and Kill Sanity.",
+      "kind": "range",
+      "default": 100,
+      "min": 25,
+      "max": 400,
+      "specialValues": {
+        "half": 50,
+        "vanilla": 100,
+        "double": 200
+      },
+      "sinceRelease": "0.4.0"
+    },
+    "gold_rate": {
+      "key": "gold_rate",
+      "displayName": "Battle Gold",
+      "description": "How much gold regular battles give, as a percentage of the normal amount.",
+      "kind": "range",
+      "default": 100,
+      "min": 0,
+      "max": 1000,
+      "specialValues": {
+        "none": 0,
+        "vanilla": 100,
+        "double": 200
+      },
+      "sinceRelease": "0.4.0"
+    },
+    "enemy_damage": {
+      "key": "enemy_damage",
+      "displayName": "Enemy Damage",
+      "description": "How much damage enemies deal, as a percentage of the normal amount. One Hit makes any damage lethal. Not counted by logic. Story battles that cannot be lost are unaffected.",
+      "kind": "range",
+      "default": 100,
+      "min": 100,
+      "max": 1000,
+      "specialValues": {
+        "vanilla": 100,
+        "double": 200,
+        "one_hit": 1000
+      },
+      "sinceRelease": "0.4.0"
+    },
     "faster_story": {
       "key": "faster_story",
       "displayName": "Faster Story Scenes",
@@ -1353,7 +1456,7 @@
     "trap_link": {
       "key": "trap_link",
       "displayName": "TrapLink",
-      "description": "Share newly received traps with other TrapLink players and receive linked Ice Traps.",
+      "description": "Share newly received traps with other TrapLink players and receive theirs. A linked trap becomes the matching Chaos Trap when that type is in your pool, and an Ice Trap otherwise.",
       "kind": "toggle",
       "default": false,
       "sinceRelease": "0.3.0"
@@ -1366,6 +1469,76 @@
       "default": 0,
       "min": 0,
       "max": 10
+    },
+    "chaos_traps": {
+      "key": "chaos_traps",
+      "displayName": "Chaos Trap Count",
+      "description": "Adds this many traps to the pool, picked at random from Chaos Trap Types.",
+      "kind": "range",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "sinceRelease": "0.4.0"
+    },
+    "chaos_trap_types": {
+      "key": "chaos_trap_types",
+      "displayName": "Chaos Trap Types",
+      "description": "Which traps Chaos Trap Count can add. They take effect while walking around.\n\nValid keys: ambush: The next random encounter starts immediately, once you are in a room that has them. low_hp: Drops you to 1 HP. gold_thief: Steals a quarter of your gold. reverse: Reverses your walking controls for 15 seconds. blackout: Darkens everything except a small area around you for 20 seconds. annoying_dog: A huge dog walks across the screen for 15 seconds.",
+      "kind": "set",
+      "default": [
+        "ambush",
+        "annoying_dog",
+        "blackout",
+        "gold_thief",
+        "low_hp",
+        "reverse"
+      ],
+      "validKeys": [
+        "ambush",
+        "annoying_dog",
+        "blackout",
+        "gold_thief",
+        "low_hp",
+        "reverse"
+      ],
+      "when": [
+        {
+          "option": "chaos_traps",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ]
+        }
+      ],
+      "sinceRelease": "0.4.0"
     },
     "love_reduction_traps": {
       "key": "love_reduction_traps",
@@ -1567,6 +1740,19 @@
         "key_pieces": 5,
         "extra_key_pieces": 2,
         "door_locks": 30
+      }
+    },
+    {
+      "id": "explorer",
+      "name": "Explorer",
+      "description": "SAVE points, mini-bosses and landmarks are checks, with shuffled music and a few surprises.",
+      "values": {
+        "save_point_checks": true,
+        "mini_boss_checks": true,
+        "exploration_checks": "landmarks",
+        "music_shuffle": true,
+        "monster_randomization": true,
+        "chaos_traps": 6
       }
     },
     {

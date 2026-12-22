@@ -20,5 +20,9 @@
   { "name": "Spare Sanity", "type": "toggle", "img": "images/items/opt_spare_sanity.png", "codes": "opt_spare_sanity" },
   { "name": "Kill Sanity", "type": "toggle", "img": "images/items/opt_kill_sanity.png", "codes": "opt_kill_sanity" },
   { "name": "Randomize LOVE", "type": "toggle", "img": "images/items/opt_rando_love.png", "codes": "opt_rando_love" },
-  { "name": "Randomize Stats", "type": "toggle", "img": "images/items/opt_rando_stats.png", "codes": "opt_rando_stats" }
+  { "name": "Randomize Stats", "type": "toggle", "img": "images/items/opt_rando_stats.png", "codes": "opt_rando_stats" },
+  { "name": "SAVE Point Checks", "type": "toggle", "img": "images/items/opt_save_points.png", "codes": "opt_save_points" },
+  { "name": "Mini-boss Checks", "type": "toggle", "img": "images/items/opt_mini_bosses.png", "codes": "opt_mini_bosses" },
+  { "name": "Exploration Checks: Landmarks", "type": "toggle", "img": "images/items/opt_landmarks.png", "codes": "opt_landmarks" },
+  { "name": "Exploration Checks: All Rooms", "type": "toggle", "img": "images/items/opt_all_rooms.png", "codes": "opt_all_rooms" }
 ]

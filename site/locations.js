@@ -28,6 +28,9 @@ const ROUTE_MAP = {
   all_routes: "all_routes",
 };
 
+// Optional checks that would crowd the list; always listed when the tracked seed has them.
+const EXTRA_CATEGORIES = new Set(["save", "miniboss", "visit"]);
+
 // Dynamic pool ID ranges for live room counting
 const POOL_ID_RANGES = {
   "Hub Shop 1 – 500": [1, 500],
@@ -100,6 +103,7 @@ const state = {
   query: "",
   status: "",
   showBonus: true,
+  showExtra: false,
   showPools: true,
 };
 
@@ -145,6 +149,9 @@ function categoryBadge(cat) {
     boss: "Boss / Date",
     shop: "Shop",
     artifact: "Artifact",
+    save: "SAVE",
+    miniboss: "Mini-boss",
+    visit: "Visit",
   };
   if (!labels[cat]) return "";
   return `<span class="tag cat-${esc(cat)}">${labels[cat]}</span>`;
@@ -177,12 +184,16 @@ function updateSeedSummary() {
   const sd = tracking.room.slotData || {};
   const pills = [];
   if (tracking.room.seedName) pills.push(`<span>Seed <code>${esc(tracking.room.seedName)}</code></span>`);
-  const routeKey = ROUTE_MAP[sd.route];
+  const routeKey = ROUTE_MAP[sd.route_required];
   if (routeKey) pills.push(`<span>Route <b>${esc(routeKey.replace("_", " "))}</b></span>`);
   pills.push(`<span>Checks <b>${tracking.room.found.size} / ${tracking.room.locations.size}</b></span>`);
   if (sd.bonus_locations) pills.push(`<span>Bonus chests <b>ON</b></span>`);
-  if (sd.spare_sanity) pills.push(`<span>Spare sanity <b>ON</b></span>`);
-  if (sd.kill_sanity) pills.push(`<span>Kill sanity <b>ON</b></span>`);
+  const on = (value) => Boolean(value) && value !== "off";
+  if (on(sd.spare_sanity)) pills.push(`<span>Spare sanity <b>ON</b></span>`);
+  if (on(sd.kill_sanity)) pills.push(`<span>Kill sanity <b>ON</b></span>`);
+  if (on(sd.save_point_checks)) pills.push(`<span>SAVE points <b>ON</b></span>`);
+  if (on(sd.mini_boss_checks)) pills.push(`<span>Mini-bosses <b>ON</b></span>`);
+  if (on(sd.exploration_checks)) pills.push(`<span>Exploration <b>${esc(String(sd.exploration_checks).replace("_", " "))}</b></span>`);
   box.innerHTML = pills.join("");
   box.hidden = false;
 }
@@ -286,6 +297,7 @@ function filterStaticLocations({ ignoreArea = false, ignoreRoom = false } = {}) 
   return DATA.locations.filter((loc) => {
     if (seedChecks && !seedChecks.has(loc.id)) return false;
     if (!state.showBonus && loc.category === "bonus") return false;
+    if (!seedChecks && !state.showExtra && EXTRA_CATEGORIES.has(loc.category)) return false;
     if (!matchesRoute(loc.routes)) return false;
     if (!ignoreArea && state.area && loc.area !== state.area) return false;
     if (!ignoreRoom && state.room && (loc.scene || loc.room) !== state.room) return false;
@@ -798,6 +810,11 @@ function wireEvents(roomTracker) {
     render();
   });
 
+  document.getElementById("show-extra").addEventListener("change", (ev) => {
+    state.showExtra = ev.target.checked;
+    render();
+  });
+
   document.getElementById("show-pools").addEventListener("change", (ev) => {
     state.showPools = ev.target.checked;
     render();
@@ -833,7 +850,7 @@ async function init() {
 
         // Auto-select route from slot_data on initial connect
         if (firstConnect && roomState.slotData) {
-          const detectedRoute = ROUTE_MAP[roomState.slotData.route];
+          const detectedRoute = ROUTE_MAP[roomState.slotData.route_required];
           if (detectedRoute) {
             state.route = detectedRoute;
             const radio = document.querySelector(`input[name="route"][value="${detectedRoute}"]`);

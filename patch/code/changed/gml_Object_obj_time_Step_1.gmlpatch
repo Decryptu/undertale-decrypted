@@ -9,6 +9,10 @@
 +        global.filechoice = "file666";
 @ 81 1
 @ 95 4
+@ 144 0
++scr_ap_input_restore();
+@ 428 0
++scr_ap_tick();
 @ 461 1
 +if (keyboard_check_pressed(ord("O")))
 @ 463 4

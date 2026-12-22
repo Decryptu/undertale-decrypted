@@ -2,7 +2,8 @@
 # at d761399d82480452e3c1c5a420079eef1e18d065 (release undertale-beta-2.0.0-3.2-fix), MIT License.
 from BaseClasses import Location
 import typing
-from .er_data import door_name_list
+from .er_data import door_name_list, genocide_missing_rooms, neutral_missing_rooms, undertale_er_regions, \
+    classify_room_area
 
 
 class AdvData(typing.NamedTuple):
@@ -192,6 +193,129 @@ i = 1
 for door in door_name_list:
     advancement_table.__setitem__("Approach Door "+door, AdvData(1000+i, "???"))
     i += 1
+
+# Checks reported by the game as events: "Save <room>", "Boss <name>" and "Visit <room>".
+SAVE_POINTS = {
+    "room_area1": "Hub",
+    "room_ruins1": "Ruins Entrance",
+    "room_ruins7": "Ruins Leaf Pile",
+    "room_ruins12A": "Ruins Mouse Hole",
+    "room_ruins19": "Ruins Home",
+    "room_tundra3": "Snowdin Box Road",
+    "room_tundra_spaghetti": "Snowdin Spaghetti",
+    "room_tundra_lesserdog": "Snowdin Dog House",
+    "room_tundra_town": "Snowdin Town",
+    "room_water2": "Waterfall Checkpoint",
+    "room_water4": "Waterfall Hallway",
+    "room_water_savepoint1": "Waterfall Crystal",
+    "room_water_preundyne": "Waterfall Bridge",
+    "room_water_trashsavepoint": "Waterfall Trash Zone",
+    "room_water_friendlyhub": "Waterfall Quiet Area",
+    "room_water_temvillage": "Waterfall Temmie Village",
+    "room_fire_prelab": "Hotland Laboratory Entrance",
+    "room_fire6": "Hotland Magma Chamber",
+    "room_fire_savepoint1": "Hotland Core View",
+    "room_fire_mewmew2": "Hotland Bad Opinion Zone",
+    "room_fire_savepoint2": "Hotland Spider Entrance",
+    "room_fire_hotellobby": "Hotland Hotel Lobby",
+    "room_fire_core_branch": "Core Branch",
+    "room_fire_core_premett": "Core End",
+    "room_castle_elevatorout": "Castle Elevator",
+    "room_castle_front": "New Home",
+    "room_sanscorridor": "Last Corridor",
+}
+
+MINI_BOSSES = {
+    "Napstablook": "room_ruins12",
+    "Doggo": "room_tundra5",
+    "Dogamy and Dogaressa": "room_tundra_snowpuzz",
+    "Greater Dog": "room_tundra_poffzone",
+    "Shyren": "room_water14",
+    "Mad Dummy": "room_water_trashzone2",
+    "Royal Guards": "room_fire_boysnightout",
+    "Muffet": "room_fire_spider",
+}
+# The Royal Guards wait in another room on the Genocide route.
+GENOCIDE_ROYAL_GUARDS_ROOM = "room_fire_turn"
+
+LANDMARKS = {
+    "room_ruins7A": "Monster Candy Room",
+    "room_ruins12B": "Spider Bake Sale",
+    "room_ruins18OLD": "Ruins City Overlook",
+    "room_torhouse1": "Toriel's Home",
+    "room_ruinsexit": "Ruins Exit",
+    "room_tundra3A": "Fishing Spot",
+    "room_tundra6A": "Snowman",
+    "room_tundra8A": "Dog Smell Rating Station",
+    "room_icecave1": "Mysterious Door",
+    "room_tundra_dangerbridge": "Gauntlet Bridge",
+    "room_tundra_library": "Librarby",
+    "room_tundra_grillby": "Grillby's",
+    "room_fogroom": "Papyrus's Fog",
+    "room_water_nicecream": "Nice Cream Stand",
+    "room_water_bird": "Bird That Carries You",
+    "room_water_onionsan": "Onionsan",
+    "room_water_statue": "Rainy Statue",
+    "room_water_dogroom": "Legendary Artifact",
+    "room_water_waterfall3": "Castle View",
+    "room_water_farm": "Snail Farm",
+    "room_water_blookhouse": "Napstablook's House",
+    "room_shop2": "Gerson's Shop",
+    "room_water_temvillage": "Temmie Village",
+    "room_fire_lab1": "Alphys's Lab",
+    "room_fire_cookingshow": "Cooking with a Killer Robot",
+    "room_fire_sorry": "Art Club Room",
+    "room_fire_operatest": "Opera Stage",
+    "room_fire_restaurant": "MTT Resort Restaurant",
+    "room_shop3": "Bratty and Catty's Alley",
+    "room_shop4": "MTT Burger Emporium",
+    "room_fire_core1": "CORE Lobby",
+    "room_fire_core_warrior": "Warrior's Path",
+    "room_fire_core_treasureright": "CORE Right Dead End",
+    "room_asghouse1": "Asgore's Home",
+    "room_castle_coffins2": "Coffins",
+}
+
+# Not offered as visits: the start, console-only rooms and the goal.
+_UNVISITED_ROOMS = {"room_area1", "room_dogshrine", "room_castle_finalshoehorn", "room_castle_throneroom"}
+VISIT_ROOMS = [
+    room for room, data in undertale_er_regions.items()
+    if room == data.game_scene and room.startswith("room_") and room not in _UNVISITED_ROOMS
+]
+
+
+def visit_name(room: str) -> str:
+    return "Visit " + LANDMARKS.get(room, room)
+
+
+EVENT_LOCATIONS: typing.Dict[str, str] = {}
+for i, (room, label) in enumerate(SAVE_POINTS.items(), start=1):
+    advancement_table[f"Save Point - {label}"] = AdvData(81000 + i, room)
+    EVENT_LOCATIONS[f"Save {room}"] = f"Save Point - {label}"
+for i, (boss, room) in enumerate(MINI_BOSSES.items(), start=1):
+    advancement_table[f"{boss} Encounter"] = AdvData(81100 + i, room)
+    EVENT_LOCATIONS[f"Boss {boss}"] = f"{boss} Encounter"
+for i, room in enumerate(VISIT_ROOMS, start=1):
+    advancement_table[visit_name(room)] = AdvData(82000 + i, room)
+    EVENT_LOCATIONS[f"Visit {room}"] = visit_name(room)
+
+SAVE_POINT_LOCATIONS = {f"Save Point - {label}" for label in SAVE_POINTS.values()}
+MINI_BOSS_LOCATIONS = {f"{boss} Encounter" for boss in MINI_BOSSES}
+VISIT_LOCATIONS = {visit_name(room) for room in VISIT_ROOMS}
+LANDMARK_LOCATIONS = {visit_name(room) for room in LANDMARKS}
+
+
+def optional_check_enabled(name: str, options) -> bool:
+    """Whether the options add this location. True for locations no toggle here controls."""
+    if name in SAVE_POINT_LOCATIONS:
+        return bool(options.save_point_checks)
+    if name in MINI_BOSS_LOCATIONS:
+        return bool(options.mini_boss_checks)
+    if name in VISIT_LOCATIONS:
+        level = options.exploration_checks.value
+        return level == 2 or (level == 1 and name in LANDMARK_LOCATIONS)
+    return True
+
 
 exclusion_table = {
     "pacifist": {
@@ -462,3 +586,31 @@ exclusion_table.__setitem__("NoKills", no_kill.copy())
 
 events_table = {
 }
+
+for _route, _rooms in (("neutral", neutral_missing_rooms), ("genocide", genocide_missing_rooms)):
+    exclusion_table[_route] |= {
+        name for name in SAVE_POINT_LOCATIONS | VISIT_LOCATIONS if advancement_table[name].er_region in _rooms
+    }
+
+_AREA_NAMES = {
+    "hub": "Hub", "ruins": "Ruins", "snowdin": "Snowdin", "waterfall": "Waterfall",
+    "hotland": "Hotland", "core": "CORE", "new_home": "New Home",
+}
+location_groups: typing.Dict[str, typing.Set[str]] = {
+    "Save Points": SAVE_POINT_LOCATIONS,
+    "Mini-Bosses": MINI_BOSS_LOCATIONS,
+    "Landmarks": LANDMARK_LOCATIONS,
+    "Room Visits": VISIT_LOCATIONS,
+    "Hub Shop": {name for name in advancement_table if name.startswith("Hub Shop ")},
+    "Door Approaches": {name for name in advancement_table if name.startswith("Approach Door ")},
+    "Bonus Chests": set(exclusion_table["ChestLocations"]),
+    "Spares": {name for name in advancement_table if name.split(" ")[1:2] == ["Spare"]},
+    "Kills": {name for name in advancement_table if name.split(" ")[1:2] == ["Kill"]},
+}
+for _name, _data in advancement_table.items():
+    if _name.startswith("Approach Door "):
+        _area = classify_room_area(_name.removeprefix("Approach Door ").split(" <-> ")[0])
+    else:
+        _area = classify_room_area(_data.er_region, _name)
+    if _area in _AREA_NAMES:
+        location_groups.setdefault(_AREA_NAMES[_area], set()).add(_name)
