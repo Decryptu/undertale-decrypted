@@ -101,7 +101,7 @@ The site is a game UI: black screen, white dialogue boxes, orange battle-menu bu
 
 ## Releases
 
-1. Set the version in `VERSION`, run `python tools/build_patch.py` (the version is in the game and `patch.json`) and write `release-notes/<version>.md`.
+1. Set the version in `VERSION`, run `python tools/build_patch.py` (the version is in the game and `patch.json`), run `python tools/build_tracker.py --sync` (the version is in the pack manifest) and write `release-notes/<version>.md`.
 2. Run `python tools/build_apworld.py` and put the version, download URL (`https://github.com/Decryptu/undertale-decrypted/releases/download/v<version>/undertale_beta.apworld`) and SHA-256 of `dist/undertale_beta.apworld` in `site/world.json`. The archive is reproducible, so CI builds the same bytes.
 3. Merge to `main`, then push the tag `v<version>` on that commit. `.github/workflows/release.yml` checks that the tag, `VERSION`, `patch.json` and `site/world.json` agree, rebuilds the world, checks its checksum and publishes the release with the `.apworld` and a `.sha256` file.
 
