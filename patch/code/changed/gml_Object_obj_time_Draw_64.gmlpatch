@@ -1,6 +1,7 @@
 # vanilla b08e47b4c0ec9ae6e2c80762ff88145ba1efd5074b211eb29eccfa9c7cdb118f
 @ 1 1
 +scr_ap_trap_draw();
++scr_ap_route_popup();
 +draw_set_font(fnt_maintext);
 +draw_set_color(c_white);
 +if (!file_exists("connected"))

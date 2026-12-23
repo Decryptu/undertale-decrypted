@@ -267,9 +267,11 @@
 +    }
 +}
 @ 12 4
-@ 21 1
+@ 20 2
++        ossafe_fill_rectangle(16 + xx, 74 + yy, 86 + xx, 165 + yy);
 +        if (global.menuno == 1 || global.menuno == 5 || global.menuno == 6 || global.menuno == 912)
-@ 45 1
+@ 44 2
++        ossafe_fill_rectangle(19 + xx, 77 + yy, 83 + xx, 162 + yy);
 +        if (global.menuno == 1 || global.menuno == 5 || global.menuno == 6 || global.menuno == 912)
 @ 92 4
 @ 98 1
@@ -281,6 +283,8 @@
 +            {
 +                draw_text(42 + xx0, 84 + yy, scr_gettext("field_menu_item"));
 +            }
+@ 109 0
++        draw_text(42 + xx, 138 + yy, "ROUTE");
 @ 111 1
 +            key_item_scrolling_offset = 0;
 +            for (var i = 0; i < 8; i += 1)
@@ -341,7 +345,7 @@
 +            scr_setfont(fnt_maintext);
 +            draw_set_halign(fa_left);
 +        }
-+        else
++        else if (global.menuno < 913)
 +        {
 +            key_item_scrolling_offset = 0;
 +            draw_set_halign(fa_center);
@@ -594,6 +598,17 @@
 +                    if (global.item[global.menucoord[1]] == 60)
 +                    {
 +                        script_execute(scr_writetext, 0, "* (The key is too powerful to&  throw away.^1)&* (It gets the better of you.)/%%", 0, 0);
+@ 580 1
++            if (global.menucoord[0] == 3)
++            {
++                scr_ap_route_init();
++                global.menuno = 913;
++                global.ap_route_row = 2 + max(0, scr_ap_route_area());
++            }
++            else
++            {
++                global.menuno += (global.menucoord[0] + 1);
++            }
 @ 596 1
 +                global.menuno = 912;
 +                global.item_menu_type = 1;
@@ -630,7 +645,14 @@
 +                {
 +                    key_item_scrolling_offset = 0;
 +                }
-@ 660 0
+@ 642 1
++            if (global.menucoord[0] != 3)
+@ 644 1
++                if (global.menucoord[0] == 2 || global.menuchoice[global.menucoord[0] + 1] != 0)
+@ 657 0
++                }
++            }
++        }
 +        if (global.menuno == 912)
 +        {
 +            if (keyboard_check(ord("C")))
@@ -648,9 +670,6 @@
 +                {
 +                    key_item_scrolling_offset += 1;
 +                    global.menucoord[1] -= 1;
-+                }
-+            }
-+        }
 @ 702 0
 +        else if (global.menuno == 912)
 +        {
@@ -677,6 +696,12 @@
 +            if (global.item_menu_type < 0)
 +            {
 +                global.item_menu_type = 1;
+@ 735 1
++    if (currentmenu == 913 || currentmenu == 914)
++    {
++        scr_ap_route_menu();
++    }
++    else if (currentmenu < global.menuno && global.menuno != 9)
 @ 747 0
 +if (global.menuno == 1 || global.menuno == 912)
 +{

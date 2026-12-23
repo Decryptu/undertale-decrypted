@@ -124,6 +124,18 @@ When `gifting` is enabled, you can send consumable items to other players in the
 standing in the Hub, and receive compatible gifts (or Ice Traps) in your Infinite Box. You can also toggle gifting
 mid-session with `/gift` in the client.
 
+### Route Helper
+
+The overworld menu (**C**) has a fourth entry, **ROUTE**: a to-do list for each area of the route you want to finish.
+
+- **Route:** Press **Z** to follow Neutral, Pacifist or Genocide. By default it follows the route of your file. This only
+  changes the list, not the route itself.
+- **Areas:** Pick an area to see its bosses, hangouts, keys and remaining kills. The box below explains the selected line,
+  including which item you still need to receive. Lines marked `OPTIONAL` are checks or fights the ending does not need.
+- **Popup:** Turn it on to keep the list of the current area in the top-left corner while you walk. In battle it shows how
+  to spare each monster, or your kill count on Genocide. It is off by default, and the setting is kept for all saves.
+- A red warning appears when the chosen ending is no longer possible on this file, for example after a kill on Pacifist.
+
 ### Universal Changes
 
 - **Riverperson:** Only travels to docks you have already visited on that save.

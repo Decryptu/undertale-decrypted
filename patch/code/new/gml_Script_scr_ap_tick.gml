@@ -2,6 +2,9 @@ if (current_time >= global.ap_modifier_poll)
 {
     global.ap_modifier_poll = current_time + 1000;
     scr_ap_modifiers();
+    scr_ap_route_init();
+    global.ap_route_limit = file_exists("neutral.route");
+    global.ap_route_spares = file_exists("spare_sanity.flag");
 }
 scr_ap_enemy_damage();
 if (current_time >= global.ap_event_poll)
