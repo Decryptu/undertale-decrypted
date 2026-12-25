@@ -1752,8 +1752,36 @@ class UndertaleContext(CommonContext):
         super().on_print_json(args)
         if is_chat_worthy(self, args):
             add_chat_text(self, self.rawjsontotextparser(copy.deepcopy(args["data"])))
-        if args.get("type") == "Chat" and args.get("slot") != self.slot:
-            queue_game_notification(self, "normal", f"{_lookup_player_name(self, args.get('slot'))}: {args.get('message', '')}")
+        msg_type = args.get("type")
+        if msg_type == "Chat" and args.get("slot") != self.slot:
+            text = str(args.get("message", "")).strip()
+            if text and not text.startswith("!"):
+                queue_game_notification(self, "normal", f"{_lookup_player_name(self, args.get('slot'))}: {text}")
+        elif msg_type == "Hint" and not args.get("found", False) and self.slot is not None:
+            raw_item = args.get("item")
+            receiving = args.get("receiving")
+            net_item = None
+            if isinstance(raw_item, NetworkItem):
+                net_item = raw_item
+            elif isinstance(raw_item, (list, tuple)) and len(raw_item) >= 4:
+                net_item = NetworkItem(*raw_item[:4])
+            elif isinstance(raw_item, dict) and "item" in raw_item and "player" in raw_item:
+                net_item = NetworkItem(
+                    raw_item["item"],
+                    raw_item.get("location", 0),
+                    raw_item["player"],
+                    raw_item.get("flags", 0),
+                )
+            if net_item is not None and (receiving == self.slot or net_item.player == self.slot):
+                item_name = _lookup_item_name(self, net_item.item, receiving)
+                loc_name = self.location_names.lookup_in_slot(net_item.location, net_item.player)
+                tag = item_notification_tag(net_item.flags)
+                if receiving == self.slot:
+                    finder = _lookup_player_name(self, net_item.player)
+                    queue_game_notification(self, tag, f"Hint: {item_name} @ {loc_name} ({finder})")
+                else:
+                    receiver = _lookup_player_name(self, receiving)
+                    queue_game_notification(self, tag, f"Hint: {receiver}'s {item_name} @ {loc_name}")
 
     def run_gui(self):
         from kvui import GameManager
@@ -1769,6 +1797,10 @@ class UndertaleContext(CommonContext):
 
     def on_deathlink(self, data: typing.Dict[str, typing.Any]):
         self.got_deathlink = True
+        source = str(data.get("source") or "Someone").strip()
+        cause = str(data.get("cause") or "").strip()
+        msg = f"DeathLink: {cause}" if cause else f"DeathLink from {source}"
+        queue_game_notification(self, "trap", msg)
         super().on_deathlink(data)
 
 
