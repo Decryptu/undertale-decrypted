@@ -21,8 +21,11 @@ import json
 import shutil
 import platformdirs
 import platform
+import urllib.request
 import uuid
+import zipfile
 from collections import Counter, deque
+from datetime import datetime, timezone
 
 import Utils
 
@@ -1506,6 +1509,26 @@ class UndertaleCommandProcessor(ClientCommandProcessor):
         state = "enabled" if self.ctx.notifications_enabled else "disabled"
         self.output(f"In-game notifications {state}.")
 
+    def _cmd_stats(self):
+        """Show current run statistics."""
+        if not isinstance(self.ctx, UndertaleContext):
+            return
+        self.output(format_run_summary(self.ctx))
+
+    def _cmd_support_bundle(self):
+        """Export a password-redacted ZIP support bundle for troubleshooting."""
+        if not isinstance(self.ctx, UndertaleContext):
+            return
+        try:
+            zip_path = export_support_bundle(self.ctx)
+            self.output(f"Support bundle exported to {zip_path}")
+        except Exception as error:
+            self.output(f"Could not export support bundle: {error}")
+
+    def _cmd_diagnostics(self):
+        """Alias for /support_bundle."""
+        self._cmd_support_bundle()
+
 
 class InGameCommandProcessor(UndertaleCommandProcessor):
     """Runs what the player types in the game and answers there too."""
@@ -1554,6 +1577,11 @@ class UndertaleContext(CommonContext):
         self.deathlink_status = False
         self.death_link_amnesty = 1
         self.unsent_deaths = 0
+        self.run_started_at: float = time.monotonic()
+        self.total_deaths: int = 0
+        self.deathlinks_sent: int = 0
+        self.deathlinks_received: int = 0
+        self.latest_release_version: Optional[str] = None
         self.tem_armor = False
         self.entrances = []
         self.initial_locked_doors: List[str] = []
@@ -1636,6 +1664,10 @@ class UndertaleContext(CommonContext):
         super().reset_session_state()
         self.completed_routes = {"pacifist": 0, "genocide": 0, "neutral": 0}
         self.unsent_deaths = 0
+        self.run_started_at = time.monotonic()
+        self.total_deaths = 0
+        self.deathlinks_sent = 0
+        self.deathlinks_received = 0
 
     def _keep_unsent_progress(self, path: str) -> None:
         """Remember checks and goals the game wrote while disconnected, before their files are deleted.
@@ -1797,6 +1829,7 @@ class UndertaleContext(CommonContext):
 
     def on_deathlink(self, data: typing.Dict[str, typing.Any]):
         self.got_deathlink = True
+        self.deathlinks_received += 1
         source = str(data.get("source") or "Someone").strip()
         cause = str(data.get("cause") or "").strip()
         msg = f"DeathLink: {cause}" if cause else f"DeathLink from {source}"
@@ -2670,12 +2703,14 @@ async def game_watcher(ctx: UndertaleContext):
                     os.remove(full_path)
                 except OSError:
                     continue
+                ctx.total_deaths += 1
                 if "DeathLink" in ctx.tags and death_is_shared(ctx):
                     player_name = (
                         ctx.player_names.get(ctx.slot, "Player")
                         if isinstance(ctx.player_names, dict) and ctx.slot is not None
                         else "Player"
                     )
+                    ctx.deathlinks_sent += 1
                     await ctx.send_death(format_death_cause(player_name, death_payload))
             if "remove.gift" in file:
                 if getattr(ctx, "gifting", False) and ctx.initialize_gifting:
@@ -2750,7 +2785,182 @@ async def game_watcher(ctx: UndertaleContext):
         if (not ctx.finished_game) and victory:
             await ctx.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
             ctx.finished_game = True
+            summary = format_run_summary(ctx)
+            logger.info(f"Goal complete! {summary}")
+            add_chat_text(ctx, f"Goal complete! {summary}")
+            queue_game_notification(
+                ctx,
+                "prog",
+                f"Goal! {len(ctx.checked_locations)}/{len(ctx.server_locations)} checks",
+            )
         await asyncio.sleep(0.1)
+
+
+UNDERTALE_RELEASES_API = "https://api.github.com/repos/Decryptu/undertale-decrypted/releases/latest"
+
+
+def _parse_semver(raw: str) -> Optional[Tuple[int, int, int]]:
+    if not raw:
+        return None
+    core = raw.strip().lstrip("vV").split("-", 1)[0].split("+", 1)[0]
+    parts = core.split(".")
+    if len(parts) < 2:
+        return None
+    try:
+        major = int(parts[0])
+        minor = int(parts[1])
+        patch = int(parts[2]) if len(parts) >= 3 else 0
+    except ValueError:
+        return None
+    return (major, minor, patch)
+
+
+def _is_newer_version(candidate: str, current: str) -> bool:
+    cand = _parse_semver(candidate)
+    curr = _parse_semver(current)
+    return bool(cand and curr and cand > curr)
+
+
+def format_run_summary(ctx: UndertaleContext) -> str:
+    elapsed = max(0, int(time.monotonic() - getattr(ctx, "run_started_at", time.monotonic())))
+    hours, rem = divmod(elapsed, 3600)
+    minutes, seconds = divmod(rem, 60)
+    time_str = f"{hours}h {minutes:02d}m" if hours else f"{minutes}m {seconds:02d}s"
+    checked = len(getattr(ctx, "checked_locations", ()))
+    total = len(getattr(ctx, "server_locations", ()))
+    items = len(getattr(ctx, "items_received", ()))
+    traps = sum(1 for it in getattr(ctx, "items_received", ()) if it.item in TRAP_ITEMS)
+    route = getattr(ctx, "route", None) or "unknown"
+    parts = [
+        f"Route: {route}",
+        f"Checks: {checked}/{total}",
+        f"Items: {items} (Traps: {traps})",
+        f"Time: {time_str}",
+        f"Deaths: {ctx.total_deaths} (DL {ctx.deathlinks_sent} sent / {ctx.deathlinks_received} recv)",
+    ]
+    if str(route) == "all_routes" and isinstance(ctx.completed_routes, dict):
+        done_routes = [k for k, v in ctx.completed_routes.items() if v]
+        parts.append(f"Routes done: {', '.join(done_routes) if done_routes else 'none'}")
+    return " | ".join(parts)
+
+
+def export_support_bundle(ctx: UndertaleContext) -> str:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%SZ")
+    out_dir = os.path.join(Utils.user_path("logs"), "support_bundles")
+    os.makedirs(out_dir, exist_ok=True)
+    zip_path = os.path.join(out_dir, f"undertale-support-{stamp}.zip")
+
+    info = {}
+    try:
+        info = patch_info()
+    except Exception:
+        pass
+
+    profiles = []
+    if ctx.save_game_folder:
+        try:
+            profiles = list_save_profiles(ctx.save_game_folder)
+        except Exception:
+            pass
+
+    diag = {
+        "exported_utc": datetime.now(timezone.utc).isoformat(),
+        "version": info.get("version", "unknown"),
+        "platform": platform.platform(),
+        "python": sys.version,
+        "latest_release_version": ctx.latest_release_version,
+        "server_address": str(ctx.server_address or "").split("@")[-1],
+        "slot": ctx.slot,
+        "team": ctx.team,
+        "seed": getattr(ctx, "seed_name", None),
+        "route": ctx.route,
+        "tags": sorted(str(t) for t in getattr(ctx, "tags", ())),
+        "save_game_folder": ctx.save_game_folder,
+        "save_folder_detected": ctx.save_folder_detected,
+        "save_isolation": ctx.save_isolation,
+        "active_profile_id": ctx.active_profile_id,
+        "profiles": profiles,
+        "notifications_enabled": ctx.notifications_enabled,
+        "deathlink_status": ctx.deathlink_status,
+        "trap_link_enabled": ctx.trap_link_enabled,
+        "gifting": ctx.gifting,
+        "checked_count": len(ctx.checked_locations),
+        "total_locations": len(ctx.server_locations),
+        "items_received_count": len(ctx.items_received),
+        "completed_routes": ctx.completed_routes,
+        "finished_game": ctx.finished_game,
+        "run_summary": format_run_summary(ctx),
+    }
+
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("diagnostics.json", json.dumps(diag, indent=2, default=str))
+        logs_dir = Utils.user_path("logs")
+        if os.path.isdir(logs_dir):
+            log_files = sorted(
+                (
+                    os.path.join(logs_dir, name)
+                    for name in os.listdir(logs_dir)
+                    if name.startswith("UndertaleClient") and name.endswith(".txt")
+                ),
+                key=lambda p: os.path.getmtime(p),
+                reverse=True,
+            )
+            for log_file in log_files[:2]:
+                try:
+                    with open(log_file, "rb") as f:
+                        f.seek(0, os.SEEK_END)
+                        size = f.tell()
+                        f.seek(max(0, size - 512 * 1024))
+                        zf.writestr(f"logs/{os.path.basename(log_file)}", f.read())
+                except OSError:
+                    pass
+        if ctx.save_game_folder and ctx.active_profile_id:
+            meta_path = os.path.join(
+                ctx.save_game_folder, PROFILES_DIR_NAME, ctx.active_profile_id, PROFILE_META_FILE
+            )
+            if os.path.isfile(meta_path):
+                try:
+                    zf.write(meta_path, arcname="active_profile_meta.json")
+                except OSError:
+                    pass
+    return zip_path
+
+
+def _fetch_latest_release() -> Optional[Tuple[str, str]]:
+    current = patch_info().get("version", "")
+    req = urllib.request.Request(
+        UNDERTALE_RELEASES_API,
+        headers={
+            "User-Agent": f"UndertaleDecrypted/{current or 'dev'}",
+            "Accept": "application/vnd.github+json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    if data.get("draft") or data.get("prerelease"):
+        return None
+    tag = str(data.get("tag_name") or "").strip().lstrip("vV")
+    url = str(data.get("html_url") or "").strip()
+    if _is_newer_version(tag, current):
+        return (tag, url)
+    return None
+
+
+async def check_for_updates(ctx: UndertaleContext) -> None:
+    try:
+        result = await asyncio.to_thread(_fetch_latest_release)
+    except Exception as error:
+        logger.debug(f"Update check skipped: {error}")
+        return
+    if not result:
+        return
+    latest, url = result
+    ctx.latest_release_version = latest
+    current = patch_info().get("version", "?")
+    msg = f"Update available: Undertale Decrypted v{latest} (you have v{current}) — {url}"
+    logger.info(msg)
+    add_chat_text(ctx, f"Update available: v{latest} (current v{current})")
+    queue_game_notification(ctx, "useful", f"Update available: v{latest}")
 
 
 async def keep_running(watcher: typing.Callable[[UndertaleContext], typing.Awaitable[None]],
@@ -2782,6 +2992,7 @@ def main(*args: str):
 
         asyncio.create_task(
             keep_running(multi_watcher, ctx), name="UndertaleMultiplayerWatcher")
+        asyncio.create_task(check_for_updates(ctx), name="UndertaleUpdateCheck")
 
         if gui_enabled:
             ctx.run_gui()
